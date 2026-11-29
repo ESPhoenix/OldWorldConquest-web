@@ -577,6 +577,71 @@
     .challenge-banner strong { color: var(--gold); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
+
+    /* ---------- Hero progression ---------- */
+    .hero-xp { margin: .55rem 0 .1rem; }
+    .hero-xp-label { display: flex; justify-content: space-between; color: var(--muted); font: 600 .62rem var(--ui); letter-spacing: .1em; text-transform: uppercase; }
+    .hero-xp-label span:first-child { color: var(--text-2); }
+    .hero-xp-track { height: 4px; margin-top: .3rem; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+    .hero-xp-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .4s; }
+    .hero-xp.ready .hero-xp-label span:last-child { color: var(--gold); }
+    .hero-xp.ready .hero-xp-fill { box-shadow: 0 0 10px #c9a45c99; animation: xpGlow 1.6s ease-in-out infinite; }
+    @keyframes xpGlow { 50% { opacity: .65; } }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .45rem 0 .1rem; }
+    .hero-chips:empty { display: none; }
+    .hero-chip { display: inline-flex; align-items: center; gap: .25rem; padding: .14rem .5rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text-2); background: var(--surface-2); font: 600 .66rem/1.4 var(--ui); white-space: nowrap; }
+    .hero-chip b { color: #f0a08f; font-weight: 700; }
+    .hero-chip.injury { border-color: #b3362b55; color: #f0a08f; background: var(--accent-soft); }
+    .hero-chip.warn { border-color: #d98b4f55; color: var(--warning); background: var(--warning-soft); }
+    .hero-chip.danger { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .hero-chip.good { border-color: #c9a45c66; color: var(--gold); background: var(--gold-soft); }
+    .unit-champion-name { flex-wrap: wrap; }
+    .hero-condition-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .6rem; color: var(--text-2); font: .8rem var(--ui); }
+    .hero-mini-stepper { display: inline-flex; align-items: center; gap: .4rem; }
+    .hero-mini-stepper strong { min-width: 1.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+    .hero-injury-list { display: grid; gap: .35rem; margin-top: .7rem; }
+    .hero-injury { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .hero-injury > span:nth-child(2) { display: grid; flex: 1; gap: .1rem; min-width: 0; }
+    .hero-injury strong { color: var(--text); font-size: .8rem; }
+    .hero-injury small { color: var(--muted); font-size: .7rem; }
+    .hero-injury-roll { display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: var(--radius-sm); color: var(--gold); background: var(--gold-soft); font: 700 .78rem var(--display); }
+    .fallen-list { grid-column: 1 / -1; margin-top: .2rem; }
+    .post-game-dialog { width: min(760px, calc(100% - 1.5rem)); max-height: 92vh; }
+    .post-game-dialog[open] { display: flex; flex-direction: column; }
+    .post-game-dialog .app-dialog-body { overflow: auto; }
+    .pg-heroes, .pg-results { display: grid; gap: .55rem; margin-top: 1rem; }
+    .pg-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, auto) 150px; gap: .8rem; align-items: center; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .pg-hero-name { display: grid; gap: .1rem; min-width: 0; }
+    .pg-hero-name strong { color: var(--text); font: 600 .9rem var(--display); }
+    .pg-hero-name small { color: var(--muted); font-size: .72rem; }
+    .pg-hero-name em { color: var(--warning); font-style: normal; }
+    .pg-hero .segmented button { padding: .38rem .5rem; font-size: .72rem; }
+    .pg-kills label { font-size: .58rem; }
+    .pg-results .pg-result { padding: .85rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); animation: panelIn .3s ease-out both; }
+    .pg-result:nth-child(2) { animation-delay: .08s; } .pg-result:nth-child(3) { animation-delay: .16s; } .pg-result:nth-child(4) { animation-delay: .24s; } .pg-result:nth-child(5) { animation-delay: .32s; }
+    .pg-result.is-dead { border-color: #b3362b88; background: linear-gradient(135deg, #b3362b22, transparent); }
+    .pg-result header { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+    .pg-result header > div { display: grid; }
+    .pg-result header strong { color: var(--text); font: 600 .95rem var(--display); }
+    .pg-result header small { color: var(--muted); font-size: .72rem; }
+    .pg-xp { color: var(--gold); font: 700 1rem var(--display); white-space: nowrap; }
+    .pg-xp small { color: var(--muted); font: 600 .72rem var(--ui); }
+    .pg-injury { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; padding: .5rem .6rem; border-left: 2px solid #b3362b99; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--field); }
+    .pg-injury.lucky { border-left-color: var(--green); }
+    .pg-injury.fatal { border-left-color: var(--accent); background: var(--accent-soft); }
+    .pg-injury > div:last-child { display: grid; gap: .1rem; }
+    .pg-injury strong { color: var(--text); font-size: .82rem; }
+    .pg-injury small { color: var(--text-2); font-size: .74rem; }
+    .pg-dice { display: flex; gap: .2rem; }
+    .pg-dice:empty { display: none; }
+    .pg-dice .scout-die { width: 30px; height: 30px; animation: diceIn .5s cubic-bezier(.2,.9,.3,1.3) both; }
+    .pg-dice .scout-die-wrap span { display: none; }
+    .pg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .65rem; }
+    .pg-note { margin: .55rem 0 0; color: var(--muted); font-size: .74rem; }
+    @media (max-width: 640px) {
+      .pg-hero { grid-template-columns: 1fr; gap: .5rem; }
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .appbar { flex-wrap: wrap; gap: .6rem; }
@@ -833,7 +898,10 @@
       <section class="card">
         <div class="section-head">
           <div><h2>Warband</h2><p class="scout-summary" id="scoutingSummary">Loading…</p></div>
-          <button class="button primary no-print" id="mordheimBattleModeButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button>
+          <div class="head-actions">
+            <button class="button no-print" id="mordheimBattleModeButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button>
+            <button class="button primary no-print" id="postGameButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>After battle</button>
+          </div>
         </div>
         <div class="scout-mooks-controls no-print">
           <div class="field"><label for="scoutingTargetCost">Target cost (gc)</label><input id="scoutingTargetCost" type="number" min="1" step="10" value="500" data-stepper></div>
@@ -922,6 +990,16 @@
       <div class="app-dialog-body" id="appDialogBody"></div>
       <div class="app-dialog-actions"><button class="button ghost" type="button" data-app-dialog-cancel>Cancel</button><button class="button primary" type="submit" value="ok" id="appDialogConfirm">OK</button></div>
     </form>
+  </dialog>
+  <dialog class="app-dialog post-game-dialog" id="postGameDialog" aria-labelledby="postGameTitle">
+    <div class="app-dialog-head"><h2 id="postGameTitle">After battle</h2><button class="dialog-close" type="button" data-close-post-game aria-label="Close">×</button></div>
+    <div class="app-dialog-body" id="postGameBody"></div>
+    <div class="app-dialog-actions">
+      <button class="button ghost" type="button" id="postGameCancel" data-close-post-game>Cancel</button>
+      <button class="button ghost" type="button" id="postGameUndo" hidden>Undo</button>
+      <button class="button primary" type="button" id="postGameConfirm"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Resolve</button>
+      <button class="button primary" type="button" id="postGameDone" data-close-post-game hidden>Done</button>
+    </div>
   </dialog>
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
@@ -1785,7 +1863,7 @@
         const used = selected.reduce((sum,item) => sum + builderMagicCost(build,item,item.amount || 1,kind === 'command'),0);
         const allowed = sourceItems.filter(item => group.types?.includes(item.type) && (!cap || Number(item.points || 0) <= cap) && availableForComposition(item,build.composition));
         const common = `data-id="${safe(unit.id)}" data-magic-kind="${kind}" data-index="${index}" data-command-index="${commandIndex}"`;
-        return `<div style="padding:.45rem 0;border-bottom:1px solid #ddceb0"><strong style="font:700 .75rem Arial,sans-serif">${safe(group.name_en || 'Magic items')}</strong><span class="hint"> · ${cap ? `limit ${cap} pts` : 'no points cap'} · selected ${used} pts${typeCap ? ` · max ${typeCap} per type` : ''}</span><div class="build-magic"><div class="field"><label>Add item</label><select data-magic-select ${common}><option value="">Choose item…</option>${allowed.map((item,itemIndex) => `<option value="${itemIndex}">${safe(item.name_en)} · ${Number(item.points || 0)} pts</option>`).join('')}</select></div><div class="field"><label>Amount</label><input type="number" min="1" max="99" value="1" data-magic-amount ${common}></div><button class="button small no-print" data-action="add-build-magic" ${common} type="button">Add item</button></div><div class="selected-magic">${selected.map((item,itemIndex) => `<span class="magic-chip">${safe(item.name_en)}${Number(item.amount || 1) > 1 ? ` ×${item.amount}` : ''} · ${builderMagicCost(build,item,item.amount || 1,kind === 'command')} pts <button type="button" aria-label="Remove ${safe(item.name_en)}" data-action="remove-build-magic" ${common} data-item-index="${itemIndex}">×</button></span>`).join('') || '<span class="hint">No items selected.</span>'}</div></div>`;
+        return `<div style="padding:.45rem 0;border-bottom:1px solid var(--line)"><strong style="font:700 .75rem Arial,sans-serif">${safe(group.name_en || 'Magic items')}</strong><span class="hint"> · ${cap ? `limit ${cap} pts` : 'no points cap'} · selected ${used} pts${typeCap ? ` · max ${typeCap} per type` : ''}</span><div class="build-magic"><div class="field"><label>Add item</label><select data-magic-select ${common}><option value="">Choose item…</option>${allowed.map((item,itemIndex) => `<option value="${itemIndex}">${safe(item.name_en)} · ${Number(item.points || 0)} pts</option>`).join('')}</select></div><div class="field"><label>Amount</label><input type="number" min="1" max="99" value="1" data-magic-amount ${common}></div><button class="button small no-print" data-action="add-build-magic" ${common} type="button">Add item</button></div><div class="selected-magic">${selected.map((item,itemIndex) => `<span class="magic-chip">${safe(item.name_en)}${Number(item.amount || 1) > 1 ? ` ×${item.amount}` : ''} · ${builderMagicCost(build,item,item.amount || 1,kind === 'command')} pts <button type="button" aria-label="Remove ${safe(item.name_en)}" data-action="remove-build-magic" ${common} data-item-index="${itemIndex}">×</button></span>`).join('') || '<span class="hint">No items selected.</span>'}</div></div>`;
       }
       function magicItemsForGroup(build,group) {
         const sourceKey = group.magicItemsArmy || build.magicItemsArmy || build.army || data.builder.army;
@@ -1841,9 +1919,15 @@
       function unitProfile(build) {
         if (!build) return [];
         const wizardProxy = build.lowHammerWizard && lowHammerWizardProxyFor(build.lowHammerWizard,build.army || data.builder.army);
-        if (wizardProxy?.stats) return [{ Name:wizardProxy.model || 'Mordheim wizard', ...wizardProxy.stats }];
+        const wizardRow = (name, stats) => {
+          const modifiers = heroStatModifiers(build.lowHammerWizard);
+          const row = { Name:name, _base:{ ...stats } };
+          Object.keys(stats).forEach(key => { row[key] = applyStatDelta(stats[key],modifiers[key] || 0); });
+          return [row];
+        };
+        if (wizardProxy?.stats) return wizardRow(wizardProxy.model || 'Mordheim wizard',wizardProxy.stats);
         const wizardProfile = build.lowHammerWizard && scoutingCatalog?.profiles?.[build.lowHammerWizard.profileId];
-        if (wizardProfile?.stats) return [{ Name:wizardProfile.matchedModel || 'Mordheim wizard', ...wizardProfile.stats }];
+        if (wizardProfile?.stats) return wizardRow(wizardProfile.matchedModel || 'Mordheim wizard',wizardProfile.stats);
         const stats = build.profile?.stats || statsForName(build.name_en);
         const activeMount = (build.mounts || []).find(mount => mount.active);
         const mountStats = activeMount ? statsForName(activeMount.name_en) : [];
@@ -1873,9 +1957,13 @@
             const baseMaximum = scoutingStatMaximum(base), overrideMaximum = scoutingStatMaximum(override);
             const value = hasOverride && baseMaximum !== null && overrideMaximum !== null ? String(Math.max(baseMaximum,overrideMaximum)) : hasOverride ? override : base;
             const valueMaximum = scoutingStatMaximum(value);
+            const sourceMaximum = scoutingStatMaximum(row._base ? row._base[key] : original);
+            const injuryPenalty = (champion ? heroInjuryPenalties(champion.command)[key] : unit?.build?.lowHammerWizard ? heroInjuryPenalties(unit.build.lowHammerWizard)[key] : 0) || 0;
             const changedClass = hasOverride && valueMaximum !== null && baseMaximum !== null && valueMaximum !== baseMaximum
               ? (valueMaximum > baseMaximum ? 'stat-increased' : 'stat-decreased')
-              : comparison && scoutingStatRaised(original,base) ? 'stat-increased' : '';
+              : injuryPenalty < 0 ? 'stat-decreased'
+              : baseMaximum !== null && sourceMaximum !== null && baseMaximum < sourceMaximum ? 'stat-decreased'
+              : (comparison && scoutingStatRaised(original,base)) || (row._base && baseMaximum !== null && sourceMaximum !== null && baseMaximum > sourceMaximum) ? 'stat-increased' : '';
             return `<td class="${changedClass}">${editing ? `<input class="characteristic-input" type="text" inputmode="text" aria-label="${safe(modelName)} ${key}" data-characteristic-key="${key}" value="${safe(value)}" placeholder="${safe(base)}">` : safe(value)}</td>`;
           }).join('');
           return `<tr><td>${safe(modelName)}</td>${values}</tr>`;
@@ -1896,7 +1984,7 @@
             return entry?.url ? `<button class="rule-link" type="button" data-rule-name="${safe(name)}" data-rule-url="${safe(entry.url)}">${safe(name)}${entry.page ? `<span class="rule-page">${safe(entry.page)}</span>` : ''}</button>` : `<span class="badge">${safe(name)}</span>`;
           }).join('')}</div></div>`;
         }).join('') : '<p class="hint">No special rules.</p>';
-        return `<details class="unit-reference"><summary>Profile &amp; special rules</summary><div class="reference-content"><h4 style="margin:.15rem 0 .4rem;color:#573b2d">Unit profile</h4>${statsMarkup}${campaignRulesMarkup}<h4 style="margin:.8rem 0 .35rem;color:#573b2d">Special rules</h4>${rulesMarkup}</div></details>`;
+        return `<details class="unit-reference"><summary>Profile &amp; special rules</summary><div class="reference-content"><h4 style="margin:.15rem 0 .4rem;color:var(--text-2)">Unit profile</h4>${statsMarkup}${campaignRulesMarkup}<h4 style="margin:.8rem 0 .35rem;color:var(--text-2)">Special rules</h4>${rulesMarkup}</div></details>`;
       }
       function openBattleMode() {
         const dialog = $('#battleModeDialog');
@@ -2877,10 +2965,16 @@
         }
       }
       function unitChampionNameMarkup(unit) {
-        const champions = (unit?.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '') && String(command.mordheimCustomName || '').trim());
-        if (!champions.length) return '';
-        const names = champions.map(command => `${scoutingCommandLabel(command.name_en) || 'Champion'}: ${String(command.mordheimCustomName).trim()}`);
-        return `<div class="unit-champion-name"><span>Champion</span><strong>${safe(names.join(' · '))}</strong></div>`;
+        const records = unit?.build?.lowHammerWizard
+          ? [{ label:'Wizard', record:unit.build.lowHammerWizard }]
+          : (unit?.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '')).map(command => ({ label:scoutingCommandLabel(command.name_en) || 'Champion', record:command }));
+        return records.map(({label,record}) => {
+          const name = String(record.mordheimCustomName || '').trim();
+          const xp = Number(record.mordheimExperience) || 0;
+          const chips = heroConditionChips(record,{ compact:true });
+          if (!name && !xp && !chips) return '';
+          return `<div class="unit-champion-name"><span>${safe(label)}</span><strong>${safe(name || '—')}</strong>${xp ? `<span class="hero-chip">${xp} XP</span>` : ''}${chips}</div>`;
+        }).join('');
       }
       function updateSummaries() {
         const start = startInfo(), caps = strongholdCaps(), { limits, wizardLevel, territoryCapacityBonus } = computedLimits();
@@ -3111,11 +3205,28 @@
         if (!advances.length) return '';
         return `<section class="scout-advance-history"><h4>Recorded advances</h4>${advances.map(advance => `<article class="scout-advance-entry"><strong>${safe(advance.label || advance.result || 'Advance')}</strong><small>${advance.first && advance.second ? `2D6 ${advance.first}+${advance.second}=${advance.total} · ` : ''}${safe(advance.date || '')}</small>${advance.skillId ? scoutingSkillRuleDetailsMarkup(advance.skillId) : ''}</article>`).join('')}</section>`;
       }
+      function heroMappedRules(record) {
+        return [
+          ...heroInjuryRules(record).map(rule => ({ name:rule.name, description:`${rule.description} (Mordheim injury)` })),
+          ...(record?.mordheimManualSkills || []).map(name => ({ name, description:'Mordheim advance.' })),
+          ...(heroStatus(record).captured ? [{ name:'Captured', description:'This champion is held captive and cannot fight.' }] : []),
+          ...(heroStatus(record).missGames ? [{ name:'Recovering', description:`Misses the next ${heroStatus(record).missGames} game(s).` }] : [])
+        ];
+      }
       function scoutingChampionSkillRules(unit, modelName) {
+        if (unit?.build?.lowHammerWizard) {
+          const wizard = unit.build.lowHammerWizard;
+          const skillRules = scoutingSelectedSkills(wizard).flatMap(skillId => {
+            const application = scoutingSkillApplication(skillId);
+            if (!application) return [];
+            return [{ name:`Mordheim skill: ${displayName(skillId)}`, description:application.statName ? `+1 ${application.statName}.` : (application.ruleNames.join(', ') || 'Recorded skill.') }];
+          });
+          return [...skillRules,...heroMappedRules(wizard)];
+        }
         return scoutingActiveChampionMatches(unit).flatMap(({command}) => {
           const sourceName = scoutingChampionSourceRow(unit,command)?.Name;
           if (normalizeScoutingLabel(sourceName) !== normalizeScoutingLabel(modelName)) return [];
-          return scoutingSelectedSkills(command).flatMap(skillId => {
+          return [...heroMappedRules(command), ...scoutingSelectedSkills(command).flatMap(skillId => {
             const application = scoutingSkillApplication(skillId);
             if (!application) return [];
             const skillName = displayName(skillId);
@@ -3124,7 +3235,7 @@
             application.ruleNames.forEach(ruleName => effects.push({ name:ruleName, description:`Granted by Mordheim skill: ${skillName}.` }));
             if (!effects.length) effects.push({ name:`Mordheim skill: ${skillName}`, description:'Selected skill recorded for this champion.' });
             return effects;
-          });
+          })];
         });
       }
       function scoutingSkillEditorMarkup(unit, command, commandIndex) {
@@ -3145,10 +3256,340 @@
             : 'No standard skill-table access is mapped for this profile, so no standard skills are offered.';
         return `<section class="scout-skill-editor"><h4>Mordheim skills</h4><p class="scout-intro">Recorded skills are saved to this Hero and their rules are shown below. ${safe(accessNote)} Warband-specific skills are not in the standard skills catalogue.</p>${selectedMarkup}<div class="scout-skill-add"><label class="visually-hidden" for="scout-skill-${safe(unit.id)}-${commandIndex}">Choose a Mordheim skill</label><select id="scout-skill-${safe(unit.id)}-${commandIndex}" data-scouting-skill-select ${options.length ? '' : 'disabled'}><option value="">${options.length ? 'Choose a skill…' : 'No additional standard skills available'}</option>${optionMarkup}</select><button class="button small primary no-print" type="button" data-action="add-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" ${options.length ? '' : 'disabled'}>Add skill</button></div></section>`;
       }
+      /* ---------- Mordheim heroes: advancement thresholds, serious injuries, post-game ---------- */
+      const HERO_ADVANCE_THRESHOLDS = [2,4,6,8,11,14,17,20,24,28,32,36,41,46,51,57,63,69,76,83,90];
+      const HERO_STAT_NAMES = { M:'Movement', WS:'Weapon Skill', BS:'Ballistic Skill', S:'Strength', T:'Toughness', W:'Wounds', I:'Initiative', A:'Attacks', Ld:'Leadership' };
+      const isHeroKind = kind => kind === 'hero' || kind === 'wizard';
+      const isHenchmanRecord = record => Boolean(record && Object.prototype.hasOwnProperty.call(record,'size') && Object.prototype.hasOwnProperty.call(record,'profileId'));
+      function heroNextThreshold(experience) {
+        const xp = Math.max(0,Math.floor(Number(experience) || 0));
+        return HERO_ADVANCE_THRESHOLDS.find(value => value > xp) || (Math.floor(xp / 7) + 1) * 7;
+      }
+      function singularModelName(value) {
+        const name = String(value || '').trim();
+        if (!name) return name;
+        const fixed = { 'men-at-arms':'Man-at-Arms', 'beserkers':'Berserker', 'berserkers':'Berserker', 'orc big ‘uns':'Orc Big ‘Un', "orc big 'uns":"Orc Big 'Un" };
+        if (fixed[name.toLowerCase()]) return fixed[name.toLowerCase()];
+        const ofIndex = name.search(/\s+of\s+/i);
+        if (ofIndex > 0) return `${singularModelName(name.slice(0,ofIndex))}${name.slice(ofIndex)}`;
+        const parts = name.split(/(\s+)/);
+        const last = parts[parts.length - 1];
+        let single = last;
+        if (/^(?:spawn|sheep|deer|kroxigor|fish)$/i.test(last) || /(?:ss|us|is)$/i.test(last)) single = last;
+        else if (/(?:wol|el|dwar|hal)ves$/i.test(last)) single = last.replace(/ves$/i,'f');
+        else if (/men$/i.test(last)) single = last.replace(/men$/i,'man');
+        else if (/[^aeiou]ies$/i.test(last) && !/zombies$/i.test(last)) single = last.replace(/ies$/i,'y');
+        else if (/(?:ch|sh|x)es$/i.test(last)) single = last.replace(/es$/i,'');
+        else if (/s$/i.test(last)) single = last.replace(/s$/i,'');
+        parts[parts.length - 1] = single;
+        return parts.join('');
+      }
+      const d6 = () => Math.ceil(Math.random() * 6);
+      function seriousInjuryFor(first, second, record, { allowSevere = true } = {}) {
+        const roll = first * 10 + second;
+        const base = { roll:String(roll), dice:[first,second], date:today() };
+        if (roll <= 15) return { ...base, key:'dead', name:'Dead', effect:'Removed from the warband with all equipment.', status:'dead' };
+        if (roll <= 21) return { ...base, key:'multiple', name:'Multiple Injuries', effect:'Roll D6 more times on the table.' };
+        if (roll === 22) return { ...base, key:'leg-wound', name:'Leg Wound', effect:'−1 Movement.', stats:{ M:-1 } };
+        if (roll === 23) {
+          const sub = d6();
+          return sub === 1
+            ? { ...base, sub, key:'arm-amputated', name:'Arm Wound · Amputated', effect:'May only use a single one-handed weapon.', rule:{ name:'Amputated Arm', description:'May only use a single one-handed weapon.' } }
+            : { ...base, sub, key:'arm-light', name:'Arm Wound · Light', effect:'Misses the next game.', miss:1 };
+        }
+        if (roll === 24) {
+          const sub = d6();
+          return sub <= 3
+            ? { ...base, sub, key:'madness-stupidity', name:'Madness · Stupidity', effect:'Suffers from Stupidity.', rule:{ name:'Stupidity', description:'Serious injury: Madness.' } }
+            : { ...base, sub, key:'madness-frenzy', name:'Madness · Frenzy', effect:'Suffers from Frenzy.', rule:{ name:'Frenzy', description:'Serious injury: Madness.' } };
+        }
+        if (roll === 25) {
+          const sub = d6();
+          return sub === 1
+            ? { ...base, sub, key:'smashed-leg', name:'Smashed Leg', effect:'May not run (may still charge).', rule:{ name:'Smashed Leg', description:'May not march or run, but may still charge.' } }
+            : { ...base, sub, key:'smashed-leg-light', name:'Smashed Leg · Recovering', effect:'Misses the next game.', miss:1 };
+        }
+        if (roll === 26) return { ...base, key:'chest-wound', name:'Chest Wound', effect:'−1 Toughness.', stats:{ T:-1 } };
+        if (roll === 31) {
+          const already = (record?.mordheimInjuries || []).some(injury => injury.key === 'blinded');
+          return already
+            ? { ...base, key:'blinded-retired', name:'Blinded · Retired', effect:'Lost the remaining eye and retires from the warband.', status:'dead' }
+            : { ...base, key:'blinded', name:'Blinded in One Eye', effect:'−1 Ballistic Skill.', stats:{ BS:-1 } };
+        }
+        if (roll === 32) return { ...base, key:'old-battle-wound', name:'Old Battle Wound', effect:'Before each battle roll a D6; on a 1 he cannot fight.', rule:{ name:'Old Battle Wound', description:'Roll a D6 before each battle; on a 1 this model cannot take part.' } };
+        if (roll === 33) return { ...base, key:'nervous-condition', name:'Nervous Condition', effect:'−1 Initiative.', stats:{ I:-1 } };
+        if (roll === 34) return { ...base, key:'hand-injury', name:'Hand Injury', effect:'−1 Weapon Skill.', stats:{ WS:-1 } };
+        if (roll === 35) { const games = Math.ceil(Math.random() * 3); return { ...base, sub:games, key:'deep-wound', name:'Deep Wound', effect:`Misses the next ${games} game${games === 1 ? '' : 's'}.`, miss:games }; }
+        if (roll === 36) return { ...base, key:'robbed', name:'Robbed', effect:'All weapons, armour and equipment lost.', loadoutLost:true };
+        if (roll <= 55) return { ...base, key:'full-recovery', name:'Full Recovery', effect:'No lasting effect.' };
+        if (roll === 56) {
+          const sub = d6();
+          const target = sub <= 3 ? 'the individual who caused the injury' : sub === 4 ? 'the enemy leader' : sub === 5 ? 'the entire enemy warband' : 'all warbands of that type';
+          return { ...base, sub, key:'bitter-enmity', name:'Bitter Enmity', effect:`Hates ${target}.`, rule:{ name:'Hatred', description:`Bitter Enmity: hates ${target}.` } };
+        }
+        if (roll === 61) return { ...base, key:'captured', name:'Captured', effect:'Held captive by the enemy until ransomed, exchanged or sold.', status:'captured' };
+        if (roll <= 63) return { ...base, key:'hardened', name:'Hardened', effect:'Immune to Fear.', rule:{ name:'Immune to Fear', description:'Serious injury: Hardened.' } };
+        if (roll === 64) return { ...base, key:'horrible-scars', name:'Horrible Scars', effect:'Causes Fear.', rule:{ name:'Fear', description:'Serious injury: Horrible Scars.' } };
+        if (roll === 65) return { ...base, key:'pits', name:'Sold to the Pits', effect:'Must fight a Pit Fighter.', pits:true };
+        return { ...base, key:'against-the-odds', name:'Survives Against the Odds', effect:'+1 Experience.', xp:1 };
+      }
+      function rollSeriousInjuries(record) {
+        const first = d6(), second = d6();
+        const primary = seriousInjuryFor(first,second,record);
+        if (primary.key !== 'multiple') return [primary];
+        const count = d6();
+        const results = [{ ...primary, effect:`Roll ${count} more time${count === 1 ? '' : 's'} on the table.`, sub:count }];
+        for (let index = 0; index < count; index++) {
+          let result;
+          do { result = seriousInjuryFor(d6(),d6(),{ mordheimInjuries:[...(record?.mordheimInjuries || []),...results] }); }
+          while (['dead','multiple','captured','blinded-retired'].includes(result.key));
+          results.push(result);
+        }
+        return results;
+      }
+      function heroInjuryPenalties(record) {
+        const penalties = {};
+        (record?.mordheimInjuries || []).forEach(injury => Object.entries(injury.stats || {}).forEach(([key,value]) => { penalties[key] = (penalties[key] || 0) + Number(value || 0); }));
+        return penalties;
+      }
+      function heroInjuryRules(record) {
+        return (record?.mordheimInjuries || []).filter(injury => injury.rule).map(injury => ({ name:injury.rule.name, description:injury.rule.description }));
+      }
+      function applyStatDelta(value, delta) {
+        if (!delta) return value;
+        const source = String(value ?? '').trim();
+        if (/^\d+$/.test(source)) return String(Math.max(1,Number(source) + delta));
+        const maximum = scoutingStatMaximum(source);
+        return maximum === null ? source : String(Math.max(1,maximum + delta));
+      }
+      function heroStatModifiers(record, { includeInjuries = true } = {}) {
+        const totals = {};
+        const add = source => Object.entries(source || {}).forEach(([key,value]) => { totals[key] = (totals[key] || 0) + Number(value || 0); });
+        add(scoutingSkillStatBonuses(record));
+        add(scoutingStatAdvanceBonuses(record));
+        if (includeInjuries) add(heroInjuryPenalties(record));
+        return totals;
+      }
+      function heroStatus(record) {
+        const missGames = Math.max(0,Math.floor(Number(record?.mordheimMissGames) || 0));
+        return { captured:record?.mordheimStatus === 'captured', missGames, available:record?.mordheimStatus !== 'captured' && !missGames };
+      }
+      function heroConditionChips(record, { compact = false } = {}) {
+        const chips = [];
+        const status = heroStatus(record);
+        if (status.captured) chips.push('<span class="hero-chip danger">Captured</span>');
+        if (status.missGames) chips.push(`<span class="hero-chip warn">Misses ${status.missGames} game${status.missGames === 1 ? '' : 's'}</span>`);
+        (record?.mordheimInjuries || []).filter(injury => injury.stats || injury.rule).forEach(injury => {
+          const stats = Object.entries(injury.stats || {}).map(([key,value]) => `${value > 0 ? '+' : '−'}${Math.abs(value)} ${key}`).join(' ');
+          chips.push(`<span class="hero-chip injury" title="${safe(injury.effect || '')}">${safe(compact ? (stats || injury.rule?.name || injury.name) : injury.name)}${!compact && stats ? ` <b>${safe(stats)}</b>` : ''}</span>`);
+        });
+        return chips.join('');
+      }
+      function heroXpMeter(record) {
+        const { experience, next, ready } = scoutingExperience(record);
+        const previous = [...HERO_ADVANCE_THRESHOLDS].reverse().find(value => value < next) || 0;
+        const percent = ready ? 100 : Math.max(0,Math.min(100,Math.round((experience - previous) / Math.max(1,next - previous) * 100)));
+        return `<div class="hero-xp${ready ? ' ready' : ''}" title="${experience} XP · next advance at ${next}"><div class="hero-xp-label"><span>${experience} XP</span><span>${ready ? 'Advance ready' : `next ${next}`}</span></div><div class="hero-xp-track"><div class="hero-xp-fill" style="width:${percent}%"></div></div></div>`;
+      }
+      function mordheimHeroEntries() {
+        if (!scoutingCatalog) return [];
+        const entries = [];
+        data.units.forEach(unit => (unit.build?.command || []).forEach((command,commandIndex) => {
+          if (!command.active || !/champion/i.test(command.name_en || '')) return;
+          const match = scoutingProfileFor(unit.build,command);
+          const model = singularModelName(match?.mapping?.equivalent || 'Hero');
+          entries.push({ kind:'hero', id:unit.id, commandIndex:String(commandIndex), unit, record:command, model,
+            name:String(command.mordheimCustomName || '').trim() || model,
+            champion:scoutingCommandLabel(command.name_en) || 'Champion', key:`hero-${unit.id}-${commandIndex}` });
+        }));
+        data.units.filter(unit => unit.build?.lowHammerWizard).forEach(unit => {
+          const wizard = unit.build.lowHammerWizard;
+          const proxy = lowHammerWizardProxyFor(wizard,unit.build.army || data.builder.army);
+          const model = singularModelName(proxy?.model || scoutingCatalog.profiles?.[wizard.profileId]?.matchedModel || 'Wizard');
+          entries.push({ kind:'wizard', id:unit.id, commandIndex:'', unit, record:wizard, model,
+            name:String(wizard.mordheimCustomName || '').trim() || model, champion:'Level-0 wizard', key:`hero-${unit.id}-lowhammer-wizard` });
+        });
+        const order = new Map((Array.isArray(data.scoutingOrder) ? data.scoutingOrder : []).map((key,index) => [key,index]));
+        return entries.sort((a,b) => (order.get(a.key) ?? Infinity) - (order.get(b.key) ?? Infinity));
+      }
+      function heroSkillProfileId(kind, id, commandIndex) {
+        const unit = data.units.find(item => item.id === id);
+        if (kind === 'wizard') {
+          const wizard = unit?.build?.lowHammerWizard;
+          const proxy = lowHammerWizardProxyFor(wizard,unit?.build?.army || data.builder.army);
+          return proxy?.profileId || wizard?.profileId || '';
+        }
+        return scoutingProfileFor(unit?.build,unit?.build?.command?.[Number(commandIndex)])?.mapping?.profileId || '';
+      }
+      function heroSkillOptions(kind, id, commandIndex) {
+        const record = scoutingExperienceRecord(kind,id,commandIndex);
+        const availableIds = scoutingSkillAccess?.units?.[heroSkillProfileId(kind,id,commandIndex)]?.availableSkills || [];
+        const acquired = scoutingSelectedSkills(record);
+        return Object.entries(scoutingSkillMap?.skills || {}).filter(([skillId]) => availableIds.includes(skillId) && !acquired.includes(skillId));
+      }
+      function killMordheimHero(entry, cause) {
+        data.mordheimFallen ||= [];
+        data.mordheimFallen.unshift({ name:entry.name, model:entry.model, unit:entry.unit.name || datasetUnitName(entry.unit.build), cause, date:today(), experience:Number(entry.record.mordheimExperience) || 0 });
+        if (entry.kind === 'wizard') {
+          const index = data.units.findIndex(unit => unit.id === entry.id);
+          if (index >= 0) data.units.splice(index,1);
+        } else {
+          Object.keys(entry.record).filter(key => key.startsWith('mordheim')).forEach(key => delete entry.record[key]);
+          entry.record.active = false;
+        }
+        data.scoutingOrder = (data.scoutingOrder || []).filter(key => key !== entry.key);
+      }
+      function heroConditionMarkup(record, kind, id, commandIndex = '') {
+        const target = `data-xp-kind="${kind}" data-xp-id="${safe(id)}" data-xp-command-index="${commandIndex}"`;
+        const status = heroStatus(record);
+        const injuries = record?.mordheimInjuries || [];
+        return `<section class="scout-xp-tracker hero-condition"><div class="scout-xp-head"><h4>Condition</h4>${status.available ? '<span class="badge good">Available</span>' : '<span class="badge warn">Unavailable</span>'}</div>
+          <div class="hero-condition-row"><span>Games to miss</span><div class="hero-mini-stepper"><button type="button" class="button small ghost" data-action="hero-miss-games" data-delta="-1" ${target} aria-label="Decrease">−</button><strong>${status.missGames}</strong><button type="button" class="button small ghost" data-action="hero-miss-games" data-delta="1" ${target} aria-label="Increase">+</button></div></div>
+          ${status.captured ? `<div class="hero-condition-row"><span>Captured by the enemy</span><div style="display:flex;gap:.35rem"><button type="button" class="button small primary" data-action="hero-release" ${target}>Returned</button><button type="button" class="button small danger" data-action="hero-lost" ${target}>Lost for good</button></div></div>` : ''}
+          ${injuries.length ? `<div class="hero-injury-list">${injuries.map((injury,index) => `<div class="hero-injury"><span class="hero-injury-roll">${safe(injury.roll)}</span><span><strong>${safe(injury.name)}</strong><small>${safe(injury.effect || '')}${injury.date ? ` · ${safe(injury.date)}` : ''}</small></span><button type="button" class="dialog-close" title="Remove" aria-label="Remove ${safe(injury.name)}" data-action="hero-remove-injury" data-injury-index="${index}" ${target}>×</button></div>`).join('')}</div>` : '<p class="scout-xp-note" style="margin-top:.4rem">No lasting injuries.</p>'}
+        </section>`;
+      }
+
+      /* Post-game dialog */
+      let postGameState = null;
+      function openPostGame() {
+        const heroes = mordheimHeroEntries();
+        if (!heroes.length) { toast('No Mordheim heroes in the warband'); return; }
+        const leaderKey = heroes.some(hero => hero.key === data.mordheimLeaderKey) ? data.mordheimLeaderKey : heroes[0].key;
+        const rows = heroes.map(hero => {
+          const status = heroStatus(hero.record);
+          const reason = status.captured ? 'Captured' : status.missGames ? `Recovering · ${status.missGames}` : '';
+          return `<article class="pg-hero" data-pg-hero="${safe(hero.key)}">
+            <div class="pg-hero-name"><strong>${safe(hero.name)}</strong><small>${safe(hero.model)} · ${safe(hero.champion)}${reason ? ` · <em>${safe(reason)}</em>` : ''}</small></div>
+            <div class="field"><label class="visually-hidden" for="pg-state-${safe(hero.key)}">Outcome</label><select id="pg-state-${safe(hero.key)}" data-pg-state data-segmented><option value="fine"${reason ? '' : ' selected'}>Fought</option><option value="ooa">Out of action</option><option value="absent"${reason ? ' selected' : ''}>Absent</option></select></div>
+            <div class="field pg-kills"><label for="pg-kills-${safe(hero.key)}">Enemies OOA</label><input id="pg-kills-${safe(hero.key)}" type="number" min="0" max="20" step="1" value="0" data-pg-kills data-stepper></div>
+          </article>`;
+        }).join('');
+        $('#postGameBody').innerHTML = `<div class="pg-setup">
+          <div class="grid three">
+            <div class="field"><label for="pgResult">Result</label><select id="pgResult" data-segmented><option value="Victory">Victory</option><option value="Draw">Draw</option><option value="Defeat" selected>Defeat</option></select></div>
+            <div class="field"><label for="pgLeader">Leader · +1 XP on victory</label><select id="pgLeader">${heroes.map(hero => `<option value="${safe(hero.key)}"${hero.key === leaderKey ? ' selected' : ''}>${safe(hero.name)}</option>`).join('')}</select></div>
+            <div class="field"><label for="pgUnderdog">Underdog bonus</label><input id="pgUnderdog" type="number" min="0" max="5" step="1" value="0" data-stepper></div>
+            <div class="field full"><label for="pgOpponent">Opponent</label><input id="pgOpponent" placeholder="Warband or player" autocomplete="off"></div>
+          </div>
+          <div class="pg-heroes">${rows}</div></div>`;
+        $('#postGameConfirm').hidden = false;
+        $('#postGameUndo').hidden = true;
+        $('#postGameDone').hidden = true;
+        $('#postGameCancel').hidden = false;
+        $('#postGameTitle').textContent = 'After battle';
+        postGameState = { heroes, snapshot:null, results:[] };
+        $('#postGameDialog').showModal();
+      }
+      function resolvePostGame() {
+        if (!postGameState) return;
+        const body = $('#postGameBody');
+        const result = $('#pgResult').value;
+        const leaderKey = $('#pgLeader').value;
+        const underdog = Math.max(0,Math.min(5,Number($('#pgUnderdog').value) || 0));
+        const opponent = $('#pgOpponent').value.trim();
+        postGameState.snapshot = JSON.stringify(data);
+        data.mordheimLeaderKey = leaderKey;
+        const results = postGameState.heroes.map(hero => {
+          const row = body.querySelector(`[data-pg-hero="${CSS.escape(hero.key)}"]`);
+          const state = row?.querySelector('[data-pg-state]')?.value || 'fine';
+          const kills = Math.max(0,Number(row?.querySelector('[data-pg-kills]')?.value) || 0);
+          const record = hero.record;
+          const outcome = { hero, state, kills, xp:0, injuries:[], dead:false, xpBefore:Number(record.mordheimExperience) || 0 };
+          if (state === 'absent') {
+            if (Number(record.mordheimMissGames) > 0) { record.mordheimMissGames = Number(record.mordheimMissGames) - 1; outcome.note = record.mordheimMissGames ? `Recovering · ${record.mordheimMissGames} more` : 'Recovered — available next game'; }
+            else outcome.note = heroStatus(record).captured ? 'Still captured' : 'Did not fight';
+            return outcome;
+          }
+          record.mordheimNextAdvance = scoutingExperience(record).next;
+          if (state === 'ooa') {
+            outcome.injuries = rollSeriousInjuries(record);
+            record.mordheimInjuries ||= [];
+            outcome.injuries.forEach(injury => {
+              if (injury.key === 'multiple') return;
+              if (injury.stats || injury.rule || injury.key === 'old-battle-wound' || injury.key === 'robbed' || injury.key === 'blinded') record.mordheimInjuries.push(injury);
+              if (injury.miss) record.mordheimMissGames = (Number(record.mordheimMissGames) || 0) + injury.miss;
+              if (injury.status === 'captured') record.mordheimStatus = 'captured';
+              if (injury.xp) outcome.xp += injury.xp;
+              if (injury.loadoutLost) { const owner = hero.kind === 'wizard' ? record : hero.unit; owner.mordheimLoadout = []; owner.mordheimLoadoutEdited = true; }
+              if (injury.status === 'dead') outcome.dead = injury.name;
+              if (injury.pits) outcome.pits = true;
+            });
+          }
+          if (!outcome.dead) {
+            outcome.xp += 1 + kills + underdog + (result === 'Victory' && hero.key === leaderKey ? 1 : 0);
+            record.mordheimExperience = outcome.xpBefore + outcome.xp;
+          }
+          return outcome;
+        });
+        results.filter(outcome => outcome.dead).forEach(outcome => killMordheimHero(outcome.hero,outcome.dead));
+        const summary = results.map(outcome => `${outcome.hero.name}: ${outcome.dead ? outcome.dead : outcome.state === 'absent' ? 'absent' : `+${outcome.xp} XP`}${outcome.injuries.filter(injury => injury.key !== 'multiple').map(injury => ` · ${injury.name}`).join('')}`).join('\n');
+        data.battles.push({ id:uid(), date:today(), opponent:opponent || 'Mordheim skirmish', points:'', result, plan:'Mordheim', notes:summary });
+        postGameState.results = results;
+        save(); renderAll();
+        renderPostGameResults();
+      }
+      function renderPostGameResults() {
+        const { results } = postGameState;
+        $('#postGameTitle').textContent = 'Aftermath';
+        $('#postGameBody').innerHTML = `<div class="pg-results">${results.map((outcome,index) => {
+          const record = outcome.hero.record;
+          const injuries = outcome.injuries.map(injury => `<div class="pg-injury${injury.status === 'dead' ? ' fatal' : injury.key === 'full-recovery' || injury.key === 'against-the-odds' || injury.key === 'hardened' ? ' lucky' : ''}"><div class="pg-dice">${(injury.dice || []).map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${safe(injury.roll)} · ${safe(injury.name)}</strong><small>${safe(injury.effect)}${injury.sub && !['multiple','deep-wound'].includes(injury.key) ? ` (D6: ${injury.sub})` : ''}</small></div></div>`).join('');
+          const ready = !outcome.dead && scoutingExperience(record).ready;
+          const pits = outcome.pits && !outcome.pitsResolved ? `<div class="pg-actions"><button class="button small primary" type="button" data-pg-pits="win" data-pg-index="${index}">Won the pit fight</button><button class="button small danger" type="button" data-pg-pits="lose" data-pg-index="${index}">Lost the pit fight</button></div>` : '';
+          return `<article class="pg-result${outcome.dead ? ' is-dead' : ''}">
+            <header><div><strong>${safe(outcome.hero.name)}</strong><small>${safe(outcome.hero.model)}</small></div>${outcome.dead ? `<span class="hero-chip danger">${safe(outcome.dead)}</span>` : outcome.state === 'absent' ? `<span class="hero-chip">${safe(outcome.note || 'Absent')}</span>` : `<span class="pg-xp">+${outcome.xp} XP <small>→ ${Number(record.mordheimExperience) || 0}</small></span>`}</header>
+            ${injuries}${pits}
+            ${outcome.dead ? `<p class="pg-note">${outcome.hero.kind === 'wizard' ? 'The wizard is removed from the Order of Battle.' : `The ${safe(outcome.hero.champion)} upgrade is removed from ${safe(outcome.hero.unit.name || 'the unit')}.`}</p>` : ''}
+            ${ready ? `<div class="pg-actions"><span class="hero-chip good">Advance ready</span><button class="button small primary" type="button" data-pg-advance="${index}">Roll advance</button></div>` : ''}
+          </article>`;
+        }).join('')}</div>`;
+        $('#postGameConfirm').hidden = true;
+        $('#postGameCancel').hidden = true;
+        $('#postGameUndo').hidden = false;
+        $('#postGameDone').hidden = false;
+      }
+      function handlePostGameClick(event) {
+        const pits = event.target.closest('[data-pg-pits]');
+        if (pits) {
+          const outcome = postGameState.results[Number(pits.dataset.pgIndex)];
+          const record = outcome.hero.record;
+          if (pits.dataset.pgPits === 'win') {
+            record.mordheimExperience = (Number(record.mordheimExperience) || 0) + 2;
+            outcome.xp += 2;
+            outcome.injuries.push({ roll:'—', name:'Pit fight won', effect:'+2 Experience and 50 gc. Rejoins with all equipment.' });
+          } else {
+            const first = Math.ceil(Math.random() * 3), second = d6();
+            const fate = seriousInjuryFor(first,second,record);
+            if (fate.status === 'dead') {
+              outcome.injuries.push({ ...fate, name:'Pit fight lost · Dead', effect:'Killed in the fighting pits.' });
+              outcome.dead = 'Killed in the pits';
+              killMordheimHero(outcome.hero,outcome.dead);
+            } else {
+              const owner = outcome.hero.kind === 'wizard' ? record : outcome.hero.unit;
+              owner.mordheimLoadout = []; owner.mordheimLoadoutEdited = true;
+              outcome.injuries.push({ roll:String(first * 10 + second), dice:[first,second], name:'Pit fight lost', effect:'Thrown out of the pits without armour or weapons.' });
+            }
+          }
+          outcome.pitsResolved = true;
+          save(); renderAll(); renderPostGameResults();
+          return;
+        }
+        const advance = event.target.closest('[data-pg-advance]');
+        if (advance) {
+          const { hero } = postGameState.results[Number(advance.dataset.pgAdvance)];
+          $('#postGameDialog').close();
+          setTab('scouting');
+          resolveScoutingAdvance(hero.kind,hero.id,hero.commandIndex);
+          const button = $$('[data-open-scouting-details]').find(item => item.dataset.scoutCard === hero.key && item.dataset.editLoadout !== 'true');
+          if (button) { openScoutingDetails(button); requestAnimationFrame(() => $('#scoutingDetailsContent .scout-xp-prompt')?.scrollIntoView({ block:'center' })); }
+          return;
+        }
+      }
       function scoutingExperience(record) {
         const experience = Math.max(0,Math.floor(Number(record?.mordheimExperience) || 0));
         const savedNext = Math.floor(Number(record?.mordheimNextAdvance) || 0);
-        const next = savedNext > 0 ? savedNext : (Math.floor(experience / 2) + 1) * 2;
+        const next = savedNext > 0 ? savedNext : isHenchmanRecord(record) ? (Math.floor(experience / 2) + 1) * 2 : heroNextThreshold(experience);
         return { experience, next, ready:experience >= next };
       }
       function scoutingExperienceMarkup(record, kind, id, commandIndex = '') {
@@ -3159,26 +3600,28 @@
         const boxCount = Math.max(30,Math.ceil((experience + 12) / 12) * 12);
         const boxes = Array.from({length:boxCount},(_,index) => {
           const value = index + 1;
-          const marker = value % 2 === 0;
+          const marker = isHeroKind(kind) ? HERO_ADVANCE_THRESHOLDS.includes(value) : value % 2 === 0;
           const title = marker ? `${value} XP · advance marker` : `${value} XP`;
           return `<button class="scout-xp-box${value <= experience ? ' earned' : ''}${marker ? ' advance-marker' : ''}" type="button" data-action="set-scouting-xp" data-xp-value="${value}" ${target} aria-label="Set experience to ${value}" aria-pressed="${value <= experience}" title="${title}">${value}</button>`;
         }).join('');
         let pendingControls = '';
-        if (pending?.type === 'skill' && kind === 'hero') {
-          const unit = data.units.find(item => item.id === id), command = unit?.build?.command?.[Number(commandIndex)];
-          const options = scoutingAvailableAdvanceSkills(unit,command);
-          pendingControls = `<label class="scout-advance-choice-label">New skill<select data-advance-skill-select ${options.length ? '' : 'disabled'}><option value="">${options.length ? 'Choose an available skill…' : 'No standard skills available for this profile'}</option>${options.map(([skillId,skill]) => `<option value="${safe(skillId)}">${safe(displayName(skillId))} · ${safe(skill.category || 'Skill')}</option>`).join('')}</select></label><div data-advance-skill-details>${options.length ? '<p class="scout-intro">Choose a skill to read its rule before recording the advance.</p>' : '<p class="scout-intro">No skill can be selected automatically because this profile has no mapped standard skill access. Use the warband’s full rules to resolve this advance.</p>'}</div>`;
+        if (pending?.type === 'skill' && isHeroKind(kind)) {
+          const options = heroSkillOptions(kind,id,commandIndex);
+          pendingControls = options.length
+            ? `<label class="scout-advance-choice-label">New skill<select data-advance-skill-select><option value="">Choose a skill…</option>${options.map(([skillId,skill]) => `<option value="${safe(skillId)}">${safe(displayName(skillId))} · ${safe(skill.category || 'Skill')}</option>`).join('')}</select></label><div data-advance-skill-details></div>`
+            : `<label class="scout-advance-choice-label">${kind === 'wizard' ? 'New skill or spell' : 'New skill'}<input type="text" maxlength="80" placeholder="${kind === 'wizard' ? 'e.g. a new spell' : 'Skill name'}" data-advance-skill-manual></label>`;
         } else if (pending?.type === 'stat-choice') {
           pendingControls = `<label class="scout-advance-choice-label">Choose characteristic<select data-advance-stat-select><option value="">Choose a characteristic…</option>${pending.choices.map(choice => `<option value="${safe(choice)}">+1 ${safe(choice)}</option>`).join('')}</select></label>`;
         }
-        const noSkillOptions = pending?.type === 'skill' && kind === 'hero' && !scoutingAvailableAdvanceSkills(data.units.find(item => item.id === id),data.units.find(item => item.id === id)?.build?.command?.[Number(commandIndex)]).length;
-        const needsChoice = pending?.type === 'stat-choice' || pending?.type === 'skill';
-        const prompt = ready ? `<div class="scout-xp-prompt" role="status" aria-live="polite"><h5>${pending ? 'Advance roll result' : 'Advance ready'}</h5>${pending ? `<p><strong>2D6:</strong> ${pending.first} + ${pending.second} = ${pending.total}</p><p>${safe(pending.result)}</p>${pendingControls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="complete-scouting-advance" data-advance-record-button ${target} ${needsChoice || noSkillOptions ? 'disabled' : ''}>Record advance &amp; continue</button></div>` : `<p>Roll and resolve the Mordheim advance for this ${kind === 'hero' ? 'Hero' : 'Henchman group'}.</p><div class="scout-xp-actions"><button class="button small primary" type="button" data-action="roll-scouting-advance" ${target}>Roll 2D6</button></div>`}</div>` : '';
-        return `<section class="scout-xp-tracker"><div class="scout-xp-head"><h4>Experience tracker · ${experience} XP</h4>${ready ? '<span class="badge scout-xp-ready">Level-up ready</span>' : '<span class="badge">Campaign XP</span>'}</div><div class="scout-xp-boxes" role="group" aria-label="Experience points; click a box to set XP">${boxes}</div><p class="scout-xp-progress${ready ? ' ready' : ''}" role="status" aria-live="polite">${status}</p>${prompt}${scoutingAdvanceHistoryMarkup(record)}<p class="scout-xp-note">Henchmen track XP as a group. Every second box is an advance marker by default. Resolve eligible rolls after the battle with both players present. <a href="https://mordheimer.net/docs/campaigns/experience" target="_blank" rel="noreferrer">Experience rules</a> · <a href="https://relicandruin.net/" target="_blank" rel="noreferrer">Relic &amp; Ruin</a></p></section>`;
+        const noSkillOptions = false;
+        const needsChoice = pending?.type === 'stat-choice' || (pending?.type === 'skill' && isHeroKind(kind) && heroSkillOptions(kind,id,commandIndex).length > 0);
+        const prompt = ready ? `<div class="scout-xp-prompt" role="status" aria-live="polite"><h5>${pending ? 'Advance roll result' : 'Advance ready'}</h5>${pending ? `<p><strong>2D6:</strong> ${pending.first} + ${pending.second} = ${pending.total}</p><p>${safe(pending.result)}</p>${pendingControls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="complete-scouting-advance" data-advance-record-button ${target} ${needsChoice || noSkillOptions ? 'disabled' : ''}>Record advance &amp; continue</button></div>` : `<p>Roll and resolve the Mordheim advance for this ${isHeroKind(kind) ? 'Hero' : 'Henchman group'}.</p><div class="scout-xp-actions"><button class="button small primary" type="button" data-action="roll-scouting-advance" ${target}>Roll 2D6</button></div>`}</div>` : '';
+        return `<section class="scout-xp-tracker"><div class="scout-xp-head"><h4>Experience tracker · ${experience} XP</h4>${ready ? '<span class="badge scout-xp-ready">Level-up ready</span>' : '<span class="badge">Campaign XP</span>'}</div><div class="scout-xp-boxes" role="group" aria-label="Experience points; click a box to set XP">${boxes}</div><p class="scout-xp-progress${ready ? ' ready' : ''}" role="status" aria-live="polite">${status}</p>${prompt}${scoutingAdvanceHistoryMarkup(record)}<p class="scout-xp-note">Outlined boxes are advances. <a href="https://mordheimer.net/docs/campaigns/experience" target="_blank" rel="noreferrer">Experience rules</a></p></section>${isHeroKind(kind) ? heroConditionMarkup(record,kind,id,commandIndex) : ''}`;
       }
       function scoutingExperienceRecord(kind, id, commandIndex) {
         if (kind === 'henchman') return (data.scoutingHenchmen || []).find(group => group.id === id) || null;
         const unit = data.units.find(item => item.id === id);
+        if (kind === 'wizard') return unit?.build?.lowHammerWizard || null;
         return unit?.build?.command?.[Number(commandIndex)] || null;
       }
       function resolveScoutingAdvance(kind, id, commandIndex) {
@@ -3189,7 +3632,7 @@
         const first = Math.ceil(Math.random() * 6), second = Math.ceil(Math.random() * 6), total = first + second;
         let result = '';
         let type = 'special', choices = [];
-        if (kind === 'hero') {
+        if (isHeroKind(kind)) {
           if (total <= 5 || total >= 10) { type = 'skill'; result = 'New Skill. Select an available standard skill for this Hero.'; }
           else if (total === 6) { type = 'stat'; result = `Characteristic increase: ${Math.ceil(Math.random() * 6) <= 3 ? '+1 Strength' : '+1 Attack'}.`; }
           else if (total === 7) { type = 'stat-choice'; choices = ['Weapon Skill','Ballistic Skill']; result = 'Characteristic increase: choose +1 Weapon Skill or +1 Ballistic Skill.'; }
@@ -3212,13 +3655,19 @@
         const prompt = sourceAction?.closest('.scout-xp-prompt');
         let label = pending.result;
         let skillId = '';
-        if (pending.type === 'skill' && kind === 'hero') {
-          skillId = prompt?.querySelector('[data-advance-skill-select]')?.value || '';
-          const unit = data.units.find(item => item.id === id), command = unit?.build?.command?.[Number(commandIndex)];
-          if (!skillId || !scoutingAvailableAdvanceSkills(unit,command).some(([candidate]) => candidate === skillId)) return;
-          command.mordheimSkills = scoutingSelectedSkills(command);
-          if (!command.mordheimSkills.includes(skillId)) command.mordheimSkills.push(skillId);
-          label = `New Skill: ${displayName(skillId)}`;
+        if (pending.type === 'skill' && isHeroKind(kind)) {
+          const options = heroSkillOptions(kind,id,commandIndex);
+          if (options.length) {
+            skillId = prompt?.querySelector('[data-advance-skill-select]')?.value || '';
+            if (!skillId || !options.some(([candidate]) => candidate === skillId)) return;
+            record.mordheimSkills = scoutingSelectedSkills(record);
+            if (!record.mordheimSkills.includes(skillId)) record.mordheimSkills.push(skillId);
+            label = `New Skill: ${displayName(skillId)}`;
+          } else {
+            const manual = prompt?.querySelector('[data-advance-skill-manual]')?.value.trim() || '';
+            label = manual ? `New ${kind === 'wizard' ? 'skill/spell' : 'skill'}: ${manual}` : 'New skill (see warband rules)';
+            if (manual) { record.mordheimManualSkills ||= []; record.mordheimManualSkills.push(manual); }
+          }
         } else if (pending.type === 'stat' || pending.type === 'stat-choice') {
           const statName = pending.type === 'stat-choice'
             ? prompt?.querySelector('[data-advance-stat-select]')?.value
@@ -3232,11 +3681,11 @@
         }
         record.mordheimAdvances ||= [];
         record.mordheimAdvances.push({ first:pending.first, second:pending.second, total:pending.total, atExperience:pending.atExperience, date:today(), type:pending.type, skillId, label, result:pending.result });
-        record.mordheimNextAdvance = scoutingExperience(record).next + 2;
+        record.mordheimNextAdvance = isHeroKind(kind) ? heroNextThreshold(pending.atExperience) : scoutingExperience(record).next + 2;
         delete record.mordheimPendingAdvance;
         save();
         renderScoutingWarband();
-        if (kind === 'hero') renderUnits();
+        if (isHeroKind(kind)) { renderUnits(); toast(label); }
       }
       function appendScoutingExperienceTrackers(heroes, henchmen) {
         const root = $('#scoutingHeroes');
@@ -3273,6 +3722,7 @@
           const maximum = scoutingStatMaximum(values[key]);
           if (maximum !== null) values[key] = String(maximum + bonus);
         }
+        for (const [key,penalty] of Object.entries(heroInjuryPenalties(command))) values[key] = applyStatDelta(values[key],penalty);
         return { oldWorld, mordheim, values };
       }
       function scoutingStatRaised(source, merged) {
@@ -3303,11 +3753,12 @@
           const match = scoutingProfileFor(unit.build,command);
           const profile = match?.profile || null;
           const equivalent = match?.mapping?.equivalent || 'No Mordheim equivalent found';
-          const title = String(command.mordheimCustomName || '').trim() || equivalent;
+          const title = String(command.mordheimCustomName || '').trim() || singularModelName(equivalent);
           const profileRules = [
             ...(profile?.modelSpecialRules || []).map(rule => ({ ...rule, section:'Model' })),
             ...(profile?.warbandSpecialRules || []).map(rule => ({ ...rule, section:'Warband' })),
-            ...scoutingBattleSkillRules(command)
+            ...scoutingBattleSkillRules(command),
+            ...heroMappedRules(command).map(rule => ({ ...rule, section:'Injury' }))
           ];
           participants.push({
             cardId:`mordheim-battle-card-hero-${unit.id}-${commandIndex}`,
@@ -3923,13 +4374,14 @@
         const heroMarkup = heroes.map(({unit,command,commandIndex,match},index) => {
           const profile = match?.profile;
           const orderUnitName = unit.name || datasetUnitName(unit.build);
-          const equivalent = match?.mapping?.equivalent || 'No Mordheim equivalent found';
+          const equivalent = match?.mapping?.equivalent ? singularModelName(match.mapping.equivalent) : 'No Mordheim equivalent found';
+          const championLabel = scoutingCommandLabel(command.name_en) || 'Champion';
           const customName = String(command.mordheimCustomName || '');
           const displayHeroName = customName.trim() || equivalent;
           const stats = profile?.stats;
           const statKeys = scoutingCatalog.statOrder || ['M','WS','BS','S','T','W','I','A','Ld'];
           const comparison = scoutingHeroStatComparison(unit,command,match);
-          const statsMarkup = `${scoutingSkillEditorMarkup(unit,command,commandIndex)}${stats ? `<p class="scout-intro">Bold green characteristics include the higher Old World/Mordheim profile and any selected skill bonuses.</p><div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(profile.matchedModel || equivalent)}</td>${statKeys.map(key => `<td class="${scoutingStatRaised(stats[key],comparison.values[key]) ? 'stat-increased' : ''}">${safe(comparison.values[key] ?? '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">No matching Mordheim profile was found for this champion. The hero remains listed, but its characteristics are unavailable.</p>'}`;
+          const statsMarkup = `${scoutingSkillEditorMarkup(unit,command,commandIndex)}${stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(singularModelName(profile.matchedModel || equivalent))}</td>${statKeys.map(key => `<td class="${scoutingStatMaximum(comparison.values[key]) !== null && scoutingStatMaximum(stats[key]) !== null && scoutingStatMaximum(comparison.values[key]) < scoutingStatMaximum(stats[key]) ? 'stat-decreased' : scoutingStatRaised(stats[key],comparison.values[key]) ? 'stat-increased' : ''}">${safe(comparison.values[key] ?? '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">No matching Mordheim profile was found for this champion. The hero remains listed, but its characteristics are unavailable.</p>'}`;
           const cost = heroCosts[index];
           const equipmentRows = scoutingLoadoutFor(unit.build,unit);
           const cardKey = `hero-${unit.id}-${commandIndex}`;
@@ -3938,8 +4390,8 @@
         if (cost.mordheimLoadoutCost?.count) costParts.push(`Mordheim loadout: ${scoutingFormatCost(cost.mordheimLoadoutCost)}`);
           const costMarkup = cost.combined.count ? `<p class="scout-cost-value">${costParts.join(' · ')} · Hero total: ${safe(scoutingFormatCost(cost.combined))}</p>` : '';
           const rulesMarkup = profile ? `${scoutingRuleGroup('Model special rules',profile.modelSpecialRules)}${scoutingRuleGroup(`${profile.warband} warband rules`,profile.warbandSpecialRules)}` : '';
-          const sourceMarkup = profile?.sourceUrl ? `<p class="scout-intro" style="margin-top:.65rem"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:#d8bd81">Mordheimer source ↗</a></p>` : '';
-          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3 data-scouting-hero-display>${safe(displayHeroName)}</h3><span class="scout-type-tag hero">Hero</span></div><div class="scout-model-mapping" aria-label="Old World unit mapped to Mordheim model"><div class="scout-model-mapping-box"><span>Order of Battle</span><strong>${safe(orderUnitName)}</strong></div><span class="scout-model-mapping-arrow" aria-hidden="true">→</span><div class="scout-model-mapping-box mordheim"><span>Mordheim model</span><strong>${safe(equivalent)}</strong></div></div></div><span class="scout-cost-badge" title="${safe(costBadgeTitle)}" aria-label="Hero cost ${safe(costBadgeTitle)}">${safe(scoutingCostBadge(cost.combined))}<small>gc</small></span></div><label class="scout-hero-name-field">Name<input type="text" maxlength="80" value="${safe(customName)}" placeholder="Unnamed" aria-label="Custom name for ${safe(equivalent)}" data-scouting-hero-name data-unit-id="${safe(unit.id)}" data-command-index="${commandIndex}"></label><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(equipmentRows))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(displayHeroName)}">View details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>Mordheim equivalent:</strong> ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${costMarkup}${statsMarkup}${scoutingLoadoutMarkup(unit.build,unit)}${match?.mapping?.mappingNote ? `<p class="scout-note">Closest match: ${safe(match.mapping.mappingNote)}.</p>` : ''}${rulesMarkup || (profile ? '<p class="scout-intro" style="margin-top:.65rem">No additional special rules are listed for this model or warband.</p>' : '')}${sourceMarkup}</div></template></article>` };
+          const sourceMarkup = profile?.sourceUrl ? `<p class="scout-intro" style="margin-top:.65rem"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:var(--gold)">Mordheimer source ↗</a></p>` : '';
+          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3 data-scouting-hero-display>${safe(displayHeroName)}</h3><span class="scout-type-tag hero">Hero</span></div><div class="scout-model-mapping" aria-label="Old World unit mapped to Mordheim model"><div class="scout-model-mapping-box"><span>${safe(orderUnitName)}</span><strong>${safe(championLabel)}</strong></div><span class="scout-model-mapping-arrow" aria-hidden="true">→</span><div class="scout-model-mapping-box mordheim"><span>Mordheim</span><strong>${safe(equivalent)}</strong></div></div></div><span class="scout-cost-badge" title="${safe(costBadgeTitle)}" aria-label="Hero cost ${safe(costBadgeTitle)}">${safe(scoutingCostBadge(cost.combined))}<small>gc</small></span></div>${heroXpMeter(command)}<div class="hero-chips">${heroConditionChips(command)}</div><label class="scout-hero-name-field">Name<input type="text" maxlength="80" value="${safe(customName)}" placeholder="Unnamed" aria-label="Custom name for ${safe(equivalent)}" data-scouting-hero-name data-unit-id="${safe(unit.id)}" data-command-index="${commandIndex}"></label><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(equipmentRows))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(displayHeroName)}">View details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>${safe(championLabel)} of ${safe(orderUnitName)}</strong> → ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${costMarkup}${statsMarkup}${scoutingLoadoutMarkup(unit.build,unit)}${match?.mapping?.mappingNote ? `<p class="scout-note">Closest match: ${safe(match.mapping.mappingNote)}.</p>` : ''}${rulesMarkup || (profile ? '<p class="scout-intro" style="margin-top:.65rem">No additional special rules are listed for this model or warband.</p>' : '')}${sourceMarkup}</div></template></article>` };
         });
         const henchmanMarkup = henchmen.map(group => {
           const profile = scoutingCatalog.profiles?.[group.profileId];
@@ -3953,14 +4405,15 @@
           return { key:cardKey, markup:`<article class="scout-henchman-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3>${safe(group.equivalent)} × ${Number(group.size || 1)}</h3><span class="scout-type-tag henchman">Henchman</span></div><div class="scout-model-mapping" aria-label="Old World unit mapped to Mordheim model"><div class="scout-model-mapping-box"><span>Order of Battle</span><strong>${safe(group.sourceName)}</strong></div><span class="scout-model-mapping-arrow" aria-hidden="true">→</span><div class="scout-model-mapping-box mordheim"><span>Mordheim model</span><strong>${safe(group.equivalent)}</strong></div></div></div><span class="scout-cost-badge" title="${safe(scoutingFormatCost(groupCost))}" aria-label="Henchman group cost ${safe(scoutingFormatCost(groupCost))}">${safe(scoutingCostBadge(groupCost))}<small>gc</small></span></div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(group.equipment))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(group.equivalent)} × ${Number(group.size || 1)}">View details</button><template data-scout-details><div class="scout-card-detail-content"><div class="scout-card-actions"><button class="button danger small no-print" type="button" data-action="remove-scouting-henchman" data-id="${safe(group.id)}">Remove group</button></div><p class="scout-equivalent"><strong>Mordheim henchmen:</strong> ${safe(profile?.warband || 'Mapped warband')} · Hire and equipment: ${safe(scoutingFormatCost(groupCost))}</p>${statsMarkup}${equipmentMarkup}${group.mappingNote ? `<p class="scout-note">${safe(group.mappingNote)}</p>` : ''}</div></template></article>` };
         });
         const lowHammerWizardMarkup = lowHammerWizard ? (() => {
-          const equivalent = lowHammerWizardProfile?.matchedModel || 'Unassigned Mordheim wizard proxy';
+          const equivalent = lowHammerWizardProfile?.matchedModel ? singularModelName(lowHammerWizardProfile.matchedModel) : 'Unassigned Mordheim wizard proxy';
           const profile = lowHammerWizardProfile;
+          const wizardModifiers = heroStatModifiers(lowHammerWizard);
           const statKeys = scoutingCatalog.statOrder || ['M','WS','BS','S','T','W','I','A','Ld'];
-          const statsMarkup = profile?.stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(equivalent)}</td>${statKeys.map(key => `<td>${safe(profile.stats[key] || '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">Choose a Mordheim proxy in the Army Builder to show this wizard’s Mordheim stat line.</p>';
+          const statsMarkup = profile?.stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(equivalent)}</td>${statKeys.map(key => `<td class="${(wizardModifiers[key] || 0) > 0 ? 'stat-increased' : (wizardModifiers[key] || 0) < 0 ? 'stat-decreased' : ''}">${safe(applyStatDelta(profile.stats[key] || '—',wizardModifiers[key] || 0))}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">Choose a Mordheim proxy in the Army Builder to show this wizard’s Mordheim stat line.</p>';
           const wizardCost = lowHammerWizardCost;
           const costLabel = wizardCost?.combined?.count ? scoutingFormatCost(wizardCost.combined) : 'Cost unavailable';
           const cardKey = `hero-${lowHammerWizardUnit.id}-lowhammer-wizard`;
-          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><h3>${safe(equivalent)}</h3><p>Level-0 wizard · ${safe(lowHammerWizardUnit.name)}</p></div><span class="scout-cost-badge" title="${safe(costLabel)}" aria-label="Wizard hire and equipment cost ${safe(costLabel)}">${safe(wizardCost?.combined ? scoutingCostBadge(wizardCost.combined) : '—')}<small>gc</small></span></div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(scoutingLoadoutFor(lowHammerWizardUnit.build,lowHammerWizardUnit)))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(equivalent)}">Wizard details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>Mordheim wizard proxy:</strong> ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${statsMarkup}<p class="scout-note">${lowHammerWizardProxy?.note ? `${safe(lowHammerWizardProxy.note)} ` : ''}Bound spell level 0 · prepared scrolls: ${(lowHammerWizard.scrolls || []).filter(Boolean).map(spell => safe(spellLabel(spell))).join(', ') || 'none'} · one scroll per turn · dispel 12″ at +0.</p>${scoutingLoadoutMarkup(lowHammerWizardUnit.build,lowHammerWizardUnit)}${profile?.sourceUrl ? `<p class="scout-intro"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:#d8bd81">Mordheimer source ↗</a></p>` : ''}</div></template></article>` };
+          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><h3>${safe(equivalent)}</h3><p>Level-0 wizard · ${safe(lowHammerWizardUnit.name)}</p></div><span class="scout-cost-badge" title="${safe(costLabel)}" aria-label="Wizard hire and equipment cost ${safe(costLabel)}">${safe(wizardCost?.combined ? scoutingCostBadge(wizardCost.combined) : '—')}<small>gc</small></span></div>${heroXpMeter(lowHammerWizard)}<div class="hero-chips">${heroConditionChips(lowHammerWizard)}</div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(scoutingLoadoutFor(lowHammerWizardUnit.build,lowHammerWizardUnit)))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(equivalent)}">Wizard details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>Mordheim wizard proxy:</strong> ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${statsMarkup}<p class="scout-note">${lowHammerWizardProxy?.note ? `${safe(lowHammerWizardProxy.note)} ` : ''}Bound spell level 0 · prepared scrolls: ${(lowHammerWizard.scrolls || []).filter(Boolean).map(spell => safe(spellLabel(spell))).join(', ') || 'none'} · one scroll per turn · dispel 12″ at +0.</p>${scoutingLoadoutMarkup(lowHammerWizardUnit.build,lowHammerWizardUnit)}${profile?.sourceUrl ? `<p class="scout-intro"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:var(--gold)">Mordheimer source ↗</a></p>` : ''}</div></template></article>` };
         })() : null;
         const scoutCards = [...heroMarkup,...(lowHammerWizardMarkup ? [lowHammerWizardMarkup] : []),...henchmanMarkup];
         const savedScoutOrder = new Map((Array.isArray(data.scoutingOrder) ? data.scoutingOrder : []).map((key,index) => [key,index]));
@@ -3982,6 +4435,12 @@
           button.after(editButton);
         });
         appendScoutingExperienceTrackers(heroes,henchmen);
+        if (lowHammerWizard) {
+          const template = root.querySelector(`[data-scout-card="${CSS.escape(`hero-${lowHammerWizardUnit.id}-lowhammer-wizard`)}"]`)?.closest('.scout-unit-card')?.querySelector('template[data-scout-details]');
+          if (template) template.innerHTML += scoutingExperienceMarkup(lowHammerWizard,'wizard',lowHammerWizardUnit.id,'');
+        }
+        const fallen = data.mordheimFallen || [];
+        if (fallen.length) root.insertAdjacentHTML('beforeend',`<details class="disclosure fallen-list"><summary>Fallen · ${fallen.length}</summary><div class="disclosure-body">${fallen.map(hero => `<div class="hero-injury"><span class="hero-injury-roll">✝</span><span><strong>${safe(hero.name)}</strong><small>${safe(hero.model)} · ${safe(hero.unit)} · ${safe(hero.cause)} · ${Number(hero.experience) || 0} XP · ${safe(hero.date)}</small></span></div>`).join('')}</div></details>`);
         refreshScoutingDetailsDialog();
       }
       function renderAll() {
@@ -4468,6 +4927,27 @@
           renderScoutingWarband();
           return;
         }
+        if (['hero-miss-games','hero-release','hero-lost','hero-remove-injury'].includes(name)) {
+          const kind = action.dataset.xpKind, recordId = action.dataset.xpId, commandIndex = action.dataset.xpCommandIndex;
+          const record = scoutingExperienceRecord(kind,recordId,commandIndex);
+          if (!record) return;
+          if (name === 'hero-miss-games') record.mordheimMissGames = Math.max(0,(Number(record.mordheimMissGames) || 0) + Number(action.dataset.delta || 0));
+          if (name === 'hero-release') { delete record.mordheimStatus; toast('Hero returned to the warband'); }
+          if (name === 'hero-remove-injury') (record.mordheimInjuries || []).splice(Number(action.dataset.injuryIndex),1);
+          if (name === 'hero-lost') {
+            const entry = mordheimHeroEntries().find(hero => hero.kind === kind && hero.id === recordId && hero.commandIndex === String(commandIndex ?? ''));
+            if (!entry) return;
+            confirmDialog({ title:'Hero lost', danger:true, confirmLabel:'Remove hero', message:`<strong style="color:var(--text)">${escapeHtml(entry.name)}</strong> is gone for good. ${kind === 'wizard' ? 'The wizard is removed from the Order of Battle.' : `The ${escapeHtml(entry.champion)} upgrade is removed from ${escapeHtml(entry.unit.name || 'the unit')}.`}` }).then(ok => {
+              if (!ok) return;
+              $('#scoutingDetailsDialog').close();
+              killMordheimHero(entry,'Lost in captivity');
+              save(); renderAll();
+            });
+            return;
+          }
+          save(); renderScoutingWarband(); renderUnits();
+          return;
+        }
         if (name === 'roll-scouting-advance') {
           resolveScoutingAdvance(action.dataset.xpKind,action.dataset.xpId,action.dataset.xpCommandIndex);
           return;
@@ -4743,6 +5223,23 @@
         populateFields(); save(); setTab('overview');
         $('#armyName').focus();
         toast('New roster created');
+      });
+      $('#postGameButton').addEventListener('click', openPostGame);
+      $('#postGameConfirm').addEventListener('click', resolvePostGame);
+      $('#postGameDialog').addEventListener('click', event => {
+        if (event.target.closest('[data-close-post-game]')) { $('#postGameDialog').close(); return; }
+        handlePostGameClick(event);
+      });
+      $('#postGameUndo').addEventListener('click', () => {
+        if (!postGameState?.snapshot) return;
+        const restored = JSON.parse(postGameState.snapshot);
+        const roster = activeRoster();
+        data = normalizeRosterData(restored);
+        if (roster) roster.data = data;
+        postGameState = null;
+        $('#postGameDialog').close();
+        populateFields(); save();
+        toast('Post-game undone');
       });
       enhanceControls();
       new MutationObserver(() => { if (document.querySelector('input[type="number"][data-stepper]:not([data-enhanced]), select[data-segmented]:not([data-enhanced])')) enhanceControls(); }).observe(document.body, { childList:true, subtree:true });
