@@ -542,9 +542,9 @@
 </head>
 <body>
   <header class="masthead">
-    <p class="eyebrow">The Old World · Narrative Campaign Record</p>
-    <h1>Conquest</h1>
-    <p>Campaign roster &nbsp;·&nbsp; A record of your domain, warriors, and renown</p>
+    <p class="eyebrow">The Old World · Mordheim campaign rules</p>
+    <h1>Low-Hammer</h1>
+    <p>500-point force builder &nbsp;·&nbsp; Track your warriors and their Mordheim campaign</p>
   </header>
   <div class="toolbar" aria-label="Roster tools">
     <button class="button primary" id="exportButton" type="button">Export backup</button>
@@ -692,15 +692,15 @@
     <section class="panel" id="panel-army" role="tabpanel" aria-labelledby="tab-army" hidden>
       <section class="card builder-card">
         <div class="section-head">
-          <div><p class="section-kicker">Army list builder</p><h2>Build the campaign army</h2><p>Choose the faction on the Campaign tab, then select its composition and add units from the catalogue. Configure models, equipment, mounts, options, command, and magic items; calculated points feed directly into this Conquest roster.</p></div>
+          <div><p class="section-kicker">Low-Hammer army list</p><h2>Build a 500-point force</h2><p>Low-Hammer limits this force to 500 points, no ordinary Characters or Rare units, at least 2 Core units, at most 1 Special unit, at least 3 champions, and at most 1 level-0 wizard. Choose the faction on the Campaign tab. Configure unit loadouts and track Mordheim heroes in the Scouting Warband.</p></div>
         </div>
         <div class="builder-controls">
           <div class="field"><label for="builderComposition">Army composition</label><select id="builderComposition" data-scope="builder" data-field="composition"><option value="">Select a faction first</option></select></div>
-          <div class="field"><label for="compositionRule">Matched-play rule</label><select id="compositionRule" data-scope="builder" data-field="compositionRule"><option value="open-war">Open War / Standard</option><option value="grand-melee">Grand Melee</option><option value="combined-arms">Combined Arms</option><option value="grand-melee-combined-arms">Grand Melee + Combined Arms</option><option value="battle-march">Battle March</option></select></div>
-          <div class="field"><label for="builderCategory">Unit category</label><select id="builderCategory" data-scope="builder" data-field="category"><option value="characters">Characters</option><option value="core">Core</option><option value="special">Special</option><option value="rare">Rare</option><option value="allies">Allies</option><option value="mercenaries">Mercenaries</option></select></div>
+          <div class="field" hidden><label for="compositionRule">Matched-play rule</label><select id="compositionRule" data-scope="builder" data-field="compositionRule"><option value="open-war">Open War / Standard</option><option value="grand-melee">Grand Melee</option><option value="combined-arms">Combined Arms</option><option value="grand-melee-combined-arms">Grand Melee + Combined Arms</option><option value="battle-march">Battle March</option></select></div>
+          <div class="field"><label for="builderCategory">Unit category</label><select id="builderCategory" data-scope="builder" data-field="category"><option value="core">Core</option><option value="special">Special</option><option value="characters">Level 0 Wizard (0–1)</option></select></div>
           <div class="field" id="builderForeignArmyField" hidden><label for="builderForeignArmy">Ally / mercenary faction</label><select id="builderForeignArmy" data-scope="builder" data-field="foreignChoice"></select></div>
           <div class="field" id="builderForeignCategoryField" hidden><label for="builderForeignCategory">Foreign unit category</label><select id="builderForeignCategory" data-scope="builder" data-field="foreignCategory"><option value="characters">Characters</option><option value="core">Core</option><option value="special">Special</option><option value="rare">Rare</option></select></div>
-          <div class="field"><label for="builderPointsLimit">Army points limit</label><input id="builderPointsLimit" type="number" min="1" step="50" data-scope="builder" data-field="pointsLimit"></div>
+          <div class="field"><label for="builderPointsLimit">Army points limit</label><input id="builderPointsLimit" type="number" min="1" max="500" step="50" value="500" data-scope="builder" data-field="pointsLimit" readonly title="Low-Hammer forces are limited to 500 points"></div>
           <div class="field" style="grid-column:span 3"><label for="builderUnit">Available unit</label><select id="builderUnit"><option value="">Choose faction and category first</option></select></div>
           <button class="button primary" id="addCatalogUnit" type="button" disabled>Add configured unit</button>
         </div>
@@ -731,7 +731,7 @@
           <div>
             <p class="section-kicker">Mordheim campaign force</p>
             <h2 style="margin:0 0 .45rem;color:#eddfbd">Scouting Warband</h2>
-            <p class="scout-intro">Champions selected in the Order of Battle appear here as heroes, using their closest Mordheim model profile and special rules. Add campaign skills to a hero to apply its mapped characteristic increase or rule to the corresponding Old World champion. Their selected weapons, armour and equipment are also mapped below.</p>
+            <p class="scout-intro">Champions selected in the Order of Battle and your optional level-0 wizard appear here as heroes. Edit loadout opens the Mordheim model’s own warband equipment list, while Old World gear mappings remain available as a reference.</p>
             <p class="scout-summary" id="scoutingSummary">Loading Mordheim profiles…</p>
           </div>
           <button class="button primary no-print" id="mordheimBattleModeButton" type="button">⚔ Battle mode</button>
@@ -918,7 +918,7 @@
       const HERO_RANKS = [[5, 'Rising Hero'], [15, 'Mighty Hero'], [30, 'Legendary Hero']];
       const blank = () => ({
         campaign: { armyName: '', faction: '', location: '', generalName: '', startingSize: 'Vanguard', startingGold: 5, notes: '', strongholdName: '', strongholdLevel: 'Stronghold', barracks: 0, outposts: 0, quest: '', questReward: '', questProgress: 0, questGoal: 3, questNotes: '' },
-        builder: { army: '', composition: '', compositionRule: 'open-war', category: 'characters', foreignChoice: '', foreignArmy: '', foreignComposition: '', foreignMagicArmy: '', foreignUnitIds: [], foreignCategory: 'characters', pointsLimit: 500, pending: null },
+        builder: { army: '', composition: '', compositionRule: 'open-war', category: 'core', foreignChoice: '', foreignArmy: '', foreignComposition: '', foreignMagicArmy: '', foreignUnitIds: [], foreignCategory: 'characters', pointsLimit: 500, pending: null },
          territories: [], units: [], scoutingHenchmen: [], scoutingOrder: [], vault: [], ledger: [], battles: [], questHistory: []
       });
       let rosterBook = loadRosterBook();
@@ -928,6 +928,8 @@
       let challengeMatrix = null, challengeMatrixPromise = null;
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
       let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, scoutingLoadError = '', scoutingLoadPromise = null;
+      let lowHammerWizardMappings = null;
+      let mordheimLoadoutCatalog = null;
       const factionCatalogs = new Map();
       function factionFromCampaignName() {
         const campaignFaction = String(data.campaign?.faction || '').trim().toLowerCase();
@@ -953,29 +955,45 @@
         if (scoutingLoadPromise) return scoutingLoadPromise;
         scoutingLoadPromise = (async () => {
           try {
-            const [statsResponse,assignmentsResponse,equipmentResponse,skillsResponse,skillAccessResponse] = await Promise.all([
+            const [statsResponse,assignmentsResponse,equipmentResponse,skillsResponse,skillAccessResponse,wizardMappingsResponse,loadoutCatalogResponse] = await Promise.all([
               fetch(new URL('Mord-World/champion-mordheim-stats.json',window.location.href)),
               fetch(new URL('Mord-World/champion-mordheim-assignments.json',window.location.href)),
               fetch(new URL('Mord-World/old-world-mordheim-equivalents.json',window.location.href)),
               fetch(new URL('Mord-World/skill-condition-mapping.json',window.location.href)),
-              fetch(new URL('Mord-World/hero-skill-access.json',window.location.href))
+              fetch(new URL('Mord-World/hero-skill-access.json',window.location.href)),
+              fetch(new URL('Mord-World/lowhammer-wizard-mappings.json',window.location.href)),
+              fetch(new URL('Mord-World/mordheim-loadout-catalog.json',window.location.href))
             ]);
             if (!statsResponse.ok) throw new Error(`Could not load Mord-World/champion-mordheim-stats.json (${statsResponse.status}).`);
             if (!assignmentsResponse.ok) throw new Error(`Could not load Mord-World/champion-mordheim-assignments.json (${assignmentsResponse.status}).`);
             if (!equipmentResponse.ok) throw new Error(`Could not load Mord-World/old-world-mordheim-equivalents.json (${equipmentResponse.status}).`);
             if (!skillsResponse.ok) throw new Error(`Could not load Mord-World/skill-condition-mapping.json (${skillsResponse.status}).`);
             if (!skillAccessResponse.ok) throw new Error(`Could not load Mord-World/hero-skill-access.json (${skillAccessResponse.status}).`);
-            [scoutingCatalog,scoutingAssignments,scoutingEquipmentMap,scoutingSkillMap,scoutingSkillAccess] = await Promise.all([statsResponse.json(),assignmentsResponse.json(),equipmentResponse.json(),skillsResponse.json(),skillAccessResponse.json()]);
+            if (!wizardMappingsResponse.ok) throw new Error(`Could not load Mord-World/lowhammer-wizard-mappings.json (${wizardMappingsResponse.status}).`);
+            if (!loadoutCatalogResponse.ok) throw new Error(`Could not load Mord-World/mordheim-loadout-catalog.json (${loadoutCatalogResponse.status}).`);
+            [scoutingCatalog,scoutingAssignments,scoutingEquipmentMap,scoutingSkillMap,scoutingSkillAccess,lowHammerWizardMappings,mordheimLoadoutCatalog] = await Promise.all([statsResponse.json(),assignmentsResponse.json(),equipmentResponse.json(),skillsResponse.json(),skillAccessResponse.json(),wizardMappingsResponse.json(),loadoutCatalogResponse.json()]);
             scoutingLoadError = '';
           } catch (error) {
             scoutingLoadError = error.message;
           }
           renderScoutingWarband();
           renderUnits();
+          renderBuilderPreview();
         })();
         return scoutingLoadPromise;
       }
       function displayName(id) { return String(id || '').split('-').map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' '); }
+      function lowHammerWizardProxiesForArmy(armyId = data.builder.army) {
+        const armyMapping = lowHammerWizardMappings?.armies?.[armyId];
+        return (armyMapping?.proxyIds || []).map(id => ({ id, ...lowHammerWizardMappings.proxies?.[id] })).filter(proxy => proxy.model);
+      }
+      function lowHammerWizardProxyFor(wizard, armyId = data.builder.army) {
+        if (!wizard || !lowHammerWizardMappings) return null;
+        const proxies = lowHammerWizardProxiesForArmy(armyId);
+        const selectedId = wizard.proxyId || wizard.profileId;
+        return proxies.find(proxy => proxy.id === selectedId || proxy.profileId === selectedId) ||
+          proxies.find(proxy => proxy.id === lowHammerWizardMappings.armies?.[armyId]?.defaultProxyId) || null;
+      }
       function datasetUnitName(unit) { return String(unit?.name_en || unit?.id || '').replace(/\s*\{[^}]*\}/g,'').replace(/\s*\(renegade\)/gi,'').trim(); }
       function availableForComposition(option, composition) {
         if (!option.armyComposition || !composition) return true;
@@ -1004,8 +1022,9 @@
               selector.value = armyId;
               await selectBuilderFaction(armyId, false);
             }
-            $('#builderPointsLimit').value = data.builder.pointsLimit || startInfo().points;
-            $('#builderCategory').value = data.builder.category || 'characters';
+            data.builder.pointsLimit = 500;
+            $('#builderPointsLimit').value = '500';
+            $('#builderCategory').value = data.builder.category || 'core';
             $('#compositionRule').value = data.builder.compositionRule || 'open-war';
             $('#builderStatus').textContent = 'Local catalog ready. Select a unit to configure its options and points before adding it to your roster.';
             renderBuilderUnitSelect(); renderBuilderPreview(); renderBuilderValidation(); renderScoutingWarband();
@@ -1066,6 +1085,45 @@
         if (!armyCatalog) return [];
         return catalogUnitsFrom(armyCatalog,data.builder.composition || data.builder.army,category);
       }
+      function rawUnitCanBeLowHammerWizard(unit) {
+        const isWizard = Boolean(unit?.lores?.length || /level\s*[1-4]\s*wizard/i.test(JSON.stringify(unit?.command || [])) || /wizard|sorcer|shaman|necromancer|seer/i.test(`${unit?.name_en || ''} ${unit?.specialRules?.name_en || ''}`));
+        if (!isWizard) return false;
+        const levels = [...JSON.stringify({options:unit.options || [],command:unit.command || []}).matchAll(/Level\s*([1-4])\s*Wizard/gi)].map(match => Number(match[1]));
+        return !levels.length || Math.min(...levels) < 3;
+      }
+      function wizardLevelOneUpgradeCost(build) {
+        let total = 0;
+        const visit = options => (options || []).forEach(option => {
+          if (/^Level\s*1\s*Wizard\b/i.test(option.name_en || '')) total += Number(option.points || 0);
+          visit(option.options);
+        });
+        visit(build.options);
+        (build.command || []).forEach(command => {
+          if (/^Level\s*1\s*Wizard\b/i.test(command.name_en || '')) total += Number(command.points || 0);
+          visit(command.options);
+        });
+        return total;
+      }
+      function lowHammerWizardListedPoints(raw) {
+        return Math.round((Number(raw?.points || 0) + wizardLevelOneUpgradeCost(raw || {})) * 0.5);
+      }
+      function removeWizardLevelUpgrades(options) {
+        return (options || []).filter(option => !/\bLevel\s*[1-4]\s*Wizard\b/i.test(option.name_en || ''))
+          .map(option => ({ ...option, options:removeWizardLevelUpgrades(option.options) }));
+      }
+      function prepareLowHammerWizardBuild(build) {
+        const wizard = build?.lowHammerWizard;
+        if (!wizard) return;
+        if (!wizard.costAdjusted) {
+          const levelOneTotal = Number(wizard.levelOnePoints ?? (Number(build.points || 0) + wizardLevelOneUpgradeCost(build)));
+          wizard.levelOnePoints = levelOneTotal;
+          build.points = levelOneTotal * 0.5;
+          wizard.costAdjusted = true;
+        }
+        for (const field of ['options','equipment','armor','mounts']) build[field] = removeWizardLevelUpgrades(build[field]);
+        build.command = (build.command || []).filter(command => !/\bLevel\s*[1-4]\s*Wizard\b/i.test(command.name_en || ''))
+          .map(command => ({ ...command, options:removeWizardLevelUpgrades(command.options) }));
+      }
       function catalogUnitsFrom(catalog,composition,category) {
         const list = [];
         for (const sourceCategory of ['characters','core','special','rare']) {
@@ -1073,7 +1131,7 @@
             const compositionData = unit.armyComposition?.[composition];
             if (unit.armyComposition && !compositionData) continue;
             const finalCategory = compositionData?.category || sourceCategory;
-            if (finalCategory === category) list.push({ ...unit, _sourceCategory: finalCategory });
+            if (finalCategory === category && (category !== 'characters' || (!unit.named && rawUnitCanBeLowHammerWizard(unit)))) list.push({ ...unit, _sourceCategory: finalCategory });
           }
         }
         return list.sort((a,b) => (a.name_en || '').localeCompare(b.name_en || ''));
@@ -1130,7 +1188,10 @@
         if (!select) return;
         const category = $('#builderCategory')?.value || data.builder.category || 'characters';
         const units = catalogUnitsFor(category);
-        select.innerHTML = units.length ? '<option value="">Choose a unit…</option>' + units.map(unit => `<option value="${safe(unit.id)}">${safe(datasetUnitName(unit))} · ${Number(unit.points || 0)} pts${unit.minimum > 1 ? ` · min ${unit.minimum}` : ''}</option>`).join('') : '<option value="">No units available for this selection</option>';
+        select.innerHTML = units.length ? '<option value="">Choose a unit…</option>' + units.map(unit => {
+          const points = category === 'characters' ? lowHammerWizardListedPoints(unit) : Number(unit.points || 0);
+          return `<option value="${safe(unit.id)}">${safe(datasetUnitName(unit))} · ${points} pts${unit.minimum > 1 ? ` · min ${unit.minimum}` : ''}</option>`;
+        }).join('') : '<option value="">No units available for this selection</option>';
         if (data.builder.pending && units.some(unit => unit.id === data.builder.pending.build.id)) select.value = data.builder.pending.build.id;
         $('#addCatalogUnit').disabled = !data.builder.pending;
       }
@@ -1242,6 +1303,7 @@
         return [...result];
       }
       function wizardLevelFor(build) {
+        if (build?.lowHammerWizard) return 0;
         const selectedItems = [...(build.items || []).flatMap(group => group.selected || []), ...(build.command || []).flatMap(command => command.magic?.selected || [])];
         if (selectedItems.some(item => (item.name_en || '').toLowerCase() === 'loremaster')) return 1;
         const masterOfArts = selectedItems.some(item => (item.name_en || '').toLowerCase() === 'master of the black arts');
@@ -1261,6 +1323,7 @@
         return Math.min(4,(level === 4 ? 0 : level) + (masterOfArts ? 1 : 0));
       }
       function generatedSpellLimit(build) {
+        if (build.lowHammerWizard) return 3;
         let count = Number(build.spellCount || wizardLevelFor(build));
         const selectedItems = [...(build.items || []).flatMap(group => group.selected || []), ...(build.command || []).flatMap(command => command.magic?.selected || [])];
         if (selectedItems.some(item => (item.name_en || '').toLowerCase() === 'wizarding hat')) count++;
@@ -1285,6 +1348,7 @@
       }
       function spellLabel(spellId) { return String(spellId).split(/[- ]+/).map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' '); }
       function spellSelectionText(build) {
+        if (build.lowHammerWizard) return (build.lowHammerWizard.knownSpells || []).map(spell => `${displayName(build.lowHammerWizard.lore)}: ${spellLabel(spell)}`).join('\n');
         return Object.entries(build.generatedSpells || {}).flatMap(([lore,spells]) => (spells || []).map(spell => `${displayName(lore)}: ${spellLabel(spell)}`)).join('\n');
       }
       function loreSpellEntries(build,lore) {
@@ -1317,10 +1381,40 @@
             return `<label><input type="checkbox" data-generated-spell data-id="${safe(unit.id)}" data-lore="${safe(lore)}" data-spell="${safe(spell)}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${details.index === 'signature' ? 'Signature' : `Spell ${safe(details.index)}`} · ${safe(spellLabel(spell))}</span></label>`;
           }).join('')}</div></div>`).join('')}<p class="hint">Choose up to ${maxSpells} generated spell${maxSpells === 1 ? '' : 's'}; signature spells allowed: ${maxSignature}. Lore and spell access follow the selected unit options and its faction dataset.</p></details>`;
       }
+      function lowHammerWizardProfileOptions(selectedId = '', armyId = data.builder.army) {
+        return lowHammerWizardProxiesForArmy(armyId).map(proxy => `<option value="${safe(proxy.id)}" ${proxy.id === selectedId ? 'selected' : ''}>${safe(proxy.model)} · ${safe(proxy.warband)} · ${proxy.match === 'approximate' ? 'approximate' : 'close match'}</option>`).join('');
+      }
+      function renderLowHammerWizard(unit) {
+        const wizard = unit.build.lowHammerWizard;
+        if (!wizard) return '';
+        const armyId = unit.build.army || data.builder.army;
+        const proxy = lowHammerWizardProxyFor(wizard,armyId);
+        const lores = loreIdsForUnit(unit.build);
+        const lore = lores.includes(wizard.lore) ? wizard.lore : (lores[0] || '');
+        const entries = lore ? loreSpellEntries(unit.build,lore) : {};
+        const known = Array.isArray(wizard.knownSpells) ? wizard.knownSpells : [];
+        const scrolls = Array.isArray(wizard.scrolls) ? wizard.scrolls : [];
+        const legacyProfile = scoutingCatalog?.profiles?.[wizard.profileId];
+        const stats = proxy?.stats || legacyProfile?.stats;
+        const statKeys = scoutingCatalog?.statOrder || ['M','WS','BS','S','T','W','I','A','Ld'];
+        const selectedProxyId = wizard.proxyId || proxy?.id || '';
+        return `<details class="build-details" open><summary>Low-Hammer level-0 wizard</summary>
+          <p class="hint">Old World wizard-level upgrades are removed. The wizard’s base cost is half its Level 1 cost (including a listed Level 1 upgrade); selected equipment and mounts are charged normally. Select the Mordheim model that represents this wizard; its Mordheim characteristics are used below. At the start of each game, choose up to three bound-spell scrolls from the three known spells. One scroll may be cast per turn; dispel range 12″ at +0.</p>
+          <div class="field" style="margin:.55rem 0"><label>Mordheim wizard proxy</label><select data-lowhammer-wizard-profile data-id="${safe(unit.id)}"><option value="">${lowHammerWizardProxiesForArmy(armyId).length ? 'Choose a faction proxy…' : 'No faction wizard proxy mapped'}</option>${lowHammerWizardProfileOptions(selectedProxyId,armyId)}</select></div>
+          ${proxy?.note ? `<p class="hint">${safe(proxy.note)}</p>` : ''}
+          ${stats ? `<div class="scout-table-wrap"><table class="profile-table"><thead><tr><th>Mordheim model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(proxy?.model || legacyProfile?.matchedModel || 'Wizard')}</td>${statKeys.map(key => `<td>${safe(stats[key] || '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="hint">No wizard proxy has been mapped for this faction.</p>'}
+          <div class="field" style="margin:.65rem 0"><label>Spell lore</label><select data-lowhammer-wizard-lore data-id="${safe(unit.id)}"><option value="">Choose an available lore…</option>${lores.map(id => `<option value="${safe(id)}" ${id === lore ? 'selected' : ''}>${safe(displayName(id))}</option>`).join('')}</select></div>
+          ${lore ? `<strong class="build-options-title">Known spells · choose exactly 3</strong><div class="build-options">${Object.entries(entries).map(([id,details]) => `<label><input type="checkbox" data-lowhammer-known-spell data-id="${safe(unit.id)}" data-spell="${safe(id)}" ${known.includes(id) ? 'checked' : ''} ${!known.includes(id) && known.length >= 3 ? 'disabled' : ''}>${safe(spellLabel(id))}${details.index === 'signature' ? ' · Signature' : ''}</label>`).join('')}</div>` : ''}
+          <div class="field" style="margin-top:.7rem"><span class="field-label">Battle scrolls · up to 3 · duplicates allowed</span>${[0,1,2].map(index => `<label class="scout-equipment-choice">Scroll ${index + 1}<select data-lowhammer-scroll data-id="${safe(unit.id)}" data-index="${index}" ${!known.length ? 'disabled' : ''}><option value="">Not prepared</option>${known.map(id => `<option value="${safe(id)}" ${scrolls[index] === id ? 'selected' : ''}>${safe(spellLabel(id))}</option>`).join('')}</select></label>`).join('')}</div>
+          <div class="grid" style="margin-top:.65rem"><div class="field"><label>Battle turn</label><input type="number" min="1" step="1" value="${Math.max(1,Number(wizard.turn) || 1)}" data-lowhammer-turn data-id="${safe(unit.id)}"></div><div class="field"><label>Cast a prepared scroll</label><select data-lowhammer-cast-spell data-id="${safe(unit.id)}"><option value="">Choose scroll…</option>${[...new Set(scrolls.filter(Boolean))].map(id => `<option value="${safe(id)}">${safe(spellLabel(id))}</option>`).join('')}</select></div><div class="field"><button class="button small primary" type="button" data-lowhammer-cast data-id="${safe(unit.id)}" ${wizard.castTurn === Math.max(1,Number(wizard.turn) || 1) || !scrolls.some(Boolean) ? 'disabled' : ''}>${wizard.castTurn === Math.max(1,Number(wizard.turn) || 1) ? 'Scroll used this turn' : 'Mark scroll cast'}</button></div></div>
+          <button class="button small ghost" type="button" data-lowhammer-reset-scrolls data-id="${safe(unit.id)}">New game / reset scroll use</button>
+          <p class="hint">Last cast: ${wizard.castSpell ? `${safe(spellLabel(wizard.castSpell))} on turn ${Number(wizard.castTurn) || '—'}` : 'none recorded'} · Bound spell level 0 · Dispel 12″ / +0</p>
+        </details>`;
+      }
       function roleForCategory(category, raw) {
         if (category === 'allies' || category === 'mercenaries') return 'allied';
         const sourceCategory = raw._sourceCategory || category;
-        if (sourceCategory === 'characters') return raw.lores || (raw.command || []).some(command => /level\s*\d+\s*wizard/i.test(JSON.stringify(command))) ? 'wizard' : 'character';
+        if (sourceCategory === 'characters') return rawUnitCanBeLowHammerWizard(raw) ? 'wizard' : 'character';
         return ({ special:'special', rare:'rare' })[category] || 'other';
       }
       function addCatalogUnit() {
@@ -1347,10 +1441,24 @@
         const category = $('#builderCategory').value;
         const build = cloneBuildData(raw,category);
         const role = roleForCategory(category,raw);
-        const eligibleGeneral = category === 'characters' && (role === 'character' || role === 'wizard');
+        if (category === 'characters') {
+          const defaultWizardProxyId = lowHammerWizardMappings?.armies?.[data.builder.army]?.defaultProxyId || '';
+          const defaultWizardProxy = lowHammerWizardMappings?.proxies?.[defaultWizardProxyId];
+          build.lowHammerWizard = { proxyId:defaultWizardProxyId, profileId:defaultWizardProxy?.profileId || defaultWizardProxyId, lore:build.activeLore || '', knownSpells:[], scrolls:[], turn:1, castTurn:0, castSpell:'' };
+          build.spellCount = 3;
+          prepareLowHammerWizardBuild(build);
+          const mounted = (build.mounts || []).filter(mount => mount.name_en !== 'On foot').sort((a,b) => Number(a.points || 0) - Number(b.points || 0));
+          if (mounted.length) {
+            const cheapest = mounted[0];
+            build.mounts = (build.mounts || []).filter(mount => mount.name_en === 'On foot' || mount === cheapest);
+            const onFoot = build.mounts.some(mount => mount.name_en === 'On foot');
+            build.mounts.forEach(mount => { mount.active = onFoot ? mount.name_en === 'On foot' : mount === cheapest; });
+          }
+        }
+        const eligibleGeneral = category === 'characters' && !build.lowHammerWizard && (role === 'character' || role === 'wizard');
         const isFirstGeneral = !data.units.some(unit => unit.general) && eligibleGeneral && !raw.named && Number(build.strength || 1) === 1;
         if (isFirstGeneral) (build.command || []).forEach(command => { if (command.name_en === 'General') command.active = true; });
-        const draft = { id:'pending', name:datasetUnitName(raw), role, extra:[], models:build.strength, points:0, renown:isFirstGeneral ? 5 : 0, casualties:0, injury:'None', wizardLevel:1, general:isFirstGeneral, named:Boolean(raw.named), spells:'', magicItems:'', abilities:'', notes:'', build };
+        const draft = { id:'pending', name:datasetUnitName(raw), role, extra:[], models:build.strength, points:0, renown:isFirstGeneral ? 5 : 0, casualties:0, injury:'None', wizardLevel:build.lowHammerWizard ? 0 : 1, general:isFirstGeneral, named:Boolean(raw.named), spells:'', magicItems:'', abilities:'', notes:'', build };
         draft.points = getBuiltUnitPoints(build);
         data.builder.pending = draft;
         $('#addCatalogUnit').disabled = false;
@@ -1375,10 +1483,10 @@
           <div class="unit-grid">
             <div class="field"><label>Models / strength</label><input type="number" min="${min}" ${max} step="1" value="${safe(unit.models)}" data-pending-field="models"></div>
             <div class="field"><label>Calculated unit points</label><div class="rank-line" id="pendingPoints">${getBuiltUnitPoints(build)} points</div></div>
-            ${unit.role === 'character' || unit.role === 'wizard' ? `<div class="field"><label class="inline-check"><input type="checkbox" data-pending-field="general" ${unit.general ? 'checked' : ''} ${unit.named || Number(unit.models) !== 1 || (data.units.some(existing => existing.general) && !unit.general) ? 'disabled' : ''}> Campaign general${unit.named ? ' (named characters are ineligible)' : ''}</label>${unit.general ? '<span class="hint">The general begins with 5 renown.</span>' : ''}</div>` : ''}
+            ${!build.lowHammerWizard && (unit.role === 'character' || unit.role === 'wizard') ? `<div class="field"><label class="inline-check"><input type="checkbox" data-pending-field="general" ${unit.general ? 'checked' : ''} ${unit.named || Number(unit.models) !== 1 || (data.units.some(existing => existing.general) && !unit.general) ? 'disabled' : ''}> Campaign general${unit.named ? ' (named characters are ineligible)' : ''}</label>${unit.general ? '<span class="hint">The general begins with 5 renown.</span>' : ''}</div>` : ''}
             <div class="field"><label>Dataset minimum / maximum</label><div class="rank-line">${min} / ${build.maximum || '—'}</div></div>
           </div>
-          <details class="build-details" data-pending-main open style="margin-top:.7rem"><summary>Configure this unit before adding</summary><div class="builder-choices">${buildChoiceGroup(unit,'equipment','Weapons & equipment')}${buildChoiceGroup(unit,'armor','Armour')}${buildChoiceGroup(unit,'mounts','Mount')}${renderBuildToggles(unit,'options','Unit options')}${renderBuildToggles(unit,'command','Command options')}${renderBuilderMagic(unit)}${renderBuilderSpells(unit)}${renderBuilderDetachments(unit)}</div></details>
+           <details class="build-details" data-pending-main open style="margin-top:.7rem"><summary>Configure this unit before adding</summary><div class="builder-choices">${buildChoiceGroup(unit,'equipment','Weapons & equipment')}${buildChoiceGroup(unit,'armor','Armour')}${buildChoiceGroup(unit,'mounts','Mount')}${renderBuildToggles(unit,'options','Unit options')}${renderBuildToggles(unit,'command','Command options')}${renderBuilderMagic(unit)}${build.lowHammerWizard ? renderLowHammerWizard(unit) : renderBuilderSpells(unit)}${renderBuilderDetachments(unit)}</div></details>
         </article>`;
         $('#addCatalogUnit').disabled = false;
       }
@@ -1506,6 +1614,10 @@
       }
       function unitProfile(build) {
         if (!build) return [];
+        const wizardProxy = build.lowHammerWizard && lowHammerWizardProxyFor(build.lowHammerWizard,build.army || data.builder.army);
+        if (wizardProxy?.stats) return [{ Name:wizardProxy.model || 'Mordheim wizard', ...wizardProxy.stats }];
+        const wizardProfile = build.lowHammerWizard && scoutingCatalog?.profiles?.[build.lowHammerWizard.profileId];
+        if (wizardProfile?.stats) return [{ Name:wizardProfile.matchedModel || 'Mordheim wizard', ...wizardProfile.stats }];
         const stats = build.profile?.stats || statsForName(build.name_en);
         const activeMount = (build.mounts || []).find(mount => mount.active);
         const mountStats = activeMount ? statsForName(activeMount.name_en) : [];
@@ -1652,8 +1764,40 @@
         if (!summary || !root || !categoryRoot) return;
         const built = builtUnits();
         const points = built.reduce((sum,unit) => sum + getBuiltUnitPoints(unit.build),0);
-        const cap = Number(data.builder.pointsLimit || startInfo().points);
-        summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${built.filter(unit => unit.general).length}</strong><span>Selected generals</span></div></div>`;
+        const cap = 500;
+        data.builder.pointsLimit = cap;
+        const activeChampionCount = built.reduce((count,unit) => count + (unit.build.command || []).filter(command => command.active && /champion/i.test(command.name_en || '')).length,0);
+        summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${activeChampionCount}</strong><span>Active champions</span></div></div>`;
+        const coreUnits = built.filter(unit => unit.build.category === 'core');
+        const specialUnits = built.filter(unit => unit.build.category === 'special');
+        const rareUnits = built.filter(unit => unit.build.category === 'rare');
+        const lowHammerWizards = built.filter(unit => unit.build.lowHammerWizard);
+        const ordinaryCharacters = built.filter(unit => unit.build.category === 'characters' && !unit.build.lowHammerWizard);
+        const championCount = activeChampionCount;
+        const lowHammerIssues = [];
+        if (points > cap) lowHammerIssues.push(`Force is ${points - cap} points over the 500-point limit.`);
+        if (coreUnits.length < 2) lowHammerIssues.push(`Low-Hammer requires at least 2 Core units (currently ${coreUnits.length}).`);
+        if (specialUnits.length > 1) lowHammerIssues.push(`Low-Hammer allows at most 1 Special unit (currently ${specialUnits.length}).`);
+        if (rareUnits.length) lowHammerIssues.push('Rare units are not allowed in Low-Hammer.');
+        if (ordinaryCharacters.length) lowHammerIssues.push('Ordinary Characters are not allowed; add a level-0 wizard using the dedicated wizard option.');
+        if (lowHammerWizards.length > 1) lowHammerIssues.push(`Low-Hammer allows at most 1 level-0 wizard (currently ${lowHammerWizards.length}).`);
+        if (championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 active champions (currently ${championCount}).`);
+        for (const unit of lowHammerWizards) {
+          const wizard = unit.build.lowHammerWizard;
+          if (wizardLevelFor(unit.build) !== 0) lowHammerIssues.push(`${unit.name} must remain a level-0 wizard.`);
+          if (!lowHammerWizardProxyFor(wizard,unit.build.army || data.builder.army) && (!wizard.profileId || !scoutingCatalog?.profiles?.[wizard.profileId])) lowHammerIssues.push(`${unit.name} needs a Mordheim wizard proxy selected before the roster is complete.`);
+          if ((wizard.knownSpells || []).length !== 3) lowHammerIssues.push(`${unit.name} must know exactly 3 spells from its selected lore.`);
+          if ((wizard.scrolls || []).filter(Boolean).length > 3) lowHammerIssues.push(`${unit.name} may prepare no more than 3 bound-spell scrolls.`);
+          if ((wizard.scrolls || []).filter(Boolean).some(spell => !(wizard.knownSpells || []).includes(spell))) lowHammerIssues.push(`${unit.name} can only prepare scrolls for its known spells.`);
+        }
+        const lowHammerRows = [
+          ['Core',coreUnits.length,'At least 2'],['Special',specialUnits.length,'At most 1'],
+          ['Rare',rareUnits.length,'None'],['Ordinary Characters',ordinaryCharacters.length,'None'],
+          ['Level-0 Wizards',lowHammerWizards.length,'At most 1'],['Champions',championCount,'At least 3']
+        ];
+        categoryRoot.innerHTML = `<table class="composition-table"><thead><tr><th>Low-Hammer limit</th><th>Selected</th><th>Requirement</th></tr></thead><tbody>${lowHammerRows.map(([name,count,requirement]) => `<tr class="${(name === 'Core' ? count < 2 : name === 'Special' || name === 'Level-0 Wizards' ? count > 1 : name === 'Rare' || name === 'Ordinary Characters' ? count > 0 : count < 3) ? 'over' : ''}"><td>${name}</td><td>${count}</td><td>${requirement}</td></tr>`).join('')}</tbody></table>`;
+        root.innerHTML = `${lowHammerIssues.length ? `<div class="warn-box"><strong>Low-Hammer roster checks · ${lowHammerIssues.length}</strong><br>${lowHammerIssues.map(safe).join('<br>')}</div>` : '<div class="success-box">Low-Hammer roster requirements are satisfied.</div>'}<p class="hint" style="margin:.55rem 0 0">The level-0 wizard is the sole Character exception. Wizard proxy characteristics are taken from the selected Mordheim profile.</p>`;
+        return;
         if (!armyRules || !data.builder.composition) { categoryRoot.innerHTML = '<p class="hint">Choose a faction and composition to see category points.</p>'; root.innerHTML = '<div class="hint" style="margin-top:.6rem">Choose a faction/composition to see its army-building checks.</div>'; return; }
         if (!built.length) { categoryRoot.innerHTML = '<p class="hint">Add catalog units to see category points.</p>'; root.innerHTML = '<div class="hint" style="margin-top:.6rem">Add catalog units to see category percentages and composition validation.</div>'; return; }
         const compositionRules = getArmyCompositionRules(data.builder.composition) || {};
@@ -1747,7 +1891,18 @@
         const defaults = blank();
         if (!saved || !saved.campaign || !Array.isArray(saved.units)) return defaults;
         const normalized = { ...defaults, ...saved, campaign: { ...defaults.campaign, ...saved.campaign }, builder: { ...defaults.builder, ...saved.builder } };
+        normalized.builder.pointsLimit = 500;
+        if (!['core','special','characters'].includes(normalized.builder.category)) normalized.builder.category = 'core';
         for (const key of ['territories','units','scoutingHenchmen','scoutingOrder','vault','ledger','battles','questHistory']) if (!Array.isArray(normalized[key])) normalized[key] = [];
+        normalized.units.forEach(unit => {
+          if (unit.build?.lowHammerWizard) {
+            prepareLowHammerWizardBuild(unit.build);
+            unit.general = false;
+            unit.wizardLevel = 0;
+          }
+        });
+        if (normalized.builder.pending?.build?.lowHammerWizard) prepareLowHammerWizardBuild(normalized.builder.pending.build);
+        if (!normalized.units.some(unit => unit.general)) normalized.campaign.generalName = '';
         return normalized;
       }
       function loadRosterBook() {
@@ -2569,15 +2724,15 @@
             <div class="field"><label>Renown</label><input type="number" min="0" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="renown" value="${safe(u.renown)}" ${u.named ? 'disabled title="Named characters do not gain renown"' : ''}></div>
             <div class="field"><label>Casualty score</label><input type="number" min="0" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}"></div>
             <div class="field"><label>Injury status</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury"><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
-            <div class="field"><label>Wizard level</label><input type="number" min="0" max="4" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="wizardLevel" value="${safe(u.wizardLevel)}" ${u.role !== 'wizard' ? 'disabled' : ''}></div>
+             <div class="field"><label>Wizard level</label><input type="number" min="0" max="4" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="wizardLevel" value="${safe(u.build?.lowHammerWizard ? 0 : u.wizardLevel)}" ${u.role !== 'wizard' || u.build?.lowHammerWizard ? 'disabled' : ''}></div>
             <div class="field"><label>Additional slots</label><div class="slot-box">${SLOTS.map(([key, label]) => `<label><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="extra" value="${key}" ${(u.extra || []).includes(key) ? 'checked' : ''}>${safe(label)}</label>`).join('')}</div></div>
-            <div class="field"><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="general" ${u.general ? 'checked' : ''} ${u.named ? 'disabled title="Named characters cannot be campaign generals"' : ''}> General</label><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="named" ${u.named ? 'checked' : ''}> Named character</label></div>
+             <div class="field"><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="general" ${u.general ? 'checked' : ''} ${u.named || u.build?.lowHammerWizard ? 'disabled title="This model cannot be a campaign general"' : ''}> General</label><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="named" ${u.named ? 'checked' : ''}> Named character</label></div>
             <div class="field"><label>Magic items</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="magicItems" placeholder="Equipped items">${safe(u.magicItems)}</textarea></div>
-            <div class="field"><label>Spells</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="spells" placeholder="Known / selected spells" ${u.build ? 'readonly title="Select generated spells in the Army Builder options below"' : ''}>${safe(u.build ? spellSelectionText(u.build) : u.spells)}</textarea></div>
+            <div class="field"><label>Spells</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="spells" placeholder="Known / selected spells" ${u.build ? `readonly title="${u.build.lowHammerWizard ? 'Select known spells in the level-0 wizard panel' : 'Select generated spells in the Army Builder options below'}"` : ''}>${safe(u.build ? spellSelectionText(u.build) : u.spells)}</textarea></div>
             <div class="field"><label>Veteran abilities</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="abilities" placeholder="Record abilities earned">${safe(u.abilities)}</textarea></div>
             <div class="field"><label>Notes</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="notes" placeholder="Equipment, upgrades, injury details…">${safe(u.notes)}</textarea></div>
           </div>
-          ${u.build ? `<details class="build-details" data-build-main data-unit-id="${safe(u.id)}" style="margin-top:.7rem" ${(u.build.expanded || expandedBuildCards.has(u.id)) ? 'open' : ''}><summary>Configure unit · ${safe(displayName(u.build.category))} · ${safe(displayName(u.build.composition))}</summary><div class="builder-choices">${buildChoiceGroup(u,'equipment','Weapons & equipment')}${buildChoiceGroup(u,'armor','Armour')}${buildChoiceGroup(u,'mounts','Mount')}${renderBuildToggles(u,'options','Unit options')}${renderBuildToggles(u,'command','Command options')}${renderBuilderMagic(u)}${renderBuilderSpells(u)}${renderBuilderDetachments(u)}</div></details>` : ''}
+           ${u.build ? `<details class="build-details" data-build-main data-unit-id="${safe(u.id)}" style="margin-top:.7rem" ${(u.build.expanded || expandedBuildCards.has(u.id)) ? 'open' : ''}><summary>Configure unit · ${safe(displayName(u.build.category))} · ${safe(displayName(u.build.composition))}</summary><div class="builder-choices">${buildChoiceGroup(u,'equipment','Weapons & equipment')}${buildChoiceGroup(u,'armor','Armour')}${buildChoiceGroup(u,'mounts','Mount')}${renderBuildToggles(u,'options','Unit options')}${renderBuildToggles(u,'command','Command options')}${renderBuilderMagic(u)}${u.build.lowHammerWizard ? renderLowHammerWizard(u) : renderBuilderSpells(u)}${renderBuilderDetachments(u)}</div></details>` : ''}
           </div></template>
         </article>`).join('');
         refreshUnitDetailsDialog();
@@ -3003,7 +3158,7 @@
         if (current.trim()) names.push(current.trim());
         return names;
       }
-      function scoutingLoadoutFor(build, unit) {
+      function scoutingOldWorldLoadoutFor(build, unit) {
         if (!scoutingEquipmentMap || !build) return [];
         const normalize = value => String(value || '').trim().toLowerCase().replace(/\s+/g,' ');
         const weaponRows = new Map((scoutingEquipmentMap.weaponMappings || []).map(row => [normalize(row.oldWorldName),row]));
@@ -3060,11 +3215,74 @@
         });
         return loadoutRows;
       }
+      function scoutingLoadoutFor(build, unit) {
+        const context = scoutingMordheimLoadoutContext(build,unit);
+        if (context.owner?.mordheimLoadoutEdited) return scoutingMordheimLoadoutEntries(build,unit,context).map((item,index) => ({
+          oldWorldName:item.name, category:item.category || 'equipment', equivalent:item.name,
+          mapping:{ match:'close', note:'' }, stats:scoutingMordheimItemStats(item), choices:[], choiceKey:`mordheim-loadout-${index}`
+        }));
+        return scoutingOldWorldLoadoutFor(build,unit);
+      }
+      function scoutingMordheimLoadoutContext(build, unit) {
+        const wizard = Boolean(build?.lowHammerWizard);
+        const owner = wizard ? build.lowHammerWizard : unit;
+        const command = wizard ? null : (build?.command || []).find(item => item.active && /champion/i.test(item.name_en || ''));
+        const match = command ? scoutingProfileFor(build,command) : null;
+        const profileId = match?.mapping?.profileId || '';
+        const proxyId = build?.lowHammerWizard?.proxyId || lowHammerWizardProxyFor(build?.lowHammerWizard,build?.army || data.builder.army)?.id || '';
+        const catalog = wizard ? mordheimLoadoutCatalog?.proxies?.[proxyId] : mordheimLoadoutCatalog?.profiles?.[profileId];
+        return { owner, catalog, wizard, command, profileId, proxyId };
+      }
+      function scoutingMordheimLoadoutDefaults(build, unit, catalog) {
+        if (!catalog?.items?.length || !scoutingEquipmentMap) return [];
+        const aliases = {
+          'hammer staff mace or club':['hammer','staff','mace','club'],
+          'dagger free':['dagger']
+        };
+        const items = [];
+        scoutingOldWorldLoadoutFor(build,unit).forEach(row => {
+          if (!row.equivalent) return;
+          const key = normalizeScoutingLabel(row.equivalent);
+          const candidates = aliases[key] || [key];
+          const item = catalog.items.find(option => candidates.includes(normalizeScoutingLabel(option.name)));
+          if (!item) return;
+          const existing = items.find(option => option.id === item.id);
+          if (existing) existing.amount = Number(existing.amount || 1) + 1;
+          else items.push({ ...deepCopy(item), amount:1 });
+        });
+        return items;
+      }
+      function scoutingMordheimLoadoutEntries(build, unit, context = scoutingMordheimLoadoutContext(build,unit)) {
+        if (context.owner?.mordheimLoadoutEdited) return Array.isArray(context.owner.mordheimLoadout) ? context.owner.mordheimLoadout : [];
+        return scoutingMordheimLoadoutDefaults(build,unit,context.catalog);
+      }
+      function scoutingMordheimItemStats(item) {
+        return scoutingEquipmentMap?.mordheimEquipmentStats?.[item.statsKey || item.name] || null;
+      }
+      function scoutingMordheimLoadoutMarkup(build, unit) {
+        const context = scoutingMordheimLoadoutContext(build,unit);
+        const { owner, catalog, wizard } = context;
+        if (!catalog?.items?.length) return '';
+        const entries = scoutingMordheimLoadoutEntries(build,unit,context);
+        const categories = [['melee','Hand-to-hand weapons'],['ranged','Missile weapons'],['armour','Armour'],['equipment','Other equipment']];
+        const ownerType = wizard ? 'wizard' : 'unit';
+        const source = catalog.sourceFile || catalog.sourceUrl || 'Mordheim warband equipment list';
+        return `<section class="scout-equipment-section mordheim-loadout-editor"><h4>Mordheim loadout · ${safe(catalog.model || 'Mapped model')}</h4><p class="scout-equipment-intro">Equip this model from its Mordheim rules list. Listed costs are in gc; availability and warband restrictions still apply. Source: ${safe(source)}</p>${catalog.restrictions ? `<p class="scout-note">${safe(catalog.restrictions)}</p>` : ''}<div class="scout-equipment-choice"><label for="mordheimItem-${safe(unit.id)}-${ownerType}">Available item</label><select id="mordheimItem-${safe(unit.id)}-${ownerType}" data-mordheim-item-select><option value="">Choose equipment…</option>${categories.map(([category,label]) => {
+          const options = catalog.items.map((item,itemIndex) => ({item,itemIndex})).filter(({item}) => item.category === category);
+          return options.length ? `<optgroup label="${safe(label)}">${options.map(({item,itemIndex}) => `<option value="${itemIndex}">${safe(item.name)} · ${safe(item.costLabel || 'cost unlisted')}</option>`).join('')}</optgroup>` : '';
+        }).join('')}</select><label>Qty <input type="number" min="1" max="20" value="1" data-mordheim-item-amount></label><button class="button small" type="button" data-action="add-mordheim-loadout" data-id="${safe(unit.id)}" data-owner-type="${ownerType}">Equip item</button></div><div class="scout-rules">${entries.map((item,index) => {
+          const stats = scoutingMordheimItemStats(item);
+          const statValues = stats ? [stats.range && `Range: ${stats.range}`,stats.strength && `Strength: ${stats.strength}`,stats.save && `Save: ${stats.save}`,stats.saveModifier && `Save modifier: ${stats.saveModifier}`,stats.availability && `Availability: ${stats.availability}`].filter(Boolean) : [];
+          const statsMarkup = statValues.length ? `<div class="scout-equipment-stats">${statValues.map(safe).join(' · ')}${stats.specialRules?.length ? `<ul class="scout-equipment-special">${stats.specialRules.map(rule => `<li>${safe(rule)}</li>`).join('')}</ul>` : ''}</div>` : '';
+          return `<div class="scout-rule"><strong>${safe(item.name)}${Number(item.amount) > 1 ? ` ×${Number(item.amount)}` : ''}</strong> <span class="scout-loadout-match">${safe(categories.find(([key]) => key === item.category)?.[1] || 'Equipment')}</span><span class="scout-loadout-result">${safe(item.costLabel || 'Cost unlisted')}</span>${statsMarkup}<button class="button small ghost" type="button" data-action="remove-mordheim-loadout" data-id="${safe(unit.id)}" data-owner-type="${ownerType}" data-item-index="${index}">Remove</button></div>`;
+        }).join('') || '<p class="hint">No Mordheim equipment selected yet.</p>'}</div></section>`;
+      }
       function scoutingLoadoutMarkup(build, unit) {
-        if (!scoutingEquipmentMap) return '';
-        const rows = scoutingLoadoutFor(build,unit);
-        if (!rows.length) return `<section class="scout-equipment-section"><h4>Equipment</h4><p class="scout-equipment-intro">No mapped weapons, armour or equipment are selected for this unit.</p></section>`;
-        return `<section class="scout-equipment-section"><h4>Equipment</h4><p class="scout-equipment-intro">Selected Old World loadout and closest Mordheim equivalents</p><div class="scout-rules">${rows.map(({oldWorldName,category,mapping,equivalent,stats,choices,choiceKey}) => {
+        const editableLoadout = scoutingMordheimLoadoutMarkup(build,unit);
+        if (!scoutingEquipmentMap) return editableLoadout;
+        const rows = scoutingOldWorldLoadoutFor(build,unit);
+        if (!rows.length) return `${editableLoadout}<section class="scout-equipment-section"><h4>Old World gear mapping</h4><p class="scout-equipment-intro">No mapped weapons, armour or equipment are selected for this unit.</p></section>`;
+        return `${editableLoadout}<section class="scout-equipment-section"><h4>Old World gear mapping</h4><p class="scout-equipment-intro">Selected Old World loadout and closest Mordheim equivalents</p><div class="scout-rules">${rows.map(({oldWorldName,category,mapping,equivalent,stats,choices,choiceKey}) => {
           const displayedEquivalent = equivalent ? `${equivalent}${mapping.mordheimAdditionalAttack ? ' (additional weapon)' : ''}` : 'No direct Mordheim equivalent';
           const match = mapping.match === 'close' ? 'close match' : mapping.match === 'approximate' ? 'approximate' : 'no direct match';
           const choiceLabel = mapping.mordheimAdditionalAttack ? 'Choose Mordheim additional weapon' : 'Choose Mordheim hand weapon';
@@ -3112,10 +3330,25 @@
         if (row.equivalent === 'Dagger' && !row.mapping.mordheimAdditionalAttack && values.cost === 0) cost = { min:0, max:0 };
         return cost;
       }
-      function scoutingHeroCost(profileId, build, unit) {
-        const hireCost = scoutingCostBounds(scoutingCatalog?.hireCosts?.[profileId]);
-        const equipmentRows = scoutingLoadoutFor(build,unit);
+      function scoutingMordheimLoadoutCost(entries) {
+        const total = { min:0, max:0, count:0 };
+        (entries || []).forEach(item => {
+          if (item.costMin == null || item.costMax == null || !Number.isFinite(Number(item.costMin)) || !Number.isFinite(Number(item.costMax))) return;
+          const amount = Math.max(1,Math.floor(Number(item.amount) || 1));
+          const chargeable = item.firstFree ? Math.max(0,amount - 1) : amount;
+          total.min += Number(item.costMin) * chargeable;
+          total.max += Number(item.costMax) * chargeable;
+          if (chargeable) total.count++;
+        });
+        return total;
+      }
+      function scoutingHeroCost(profileId, build, unit, hireCostOverride = null) {
+        const hireCost = scoutingCostBounds(hireCostOverride) || scoutingCostBounds(scoutingCatalog?.hireCosts?.[profileId]);
+        const loadoutContext = scoutingMordheimLoadoutContext(build,unit);
+        const loadoutEdited = Boolean(loadoutContext.owner?.mordheimLoadoutEdited);
+        const equipmentRows = loadoutEdited ? [] : scoutingLoadoutFor(build,unit);
         const equipmentCost = { min:0, max:0, count:0 };
+        const mordheimLoadoutCost = loadoutEdited ? scoutingMordheimLoadoutCost(scoutingMordheimLoadoutEntries(build,unit,loadoutContext)) : { min:0,max:0,count:0 };
         let unpricedItems = 0;
         equipmentRows.forEach(row => {
           if (!row.equivalent) return;
@@ -3126,7 +3359,8 @@
         const combined = { min:0, max:0, count:0 };
         if (hireCost) scoutingAddCost(combined,hireCost);
         if (equipmentCost.count) scoutingAddCost(combined,equipmentCost);
-        return { hireCost, equipmentCost, combined, unpricedItems, equipmentRows };
+        if (mordheimLoadoutCost.count) scoutingAddCost(combined,mordheimLoadoutCost);
+        return { hireCost, equipmentCost, mordheimLoadoutCost, combined, unpricedItems, equipmentRows };
       }
       function scoutingHenchmanCandidates() {
         if (!scoutingCatalog || !scoutingEquipmentMap) return [];
@@ -3178,6 +3412,7 @@
         $('#scoutingDetailsTitle').textContent = button.dataset.scoutingTitle || 'Scouting Warband details';
         $('#scoutingDetailsContent').innerHTML = template.innerHTML;
         dialog.showModal();
+        if (button.dataset.editLoadout === 'true') requestAnimationFrame(() => $('#scoutingDetailsContent .mordheim-loadout-editor')?.scrollIntoView({ block:'start' }));
       }
       function refreshUnitDetailsDialog() {
         const dialog = $('#unitDetailsDialog');
@@ -3226,7 +3461,12 @@
             const cost = scoutingHeroCost(match?.mapping?.profileId,unit.build,unit);
             return sum + (cost.combined.count ? scoutingCostMidpoint(cost.combined) : 0);
           },0);
-        return heroCost + (data.scoutingHenchmen || []).reduce((sum,group) => sum + scoutingCostMidpoint({min:Number(group.costMin || 0),max:Number(group.costMax || 0)}),0);
+        const wizardUnit = data.units.find(unit => unit.build?.lowHammerWizard);
+        const wizard = wizardUnit?.build?.lowHammerWizard;
+        const proxy = wizard && lowHammerWizardProxyFor(wizard,wizardUnit.build.army || data.builder.army);
+        const wizardCost = wizardUnit ? scoutingHeroCost(wizard.profileId,wizardUnit.build,wizardUnit,proxy?.hireCost) : null;
+        const wizardValue = wizardCost?.combined?.count ? scoutingCostMidpoint(wizardCost.combined) : 0;
+        return heroCost + wizardValue + (data.scoutingHenchmen || []).reduce((sum,group) => sum + scoutingCostMidpoint({min:Number(group.costMin || 0),max:Number(group.costMax || 0)}),0);
       }
       function scoutingHenchmanPerModelCost(candidate,equipment = candidate.equipment) {
         const min = candidate.hireCost.min + equipment.reduce((sum,item) => sum + Number(item.costMin || 0),0);
@@ -3417,15 +3657,35 @@
         }
         const heroes = data.units.flatMap(unit => (unit.build?.command || []).flatMap((command,commandIndex) =>
           command.active && /champion/i.test(command.name_en || '') ? [{ unit, command, commandIndex, match:scoutingProfileFor(unit.build,command) }] : []));
+        const lowHammerWizardUnit = data.units.find(unit => unit.build?.lowHammerWizard);
+        const lowHammerWizard = lowHammerWizardUnit?.build?.lowHammerWizard;
+        const lowHammerWizardProxy = lowHammerWizard && lowHammerWizardProxyFor(lowHammerWizard,lowHammerWizardUnit.build.army || data.builder.army);
+        const legacyLowHammerWizardProfile = lowHammerWizard && scoutingCatalog.profiles?.[lowHammerWizard.profileId];
+        const lowHammerWizardProfile = lowHammerWizardProxy ? {
+          matchedModel:lowHammerWizardProxy.model,
+          warband:lowHammerWizardProxy.warband,
+          stats:lowHammerWizardProxy.stats,
+          sourceUrl:lowHammerWizardProxy.sourceUrl,
+          modelSpecialRules:[],
+          warbandSpecialRules:[]
+        } : legacyLowHammerWizardProfile;
         const henchmen = data.scoutingHenchmen || [];
         const modelCount = henchmen.reduce((sum,group) => sum + Number(group.size || 0),0);
-        summary.textContent = `${heroes.length} Mordheim hero${heroes.length === 1 ? '' : 'es'} · ${modelCount} henchman${modelCount === 1 ? '' : 'men'} in ${henchmen.length} group${henchmen.length === 1 ? '' : 's'}`;
+        const heroCount = heroes.length + (lowHammerWizard ? 1 : 0);
+        summary.textContent = `${heroCount} Mordheim hero${heroCount === 1 ? '' : 'es'} · ${modelCount} henchman${modelCount === 1 ? '' : 'men'} in ${henchmen.length} group${henchmen.length === 1 ? '' : 's'}`;
         const heroCosts = heroes.map(({unit,match}) => scoutingHeroCost(match?.mapping?.profileId,unit.build,unit));
+        const lowHammerWizardCost = lowHammerWizard ? scoutingHeroCost(lowHammerWizard.profileId,lowHammerWizardUnit.build,lowHammerWizardUnit,lowHammerWizardProxy?.hireCost) : null;
         const warbandCost = { min:0, max:0, count:0 };
         heroCosts.forEach(cost => {
           if (cost.hireCost) scoutingAddCost(warbandCost,cost.hireCost);
           if (cost.equipmentCost.count) scoutingAddCost(warbandCost,cost.equipmentCost);
+          if (cost.mordheimLoadoutCost.count) scoutingAddCost(warbandCost,cost.mordheimLoadoutCost);
         });
+        if (lowHammerWizardCost) {
+          if (lowHammerWizardCost.hireCost) scoutingAddCost(warbandCost,lowHammerWizardCost.hireCost);
+          if (lowHammerWizardCost.equipmentCost.count) scoutingAddCost(warbandCost,lowHammerWizardCost.equipmentCost);
+          if (lowHammerWizardCost.mordheimLoadoutCost.count) scoutingAddCost(warbandCost,lowHammerWizardCost.mordheimLoadoutCost);
+        }
         henchmen.forEach(group => scoutingAddCost(warbandCost,{min:Number(group.costMin || 0),max:Number(group.costMax || 0)}));
         const heroMarkup = heroes.map(({unit,command,commandIndex,match},index) => {
           const profile = match?.profile;
@@ -3441,7 +3701,8 @@
           const equipmentRows = scoutingLoadoutFor(unit.build,unit);
           const cardKey = `hero-${unit.id}-${commandIndex}`;
           const costBadgeTitle = cost.combined.count ? scoutingFormatCost(cost.combined) : 'Cost unavailable';
-          const costParts = [cost.hireCost && `Hire: ${scoutingFormatCost({ ...cost.hireCost, count:1 })}`, cost.equipmentCost.count && `Mapped equipment: ${scoutingFormatCost(cost.equipmentCost)}`].filter(Boolean);
+        const costParts = [cost.hireCost && `Hire: ${scoutingFormatCost({ ...cost.hireCost, count:1 })}`, cost.equipmentCost.count && `Mapped equipment: ${scoutingFormatCost(cost.equipmentCost)}`].filter(Boolean);
+        if (cost.mordheimLoadoutCost?.count) costParts.push(`Mordheim loadout: ${scoutingFormatCost(cost.mordheimLoadoutCost)}`);
           const costMarkup = cost.combined.count ? `<p class="scout-cost-value">${costParts.join(' · ')} · Hero total: ${safe(scoutingFormatCost(cost.combined))}</p>` : '';
           const rulesMarkup = profile ? `${scoutingRuleGroup('Model special rules',profile.modelSpecialRules)}${scoutingRuleGroup(`${profile.warband} warband rules`,profile.warbandSpecialRules)}` : '';
           const sourceMarkup = profile?.sourceUrl ? `<p class="scout-intro" style="margin-top:.65rem"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:#d8bd81">Mordheimer source ↗</a></p>` : '';
@@ -3458,7 +3719,17 @@
           const cardKey = `henchman-${group.id}`;
           return { key:cardKey, markup:`<article class="scout-henchman-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3>${safe(group.equivalent)} × ${Number(group.size || 1)}</h3><span class="scout-type-tag henchman">Henchman</span></div><div class="scout-model-mapping" aria-label="Old World unit mapped to Mordheim model"><div class="scout-model-mapping-box"><span>Order of Battle</span><strong>${safe(group.sourceName)}</strong></div><span class="scout-model-mapping-arrow" aria-hidden="true">→</span><div class="scout-model-mapping-box mordheim"><span>Mordheim model</span><strong>${safe(group.equivalent)}</strong></div></div></div><span class="scout-cost-badge" title="${safe(scoutingFormatCost(groupCost))}" aria-label="Henchman group cost ${safe(scoutingFormatCost(groupCost))}">${safe(scoutingCostBadge(groupCost))}<small>gc</small></span></div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(group.equipment))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(group.equivalent)} × ${Number(group.size || 1)}">View details</button><template data-scout-details><div class="scout-card-detail-content"><div class="scout-card-actions"><button class="button danger small no-print" type="button" data-action="remove-scouting-henchman" data-id="${safe(group.id)}">Remove group</button></div><p class="scout-equivalent"><strong>Mordheim henchmen:</strong> ${safe(profile?.warband || 'Mapped warband')} · Hire and equipment: ${safe(scoutingFormatCost(groupCost))}</p>${statsMarkup}${equipmentMarkup}${group.mappingNote ? `<p class="scout-note">${safe(group.mappingNote)}</p>` : ''}</div></template></article>` };
         });
-        const scoutCards = [...heroMarkup,...henchmanMarkup];
+        const lowHammerWizardMarkup = lowHammerWizard ? (() => {
+          const equivalent = lowHammerWizardProfile?.matchedModel || 'Unassigned Mordheim wizard proxy';
+          const profile = lowHammerWizardProfile;
+          const statKeys = scoutingCatalog.statOrder || ['M','WS','BS','S','T','W','I','A','Ld'];
+          const statsMarkup = profile?.stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(equivalent)}</td>${statKeys.map(key => `<td>${safe(profile.stats[key] || '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">Choose a Mordheim proxy in the Army Builder to show this wizard’s Mordheim stat line.</p>';
+          const wizardCost = lowHammerWizardCost;
+          const costLabel = wizardCost?.combined?.count ? scoutingFormatCost(wizardCost.combined) : 'Cost unavailable';
+          const cardKey = `hero-${lowHammerWizardUnit.id}-lowhammer-wizard`;
+          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><h3>${safe(equivalent)}</h3><p>Level-0 wizard · ${safe(lowHammerWizardUnit.name)}</p></div><span class="scout-cost-badge" title="${safe(costLabel)}" aria-label="Wizard hire and equipment cost ${safe(costLabel)}">${safe(wizardCost?.combined ? scoutingCostBadge(wizardCost.combined) : '—')}<small>gc</small></span></div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(scoutingLoadoutFor(lowHammerWizardUnit.build,lowHammerWizardUnit)))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(equivalent)}">Wizard details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>Mordheim wizard proxy:</strong> ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${statsMarkup}<p class="scout-note">${lowHammerWizardProxy?.note ? `${safe(lowHammerWizardProxy.note)} ` : ''}Bound spell level 0 · prepared scrolls: ${(lowHammerWizard.scrolls || []).filter(Boolean).map(spell => safe(spellLabel(spell))).join(', ') || 'none'} · one scroll per turn · dispel 12″ at +0.</p>${scoutingLoadoutMarkup(lowHammerWizardUnit.build,lowHammerWizardUnit)}${profile?.sourceUrl ? `<p class="scout-intro"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:#d8bd81">Mordheimer source ↗</a></p>` : ''}</div></template></article>` };
+        })() : null;
+        const scoutCards = [...heroMarkup,...(lowHammerWizardMarkup ? [lowHammerWizardMarkup] : []),...henchmanMarkup];
         const savedScoutOrder = new Map((Array.isArray(data.scoutingOrder) ? data.scoutingOrder : []).map((key,index) => [key,index]));
         scoutCards.sort((a,b) => {
           const aOrder = savedScoutOrder.get(a.key), bOrder = savedScoutOrder.get(b.key);
@@ -3467,7 +3738,16 @@
           if (bOrder === undefined) return -1;
           return aOrder - bOrder;
         });
-        root.innerHTML = `<div class="scout-warband-cost"><strong>Estimated warband cost: ${safe(scoutingFormatCost(warbandCost))}</strong></div>${scoutCards.map(card => card.markup).join('')}${!heroes.length && !henchmen.length ? '<div class="empty">No Mordheim heroes or henchmen yet. Add a unit with a champion option or use “Round up some mooks” to generate henchmen from mapped Order of Battle units.</div>' : ''}`;
+        root.innerHTML = `<div class="scout-warband-cost"><strong>Estimated warband cost: ${safe(scoutingFormatCost(warbandCost))}</strong></div>${scoutCards.map(card => card.markup).join('')}${!heroes.length && !lowHammerWizard && !henchmen.length ? '<div class="empty">No Mordheim heroes or henchmen yet. Add a unit with a champion option or use “Round up some mooks” to generate henchmen from mapped Order of Battle units.</div>' : ''}`;
+        root.querySelectorAll('[data-open-scouting-details]').forEach(button => {
+          if (button.nextElementSibling?.matches('[data-open-scouting-details]')) return;
+          const detailsTemplate = button.closest('.scout-unit-card')?.querySelector('template[data-scout-details]');
+          if (!detailsTemplate?.content.querySelector('.mordheim-loadout-editor')) return;
+          const editButton = button.cloneNode(true);
+          editButton.textContent = 'Edit loadout';
+          editButton.dataset.editLoadout = 'true';
+          button.after(editButton);
+        });
         appendScoutingExperienceTrackers(heroes,henchmen);
         refreshScoutingDetailsDialog();
       }
@@ -3571,6 +3851,20 @@
       }
       document.addEventListener('input', event => {
         const el = event.target;
+        if (el.matches('[data-lowhammer-turn]')) {
+          const unit = getConfigUnit(el.dataset.id);
+          if (!unit?.build?.lowHammerWizard) return;
+          const wizard = unit.build.lowHammerWizard;
+          wizard.turn = Math.max(1,Math.floor(Number(el.value) || 1));
+          const castButton = el.closest('details')?.querySelector('[data-lowhammer-cast]');
+          if (castButton) {
+            const turn = wizard.turn;
+            castButton.disabled = wizard.castTurn === turn || !(wizard.scrolls || []).some(Boolean);
+            castButton.textContent = wizard.castTurn === turn ? 'Scroll used this turn' : 'Mark scroll cast';
+          }
+          save();
+          return;
+        }
         if (el.matches('[data-scouting-hero-name]')) {
           const unit = data.units.find(item => item.id === el.dataset.unitId);
           const command = unit?.build?.command?.[Number(el.dataset.commandIndex)];
@@ -3654,6 +3948,45 @@
           unit.mordheimEquipmentChoices ||= {};
           unit.mordheimEquipmentChoices[el.dataset.choiceKey] = el.value;
           save(); renderScoutingWarband();
+          return;
+        }
+        if (el.matches('[data-lowhammer-wizard-profile]')) {
+          const unit = getConfigUnit(el.dataset.id);
+          if (!unit?.build?.lowHammerWizard) return;
+          const proxy = lowHammerWizardProxiesForArmy(unit.build.army || data.builder.army).find(item => item.id === el.value);
+          unit.build.lowHammerWizard.proxyId = proxy?.id || '';
+          unit.build.lowHammerWizard.profileId = proxy?.profileId || proxy?.id || '';
+          refreshConfiguredUnit(unit);
+          return;
+        }
+        if (el.matches('[data-lowhammer-wizard-lore]')) {
+          const unit = getConfigUnit(el.dataset.id);
+          if (!unit?.build?.lowHammerWizard) return;
+          unit.build.lowHammerWizard.lore = el.value;
+          unit.build.lowHammerWizard.knownSpells = [];
+          unit.build.lowHammerWizard.scrolls = [];
+          refreshConfiguredUnit(unit);
+          return;
+        }
+        if (el.matches('[data-lowhammer-known-spell]')) {
+          const unit = getConfigUnit(el.dataset.id);
+          const wizard = unit?.build?.lowHammerWizard;
+          if (!wizard) return;
+          const selected = new Set(wizard.knownSpells || []);
+          if (el.checked && selected.size >= 3) { el.checked = false; return; }
+          if (el.checked) selected.add(el.dataset.spell); else selected.delete(el.dataset.spell);
+          wizard.knownSpells = [...selected];
+          wizard.scrolls = (wizard.scrolls || []).map(spell => selected.has(spell) ? spell : '');
+          unit.spells = spellSelectionText(unit.build);
+          refreshConfiguredUnit(unit);
+          return;
+        }
+        if (el.matches('[data-lowhammer-scroll]')) {
+          const unit = getConfigUnit(el.dataset.id);
+          if (!unit?.build?.lowHammerWizard) return;
+          unit.build.lowHammerWizard.scrolls ||= [];
+          unit.build.lowHammerWizard.scrolls[Number(el.dataset.index)] = el.value;
+          refreshConfiguredUnit(unit);
           return;
         }
         if (el.id === 'builderUnit') { selectCatalogUnit(el.value); return; }
@@ -3784,6 +4117,33 @@
       });
       document.addEventListener('dragend', clearReorderDrag);
       document.addEventListener('click', event => {
+        const resetWizardScrolls = event.target.closest('[data-lowhammer-reset-scrolls]');
+        if (resetWizardScrolls) {
+          const unit = getConfigUnit(resetWizardScrolls.dataset.id);
+          const wizard = unit?.build?.lowHammerWizard;
+          if (!wizard) return;
+          wizard.turn = 1;
+          wizard.castTurn = 0;
+          wizard.castSpell = '';
+          save();
+          renderUnits();
+          renderBuilderPreview();
+          return;
+        }
+        const castScrollButton = event.target.closest('[data-lowhammer-cast]');
+        if (castScrollButton) {
+          const unit = getConfigUnit(castScrollButton.dataset.id);
+          const wizard = unit?.build?.lowHammerWizard;
+          const turn = Math.max(1,Math.floor(Number(wizard?.turn) || 1));
+          const selectedSpell = castScrollButton.closest('details')?.querySelector('[data-lowhammer-cast-spell]')?.value;
+          if (!wizard || wizard.castTurn === turn || !selectedSpell || !(wizard.scrolls || []).includes(selectedSpell)) return;
+          wizard.castTurn = turn;
+          wizard.castSpell = selectedSpell;
+          save();
+          renderUnits();
+          renderBuilderPreview();
+          return;
+        }
         const challengeAction = event.target.closest('[data-challenge-action]');
         if (challengeAction) { handleChallengeAction(challengeAction.dataset.challengeAction,challengeAction); return; }
         const scrollTarget = event.target.closest('[data-scroll-target]');
@@ -3824,6 +4184,34 @@
         const action = event.target.closest('[data-action]');
         if (!action) return;
         const { action: name, id, index } = action.dataset;
+        if (name === 'add-mordheim-loadout' || name === 'remove-mordheim-loadout') {
+          const unit = data.units.find(entry => entry.id === id);
+          if (!unit?.build) return;
+          const editor = action.closest('.mordheim-loadout-editor');
+          const selectedItemValue = editor?.querySelector('[data-mordheim-item-select]')?.value;
+          if (name === 'add-mordheim-loadout' && !selectedItemValue) return;
+          const context = scoutingMordheimLoadoutContext(unit.build,unit);
+          const owner = action.dataset.ownerType === 'wizard' ? unit.build.lowHammerWizard : context.owner;
+          if (!owner || !context.catalog?.items?.length) return;
+          owner.mordheimLoadout = Array.isArray(owner.mordheimLoadout)
+            ? owner.mordheimLoadout
+            : deepCopy(scoutingMordheimLoadoutDefaults(unit.build,unit,context.catalog));
+          owner.mordheimLoadoutEdited = true;
+          if (name === 'add-mordheim-loadout') {
+            const itemIndex = Number(selectedItemValue);
+            const item = context.catalog.items[itemIndex];
+            const amount = Math.max(1,Math.min(20,Math.floor(Number(editor?.querySelector('[data-mordheim-item-amount]')?.value) || 1)));
+            if (!item) return;
+            const existing = owner.mordheimLoadout.find(entry => entry.id === item.id);
+            if (existing) existing.amount = Math.min(20,Math.max(1,Number(existing.amount) || 1) + amount);
+            else owner.mordheimLoadout.push({ ...deepCopy(item), amount });
+          } else {
+            owner.mordheimLoadout.splice(Number(action.dataset.itemIndex),1);
+          }
+          save();
+          renderScoutingWarband();
+          return;
+        }
         if (name === 'set-scouting-xp') {
           const kind = action.dataset.xpKind, recordId = action.dataset.xpId, commandIndex = action.dataset.xpCommandIndex;
           const record = scoutingExperienceRecord(kind,recordId,commandIndex);

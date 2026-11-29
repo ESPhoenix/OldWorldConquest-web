@@ -1,0 +1,212 @@
+{
+  "description": "Faction recommendations for representing optional Low-Hammer level-0 wizards with Mordheim spellcasters. Stats and hire costs come from the cited Mordheimer warband or hired-sword profiles. Approximate matches are explicitly labelled.",
+  "sources": [
+    "Mordheimer_Scraped/warbands/grade-1a/orc-mob.md",
+    "Mordheimer_Scraped/warbands/grade-1a/beastmen-raiders.md",
+    "Mordheimer_Scraped/warbands/grade-1b/forest-goblins.md",
+    "Mordheimer_Scraped/warbands/grade-1b/dark-elves.md",
+    "Mordheimer_Scraped/warbands/grade-1b/lizardmen.md",
+    "Mordheimer_Scraped/warbands/grade-1b/shadow-warriors.md",
+    "Mordheimer_Scraped/warbands/grade-1b/skaven-pestilens.md",
+    "Mordheimer_Scraped/warbands/grade-1b/tomb-guardians.md",
+    "Mordheimer_Scraped/warbands/grade-1c/bretonnian-chapel-guard.md",
+    "Mordheimer_Scraped/warbands/grade-1c/merchant-caravans.md",
+    "Mordheimer_Scraped/warbands/grade-1c/marauders-of-chaos.md",
+    "Mordheimer_Scraped/warbands/grade-1c/sons-of-hashut.md",
+    "Mordheimer_Scraped/campaigns/hired-swords/core.md",
+    "https://mordheimer.net/docs/warbands/core-warbands/skaven-eshin",
+    "https://mordheimer.net/docs/warbands/core-warbands/cult-of-the-possessed"
+  ],
+  "proxies": {
+    "warlock": {
+      "model": "Warlock",
+      "warband": "Hired Sword",
+      "match": "approximate",
+      "stats": { "M": "4", "WS": "2", "BS": "2", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "8" },
+      "hireCost": 30,
+      "sourcePath": "Mordheimer_Scraped/campaigns/hired-swords/core.md#warlock",
+      "sourceUrl": "https://mordheimer.net/docs/campaigns/hired-swords",
+      "note": "Generic human wizard for factions without a close Mordheim warband caster. The Warlock is a Hired Sword, not a member of the faction's warband."
+    },
+    "orc-shaman": {
+      "model": "Orc Shaman",
+      "warband": "Orc Mob",
+      "match": "close",
+      "stats": { "M": "4", "WS": "3", "BS": "3", "S": "3", "T": "4", "W": "1", "I": "3", "A": "1", "Ld": "7" },
+      "hireCost": 40,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1a/orc-mob.md#0--1-orc-shaman",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1a-warbands/orc-mob",
+      "note": "Wizard; uses Waaagh! Magic."
+    },
+    "forest-goblin-shaman": {
+      "model": "Shaman",
+      "warband": "Forest Goblins",
+      "match": "close",
+      "stats": { "M": "4", "WS": "2", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "6" },
+      "hireCost": 20,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1b/forest-goblins.md#0--1-shaman",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1b-warbands/forest-goblins",
+      "note": "Wizard; uses Forest Goblin magic."
+    },
+    "night-goblin-shaman": {
+      "model": "Shaman",
+      "warband": "Night Goblins",
+      "match": "close",
+      "stats": { "M": "4", "WS": "2", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "3", "A": "1", "Ld": "6" },
+      "hireCost": 50,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1c/night-goblins.md#0--1-shaman",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1c-warbands/night-goblins",
+      "note": "Wizard; uses Waaagh! Magic. The profile is shared with the Forest Goblin Shaman in the source rosters."
+    },
+    "seer": {
+      "model": "Seer",
+      "warband": "Marauders of Chaos",
+      "match": "close",
+      "profileId": "marauders-of-chaos-0-1-seer",
+      "stats": { "M": "4", "WS": "4", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "8" },
+      "hireCost": 45,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1c/marauders-of-chaos.md#0--1-seer",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1c-warbands/marauders-of-chaos",
+      "note": "Wizard. Avoid the Mark of Arkhar/Bloodfather option when using the model as a spellcaster."
+    },
+    "damsel": {
+      "model": "Damsel",
+      "warband": "Bretonnian Chapel Guard",
+      "match": "approximate",
+      "stats": { "M": "4", "WS": "2", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "7" },
+      "hireCost": 35,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1c/bretonnian-chapel-guard.md#0--1-damsel",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1c-warbands/bretonnian-chapel-guard",
+      "note": "The Mordheim Damsel is a prayercaster rather than a rules-as-written Wizard; use her as the Bretonnian model proxy for Low-Hammer spell-scroll rules."
+    },
+    "beastmen-shaman": {
+      "model": "Beastmen Shaman",
+      "warband": "Beastmen Raiders",
+      "match": "close",
+      "stats": { "M": "5", "WS": "4", "BS": "3", "S": "3", "T": "4", "W": "1", "I": "3", "A": "1", "Ld": "6" },
+      "hireCost": 45,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1a/beastmen-raiders.md#0--1-beastmen-shaman",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1a-warbands/beastmen-raiders",
+      "note": "Wizard; uses Chaos Rituals."
+    },
+    "shadow-weaver": {
+      "model": "Shadow Weaver",
+      "warband": "Shadow Warriors",
+      "match": "approximate",
+      "stats": { "M": "5", "WS": "4", "BS": "4", "S": "3", "T": "3", "W": "1", "I": "6", "A": "1", "Ld": "8" },
+      "hireCost": 55,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1b/shadow-warriors.md#0--1-shadow-weaver",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1b-warbands/shadow-warriors",
+      "note": "High Elf shadow mage; used as an approximate Wood Elf proxy and direct High Elf proxy. Wizard; uses Shadow Magic."
+    },
+    "liche-priest": {
+      "model": "Liche Priest",
+      "warband": "Tomb Guardians",
+      "match": "close",
+      "stats": { "M": "4", "WS": "2", "BS": "2", "S": "3", "T": "3", "W": "1", "I": "3", "A": "1", "Ld": "7" },
+      "hireCost": 55,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1b/tomb-guardians.md#0--1-liche-priest",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1b-warbands/tomb-guardians",
+      "note": "Wizard; Mortuary Cult scrollcaster."
+    },
+    "dark-elf-sorceress": {
+      "model": "Dark Elf Sorceress",
+      "warband": "Dark Elves",
+      "match": "close",
+      "stats": { "M": "5", "WS": "4", "BS": "4", "S": "3", "T": "3", "W": "1", "I": "6", "A": "1", "Ld": "8" },
+      "hireCost": 55,
+      "profileId": "dark-elves-0-1-dark-elf-sorceress",
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1b/dark-elves.md#0--1-dark-elf-sorceress",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1b-warbands/dark-elves",
+      "note": "Wizard; uses Dark Elf Magic."
+    },
+    "eshin-sorcerer": {
+      "model": "Eshin Sorcerer",
+      "warband": "Skaven of Clan Eshin",
+      "match": "close",
+      "stats": { "M": "5", "WS": "3", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "6" },
+      "hireCost": 45,
+      "sourceUrl": "https://mordheimer.net/docs/warbands/core-warbands/skaven-eshin",
+      "note": "Magic User; uses Magic of the Horned Rat."
+    },
+    "pestilens-sorcerer": {
+      "model": "Pestilens Sorcerer",
+      "warband": "Skaven of Clan Pestilens",
+      "match": "close",
+      "stats": { "M": "5", "WS": "3", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "6" },
+      "hireCost": 45,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1b/skaven-pestilens.md#0--1-pestilens-sorcerer",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1b-warbands/skaven-pestilens",
+      "note": "Spellcaster; uses Magic of the Horned Rat."
+    },
+    "necromancer": {
+      "model": "Necromancer",
+      "warband": "Restless Dead",
+      "match": "close",
+      "stats": { "M": "4", "WS": "3", "BS": "3", "S": "3", "T": "3", "W": "1", "I": "3", "A": "1", "Ld": "7" },
+      "hireCost": 40,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1c/restless-dead.md#0--1-necromancer",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1c-warbands/restless-dead",
+      "note": "Wizard; uses Necromantic magic."
+    },
+    "magister": {
+      "model": "Magister",
+      "warband": "Cult of the Possessed",
+      "match": "close",
+      "stats": { "M": "4", "WS": "4", "BS": "4", "S": "3", "T": "3", "W": "1", "I": "3", "A": "1", "Ld": "8" },
+      "hireCost": 70,
+      "sourceUrl": "https://mordheimer.net/docs/warbands/core-warbands/cult-of-the-possessed",
+      "note": "Magic User; uses Chaos Rituals."
+    },
+    "skink-priest": {
+      "model": "Skink Priest",
+      "warband": "Lizardmen",
+      "match": "close",
+      "stats": { "M": "6", "WS": "3", "BS": "4", "S": "3", "T": "3", "W": "1", "I": "5", "A": "1", "Ld": "7" },
+      "hireCost": 60,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1b/lizardmen.md#1-skink-priest",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1b-warbands/lizardmen",
+      "note": "Wizard; uses Lizardmen magic."
+    },
+    "apprentice-sorcerer": {
+      "model": "Apprentice Sorcerer",
+      "warband": "Sons of Hashut",
+      "match": "close",
+      "stats": { "M": "3", "WS": "4", "BS": "3", "S": "3", "T": "4", "W": "1", "I": "3", "A": "1", "Ld": "9" },
+      "hireCost": 85,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1c/sons-of-hashut.md#1-apprentice-sorcerer",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1c-warbands/sons-of-hashut",
+      "note": "Wizard; uses Rituals of Chaos."
+    },
+    "magician": {
+      "model": "Magician",
+      "warband": "Merchant Caravans",
+      "match": "approximate",
+      "stats": { "M": "4", "WS": "2", "BS": "2", "S": "3", "T": "3", "W": "1", "I": "4", "A": "1", "Ld": "8" },
+      "hireCost": 40,
+      "sourcePath": "Mordheimer_Scraped/warbands/grade-1c/merchant-caravans.md#magician",
+      "sourceUrl": "https://mordheimer.net/docs/warbands/grade-1c-warbands/merchant-caravans",
+      "note": "Human wizard; uses Lesser Magic. Used as a broad human/Cathayan proxy where the local warband roster has no listed spellcaster."
+    }
+  },
+  "armies": {
+    "renegade-crowns": { "proxyIds": ["warlock"], "defaultProxyId": "warlock", "note": "No faction-specific Mordheim wizard identified; generic hired Warlock recommended." },
+    "empire-of-man": { "proxyIds": ["warlock"], "defaultProxyId": "warlock", "note": "Generic human wizard proxy; the current Empire-linked Mordheim roster mappings do not contain a matched wizard profile." },
+    "orc-and-goblin-tribes": { "proxyIds": ["orc-shaman", "forest-goblin-shaman", "night-goblin-shaman"], "defaultProxyId": "orc-shaman", "note": "Choose the Orc or Goblin Shaman model that best matches the selected Old World wizard." },
+    "dwarfen-mountain-holds": { "proxyIds": [], "defaultProxyId": "", "note": "No spellcasting wizard is listed in the local Mordheim Dwarf Treasure Hunters or Dwarf Rangers rosters. Leave the optional wizard slot empty." },
+    "warriors-of-chaos": { "proxyIds": ["seer"], "defaultProxyId": "seer", "note": "The Marauders of Chaos Seer is the closest sourced Mordheim wizard." },
+    "kingdom-of-bretonnia": { "proxyIds": ["damsel", "warlock"], "defaultProxyId": "damsel", "note": "The Damsel is the faction-themed model but is a prayercaster in Mordheim; use the generic Warlock if a strict Mordheim wizard profile is preferred." },
+    "beastmen-brayherds": { "proxyIds": ["beastmen-shaman"], "defaultProxyId": "beastmen-shaman", "note": "Beastmen Shaman is a direct wizard match." },
+    "wood-elf-realms": { "proxyIds": ["shadow-weaver"], "defaultProxyId": "shadow-weaver", "note": "Approximate High Elf shadow-mage proxy; no Wood Elf spellcaster profile is in the local Mordheim roster catalog." },
+    "tomb-kings-of-khemri": { "proxyIds": ["liche-priest"], "defaultProxyId": "liche-priest", "note": "Liche Priest is a direct undead/tomb-magic wizard match." },
+    "high-elf-realms": { "proxyIds": ["shadow-weaver"], "defaultProxyId": "shadow-weaver", "note": "Shadow Weaver is the closest sourced High Elf wizard profile." },
+    "dark-elves": { "proxyIds": ["dark-elf-sorceress"], "defaultProxyId": "dark-elf-sorceress", "note": "Dark Elf Sorceress is a direct wizard match." },
+    "skaven": { "proxyIds": ["eshin-sorcerer", "pestilens-sorcerer"], "defaultProxyId": "eshin-sorcerer", "note": "Choose Eshin or Pestilens Sorcerer to match the Old World Skaven subfaction." },
+    "vampire-counts": { "proxyIds": ["necromancer"], "defaultProxyId": "necromancer", "note": "Necromancer is the direct living wizard proxy; use a Liche only if an undead body is preferred." },
+    "daemons-of-chaos": { "proxyIds": ["magister"], "defaultProxyId": "magister", "note": "The Possessed Magister is a human cultist rather than a daemon, but is the sourced Mordheim Chaos spellcaster." },
+    "ogre-kingdoms": { "proxyIds": ["warlock"], "defaultProxyId": "warlock", "note": "No Ogre Kingdoms Mordheim warband caster is present in the local roster catalog; generic hired Warlock is an approximate proxy." },
+    "lizardmen": { "proxyIds": ["skink-priest"], "defaultProxyId": "skink-priest", "note": "Skink Priest is a direct wizard match." },
+    "chaos-dwarfs": { "proxyIds": ["apprentice-sorcerer"], "defaultProxyId": "apprentice-sorcerer", "note": "Apprentice Sorcerer is a direct wizard match." },
+    "grand-cathay": { "proxyIds": ["magician", "warlock"], "defaultProxyId": "magician", "note": "Merchant Caravans Magician is a human/Lesser Magic proxy; Battle Monks of Cathay has no listed wizard." }
+  }
+}

@@ -1,5 +1,6 @@
 import { cp, mkdir, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { buildMordheimLoadoutCatalog } from './generate-mordheim-loadouts.mjs';
 
 const root = process.cwd();
 const output = resolve(root, 'dist');
@@ -31,3 +32,4 @@ await copyDirectory(
   'old-world-builder/public/games/the-old-world',
   'old-world-builder/public/games/the-old-world',
 );
+await buildMordheimLoadoutCatalog(root, output);
