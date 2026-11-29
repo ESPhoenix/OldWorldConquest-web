@@ -1,0 +1,242 @@
+{
+  "version": 3,
+  "sources": {
+    "scenarios": "https://theoldwarrior.com/new-old-world-scenarios-matched-play-guide/",
+    "secondaries": "https://theoldwarrior.com/new-missions-matched-play-guide/"
+  },
+  "description": "Three curated deployment × secondary-mission combinations for each Conquest quest pairing in Matched Play, plus a separate Battle March-only matrix for Battle March layouts, deployments, and optional secondaries. Campaign generation avoids repeating a combination when possible. See Old_world_scenarios.md for summaries, diagrams, and source notes.",
+  "secondaries": {
+    "baggage-train": {
+      "title": "Baggage Train (Supply Trains)",
+      "summary": "Each player places a 100 × 60 mm train in their deployment zone, more than 3 inches from the board edge and not touching terrain. It is impassable but does not block line of sight. At battle end, each controlled train is worth 100 victory points; destroying the enemy train is worth 250.",
+      "control": "The closest unit within 6 inches with Unit Strength 10+ controls it if not fleeing or suffering from Stupidity; it need not be Core.",
+      "extra": "Only the enemy train can be destroyed. A Unit Strength 5+ unit must be in base contact during Remaining Moves; at the start of its next turn it destroys the train if still in contact, not in combat, not fleeing, and still Unit Strength 5+."
+    },
+    "special-features": {
+      "title": "Special Features (Special Element)",
+      "summary": "Place an impassable, line-of-sight-blocking terrain feature no wider than 6 inches at the battlefield centre; it cannot scatter. The controller earns 200 victory points at battle end.",
+      "control": "The closest Core unit within 6 inches, with Unit Strength 10+ and not fleeing or suffering from Stupidity, controls it.",
+      "extra": "At the start of each player's turn, the controlling unit gains a random benefit until the next roll: 1–2 Magic Resistance (3), 3–4 Hatred (all enemies), or 5–6 Unbreakable."
+    },
+    "domination": {
+      "title": "Domination",
+      "summary": "Score quadrant control at the end of the battle by comparing the Unit Strength of each player's non-fleeing units in each quadrant. A controlled quadrant is worth 100 points, with 50 more if your total is at least double the enemy's and 100 more if the enemy has no Unit Strength there."
+    },
+    "strategic-locations": {
+      "title": "Strategic Locations (Objectives)",
+      "summary": "Place 40 mm objectives at the fixed locations for the selected objective count; keep terrain at least 3 inches away. Each controlled objective scores 30 victory points at the end of each player's turn.",
+      "control": "The closest Core unit within 6 inches, with Unit Strength 10+ and not fleeing or suffering from Stupidity, controls it."
+    }
+  },
+  "scenarios": {
+    "upon-field-of-glory": {
+      "title": "Upon the Field of Glory",
+      "theme": "Decisive battle",
+      "hook": "Both armies meet in open ground to decide who commands the region.",
+      "duration": "Fixed, variable, or break point",
+      "deployment": "Classic deployment along the long board edges, 12 inches from the centre line.",
+      "requiredSecondaries": [],
+      "allowedSecondaries": ["baggage-train", "special-features", "domination", "strategic-locations"],
+      "rules": "No special scenario rules.",
+      "image": "https://theoldwarrior.com/wp-content/uploads/2025/06/image.jpg"
+    },
+    "king-of-the-hill": {
+      "title": "King of the Hill",
+      "theme": "Secure the high ground",
+      "hook": "Rival forces converge on a central hill that commands the battlefield.",
+      "duration": "Random or break point",
+      "deployment": "Long board edges, centred 8 inches from the flanks, with 20 inches between players.",
+      "requiredSecondaries": [],
+      "allowedSecondaries": ["baggage-train", "special-features"],
+      "rules": "No Vanguard Moves. The hill is controlled from within 9 inches of its centre by the closest eligible Core unit with Unit Strength 10+ that is not fleeing or suffering from Stupidity. The closest eligible unit scores 100 victory points at the end of each player's turn.",
+      "image": "https://theoldwarrior.com/wp-content/uploads/2025/06/image-1.jpg"
+    },
+    "drawn-battlelines": {
+      "title": "Drawn Battlelines",
+      "theme": "Scouting and reserves",
+      "hook": "The armies deploy on a diagonal as unexpected reserves threaten to enter the fray.",
+      "duration": "Do not use break point",
+      "deployment": "Diagonal deployment from one short board edge toward the opposite corner.",
+      "requiredSecondaries": ["strategic-locations"],
+      "allowedSecondaries": ["strategic-locations", "domination", "baggage-train"],
+      "rules": "Use three Strategic Locations. Roll two dice; if either is a 1, each player selects one Infantry or Cavalry unit (with attached Characters) to enter reserve. Reserves arrive automatically from turn 2 through their controlling player's deployment zone.",
+      "image": "https://theoldwarrior.com/wp-content/uploads/2025/06/image-2.jpg"
+    },
+    "close-quarters": {
+      "title": "Close Quarters",
+      "theme": "Confined approaches",
+      "hook": "Both armies are forced into a narrow engagement, with the short board edges blocked.",
+      "duration": "Fixed turns or break point",
+      "deployment": "Centred on the long edges, 6 inches from the flanks and 12 inches from the centre (24 inches between players).",
+      "requiredSecondaries": ["strategic-locations"],
+      "allowedSecondaries": ["strategic-locations", "domination"],
+      "rules": "Use two Strategic Locations. The short board edges are impassable terrain; units cannot flee or enter from those edges.",
+      "image": "https://theoldwarrior.com/wp-content/uploads/2025/06/image.png"
+    },
+    "chance-encounter": {
+      "title": "A Chance Encounter",
+      "theme": "Contested discovery",
+      "hook": "Two forces collide while racing to claim a mysterious central feature.",
+      "duration": "Random or break point",
+      "deployment": "Diagonally opposite quadrants, with a no-deployment area around the centre.",
+      "requiredSecondaries": ["special-features"],
+      "allowedSecondaries": ["special-features", "domination", "baggage-train"],
+      "rules": "Special Features is mandatory and occupies the centre. The close deployment can make first-turn charges possible.",
+      "image": "https://theoldwarrior.com/wp-content/uploads/2025/06/image-1-1.jpg"
+    },
+    "encirclement": {
+      "title": "Encirclement",
+      "theme": "Hold against the flanking threat",
+      "hook": "An otherwise conventional battle becomes a struggle to protect an exposed flank and hold the line.",
+      "duration": "Fixed or variable; not break point",
+      "deployment": "Classic long-edge deployment, but no deployment within 12 inches of the left flank.",
+      "requiredSecondaries": ["strategic-locations"],
+      "allowedSecondaries": ["strategic-locations", "baggage-train", "special-features"],
+      "rules": "Use four Strategic Locations. The restricted left flank changes the available deployment area; terrain can further shape the approach.",
+      "image": "https://theoldwarrior.com/wp-content/uploads/2025/06/image-1-2.jpg"
+    }
+  },
+  "combinations": {
+    "field-baggage": { "scenario": "upon-field-of-glory", "secondary": "baggage-train" },
+    "field-special": { "scenario": "upon-field-of-glory", "secondary": "special-features" },
+    "field-domination": { "scenario": "upon-field-of-glory", "secondary": "domination" },
+    "field-locations": { "scenario": "upon-field-of-glory", "secondary": "strategic-locations" },
+    "hill-baggage": { "scenario": "king-of-the-hill", "secondary": "baggage-train" },
+    "hill-special": { "scenario": "king-of-the-hill", "secondary": "special-features" },
+    "battlelines-locations": { "scenario": "drawn-battlelines", "secondary": "strategic-locations" },
+    "battlelines-domination": { "scenario": "drawn-battlelines", "secondary": "domination" },
+    "battlelines-baggage": { "scenario": "drawn-battlelines", "secondary": "baggage-train" },
+    "close-locations": { "scenario": "close-quarters", "secondary": "strategic-locations" },
+    "close-domination": { "scenario": "close-quarters", "secondary": "domination" },
+    "encounter-special": { "scenario": "chance-encounter", "secondary": "special-features" },
+    "encounter-domination": { "scenario": "chance-encounter", "secondary": "domination" },
+    "encounter-baggage": { "scenario": "chance-encounter", "secondary": "baggage-train" },
+    "encirclement-locations": { "scenario": "encirclement", "secondary": "strategic-locations" },
+    "encirclement-baggage": { "scenario": "encirclement", "secondary": "baggage-train" },
+    "encirclement-special": { "scenario": "encirclement", "secondary": "special-features" }
+  },
+  "matrix": {
+    "Search for the Artefact": {
+      "Search for the Artefact": ["encounter-special", "battlelines-locations", "encounter-domination"],
+      "Master of Magic": ["encounter-special", "battlelines-domination", "field-special"],
+      "Defend Your Realm": ["hill-special", "encirclement-baggage", "encounter-domination"],
+      "Scout Fertile Lands": ["battlelines-baggage", "encounter-domination", "close-domination"]
+    },
+    "Master of Magic": {
+      "Search for the Artefact": ["encounter-special", "battlelines-domination", "field-special"],
+      "Master of Magic": ["encounter-special", "battlelines-domination", "field-special"],
+      "Defend Your Realm": ["hill-special", "field-locations", "encirclement-special"],
+      "Scout Fertile Lands": ["battlelines-domination", "close-domination", "encounter-baggage"]
+    },
+    "Defend Your Realm": {
+      "Search for the Artefact": ["hill-special", "encirclement-baggage", "encounter-domination"],
+      "Master of Magic": ["hill-special", "field-locations", "encirclement-special"],
+      "Defend Your Realm": ["hill-baggage", "field-domination", "encirclement-locations"],
+      "Scout Fertile Lands": ["battlelines-baggage", "encirclement-special", "hill-baggage"]
+    },
+    "Scout Fertile Lands": {
+      "Search for the Artefact": ["battlelines-baggage", "encounter-domination", "close-domination"],
+      "Master of Magic": ["battlelines-domination", "close-domination", "encounter-baggage"],
+      "Defend Your Realm": ["battlelines-baggage", "encirclement-special", "hill-baggage"],
+      "Scout Fertile Lands": ["battlelines-domination", "close-locations", "field-baggage"]
+    }
+  },
+  "battleMarch": {
+    "source": "https://theoldwarrior.com/warhammer-battle-march-optional-content-2026/",
+    "layoutSource": "https://theoldwarrior.com/warhammer-the-old-world-battle-march-english/",
+    "description": "Optional Battle March-only secondary missions, paired with Battle March objective layouts and deployment diagrams. These are a separate format from Matched Play and are added on top of Battle March objectives.",
+    "secondaries": {
+      "raid-and-burn": {
+        "title": "Raid and Burn",
+        "summary": "A Unit Strength 5+ unit may destroy a Treasure Trove. It must move into base contact during Remaining Moves and remain there until the start of its next turn; it must still have Unit Strength 5+, not be fleeing or in combat, and must not have shot or cast spells (except Combat- or Self-range spells). Remove the Trove and score 30 victory points for the unit that destroyed it.",
+        "compatibleLayouts": ["two-treasure-troves", "three-treasure-troves"]
+      },
+      "baggage-carts": {
+        "title": "Baggage Carts",
+        "summary": "Either or both players may add a free Baggage Cart to their army list. If it survives, its owner scores 25 victory points; if destroyed, the opponent scores those points. Score another 25 if it ends inside the opponent's deployment zone or escapes by touching a battlefield edge that forms part of that zone. A cart cannot charge, pursue, overrun, Give Ground, use Inspiring Presence, or benefit from Hold Your Ground.",
+        "compatibleLayouts": ["two-treasure-troves", "three-treasure-troves", "strategic-landmark"]
+      }
+    },
+    "objectiveLayouts": {
+      "two-treasure-troves": {
+        "title": "Two Treasure Troves",
+        "rules": "Place two 40 mm Treasure Troves using the Battle March layout diagram. Keep objectives at least 3 inches from terrain. Each controlled objective scores 10 victory points at the end of each player's turn; control range is 3 inches and requires Unit Strength 5+ (not fleeing or Stupid).",
+        "treasureTroves": true
+      },
+      "three-treasure-troves": {
+        "title": "Three Treasure Troves",
+        "rules": "Place three 40 mm Treasure Troves using the Battle March layout diagram. Keep objectives at least 3 inches from terrain. Each controlled objective scores 10 victory points at the end of each player's turn; control range is 3 inches and requires Unit Strength 5+ (not fleeing or Stupid).",
+        "treasureTroves": true
+      },
+      "strategic-landmark": {
+        "title": "Strategic Landmark",
+        "rules": "Place one 100 mm Strategic Landmark at the centre. It is impassable and blocks line of sight; keep other objectives at least 3 inches from terrain. The controller scores 25 victory points at the end of each player's turn. Roll at the start of the battle for its fixed benefit: 1–2 Magic Resistance (2), 3–4 Frenzy, 5–6 Stubborn. Battle March objective control uses 3 inches and Unit Strength 5+ (not fleeing or Stupid).",
+        "treasureTroves": false
+      }
+    },
+    "deployments": {
+      "1": { "title": "Battle March deployment 1", "image": "https://theoldwarrior.com/wp-content/uploads/2025/10/image-19.png" },
+      "2": { "title": "Battle March deployment 2", "image": "https://theoldwarrior.com/wp-content/uploads/2025/10/image-20.png" },
+      "3": { "title": "Battle March deployment 3", "image": "https://theoldwarrior.com/wp-content/uploads/2025/10/image-21.png" },
+      "4": { "title": "Battle March deployment 4", "image": "https://theoldwarrior.com/wp-content/uploads/2025/10/image-22.png" },
+      "5": { "title": "Battle March deployment 5", "image": "https://theoldwarrior.com/wp-content/uploads/2025/10/image-23.png" },
+      "6": { "title": "Battle March deployment 6", "image": "https://theoldwarrior.com/wp-content/uploads/2025/10/image-24.png" }
+    },
+    "objectiveLayoutImages": [
+      "https://theoldwarrior.com/wp-content/uploads/2025/10/image-16.png",
+      "https://theoldwarrior.com/wp-content/uploads/2025/10/image-17.png"
+    ],
+    "combinations": {
+      "bm-t2-d1-raid": { "layout": "two-treasure-troves", "deployment": "1", "secondary": "raid-and-burn" },
+      "bm-t3-d3-raid": { "layout": "three-treasure-troves", "deployment": "3", "secondary": "raid-and-burn" },
+      "bm-t2-d5-carts": { "layout": "two-treasure-troves", "deployment": "5", "secondary": "baggage-carts" },
+      "bm-lm-d2-carts": { "layout": "strategic-landmark", "deployment": "2", "secondary": "baggage-carts" },
+      "bm-t2-d4-raid": { "layout": "two-treasure-troves", "deployment": "4", "secondary": "raid-and-burn" },
+      "bm-t3-d6-raid": { "layout": "three-treasure-troves", "deployment": "6", "secondary": "raid-and-burn" },
+      "bm-t3-d1-raid": { "layout": "three-treasure-troves", "deployment": "1", "secondary": "raid-and-burn" },
+      "bm-t2-d3-carts": { "layout": "two-treasure-troves", "deployment": "3", "secondary": "baggage-carts" },
+      "bm-lm-d5-carts": { "layout": "strategic-landmark", "deployment": "5", "secondary": "baggage-carts" },
+      "bm-t2-d6-raid": { "layout": "two-treasure-troves", "deployment": "6", "secondary": "raid-and-burn" },
+      "bm-t3-d2-raid": { "layout": "three-treasure-troves", "deployment": "2", "secondary": "raid-and-burn" },
+      "bm-lm-d4-carts": { "layout": "strategic-landmark", "deployment": "4", "secondary": "baggage-carts" },
+      "bm-t3-d5-raid": { "layout": "three-treasure-troves", "deployment": "5", "secondary": "raid-and-burn" },
+      "bm-t2-d2-carts": { "layout": "two-treasure-troves", "deployment": "2", "secondary": "baggage-carts" },
+      "bm-lm-d1-carts": { "layout": "strategic-landmark", "deployment": "1", "secondary": "baggage-carts" },
+      "bm-t3-d4-raid": { "layout": "three-treasure-troves", "deployment": "4", "secondary": "raid-and-burn" },
+      "bm-t2-d6-carts": { "layout": "two-treasure-troves", "deployment": "6", "secondary": "baggage-carts" },
+      "bm-lm-d6-carts": { "layout": "strategic-landmark", "deployment": "6", "secondary": "baggage-carts" },
+      "bm-t2-d3-raid": { "layout": "two-treasure-troves", "deployment": "3", "secondary": "raid-and-burn" },
+      "bm-t3-d1-carts": { "layout": "three-treasure-troves", "deployment": "1", "secondary": "baggage-carts" },
+      "bm-t2-d4-carts": { "layout": "two-treasure-troves", "deployment": "4", "secondary": "baggage-carts" },
+      "bm-t3-d5-carts": { "layout": "three-treasure-troves", "deployment": "5", "secondary": "baggage-carts" },
+      "bm-lm-d3-carts": { "layout": "strategic-landmark", "deployment": "3", "secondary": "baggage-carts" },
+      "bm-t3-d4-carts": { "layout": "three-treasure-troves", "deployment": "4", "secondary": "baggage-carts" }
+    },
+    "matrix": {
+      "Search for the Artefact": {
+        "Search for the Artefact": ["bm-t2-d1-raid", "bm-t3-d3-raid", "bm-t2-d5-carts"],
+        "Master of Magic": ["bm-lm-d2-carts", "bm-t2-d4-raid", "bm-t3-d6-raid"],
+        "Defend Your Realm": ["bm-t3-d1-raid", "bm-t2-d3-carts", "bm-lm-d5-carts"],
+        "Scout Fertile Lands": ["bm-t2-d6-raid", "bm-t3-d2-raid", "bm-t2-d5-carts"]
+      },
+      "Master of Magic": {
+        "Search for the Artefact": ["bm-lm-d2-carts", "bm-t2-d4-raid", "bm-t3-d6-raid"],
+        "Master of Magic": ["bm-lm-d4-carts", "bm-t3-d5-raid", "bm-t2-d2-carts"],
+        "Defend Your Realm": ["bm-lm-d1-carts", "bm-t3-d4-raid", "bm-t2-d6-carts"],
+        "Scout Fertile Lands": ["bm-lm-d6-carts", "bm-t2-d3-raid", "bm-t3-d1-carts"]
+      },
+      "Defend Your Realm": {
+        "Search for the Artefact": ["bm-t3-d1-raid", "bm-t2-d3-carts", "bm-lm-d5-carts"],
+        "Master of Magic": ["bm-lm-d1-carts", "bm-t3-d4-raid", "bm-t2-d6-carts"],
+        "Defend Your Realm": ["bm-t2-d4-carts", "bm-t3-d6-raid", "bm-lm-d2-carts"],
+        "Scout Fertile Lands": ["bm-t3-d5-carts", "bm-t2-d1-raid", "bm-lm-d3-carts"]
+      },
+      "Scout Fertile Lands": {
+        "Search for the Artefact": ["bm-t2-d6-raid", "bm-t3-d2-raid", "bm-t2-d5-carts"],
+        "Master of Magic": ["bm-lm-d6-carts", "bm-t2-d3-raid", "bm-t3-d1-carts"],
+        "Defend Your Realm": ["bm-t3-d5-carts", "bm-t2-d1-raid", "bm-lm-d3-carts"],
+        "Scout Fertile Lands": ["bm-t2-d2-carts", "bm-t3-d4-carts", "bm-t2-d6-raid"]
+      }
+    }
+  }
+}

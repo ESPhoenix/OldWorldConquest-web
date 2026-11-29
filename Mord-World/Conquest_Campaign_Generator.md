@@ -2,7 +2,7 @@
 
 ## Goal
 
-Turn a challenge between two Conquest rosters into a short, branching story that mixes **three or four total games** of The Old World and Mordheim. Each player chooses one active Conquest quest after accepting the challenge. The quest pair selects Mordheim scenarios from the [quest matchup matrix](Conquest_Mordheim_Quest_Matchups.md); game results choose the next branch, set attacker/defender, and can affect quest progress or the next Old World battle.
+Turn a challenge between two Conquest rosters into a short, branching story that mixes **three or four total games** of The Old World and Mordheim. Each player chooses one active Conquest quest after accepting the challenge. The quest pair selects Mordheim scenarios from the [quest matchup matrix](Conquest_Mordheim_Quest_Matchups.md) and a thematic Old World scenario/secondary combination from [`Conquest_Old_World_Scenario_Pools.json`](Conquest_Old_World_Scenario_Pools.json), using either Matched Play or the separate Battle March format; game results choose the next branch, set attacker/defender, and can affect quest progress or the next Old World battle.
 
 This is an optional campaign layer. It does not change roster construction, Old World battle results, or the rules of the selected Mordheim scenarios. Agree before starting whether to use the quest and boon rules below.
 
@@ -73,6 +73,14 @@ At every Old World node, display both players' actual side-objectives from their
 
 For each of the first three quests, a player may spend 1 Gold at the end of the battle for 1 additional quest point. For Scout Fertile Lands, 1 Gold can complete the quest instead. Report the number of points earned, resulting progress toward the three-point threshold, or quest completion and normal reward. The tracker starts from the roster's existing quest progress when the selected quest matches; campaign progress is shown separately, and players should update their roster Quest Logs and claim rewards there.
 
+### Old World scenario and secondary
+
+At each Old World node, select one of the three curated **deployment × secondary mission combinations** for the two active quests in [`Conquest_Old_World_Scenario_Pools.json`](Conquest_Old_World_Scenario_Pools.json). The shared quest goals determine the theme: for example, **Defend Your Realm** pairings lean toward holding ground, while **Scout Fertile Lands** pairings favor reserves, diagonal approaches, or quadrant control. Randomize within that thematic pool, avoiding a combination already used in the campaign when possible. If a deployment requires a secondary mission (such as Strategic Locations or Special Features), include it in addition to the selected pairing when needed. Show the deployment, selected and required secondary missions, duration, special scenario rules, and deployment diagram from [Old World scenarios](Old_world_scenarios.md).
+
+The challenge setup selects the Old World format for the campaign. **Matched Play** uses the six Matched Play deployments and their compatible secondaries. **Battle March** uses its own Treasure Trove/Strategic Landmark layout, six deployment diagrams, and optional **Raid and Burn** / **Baggage Carts** secondaries. Those optional missions are Battle March-only and are added to, not substituted for, the base Battle March objectives. Its themed pool preselects a deployment/layout combination instead of using the normal D6 rolls.
+
+Use the selected format's setup and special rules for the Old World battle. These scenario choices do not replace either player's Conquest quest objective or alter the normal quest-progress rules.
+
 ### Optional quest progress
 
 Use separate **Campaign Quest Marks** so the interlude does not silently change the printed Conquest aftermath steps:
@@ -106,7 +114,7 @@ This is enough to generate a campaign with a few dice and the existing matrix; n
 
 1. Record the two roster names, players, chosen quests, and campaign location.
 2. Roll campaign length (D6: 1–3 gives three games, 4–6 gives four), then roll a D4 on the matching campaign-shape table.
-3. At campaign generation, shuffle the three scenario options in every directed quest-pair cell from `Conquest_Mordheim_Scenario_Pools.json`. Follow the shape from left to right. Before each Mordheim game, set attacker/defender from the latest Old World result (or use challenger/challenged if no Old World game has happened yet), then draw from that quest-pair pool. Avoid scenarios already played in this campaign when an unused option is available.
+3. At campaign generation, shuffle the three Mordheim scenario options in every directed quest-pair cell from `Conquest_Mordheim_Scenario_Pools.json` and prepare the Old World deployment × secondary pools from `Conquest_Old_World_Scenario_Pools.json`. Follow the shape from left to right. Before each Mordheim game, set attacker/defender from the latest Old World result (or use challenger/challenged if no Old World game has happened yet), then draw from that quest-pair pool. At each Old World game, draw one of the three combinations for the two quests and add any secondary mission required by its deployment. Avoid repeating scenario/secondary combinations in the campaign when an unused option is available.
 4. After each game, record winner/draw and any scenario objective achieved. Apply eligible quest marks. If a Mordheim game has a following Old World battle before another Mordheim game, create the winner's boon from the matrix scenario's fixed theme mapping.
 5. After each Old World game that is followed by Mordheim, set the winner as defender and the loser as attacker. On a draw, preserve the current roles.
 6. The winner of the final game claims the campaign; a draw leaves it contested. Write an epilogue from the final result and any completed quests.

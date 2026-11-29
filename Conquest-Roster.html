@@ -458,6 +458,7 @@
     .campaign-battle.done { border-left-color:var(--green); background:#f2f7ee; }
     .campaign-battle h3 { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem; margin:0 0 .35rem; color:#573b2d; }
     .campaign-battle p { margin:.3rem 0; font:.82rem/1.45 Arial,sans-serif; }
+    .campaign-scenario-image { display:block; width:min(100%, 480px); height:auto; margin:.65rem 0; border:1px solid #cbb995; }
     .campaign-result-form { display:grid; grid-template-columns:minmax(160px,.7fr) minmax(220px,1.3fr) auto; gap:.55rem; align-items:end; margin-top:.7rem; }
     .campaign-checks { display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; min-height:2.3rem; }
     .campaign-checks label { display:inline-flex; gap:.35rem; align-items:center; font:400 .75rem Arial,sans-serif; letter-spacing:0; }
@@ -640,7 +641,7 @@
       <section class="card">
         <p class="section-kicker">Conquest challenge</p>
         <h2>Generate a linked campaign</h2>
-        <p>Challenge another saved roster, choose quests after acceptance, then generate a three- or four-game shape. Each Mordheim matchup draws from three thematic scenarios and avoids repeats when possible. Battle cards show both players’ quest objectives; recorded results update quest progress, branches, roles, boons, and both rosters’ Battle Records.</p>
+        <p>Challenge another saved roster, choose quests after acceptance, then generate a three- or four-game shape. Mordheim scenarios and Old World deployment × secondary-mission combinations are selected from thematic quest-pair pools, avoiding repeats when possible. Battle cards show the scenario, deployment, secondary missions, and both players’ quest objectives; recorded results update quest progress, branches, roles, boons, and both rosters’ Battle Records.</p>
         <div class="challenge-banner">Challenges and progress are stored in this browser only. This static roster app does not send invitations or synchronize between devices; both players need to accept and record results here together.</div>
         <div id="challengeRoot"></div>
         <div id="challengeHistoryRoot"></div>
@@ -925,7 +926,7 @@
       let activeRosterId = rosterBook.activeId;
       let data = rosterBook.rosters.find(roster => roster.id === activeRosterId).data;
       let challengeBook = loadChallengeBook();
-      let challengeMatrix = null, challengeMatrixPromise = null;
+      let challengeMatrix = null, challengeMatrixPromise = null, oldWorldScenarioData = null;
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
       let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, scoutingLoadError = '', scoutingLoadPromise = null;
       const factionCatalogs = new Map();
@@ -1795,13 +1796,15 @@
         if (challengeMatrixPromise) return challengeMatrixPromise;
         challengeMatrixPromise = (async () => {
           try {
-            const [matrixResponse,poolsResponse] = await Promise.all([
+            const [matrixResponse,poolsResponse,oldWorldResponse] = await Promise.all([
               fetch(new URL('Mord-World/Conquest_Mordheim_Quest_Matchups.md',window.location.href)),
-              fetch(new URL('Mord-World/Conquest_Mordheim_Scenario_Pools.json',window.location.href))
+              fetch(new URL('Mord-World/Conquest_Mordheim_Scenario_Pools.json',window.location.href)),
+              fetch(new URL('Mord-World/Conquest_Old_World_Scenario_Pools.json',window.location.href))
             ]);
             if (!matrixResponse.ok) throw new Error(`Could not load quest matchup matrix (${matrixResponse.status}).`);
             if (!poolsResponse.ok) throw new Error(`Could not load Mordheim scenario pools (${poolsResponse.status}).`);
-            const [text,poolData] = await Promise.all([matrixResponse.text(),poolsResponse.json()]);
+            if (!oldWorldResponse.ok) throw new Error(`Could not load Old World scenario pools (${oldWorldResponse.status}).`);
+            const [text,poolData,oldWorldData] = await Promise.all([matrixResponse.text(),poolsResponse.json(),oldWorldResponse.json()]);
             const lines = text.split(/\r?\n/);
             const headerIndex = lines.findIndex(line => line.includes("Attacker's quest") && line.includes('Defender'));
             if (headerIndex < 0) throw new Error('Quest matchup table was not found.');
@@ -1830,7 +1833,27 @@
                 return { ...scenario, id, scenario:scenario.title, hook:scenario.title === cell.scenario ? cell.hook : scenario.hook };
               });
               if (!cell.scenarios.some(scenario => scenario.scenario === cell.scenario)) throw new Error(`The current matrix scenario ${cell.scenario} is missing from its three-scenario pool.`);
+              const oldWorldIds = oldWorldData?.matrix?.[attacker]?.[defender];
+              if (!Array.isArray(oldWorldIds) || oldWorldIds.length !== 3 || new Set(oldWorldIds).size !== 3) throw new Error(`The ${attacker} / ${defender} Old World matchup must have exactly three distinct scenario/secondary choices.`);
+              for (const id of oldWorldIds) {
+                const combination = oldWorldData.combinations?.[id];
+                const scenario = oldWorldData.scenarios?.[combination?.scenario];
+                const secondary = oldWorldData.secondaries?.[combination?.secondary];
+                if (!combination || !scenario?.title || !scenario?.theme || !scenario?.deployment || !scenario?.image || !secondary?.title || !secondary?.summary) throw new Error(`Old World scenario/secondary combination “${id}” is incomplete.`);
+                if (!scenario.allowedSecondaries?.includes(combination.secondary) || (scenario.requiredSecondaries || []).some(required => !scenario.allowedSecondaries.includes(required) || !oldWorldData.secondaries?.[required])) throw new Error(`Old World combination “${id}” conflicts with its scenario's secondary mission requirements.`);
+              }
+              const battleMarchIds = oldWorldData?.battleMarch?.matrix?.[attacker]?.[defender];
+              if (!Array.isArray(battleMarchIds) || battleMarchIds.length !== 3 || new Set(battleMarchIds).size !== 3) throw new Error(`The ${attacker} / ${defender} Battle March matchup must have exactly three distinct choices.`);
+              for (const id of battleMarchIds) {
+                const combination = oldWorldData.battleMarch.combinations?.[id];
+                const layout = oldWorldData.battleMarch.objectiveLayouts?.[combination?.layout];
+                const deployment = oldWorldData.battleMarch.deployments?.[combination?.deployment];
+                const secondary = oldWorldData.battleMarch.secondaries?.[combination?.secondary];
+                if (!combination || !layout?.title || !deployment?.title || !deployment?.image || !secondary?.title || !secondary?.summary) throw new Error(`Battle March combination “${id}” is incomplete.`);
+                if (!secondary.compatibleLayouts?.includes(combination.layout) || (combination.secondary === 'raid-and-burn' && !layout.treasureTroves)) throw new Error(`Battle March combination “${id}” uses a secondary incompatible with its objective layout.`);
+              }
             }
+            oldWorldScenarioData = oldWorldData;
             challengeMatrix = matrix;
           } catch (error) { challengeMatrix = null; challengeMatrixError = error.message; }
           renderChallengeCampaign();
@@ -1884,6 +1907,83 @@
         const used = Object.entries(campaign.scenarioSelections).filter(([stage]) => Number(stage) !== index).map(([,id]) => id);
         const selected = campaign.scenarioDeck[key].find(id => !used.includes(id)) || campaign.scenarioDeck[key][0];
         campaign.scenarioSelections[index] = selected;
+        return true;
+      }
+      function oldWorldScenarioPairKey(questA,questB) {
+        const a = CHALLENGE_QUESTS.indexOf(questA), b = CHALLENGE_QUESTS.indexOf(questB);
+        return a < 0 || b < 0 ? '' : [a,b].sort((left,right) => left - right).join(':');
+      }
+      function oldWorldScenarioPool(questA,questB,mode = 'matched-play') {
+        const source = mode === 'battle-march' ? oldWorldScenarioData?.battleMarch : oldWorldScenarioData;
+        return source?.matrix?.[questA]?.[questB] || [];
+      }
+      function oldWorldScenarioCombination(id,mode = 'matched-play') {
+        if (mode === 'battle-march') {
+          const source = oldWorldScenarioData?.battleMarch;
+          const combination = source?.combinations?.[id];
+          const layout = source?.objectiveLayouts?.[combination?.layout];
+          const deployment = source?.deployments?.[combination?.deployment];
+          const secondary = source?.secondaries?.[combination?.secondary];
+          if (!combination || !layout || !deployment || !secondary) return null;
+          return {
+            id,
+            mode,
+            title:`${deployment.title} · ${layout.title} × ${secondary.title}`,
+            deploymentTitle:`${deployment.title} · ${layout.title}`,
+            theme:'Battle March optional objective',
+            hook:`A ${layout.title.toLowerCase()} operation, shaped by the ${secondary.title.toLowerCase()} objective.`,
+            duration:'5 turns (Battle March)',
+            deployment:`Use the selected ${deployment.title} map. The campaign pool preselects this deployment instead of rolling for deployment type.`,
+            rules:layout.rules,
+            image:deployment.image,
+            additionalImages:source.objectiveLayoutImages || [],
+            secondaryMission:secondary,
+            secondaryMissions:[secondary],
+            requiredSecondaryMissions:[]
+          };
+        }
+        const combination = oldWorldScenarioData?.combinations?.[id];
+        const scenario = oldWorldScenarioData?.scenarios?.[combination?.scenario];
+        const secondary = oldWorldScenarioData?.secondaries?.[combination?.secondary];
+        if (!combination || !scenario || !secondary) return null;
+        const secondaryIds = [...new Set([...(scenario.requiredSecondaries || []),combination.secondary])];
+        return {
+          ...scenario,
+          id,
+          title:`${scenario.title} × ${secondary.title}`,
+          deploymentTitle:scenario.title,
+          theme:scenario.theme,
+          scenarioId:combination.scenario,
+          secondaryId:combination.secondary,
+          secondaryMission:secondary,
+          secondaryMissions:secondaryIds.map(secondaryId => oldWorldScenarioData.secondaries[secondaryId]).filter(Boolean),
+          requiredSecondaryMissions:(scenario.requiredSecondaries || []).map(secondaryId => oldWorldScenarioData.secondaries[secondaryId]).filter(Boolean)
+        };
+      }
+      function campaignOldWorldScenarioAt(campaign,index) {
+        const mode = campaign.oldWorldMode || 'matched-play';
+        const pool = oldWorldScenarioPool(campaign.questA,campaign.questB,mode);
+        const selectedId = campaign.oldWorldScenarioSelections?.[index];
+        const recordedTitle = campaign.results?.[index]?.scenarioTitle;
+        const id = pool.includes(selectedId) ? selectedId : pool.find(combinationId => oldWorldScenarioCombination(combinationId,mode)?.title === recordedTitle);
+        return oldWorldScenarioCombination(id,mode);
+      }
+      function ensureCampaignOldWorldScenario(campaign,index) {
+        campaign.oldWorldScenarioSelections ||= {};
+        const mode = campaign.oldWorldMode || 'matched-play';
+        const pool = oldWorldScenarioPool(campaign.questA,campaign.questB,mode);
+        if (!pool.length) return false;
+        const existing = campaign.oldWorldScenarioSelections[index];
+        if (existing && pool.includes(existing)) return false;
+        const recordedTitle = campaign.results?.[index]?.scenarioTitle;
+        const recorded = pool.find(id => oldWorldScenarioCombination(id,mode)?.title === recordedTitle);
+        if (recorded) { campaign.oldWorldScenarioSelections[index] = recorded; return true; }
+        const key = `${mode}|||${oldWorldScenarioPairKey(campaign.questA,campaign.questB)}`;
+        campaign.oldWorldScenarioDeck ||= {};
+        campaign.oldWorldScenarioDeck[key] ||= shuffledCampaignPool(pool);
+        const used = Object.entries(campaign.oldWorldScenarioSelections).filter(([stage]) => Number(stage) !== index).map(([,id]) => id);
+        const selected = campaign.oldWorldScenarioDeck[key].find(id => !used.includes(id)) || campaign.oldWorldScenarioDeck[key][0];
+        campaign.oldWorldScenarioSelections[index] = selected;
         return true;
       }
       function campaignBranchPreview(campaign,index,type,matchup,aName,bName) {
@@ -1961,6 +2061,18 @@
           : '';
         return `<div class="campaign-objective"><strong>${safe(name)} · ${safe(quest)}</strong><p><b>Objective:</b> ${safe(rule.label)}</p><p>${safe(rule.detail)}${editable ? ` Gold available: ${campaignRosterGold(rosterId)}.` : ''}</p>${objectiveControl}</div>`;
       }
+      function oldWorldScenarioCardMarkup(scenario) {
+        const battleMarch = scenario.mode === 'battle-march';
+        const missionCards = scenario.secondaryMissions.map(mission => `<div class="campaign-objective"><strong>${safe(mission.title)}${scenario.requiredSecondaryMissions.some(required => required.title === mission.title) ? ' · required by scenario' : ''}</strong><p>${safe(mission.summary)}</p>${mission.control ? `<p>${safe(mission.control)}</p>` : ''}${mission.extra ? `<p>${safe(mission.extra)}</p>` : ''}</div>`).join('');
+        const images = [scenario.image,...(scenario.additionalImages || [])].filter(Boolean).map((image,index) => `<img class="campaign-scenario-image" src="${safe(image)}" alt="${safe(index === 0 ? scenario.deploymentTitle : 'Battle March objective layout')} diagram" loading="lazy">`).join('');
+        const sources = battleMarch
+          ? `<a href="Mord-World/Old_world_scenarios.md" target="_blank" rel="noreferrer">local scenario and secondary guide</a> · <a href="https://theoldwarrior.com/warhammer-the-old-world-battle-march-english/" target="_blank" rel="noreferrer">Battle March layouts and deployments</a> · <a href="https://theoldwarrior.com/warhammer-battle-march-optional-content-2026/" target="_blank" rel="noreferrer">optional secondaries source</a>`
+          : `<a href="Mord-World/Old_world_scenarios.md" target="_blank" rel="noreferrer">local Old World scenario guide</a> · <a href="https://theoldwarrior.com/new-old-world-scenarios-matched-play-guide/" target="_blank" rel="noreferrer">scenario source</a> · <a href="https://theoldwarrior.com/new-missions-matched-play-guide/" target="_blank" rel="noreferrer">secondary mission source</a>`;
+        const intro = battleMarch
+          ? 'Battle March uses its own objective layout and deployment map; this campaign pairing selects both, then adds the optional secondary objective.'
+          : 'The campaign selects one of three deployment × secondary combinations curated for both quests and avoids repeats when possible.';
+        return `<p>${intro}</p><p><strong>${safe(scenario.deploymentTitle)} × ${safe(scenario.secondaryMission.title)}</strong> · ${safe(scenario.theme)}</p><p><strong>Story:</strong> ${safe(scenario.hook)}</p><p><strong>Deployment:</strong> ${safe(scenario.deployment)}</p><p><strong>Recommended duration:</strong> ${safe(scenario.duration)}. <strong>Scenario/objective layout rules:</strong> ${safe(scenario.rules)}</p><p><strong>${battleMarch ? 'Optional Battle March secondary' : 'Secondary missions in this pairing'}:</strong></p><div class="campaign-objectives">${missionCards}</div>${images}<p class="campaign-note">${sources}. Use the official source books for full rules. Battle March optional content is Battle March-only and is added to—not substituted for—the base Treasure Trove/Strategic Landmark objectives.</p>`;
+      }
       function campaignProgressMarkup(campaign,side) {
         const quest = campaign[`quest${side.toUpperCase()}`];
         const progress = Number(campaign[`progress${side.toUpperCase()}`] || 0);
@@ -1995,7 +2107,7 @@
           const rosterA = rosterById(campaign.challengerId), rosterB = rosterById(campaign.challengedId);
           const defaultA = CHALLENGE_QUESTS.includes(rosterA?.data?.campaign?.quest) ? rosterA.data.campaign.quest : '';
           const defaultB = CHALLENGE_QUESTS.includes(rosterB?.data?.campaign?.quest) ? rosterB.data.campaign.quest : '';
-          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field full"><label for="challengeLocation">Campaign location (optional)</label><input id="challengeLocation" data-challenge-field="location" value="${safe(campaign.location || '')}" placeholder="Border town, river crossing…"></div></div><p class="campaign-note">Quest marks earned here are tracked with this challenge. Update each roster's Quest Log and apply normal rewards when appropriate.</p>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Roll shape &amp; generate campaign</button></div></section>`;
+          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field"><label for="challengeOldWorldMode">Old World format</label><select id="challengeOldWorldMode" data-challenge-field="oldWorldMode"><option value="matched-play" ${(campaign.oldWorldMode || 'matched-play') === 'matched-play' ? 'selected' : ''}>Matched Play</option><option value="battle-march" ${campaign.oldWorldMode === 'battle-march' ? 'selected' : ''}>Battle March</option></select></div><div class="field"><label for="challengeLocation">Campaign location (optional)</label><input id="challengeLocation" data-challenge-field="location" value="${safe(campaign.location || '')}" placeholder="Border town, river crossing…"></div></div><p class="campaign-note">Matched Play uses the standard Matched Play Guide pools. Battle March uses its own deployment maps and optional secondary objectives, added to the Battle March objective layout. Quest marks earned here are tracked with this challenge. Update each roster's Quest Log and apply normal rewards when appropriate.</p>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Roll shape &amp; generate campaign</button></div></section>`;
           return;
         }
         root.innerHTML = renderActiveChallenge(campaign,aName,bName);
@@ -2011,19 +2123,23 @@
           const current = index === stageIndex && campaign.status === 'active';
           const mayRevealMordheim = index <= stageIndex || Boolean(result);
           if (type === 'M' && mayRevealMordheim && (!result || campaign.scenarioSelections?.[index])) scenarioSelectionChanged = ensureCampaignScenario(campaign,index) || scenarioSelectionChanged;
+          const mayRevealOldWorld = index <= stageIndex || Boolean(result);
+          if (type === 'O' && mayRevealOldWorld) scenarioSelectionChanged = ensureCampaignOldWorldScenario(campaign,index) || scenarioSelectionChanged;
           const roles = type === 'M' && mayRevealMordheim ? campaignScenarioAt(campaign,index) : null;
           const matchup = roles?.matchup;
-          const title = `${type === 'M' ? 'Mordheim' : 'Old World'} battle ${counts[type]}`;
+          const oldWorldScenario = type === 'O' && mayRevealOldWorld ? campaignOldWorldScenarioAt(campaign,index) : null;
+          const title = `${type === 'M' ? 'Mordheim' : campaign.oldWorldMode === 'battle-march' ? 'Battle March' : 'Old World'} battle ${counts[type]}`;
           let details = type === 'M'
             ? roles ? `<p><strong>${safe(aName)}</strong> (${roles.attacker === 'a' ? 'attacker' : 'defender'}) vs <strong>${safe(bName)}</strong> (${roles.attacker === 'b' ? 'attacker' : 'defender'}).</p>${matchup ? `<p><strong>${safe(matchup.scenario)}</strong> — ${safe(matchup.hook)}</p>` : '<p class="warn-box">Quest matchup unavailable; check the local matchup matrix.</p>'}` : '<p>Attacker/defender roles and the matchup scenario will be set from the preceding Old World result.</p>'
-            : `<p>Fight a normal Conquest Old World battle. Use any boon earned from the preceding Mordheim game.</p><div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,false)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,false)}</div>`;
+            : oldWorldScenario ? `${oldWorldScenarioCardMarkup(oldWorldScenario)}<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,false)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,false)}</div>`
+              : `<p>Thematically matched Old World scenario and deployment will be selected when this battle comes up, based on both players’ quests.</p><div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,false)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,false)}</div>`;
           if (type === 'M' && roles && matchup) {
             const roleA = roles.attacker === 'a' ? 'attacker' : 'defender';
             const roleB = roles.attacker === 'b' ? 'attacker' : 'defender';
             const missionObjective = SCENARIO_OBJECTIVES[matchup.scenario] || 'Use the selected scenario’s published victory condition.';
             const objectiveA = mordheimQuestObjective(campaign.questA,roleA,matchup.scenario);
             const objectiveB = mordheimQuestObjective(campaign.questB,roleB,matchup.scenario);
-            details += `<p class="campaign-note">Randomly selected from this quest matchup’s 3 thematic scenarios; this campaign avoids repeating a Mordheim scenario when possible.</p>`;
+            details += `<p class="campaign-note">Randomly selected from this quest matchup’s 3 thematic Mordheim scenarios; this campaign avoids repeating a Mordheim scenario when possible.</p>`;
             details += `<p class="campaign-note">The matchup’s attacker/defender labels set the story roles. Follow the scenario’s own setup to determine its actual attacker/defender where it differs.</p><div class="campaign-objectives"><div class="campaign-objective"><strong>${safe(aName)} · ${safe(campaign.questA)} · story role: ${safe(roleA)}</strong><p><b>Quest focus:</b> ${safe(objectiveA.focus)}</p><p><b>Scenario condition:</b> ${safe(missionObjective)}</p><p><b>Quest credit:</b> ${safe(objectiveA.credit)}</p></div><div class="campaign-objective"><strong>${safe(bName)} · ${safe(campaign.questB)} · story role: ${safe(roleB)}</strong><p><b>Quest focus:</b> ${safe(objectiveB.focus)}</p><p><b>Scenario condition:</b> ${safe(missionObjective)}</p><p><b>Quest credit:</b> ${safe(objectiveB.credit)}</p></div></div>`;
           }
           if (type === 'O' && index > 0 && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon) {
@@ -2043,13 +2159,14 @@
         }).join('');
         if (scenarioSelectionChanged) saveChallengeBook();
         const completed = campaign.status === 'complete';
-        const shapeLabel = shape.join(' · ').replaceAll('M','Mordheim').replaceAll('O','Old World');
+        const oldWorldLabel = campaign.oldWorldMode === 'battle-march' ? 'Battle March' : 'Old World';
+        const shapeLabel = shape.map(type => type === 'M' ? 'Mordheim' : oldWorldLabel).join(' · ');
         const location = campaign.location || 'the contested borderlands';
         const premise = `Seeking ${campaign.questA}, ${aName} has entered ${location}; ${bName} stands in the way while pursuing ${campaign.questB}. Their conflict will unfold through ${shapeLabel}.`;
         const epilogue = completed ? campaign.finalWinner === 'draw'
           ? `${aName} and ${bName} withdraw with the campaign objective unresolved.`
           : `${campaign.finalWinner === 'a' ? aName : bName} claims the field; the rival force survives to pursue its unfinished quest.` : '';
-        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner"><strong>Campaign premise.</strong> ${safe(premise)}</div><div class="campaign-shape">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><p class="campaign-note">${shape.length} games · ${safe(shapeLabel)} · length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}${campaign.location ? ` · ${safe(campaign.location)}` : ''}</p><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box"><strong>Campaign epilogue.</strong> ${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Start another challenge</button>' : ''}</div>`;
+        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner"><strong>Campaign premise.</strong> ${safe(premise)}</div><div class="campaign-shape">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : safe(oldWorldLabel)}</span>`).join('')}</div><p class="campaign-note">${shape.length} games · ${safe(shapeLabel)} · length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}${campaign.location ? ` · ${safe(campaign.location)}` : ''}</p><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box"><strong>Campaign epilogue.</strong> ${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Start another challenge</button>' : ''}</div>`;
       }
       function initialCampaignProgress(rosterId,quest) {
         const roster = rosterById(rosterId);
@@ -2058,8 +2175,10 @@
       function generateChallengeCampaign(campaign) {
         campaign.questA = $('#challengeQuestA').value;
         campaign.questB = $('#challengeQuestB').value;
+        campaign.oldWorldMode = $('#challengeOldWorldMode')?.value || 'matched-play';
         campaign.location = $('#challengeLocation').value.trim();
         if (!CHALLENGE_QUESTS.includes(campaign.questA) || !CHALLENGE_QUESTS.includes(campaign.questB)) { alert('Both players must choose a quest.'); return; }
+        if (!['matched-play','battle-march'].includes(campaign.oldWorldMode)) { alert('Choose Matched Play or Battle March for the Old World battles.'); return; }
         if (!challengeMatrix) { alert(challengeMatrixError || 'The quest matchup matrix has not loaded yet.'); return; }
         const lengthRoll = Math.floor(Math.random() * 6) + 1;
         const length = lengthRoll <= 3 ? 3 : 4;
@@ -2070,6 +2189,8 @@
         campaign.results = [];
         campaign.scenarioSelections = {};
         campaign.scenarioDeck = {};
+        campaign.oldWorldScenarioSelections = {};
+        campaign.oldWorldScenarioDeck = {};
         for (const attackerQuest of CHALLENGE_QUESTS) for (const defenderQuest of CHALLENGE_QUESTS) {
           const cell = challengeMatrix[attackerQuest][defenderQuest];
           campaign.scenarioDeck[campaignCellKey(attackerQuest,defenderQuest)] = shuffledCampaignPool(cell.scenarios.map(scenario => scenario.id));
@@ -2167,6 +2288,10 @@
       }
       function campaignRecordedScenarioAt(campaign,index,result = campaign.results?.[index]) {
         if (result?.scenarioTitle) return { scenario:result.scenarioTitle, hook:result.scenarioHook || '' };
+        if (campaign.shape?.[index] === 'O') {
+          const scenario = campaignOldWorldScenarioAt(campaign,index);
+          return scenario ? { scenario:scenario.title, hook:scenario.hook } : null;
+        }
         const selected = campaignScenarioById(campaign.scenarioSelections?.[index]);
         if (selected) return selected;
         if (campaign.shape?.[index] !== 'M') return null;
@@ -2182,12 +2307,12 @@
         const roster = rosterById(ownRosterId);
         if (!roster) return null;
         const type = campaign.shape[index];
-        const scenario = type === 'M' ? campaignRecordedScenarioAt(campaign,index,result) : null;
+        const scenario = campaignRecordedScenarioAt(campaign,index,result);
         const outcome = result.winner === 'draw' ? 'Draw' : result.winner === side ? 'Campaign win' : 'Campaign loss';
-        const plan = type === 'M' ? `Mordheim · ${scenario?.scenario || 'Scenario'}` : 'The Old World · Conquest';
+        const plan = type === 'M' ? `Mordheim · ${scenario?.scenario || 'Scenario'}` : `The Old World · ${scenario?.scenario || 'Conquest'}`;
         const notes = [
           `Challenge campaign: ${campaign.questA} vs ${campaign.questB}. Game ${index + 1} of ${campaign.shape.length}.`,
-          scenario?.hook ? `Story: ${scenario.hook}` : '',
+          scenario?.hook ? `${type === 'M' ? 'Story' : 'Scenario'}: ${scenario.hook}` : '',
           ...(result.messages || []),
           result.boon ? `Next Old World boon for ${challengeSideName(campaign,result.winner)}: ${result.boon.title} — ${result.boon.effect}` : ''
         ].filter(Boolean);
@@ -2223,11 +2348,12 @@
         const entries = past.slice().reverse().map(campaign => {
           const aName = challengeRosterName(campaign.challengerId,campaign.challengerName);
           const bName = challengeRosterName(campaign.challengedId,campaign.challengedName);
-          const shape = (campaign.shape || []).map(type => type === 'M' ? 'Mordheim' : 'Old World').join(' → ');
+          const oldWorldLabel = campaign.oldWorldMode === 'battle-march' ? 'Battle March' : 'Old World';
+          const shape = (campaign.shape || []).map(type => type === 'M' ? 'Mordheim' : oldWorldLabel).join(' → ');
           const games = campaign.shape.map((type,index) => {
             const result = campaign.results[index];
-            if (!result) return `<article class="campaign-battle"><h3>${index + 1}. ${type === 'M' ? 'Mordheim' : 'Old World'}</h3><p>Not played.</p></article>`;
-            const name = type === 'M' ? (campaignRecordedScenarioAt(campaign,index,result)?.scenario || 'Mordheim scenario') : 'Old World';
+            if (!result) return `<article class="campaign-battle"><h3>${index + 1}. ${type === 'M' ? 'Mordheim' : safe(oldWorldLabel)}</h3><p>Not played.</p></article>`;
+            const name = campaignRecordedScenarioAt(campaign,index,result)?.scenario || (type === 'M' ? 'Mordheim scenario' : 'Old World');
             const winner = result.winner === 'draw' ? 'Draw' : `${result.winner === 'a' ? safe(aName) : safe(bName)} wins`;
             return `<article class="campaign-battle done"><h3><span>${index + 1}. ${safe(name)}</span><span class="badge good">${winner}</span></h3>${result.messages?.length ? `<p>${result.messages.map(safe).join('<br>')}</p>` : ''}${result.boon ? `<p><strong>${safe(result.boon.title)}</strong> · ${safe(result.boon.effect)}</p>` : ''}</article>`;
           }).join('');
@@ -2277,6 +2403,9 @@
             result.boon = createCampaignBoon(scenario,winnerQuest,winnerName);
           }
         } else {
+          const scenario = campaignOldWorldScenarioAt(campaign,index);
+          result.scenarioTitle = scenario?.title || '';
+          result.scenarioHook = scenario?.hook || '';
           const questInputs = { a:oldWorldQuestInput(form,'a'), b:oldWorldQuestInput(form,'b') };
           for (const side of ['a','b']) {
             if (shouldSpendQuestGold(campaign,side,questInputs[side]) && campaignRosterGold(side === 'a' ? campaign.challengerId : campaign.challengedId) < 1) {
