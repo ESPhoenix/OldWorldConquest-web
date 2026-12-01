@@ -26,6 +26,8 @@ Need to make a weaker version that can be used in the old world battles
 - At start of game, can create up to 3 scrolls (bound spell lvl 0) for any combo of known spells
 - Can cast one of these scrolls once per turn
 - dispel at 12" at +0  
+- 1 Fated Dispel per game: a free dispel at unlimited range  
+- Scrolls, casting and dispels are tracked in Battle mode
 
 ### Tasks:
 For each army, go through mordheim rosters and find wizards that can be used to represent the lvl 0 wizards. 
