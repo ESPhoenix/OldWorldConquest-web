@@ -1,0 +1,3520 @@
+{
+  "description": "Old World spell data (game facts only) from the Warhammer: The Old World Online Rules Index. Flavour and effect text are loaded from the rules index at runtime.",
+  "source": "https://tow.whfb.app",
+  "generatedAt": "2026-12-02",
+  "count": 141,
+  "spells": {
+    "fireball": {
+      "name": "Fireball",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Level 1",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "24\"",
+      "rules": [
+        "AP",
+        "Flaming Attacks"
+      ],
+      "pageReference": "Rulebook, p. 321",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/fireball",
+      "page": "RB, p. 321",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "1",
+          "owbId": "fireball"
+        }
+      ]
+    },
+    "curse of arrow attraction": {
+      "name": "Curse of Arrow Attraction",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Level 2",
+      "type": "Hex",
+      "castingValue": "7+",
+      "range": "21\"",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 321",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/curse-of-arrow-attraction",
+      "page": "RB, p. 321",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "2",
+          "owbId": "curse of arrow attraction"
+        }
+      ]
+    },
+    "pillar of fire": {
+      "name": "Pillar of Fire",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "difficult terrain",
+        "Start of Turn",
+        "AP",
+        "Flaming Attacks"
+      ],
+      "pageReference": "Rulebook, p. 321",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/pillar-of-fire",
+      "page": "RB, p. 321",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "3",
+          "owbId": "pillar of fire"
+        }
+      ]
+    },
+    "arcane urgency": {
+      "name": "Arcane Urgency",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Level 4",
+      "type": "Conveyance",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Movement phase"
+      ],
+      "pageReference": "Rulebook, p. 321",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/arcane-urgency",
+      "page": "RB, p. 321",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "4",
+          "owbId": "arcane urgency"
+        }
+      ]
+    },
+    "oaken shield": {
+      "name": "Oaken Shield",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Level 5",
+      "type": "Enchantment",
+      "castingValue": "7+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Ward save"
+      ],
+      "pageReference": "Rulebook, p. 321",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/oaken-shield",
+      "page": "RB, p. 321",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "5",
+          "owbId": "oaken shield"
+        }
+      ]
+    },
+    "curse of cowardly flight": {
+      "name": "Curse of Cowardly Flight",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Level 6",
+      "type": "Hex",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "Panic test",
+        "Give Ground"
+      ],
+      "pageReference": "Rulebook, p. 321",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/curse-of-cowardly-flight",
+      "page": "RB, p. 321",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "6",
+          "owbId": "curse of cowardly flight"
+        }
+      ]
+    },
+    "hammerhand": {
+      "name": "Hammerhand",
+      "lore": "Battle Magic",
+      "loreUrl": "the-lores-of-magic/battle-magic",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "7+",
+      "range": "Combat",
+      "rules": [],
+      "pageReference": "Rulebook, p. 320",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/hammerhand",
+      "page": "RB, p. 320",
+      "owbLores": [
+        {
+          "lore": "battle-magic",
+          "index": "signature",
+          "owbId": "hammerhand"
+        }
+      ]
+    },
+    "steed of shadows": {
+      "name": "Steed of Shadows",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Level 1",
+      "type": "Conveyance",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "infantry",
+        "Fly (12)",
+        "Start of Turn"
+      ],
+      "pageReference": "Rulebook, p. 323",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/steed-of-shadows",
+      "page": "RB, p. 323",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "1",
+          "owbId": "steed of shadows"
+        }
+      ]
+    },
+    "gathering darkness": {
+      "name": "Gathering Darkness",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Level 2",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Start of Turn",
+        "Inspiring Presence",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 323",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/gathering-darkness",
+      "page": "RB, p. 323",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "2",
+          "owbId": "gathering darkness"
+        }
+      ]
+    },
+    "daemonic familiars": {
+      "name": "Daemonic Familiars",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Level 3",
+      "type": "Assailment",
+      "castingValue": "8+",
+      "range": "Combat",
+      "rules": [
+        "Ward",
+        "Regeneration",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 323",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/daemonic-familiars",
+      "page": "RB, p. 323",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "3",
+          "owbId": "daemonic familiars"
+        }
+      ]
+    },
+    "daemonic vessel": {
+      "name": "Daemonic Vessel",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Level 4",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "Self",
+      "rules": [
+        "Armour Piercing"
+      ],
+      "pageReference": "Rulebook, p. 323",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/daemonic-vessel",
+      "page": "RB, p. 323",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "4",
+          "owbId": "daemonic vessel"
+        }
+      ]
+    },
+    "vortex of chaos": {
+      "name": "Vortex of Chaos",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Level 5",
+      "type": "Magical Vortex",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "difficult terrain",
+        "Start of Turn",
+        "AP"
+      ],
+      "pageReference": "Rulebook, p. 323",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/vortex-of-chaos",
+      "page": "RB, p. 323",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "5",
+          "owbId": "vortex of chaos"
+        }
+      ]
+    },
+    "daemonic vigour": {
+      "name": "Daemonic Vigour",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Level 6",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 323",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/daemonic-vigour",
+      "page": "RB, p. 323",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "6",
+          "owbId": "daemonic vigour"
+        }
+      ]
+    },
+    "the summoning": {
+      "name": "The Summoning",
+      "lore": "Daemonology",
+      "loreUrl": "the-lores-of-magic/daemonology",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "18\"",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "Rulebook, p. 322",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/the-summoning",
+      "page": "RB, p. 322",
+      "owbLores": [
+        {
+          "lore": "daemonology",
+          "index": "signature",
+          "owbId": "the summoning"
+        }
+      ]
+    },
+    "word of pain": {
+      "name": "Word of Pain",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Level 1",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "18\"",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 325",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/word-of-pain",
+      "page": "RB, p. 325",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "1",
+          "owbId": "word of pain"
+        }
+      ]
+    },
+    "stream of corruption": {
+      "name": "Stream of Corruption",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Level 2",
+      "type": "Assailment",
+      "castingValue": "8+",
+      "range": "Combat",
+      "rules": [
+        "template",
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 325",
+      "sourceUpdated": "2026 March 04",
+      "url": "spell/stream-of-corruption",
+      "page": "RB, p. 325",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "2",
+          "owbId": "stream of corruption"
+        }
+      ]
+    },
+    "infernal gateway": {
+      "name": "Infernal Gateway",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Level 3",
+      "type": "Conveyance",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [],
+      "pageReference": "Rulebook, p. 325",
+      "sourceUpdated": "2026 March 04",
+      "url": "spell/infernal-gateway",
+      "page": "RB, p. 325",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "3",
+          "owbId": "infernal gateway"
+        }
+      ]
+    },
+    "phantasmagoria": {
+      "name": "Phantasmagoria",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Level 4",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "dangerous terrain",
+        "Panic test",
+        "Fall Back in Good Order",
+        "Impetuous",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 325",
+      "sourceUpdated": "2026 October 04",
+      "url": "spell/phantasmagoria",
+      "page": "RB, p. 325",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "4",
+          "owbId": "phantasmagoria"
+        }
+      ]
+    },
+    "battle lust": {
+      "name": "Battle Lust",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Level 5",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Frenzy",
+        "Hatred (all enemies)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 325",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/battle-lust",
+      "page": "RB, p. 325",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "5",
+          "owbId": "battle lust"
+        }
+      ]
+    },
+    "soul eater": {
+      "name": "Soul Eater",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Level 6",
+      "type": "Assailment",
+      "castingValue": "7+",
+      "range": "Combat",
+      "rules": [
+        "Multiple Wounds (3)",
+        "Ward",
+        "Regeneration",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 325",
+      "sourceUpdated": "2026 March 04",
+      "url": "spell/soul-eater",
+      "page": "RB, p. 325",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "6",
+          "owbId": "soul eater"
+        }
+      ]
+    },
+    "doombolt": {
+      "name": "Doombolt",
+      "lore": "Dark Magic",
+      "loreUrl": "the-lores-of-magic/dark-magic",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "24\"",
+      "rules": [
+        "template",
+        "AP"
+      ],
+      "pageReference": "Rulebook, p. 324",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/doombolt",
+      "page": "RB, p. 324",
+      "owbLores": [
+        {
+          "lore": "dark-magic",
+          "index": "signature",
+          "owbId": "doombolt"
+        }
+      ]
+    },
+    "rune of haste & urgency": {
+      "name": "Rune of Haste & Urgency",
+      "lore": "Dwarfen Mountain Holds",
+      "loreUrl": "army/dwarfen-mountain-holds",
+      "level": "Bound Spell",
+      "type": "Conveyance",
+      "castingValue": "10+",
+      "range": "24\"",
+      "rules": [
+        "Movement phase"
+      ],
+      "pageReference": "Forces of Fantasy, p. 15",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/rune-of-haste-and-urgency",
+      "page": "FoF, p. 15",
+      "owbLores": []
+    },
+    "rune of hearth & home": {
+      "name": "Rune of Hearth & Home",
+      "lore": "Dwarfen Mountain Holds",
+      "loreUrl": "army/dwarfen-mountain-holds",
+      "level": "Bound Spell",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Immune To Psychology"
+      ],
+      "pageReference": "Forces of Fantasy, p. 15",
+      "sourceUpdated": "2025 June 26",
+      "url": "spell/rune-of-hearth-and-home",
+      "page": "FoF, p. 15",
+      "owbLores": []
+    },
+    "rune of oath & steel": {
+      "name": "Rune of Oath & Steel",
+      "lore": "Dwarfen Mountain Holds",
+      "loreUrl": "army/dwarfen-mountain-holds",
+      "level": "Bound Spell",
+      "type": "Enchantment",
+      "castingValue": "8+/11+",
+      "range": "24\"",
+      "rules": [
+        "Bound spell",
+        "Armour Save",
+        "Start of Turn"
+      ],
+      "pageReference": "Forces of Fantasy, p. 15",
+      "sourceUpdated": "2025 June 26",
+      "url": "spell/rune-of-oath-and-steel",
+      "page": "FoF, p. 15",
+      "owbLores": []
+    },
+    "rune of wrath & ruin": {
+      "name": "Rune of Wrath & Ruin",
+      "lore": "Dwarfen Mountain Holds",
+      "loreUrl": "army/dwarfen-mountain-holds",
+      "level": "Bound Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "27\"",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "Forces of Fantasy, p. 15",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/rune-of-wrath-and-ruin",
+      "page": "FoF, p. 15",
+      "owbLores": []
+    },
+    "flaming sword": {
+      "name": "Flaming Sword",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Level 1",
+      "type": "Assailment",
+      "castingValue": "7+",
+      "range": "Combat",
+      "rules": [
+        "AP",
+        "Flaming Attacks"
+      ],
+      "pageReference": "Rulebook, p. 327",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/flaming-sword",
+      "page": "RB, p. 327",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "1",
+          "owbId": "flaming sword"
+        }
+      ]
+    },
+    "plague of rust": {
+      "name": "Plague of Rust",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Level 2",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "21\"",
+      "rules": [
+        "Start of Turn",
+        "armour value"
+      ],
+      "pageReference": "Rulebook, p. 327",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/plague-of-rust",
+      "page": "RB, p. 327",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "2",
+          "owbId": "plague of rust"
+        }
+      ]
+    },
+    "summon elemental spirit": {
+      "name": "Summon Elemental Spirit",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "difficult terrain",
+        "Start of Turn",
+        "AP"
+      ],
+      "pageReference": "Rulebook, p. 327",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/summon-elemental-spirit",
+      "page": "RB, p. 327",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "3",
+          "owbId": "summon elemental spirit"
+        }
+      ]
+    },
+    "earthen ramparts": {
+      "name": "Earthen Ramparts",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Level 4",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn",
+        "Ward save",
+        "low linear obstacle",
+        "march",
+        "charge"
+      ],
+      "pageReference": "Rulebook, p. 327",
+      "sourceUpdated": "2026 February 06",
+      "url": "spell/earthen-ramparts",
+      "page": "RB, p. 327",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "4",
+          "owbId": "earthen ramparts"
+        }
+      ]
+    },
+    "wind blast": {
+      "name": "Wind Blast",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Level 5",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "AP",
+        "Give Ground",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 327",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/wind-blast",
+      "page": "RB, p. 327",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "5",
+          "owbId": "wind blast"
+        }
+      ]
+    },
+    "travel mystical pathway": {
+      "name": "Travel Mystical Pathway",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Level 6",
+      "type": "Conveyance",
+      "castingValue": "10+",
+      "range": "9\"",
+      "rules": [
+        "Movement phase"
+      ],
+      "pageReference": "Rulebook, p. 327",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/travel-mystical-pathway",
+      "page": "RB, p. 327",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "6",
+          "owbId": "travel mystical pathway"
+        }
+      ]
+    },
+    "storm call": {
+      "name": "Storm Call",
+      "lore": "Elementalism",
+      "loreUrl": "the-lores-of-magic/elementalism",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "7+",
+      "range": "12\"",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 326",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/storm-call",
+      "page": "RB, p. 326",
+      "owbLores": [
+        {
+          "lore": "elementalism",
+          "index": "signature",
+          "owbId": "storm call"
+        }
+      ]
+    },
+    "the storm dragon's fury": {
+      "name": "The Storm Dragon's Fury",
+      "lore": "Grand Cathay",
+      "loreUrl": "army/grand-cathay",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "10+",
+      "range": "18\"",
+      "rules": [
+        "Flaming Attacks",
+        "Give Ground"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 27",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/the-storm-dragons-fury",
+      "page": "AJ:AoGC, p. 27",
+      "owbLores": [
+        {
+          "lore": "miao-ying",
+          "index": "signature",
+          "owbId": "the storm dragons fury"
+        }
+      ]
+    },
+    "walk between worlds": {
+      "name": "Walk Between Worlds",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Level 1",
+      "type": "Conveyance",
+      "castingValue": "10+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Ethereal",
+        "Reserve Move",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 329",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/walk-between-worlds",
+      "page": "RB, p. 329",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "1",
+          "owbId": "walk between worlds"
+        }
+      ]
+    },
+    "fiery convocation": {
+      "name": "Fiery Convocation",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Level 2",
+      "type": "Magic Missile",
+      "castingValue": "10+",
+      "range": "18\"",
+      "rules": [
+        "template",
+        "AP",
+        "Flaming Attacks",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 329",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/fiery-convocation",
+      "page": "RB, p. 329",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "2",
+          "owbId": "fiery convocation"
+        }
+      ]
+    },
+    "tempest": {
+      "name": "Tempest",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "dangerous terrain",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 329",
+      "sourceUpdated": "2024 October 12",
+      "url": "spell/tempest",
+      "page": "RB, p. 329",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "3",
+          "owbId": "tempest"
+        }
+      ]
+    },
+    "corporeal unmaking": {
+      "name": "Corporeal Unmaking",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Level 4",
+      "type": "Assailment",
+      "castingValue": "8+",
+      "range": "Combat",
+      "rules": [
+        "Regeneration",
+        "Ward saves",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 329",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/corporeal-unmaking",
+      "page": "RB, p. 329",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "4",
+          "owbId": "corporeal unmaking"
+        }
+      ]
+    },
+    "fury of khaine": {
+      "name": "Fury of Khaine",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Level 5",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Extra Attacks (+1)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 329",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/fury-of-khaine",
+      "page": "RB, p. 329",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "5",
+          "owbId": "fury of khaine"
+        }
+      ]
+    },
+    "shield of saphery": {
+      "name": "Shield of Saphery",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Level 6",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "Ward save"
+      ],
+      "pageReference": "Rulebook, p. 329",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/shield-of-saphery",
+      "page": "RB, p. 329",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "6",
+          "owbId": "shield of saphery"
+        }
+      ]
+    },
+    "drain magic": {
+      "name": "Drain Magic",
+      "lore": "High Magic",
+      "loreUrl": "the-lores-of-magic/high-magic",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "Self",
+      "rules": [
+        "Remains in Play"
+      ],
+      "pageReference": "Rulebook, p. 328",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/drain-magic",
+      "page": "RB, p. 328",
+      "owbLores": [
+        {
+          "lore": "high-magic",
+          "index": "signature",
+          "owbId": "drain magic"
+        }
+      ]
+    },
+    "mind razor": {
+      "name": "Mind Razor",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Level 1",
+      "type": "Magic Missile",
+      "castingValue": "7+",
+      "range": "15\"",
+      "rules": [
+        "Leadership test",
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 331",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/mind-razor",
+      "page": "RB, p. 331",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "1",
+          "owbId": "mind razor"
+        }
+      ]
+    },
+    "shimmering dragon": {
+      "name": "Shimmering Dragon",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Level 2",
+      "type": "Conveyance",
+      "castingValue": "8+",
+      "range": "12\"",
+      "rules": [
+        "Movement phase",
+        "Fly (10)"
+      ],
+      "pageReference": "Rulebook, p. 331",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/shimmering-dragon",
+      "page": "RB, p. 331",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "2",
+          "owbId": "shimmering dragon"
+        }
+      ]
+    },
+    "column of crystal": {
+      "name": "Column of Crystal",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "10+",
+      "range": "9\"",
+      "rules": [
+        "Remains in Play",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 331",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/column-of-crystal",
+      "page": "RB, p. 331",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "3",
+          "owbId": "column of crystal"
+        }
+      ]
+    },
+    "confounding convocation": {
+      "name": "Confounding Convocation",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Level 4",
+      "type": "Hex",
+      "castingValue": "8+",
+      "range": "9\"",
+      "rules": [
+        "Remains in Play",
+        "Stupidity"
+      ],
+      "pageReference": "Rulebook, p. 331",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/confounding-convocation",
+      "page": "RB, p. 331",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "4",
+          "owbId": "confounding convocation"
+        }
+      ]
+    },
+    "spectral doppelganger": {
+      "name": "Spectral Doppelganger",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Level 5",
+      "type": "Assailment",
+      "castingValue": "9+",
+      "range": "Combat",
+      "rules": [],
+      "pageReference": "Rulebook, p. 331",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/spectral-doppelganger",
+      "page": "RB, p. 331",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "5",
+          "owbId": "spectral doppelganger"
+        }
+      ]
+    },
+    "miasmic mirage": {
+      "name": "Miasmic Mirage",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Level 6",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn"
+      ],
+      "pageReference": "Rulebook, p. 331",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/miasmic-mirage",
+      "page": "RB, p. 331",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "6",
+          "owbId": "miasmic mirage"
+        }
+      ]
+    },
+    "glittering robe": {
+      "name": "Glittering Robe",
+      "lore": "Illusion",
+      "loreUrl": "the-lores-of-magic/illusion",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 330",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/glittering-robe",
+      "page": "RB, p. 330",
+      "owbLores": [
+        {
+          "lore": "illusion",
+          "index": "signature",
+          "owbId": "glittering robe"
+        }
+      ]
+    },
+    "flock of doom wood elves": {
+      "name": "Flock of Doom (Wood Elves)",
+      "lore": "Lore of Athel Loren",
+      "loreUrl": "the-lores-of-magic/lore-of-athel-loren",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "Forces of Fantasy, p. 146",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/flock-of-doom-wood-elves",
+      "page": "FoF, p. 146",
+      "owbLores": [
+        {
+          "lore": "lore-of-athel-loren",
+          "index": "signature",
+          "owbId": "flock of doom wood elves"
+        }
+      ]
+    },
+    "forest walker": {
+      "name": "Forest Walker",
+      "lore": "Lore of Athel Loren",
+      "loreUrl": "the-lores-of-magic/lore-of-athel-loren",
+      "level": "Signature Spell",
+      "type": "Conveyance",
+      "castingValue": "9+",
+      "range": "24\"",
+      "rules": [
+        "Movement phase"
+      ],
+      "pageReference": "Forces of Fantasy, p. 146",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/forest-walker",
+      "page": "FoF, p. 146",
+      "owbLores": [
+        {
+          "lore": "lore-of-athel-loren",
+          "index": "signature",
+          "owbId": "forest walker"
+        }
+      ]
+    },
+    "tree singing": {
+      "name": "Tree Singing",
+      "lore": "Lore of Athel Loren",
+      "loreUrl": "the-lores-of-magic/lore-of-athel-loren",
+      "level": "Signature Spell",
+      "type": "Magical Vortex",
+      "castingValue": "7+/9+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "dangerous terrain",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Forces of Fantasy, p. 146",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/tree-singing",
+      "page": "FoF, p. 146",
+      "owbLores": [
+        {
+          "lore": "lore-of-athel-loren",
+          "index": "signature",
+          "owbId": "tree singing"
+        }
+      ]
+    },
+    "devolve": {
+      "name": "Devolve",
+      "lore": "Lore of Beasts",
+      "loreUrl": "the-lores-of-magic/lore-of-beasts",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "Leadership test"
+      ],
+      "pageReference": "Ravening Hordes, p. 117",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/devolve",
+      "page": "RH, p. 117",
+      "owbLores": [
+        {
+          "lore": "lore-of-beasts",
+          "index": "signature",
+          "owbId": "devolve"
+        }
+      ]
+    },
+    "mantle of ghorok": {
+      "name": "Mantle of Ghorok",
+      "lore": "Lore of Beasts",
+      "loreUrl": "the-lores-of-magic/lore-of-beasts",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ravening Hordes, p. 117",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/mantle-of-ghorok",
+      "page": "RH, p. 117",
+      "owbLores": [
+        {
+          "lore": "lore-of-beasts",
+          "index": "signature",
+          "owbId": "mantle of ghorok"
+        }
+      ]
+    },
+    "viletide": {
+      "name": "Viletide",
+      "lore": "Lore of Beasts",
+      "loreUrl": "the-lores-of-magic/lore-of-beasts",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "Ravening Hordes, p. 117",
+      "sourceUpdated": "2026 July 10",
+      "url": "spell/viletide",
+      "page": "RH, p. 117",
+      "owbLores": [
+        {
+          "lore": "lore-of-beasts",
+          "index": "signature",
+          "owbId": "viletide"
+        }
+      ]
+    },
+    "acquiescence": {
+      "name": "Acquiescence",
+      "lore": "Lore of Chaos",
+      "loreUrl": "the-lores-of-magic/lore-of-chaos",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "6+",
+      "range": "12\"",
+      "rules": [
+        "Mark of Slaanesh",
+        "Combat phase",
+        "Strike Last",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ravening Hordes, p. 83",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/acquiescence",
+      "page": "RH, p. 83",
+      "owbLores": [
+        {
+          "lore": "lore-of-chaos",
+          "index": "signature",
+          "owbId": "acquiescence"
+        }
+      ]
+    },
+    "blue fire": {
+      "name": "Blue Fire",
+      "lore": "Lore of Chaos",
+      "loreUrl": "the-lores-of-magic/lore-of-chaos",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "18\"",
+      "rules": [
+        "Mark of Tzeentch",
+        "AP",
+        "Flaming Attacks",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ravening Hordes, p. 83",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/blue-fire",
+      "page": "RH, p. 83",
+      "owbLores": [
+        {
+          "lore": "lore-of-chaos",
+          "index": "signature",
+          "owbId": "blue fire"
+        }
+      ]
+    },
+    "fleshy abundance": {
+      "name": "Fleshy Abundance",
+      "lore": "Lore of Chaos",
+      "loreUrl": "the-lores-of-magic/lore-of-chaos",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "7+",
+      "range": "Self",
+      "rules": [
+        "Mark of Nurgle",
+        "Remains in Play",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ravening Hordes, p. 83",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/fleshy-abundance",
+      "page": "RH, p. 83",
+      "owbLores": [
+        {
+          "lore": "lore-of-chaos",
+          "index": "signature",
+          "owbId": "fleshy abundance"
+        }
+      ]
+    },
+    "winds of chaos": {
+      "name": "Winds of Chaos",
+      "lore": "Lore of Chaos",
+      "loreUrl": "the-lores-of-magic/lore-of-chaos",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "7+/9+",
+      "range": "21\"",
+      "rules": [
+        "Mark of Chaos Undivided",
+        "Start of Turn"
+      ],
+      "pageReference": "Ravening Hordes, p. 83",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/winds-of-chaos",
+      "page": "RH, p. 83",
+      "owbLores": [
+        {
+          "lore": "lore-of-chaos",
+          "index": "signature",
+          "owbId": "winds of chaos"
+        }
+      ]
+    },
+    "cacophonic hymn": {
+      "name": "Cacophonic Hymn",
+      "lore": "Lore of Daemons",
+      "loreUrl": "the-lores-of-magic/lore-of-daemons",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "12\"",
+      "rules": [
+        "Daemons of Slaanesh",
+        "Remains in Play",
+        "Stupidity",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Daemons of Chaos, p. 34",
+      "sourceUpdated": "2024 February 14",
+      "url": "spell/cacophonic-hymn",
+      "page": "DoC, p. 34",
+      "owbLores": [
+        {
+          "lore": "lore-of-daemons",
+          "index": "signature",
+          "owbId": "cacophonic hymn"
+        }
+      ]
+    },
+    "gift of mutation": {
+      "name": "Gift of Mutation",
+      "lore": "Lore of Daemons",
+      "loreUrl": "the-lores-of-magic/lore-of-daemons",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "8+/12+",
+      "range": "12\"",
+      "rules": [
+        "Daemons of Tzeentch",
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Daemons of Chaos, p. 34",
+      "sourceUpdated": "2024 February 15",
+      "url": "spell/gift-of-mutation",
+      "page": "DoC, p. 34",
+      "owbLores": [
+        {
+          "lore": "lore-of-daemons",
+          "index": "signature",
+          "owbId": "gift of mutation"
+        }
+      ]
+    },
+    "pink fire": {
+      "name": "Pink Fire",
+      "lore": "Lore of Daemons",
+      "loreUrl": "the-lores-of-magic/lore-of-daemons",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "Daemons of Tzeentch",
+        "AP",
+        "Flaming Attacks",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Daemons of Chaos, p. 34",
+      "sourceUpdated": "2024 February 14",
+      "url": "spell/pink-fire",
+      "page": "DoC, p. 34",
+      "owbLores": [
+        {
+          "lore": "lore-of-daemons",
+          "index": "signature",
+          "owbId": "pink fire"
+        }
+      ]
+    },
+    "plague wind": {
+      "name": "Plague Wind",
+      "lore": "Lore of Daemons",
+      "loreUrl": "the-lores-of-magic/lore-of-daemons",
+      "level": "Signature Spell",
+      "type": "Magical Vortex",
+      "castingValue": "7+",
+      "range": "12\"",
+      "rules": [
+        "Daemons of Nurgle",
+        "Remains in Play",
+        "dangerous terrain",
+        "Start of Turn"
+      ],
+      "pageReference": "Daemons of Chaos, p. 34",
+      "sourceUpdated": "2026 October 18",
+      "url": "spell/plague-wind",
+      "page": "DoC, p. 34",
+      "owbLores": [
+        {
+          "lore": "lore-of-daemons",
+          "index": "signature",
+          "owbId": "plague wind"
+        }
+      ]
+    },
+    "brain bursta": {
+      "name": "Brain Bursta",
+      "lore": "Lore of Gork",
+      "loreUrl": "the-lores-of-magic/lore-of-gork",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "9+",
+      "range": "Combat",
+      "rules": [
+        "Multiple Wounds (D3)",
+        "Regeneration",
+        "Ward saves"
+      ],
+      "pageReference": "Ravening Hordes, p. 47",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/brain-bursta",
+      "page": "RH, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-gork",
+          "index": "signature",
+          "owbId": "brain bursta"
+        }
+      ]
+    },
+    "gaze of gork": {
+      "name": "Gaze of Gork",
+      "lore": "Lore of Gork",
+      "loreUrl": "the-lores-of-magic/lore-of-gork",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "5D6\"",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "Ravening Hordes, p. 47",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/gaze-of-gork",
+      "page": "RH, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-gork",
+          "index": "signature",
+          "owbId": "gaze of gork"
+        }
+      ]
+    },
+    "curse of hashut": {
+      "name": "Curse of Hashut",
+      "lore": "Lore of Hashut",
+      "loreUrl": "the-lores-of-magic/lore-of-hashut",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "18\"",
+      "rules": [
+        "AP",
+        "armour",
+        "Regeneration",
+        "Ward saves",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Chaos Dwarfs, p. 21",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/curse-of-hashut",
+      "page": "CD, p. 21",
+      "owbLores": [
+        {
+          "lore": "lore-of-hashut",
+          "index": "signature",
+          "owbId": "curse of hashut"
+        }
+      ]
+    },
+    "flames of hashut": {
+      "name": "Flames of Hashut",
+      "lore": "Lore of Hashut",
+      "loreUrl": "the-lores-of-magic/lore-of-hashut",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "9+",
+      "range": "Combat",
+      "rules": [
+        "AP",
+        "Flaming Attacks",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Chaos Dwarfs, p. 21",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/flames-of-hashut",
+      "page": "CD, p. 21",
+      "owbLores": [
+        {
+          "lore": "lore-of-hashut",
+          "index": "signature",
+          "owbId": "flames of hashut"
+        }
+      ]
+    },
+    "flames of hashut renegade": {
+      "name": "Flames of Hashut",
+      "lore": "Lore of Hashut",
+      "loreUrl": "the-lores-of-magic/lore-of-hashut",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "9+",
+      "range": "Combat",
+      "rules": [
+        "AP",
+        "Flaming Attacks",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Chaos Dwarfs, p. 21",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/flames-of-hashut",
+      "page": "Chaos Dwarfs, p. 21",
+      "owbLores": []
+    },
+    "storm of ash": {
+      "name": "Storm of Ash",
+      "lore": "Lore of Hashut",
+      "loreUrl": "the-lores-of-magic/lore-of-hashut",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Chaos Dwarfs, p. 21",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/storm-of-ash",
+      "page": "CD, p. 21",
+      "owbLores": [
+        {
+          "lore": "lore-of-hashut",
+          "index": "signature",
+          "owbId": "storm of ash"
+        }
+      ]
+    },
+    "storm of ash renegade": {
+      "name": "Storm of Ash",
+      "lore": "Lore of Hashut",
+      "loreUrl": "the-lores-of-magic/lore-of-hashut",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Chaos Dwarfs, p. 21",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/storm-of-ash",
+      "page": "Chaos Dwarfs, p. 21",
+      "owbLores": []
+    },
+    "apotheosis": {
+      "name": "Apotheosis",
+      "lore": "Lore of Lustria",
+      "loreUrl": "the-lores-of-magic/lore-of-lustria",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "10+/12+",
+      "range": "24\"",
+      "rules": [
+        "infantry",
+        "cavalry",
+        "Fear",
+        "Terror",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Lizardmen, p. 21",
+      "sourceUpdated": "2024 February 15",
+      "url": "spell/apotheosis",
+      "page": "LM, p. 21",
+      "owbLores": [
+        {
+          "lore": "lore-of-lustria",
+          "index": "signature",
+          "owbId": "apotheosis"
+        }
+      ]
+    },
+    "monsoon": {
+      "name": "Monsoon",
+      "lore": "Lore of Lustria",
+      "loreUrl": "the-lores-of-magic/lore-of-lustria",
+      "level": "Signature Spell",
+      "type": "Magical Vortex",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "dangerous terrain",
+        "Start of Turn",
+        "Shooting phase"
+      ],
+      "pageReference": "Lizardmen, p. 21",
+      "sourceUpdated": "2024 April 11",
+      "url": "spell/monsoon",
+      "page": "LM, p. 21",
+      "owbLores": [
+        {
+          "lore": "lore-of-lustria",
+          "index": "signature",
+          "owbId": "monsoon"
+        }
+      ]
+    },
+    "itchy nuisance": {
+      "name": "Itchy Nuisance",
+      "lore": "Lore of Mork",
+      "loreUrl": "the-lores-of-magic/lore-of-mork",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ravening Hordes, p. 47",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/itchy-nuisance",
+      "page": "RH, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-mork",
+          "index": "signature",
+          "owbId": "itchy nuisance"
+        }
+      ]
+    },
+    "mork’s curse": {
+      "name": "Mork’s Curse",
+      "lore": "Lore of Mork",
+      "loreUrl": "the-lores-of-magic/lore-of-mork",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "7+",
+      "range": "18\"",
+      "rules": [
+        "Remains in Play",
+        "Armour Save"
+      ],
+      "pageReference": "Ravening Hordes, p. 47",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/morks-curse",
+      "page": "RH, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-mork",
+          "index": "signature",
+          "owbId": "mork’s curse"
+        }
+      ]
+    },
+    "black horror": {
+      "name": "Black Horror",
+      "lore": "Lore of Naggaroth",
+      "loreUrl": "the-lores-of-magic/lore-of-naggaroth",
+      "level": "Signature Spell",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "18\"",
+      "rules": [
+        "Remains in Play",
+        "dangerous terrain",
+        "Start of Turn"
+      ],
+      "pageReference": "Dark Elves, p. 26",
+      "sourceUpdated": "2024 February 14",
+      "url": "spell/black-horror",
+      "page": "DE, p. 26",
+      "owbLores": [
+        {
+          "lore": "lore-of-naggaroth",
+          "index": "signature",
+          "owbId": "black horror"
+        }
+      ]
+    },
+    "cursing word": {
+      "name": "Cursing Word",
+      "lore": "Lore of Naggaroth",
+      "loreUrl": "the-lores-of-magic/lore-of-naggaroth",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Dark Elves, p. 26",
+      "sourceUpdated": "2024 April 11",
+      "url": "spell/cursing-word",
+      "page": "DE, p. 26",
+      "owbLores": [
+        {
+          "lore": "lore-of-naggaroth",
+          "index": "signature",
+          "owbId": "cursing word"
+        }
+      ]
+    },
+    "djaf's incantation of cursed blades": {
+      "name": "Djaf's Incantation of Cursed Blades",
+      "lore": "Lore of Nehekhara",
+      "loreUrl": "the-lores-of-magic/lore-of-nehekhara",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "7+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Nehekharan Undead",
+        "Command range",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ravening Hordes, p. 155",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/djafs-incantation-of-cursed-blades",
+      "page": "RH, p. 155",
+      "owbLores": [
+        {
+          "lore": "lore-of-nehekhara",
+          "index": "signature",
+          "owbId": "djaf's incantation of cursed blades"
+        }
+      ]
+    },
+    "khsar's incantation of the desert wind": {
+      "name": "Khsar's Incantation of the Desert Wind",
+      "lore": "Lore of Nehekhara",
+      "loreUrl": "the-lores-of-magic/lore-of-nehekhara",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "6+/10+",
+      "range": "Self",
+      "rules": [
+        "Nehekharan Undead",
+        "Command range",
+        "Reserve Move"
+      ],
+      "pageReference": "Ravening Hordes, p. 155",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/khsars-incantation-of-the-desert-wind",
+      "page": "RH, p. 155",
+      "owbLores": [
+        {
+          "lore": "lore-of-nehekhara",
+          "index": "signature",
+          "owbId": "khsar's incantation of the desert wind"
+        }
+      ]
+    },
+    "usekhp's incantation of desiccation": {
+      "name": "Usekhp's Incantation of Desiccation",
+      "lore": "Lore of Nehekhara",
+      "loreUrl": "the-lores-of-magic/lore-of-nehekhara",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [],
+      "pageReference": "Ravening Hordes, p. 155",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/usekhps-incantation-of-desiccation",
+      "page": "RH, p. 155",
+      "owbLores": [
+        {
+          "lore": "lore-of-nehekhara",
+          "index": "signature",
+          "owbId": "usekhp's incantation of desiccation"
+        }
+      ]
+    },
+    "call of the wild": {
+      "name": "Call of the Wild",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Level 1",
+      "type": "Conveyance",
+      "castingValue": "8+",
+      "range": "12\"",
+      "rules": [
+        "infantry",
+        "cavalry",
+        "Reserve Move"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 45",
+      "sourceUpdated": "2025 June 20",
+      "url": "spell/call-of-the-wild",
+      "page": "AJ:BB, p. 45",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "1",
+          "owbId": "call of the wild"
+        }
+      ]
+    },
+    "in the gloaming wildwood": {
+      "name": "In the Gloaming Wildwood",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Level 2",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "Fears",
+        "Terror",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 45",
+      "sourceUpdated": "2025 June 20",
+      "url": "spell/in-the-gloaming-wildwood",
+      "page": "AJ:BB, p. 45",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "2",
+          "owbId": "in the gloaming wildwood"
+        }
+      ]
+    },
+    "flock of doom beastmen": {
+      "name": "Flock of Doom (Beastmen)",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Level 3",
+      "type": "Assailment",
+      "castingValue": "8+",
+      "range": "Combat",
+      "rules": [
+        "template",
+        "AP",
+        "Multiple Wounds (2)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 45",
+      "sourceUpdated": "2025 June 20",
+      "url": "spell/flock-of-doom-beastmen",
+      "page": "AJ:BB, p. 45",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "3",
+          "owbId": "flock of doom beastmen"
+        }
+      ]
+    },
+    "fury of the beast": {
+      "name": "Fury of the Beast",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Level 4",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "Self",
+      "rules": [
+        "Fight in Extra Rank",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 45",
+      "sourceUpdated": "2025 June 20",
+      "url": "spell/fury-of-the-beast",
+      "page": "AJ:BB, p. 45",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "4",
+          "owbId": "fury of the beast"
+        }
+      ]
+    },
+    "strangleroot": {
+      "name": "Strangleroot",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Level 5",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "4D6\"",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 45",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/strangleroot",
+      "page": "AJ:BB, p. 45",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "5",
+          "owbId": "strangleroot"
+        }
+      ]
+    },
+    "'neath the shaden wodespan": {
+      "name": "'Neath The Shaden Wodespan",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Level 6",
+      "type": "Magical Vortex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "template",
+        "dangerous terrain",
+        "Panic test",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 45",
+      "sourceUpdated": "2025 June 20",
+      "url": "spell/neath-the-shaden-wodespan",
+      "page": "AJ:BB, p. 45",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "6",
+          "owbId": "'neath the shaden wodespan"
+        }
+      ]
+    },
+    "primordial gloom": {
+      "name": "Primordial Gloom",
+      "lore": "Lore of Primal Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-primal-magic",
+      "level": "Signature Spell",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "template",
+        "dangerous terrain",
+        "difficult terrain",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Beastmen Brayherds, p. 44",
+      "sourceUpdated": "2025 June 20",
+      "url": "spell/primordial-gloom",
+      "page": "AJ:BB, p. 44",
+      "owbLores": [
+        {
+          "lore": "primal-magic",
+          "index": "signature",
+          "owbId": "primordial gloom"
+        }
+      ]
+    },
+    "courage of aenarion": {
+      "name": "Courage of Aenarion",
+      "lore": "Lore of Saphery",
+      "loreUrl": "the-lores-of-magic/lore-of-saphery",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "Unbreakable",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Forces of Fantasy, p. 186",
+      "sourceUpdated": "2024 February 11",
+      "url": "spell/courage-of-aenarion",
+      "page": "FoF, p. 186",
+      "owbLores": [
+        {
+          "lore": "lore-of-saphery",
+          "index": "signature",
+          "owbId": "courage of aenarion"
+        }
+      ]
+    },
+    "hand of khaine": {
+      "name": "Hand of Khaine",
+      "lore": "Lore of Saphery",
+      "loreUrl": "the-lores-of-magic/lore-of-saphery",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "7+",
+      "range": "Combat",
+      "rules": [
+        "armour save",
+        "Ward",
+        "Regeneration"
+      ],
+      "pageReference": "Forces of Fantasy, p. 186",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/hand-of-khaine",
+      "page": "FoF, p. 186",
+      "owbLores": [
+        {
+          "lore": "lore-of-saphery",
+          "index": "signature",
+          "owbId": "hand of khaine"
+        }
+      ]
+    },
+    "vaul's unmaking": {
+      "name": "Vaul's Unmaking",
+      "lore": "Lore of Saphery",
+      "loreUrl": "the-lores-of-magic/lore-of-saphery",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "11+",
+      "range": "12\"",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Forces of Fantasy, p. 186",
+      "sourceUpdated": "2024 February 11",
+      "url": "spell/vauls-unmaking",
+      "page": "FoF, p. 186",
+      "owbLores": [
+        {
+          "lore": "lore-of-saphery",
+          "index": "signature",
+          "owbId": "vaul's unmaking"
+        }
+      ]
+    },
+    "toothcracker": {
+      "name": "Toothcracker",
+      "lore": "Lore of the Great Maw",
+      "loreUrl": "the-lores-of-magic/lore-of-the-great-maw",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "7+/10+",
+      "range": "12\"",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ogre Kingdoms, p. 25",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/toothcracker",
+      "page": "OK, p. 25",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-great-maw",
+          "index": "signature",
+          "owbId": "toothcracker"
+        }
+      ]
+    },
+    "trollguts": {
+      "name": "Trollguts",
+      "lore": "Lore of the Great Maw",
+      "loreUrl": "the-lores-of-magic/lore-of-the-great-maw",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "8+/11+",
+      "range": "15\"",
+      "rules": [
+        "Regeneration (6+)",
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Ogre Kingdoms, p. 25",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/trollguts",
+      "page": "OK, p. 25",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-great-maw",
+          "index": "signature",
+          "owbId": "trollguts"
+        }
+      ]
+    },
+    "cloud of corruption": {
+      "name": "Cloud of Corruption",
+      "lore": "Lore of the Horned Rat",
+      "loreUrl": "the-lores-of-magic/lore-of-the-horned-rat",
+      "level": "Signature Spell",
+      "type": "Magical Vortex",
+      "castingValue": "10+",
+      "range": "9\"",
+      "rules": [
+        "Remains in Play",
+        "dangerous terrain",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Skaven, p. 24",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/cloud-of-corruption",
+      "page": "SK, p. 24",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-horned-rat",
+          "index": "signature",
+          "owbId": "cloud of corruption"
+        }
+      ]
+    },
+    "skitterleap": {
+      "name": "Skitterleap",
+      "lore": "Lore of the Horned Rat",
+      "loreUrl": "the-lores-of-magic/lore-of-the-horned-rat",
+      "level": "Signature Spell",
+      "type": "Conveyance",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "infantry",
+        "Movement phase",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Skaven, p. 24",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/skitterleap",
+      "page": "SK, p. 24",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-horned-rat",
+          "index": "signature",
+          "owbId": "skitterleap"
+        }
+      ]
+    },
+    "warp lightning": {
+      "name": "Warp Lightning",
+      "lore": "Lore of the Horned Rat",
+      "loreUrl": "the-lores-of-magic/lore-of-the-horned-rat",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "10+",
+      "range": "18\"",
+      "rules": [
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Skaven, p. 24",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/warp-lightning",
+      "page": "SK, p. 24",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-horned-rat",
+          "index": "signature",
+          "owbId": "warp lightning"
+        }
+      ]
+    },
+    "burning gaze": {
+      "name": "Burning Gaze",
+      "lore": "Lore of the Lady",
+      "loreUrl": "the-lores-of-magic/lore-of-the-lady",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "5D6\"",
+      "rules": [
+        "armour save",
+        "Ward",
+        "Regeneration"
+      ],
+      "pageReference": "Forces of Fantasy, p. 109",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/burning-gaze",
+      "page": "FoF, p. 109",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-lady",
+          "index": "signature",
+          "owbId": "burning gaze"
+        }
+      ]
+    },
+    "the lady's gift": {
+      "name": "The Lady's Gift",
+      "lore": "Lore of the Lady",
+      "loreUrl": "the-lores-of-magic/lore-of-the-lady",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "7+/10+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "Regeneration (6+)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Forces of Fantasy, p. 109",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/the-ladys-gift",
+      "page": "FoF, p. 109",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-lady",
+          "index": "signature",
+          "owbId": "the lady's gift"
+        }
+      ]
+    },
+    "the lady's wrath": {
+      "name": "The Lady's Wrath",
+      "lore": "Lore of the Lady",
+      "loreUrl": "the-lores-of-magic/lore-of-the-lady",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "Self",
+      "rules": [
+        "Remains in Play",
+        "Armour Piercing",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Forces of Fantasy, p. 109",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/the-ladys-wrath",
+      "page": "FoF, p. 109",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-lady",
+          "index": "signature",
+          "owbId": "the lady's wrath"
+        }
+      ]
+    },
+    "blackened bolts": {
+      "name": "Blackened Bolts",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Level 1",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "AP",
+        "Panic test",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 45",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/blackened-bolts",
+      "page": "AJ:TRoW, p. 45",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "1",
+          "owbId": "blackened-bolts"
+        }
+      ]
+    },
+    "veil of gloom": {
+      "name": "Veil of Gloom",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Level 2",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn",
+        "Ward save",
+        "template",
+        "Shooting phase",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 45",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/veil-of-gloom",
+      "page": "AJ:TRoW, p. 45",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "2",
+          "owbId": "veil-of-gloom"
+        }
+      ]
+    },
+    "vortex of darkness": {
+      "name": "Vortex of Darkness",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "template",
+        "difficult terrain",
+        "Start of Turn",
+        "armour saves",
+        "Ward",
+        "Regeneration",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 45",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/vortex-of-darkness",
+      "page": "AJ:TRoW, p. 45",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "3",
+          "owbId": "vortex-of-darkness"
+        }
+      ]
+    },
+    "shadowed assailants": {
+      "name": "Shadowed Assailants",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Level 4",
+      "type": "Assailment",
+      "castingValue": "8+",
+      "range": "Combat",
+      "rules": [
+        "armour",
+        "Regeneration",
+        "Ward saves",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 45",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/shadowed-assailants",
+      "page": "AJ:TRoW, p. 45",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "4",
+          "owbId": "shadowed-assailants"
+        }
+      ]
+    },
+    "crawling mists": {
+      "name": "Crawling Mists",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Level 5",
+      "type": "Conveyance",
+      "castingValue": "6+/9+",
+      "range": "Self",
+      "rules": [
+        "Reserve Move",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 45",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/crawling-mists",
+      "page": "AJ:TRoW, p. 45",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "5",
+          "owbId": "crawling-mists"
+        }
+      ]
+    },
+    "chains of darkness": {
+      "name": "Chains of Darkness",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Level 6",
+      "type": "Hex",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 45",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/chains-of-darkness",
+      "page": "AJ:TRoW, p. 45",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "6",
+          "owbId": "chains-of-darkness"
+        }
+      ]
+    },
+    "maelstrom of chaos": {
+      "name": "Maelstrom of Chaos",
+      "lore": "Lore of the Shadowlands",
+      "loreUrl": "the-lores-of-magic/lore-of-the-shadowlands",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "7+",
+      "range": "15\"",
+      "rules": [
+        "template",
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: The Razing of Westerland, p. 44",
+      "sourceUpdated": "2025 December 15",
+      "url": "spell/maelstrom-of-chaos",
+      "page": "AJ:TRoW, p. 44",
+      "owbLores": [
+        {
+          "lore": "shadowlands",
+          "index": "signature",
+          "owbId": "maelstrom-of-chaos"
+        }
+      ]
+    },
+    "fury of athel loren": {
+      "name": "Fury of Athel Loren",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Level 1",
+      "type": "Magic Missile",
+      "castingValue": "9+",
+      "range": "18\"",
+      "rules": [
+        "Multiple Wounds (2)"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 45",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/fury-of-athel-loren",
+      "page": "AJ:WER, p. 45",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "1",
+          "owbId": "fury of athel loren"
+        }
+      ]
+    },
+    "ariel's blessing": {
+      "name": "Ariel's Blessing",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Level 2",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "10\"",
+      "rules": [
+        "Start of Turn",
+        "Regeneration (5+)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 45",
+      "sourceUpdated": "2025 June 18",
+      "url": "spell/ariels-blessing",
+      "page": "AJ:WER, p. 45",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "2",
+          "owbId": "ariel's blessing"
+        }
+      ]
+    },
+    "spiteful torrent": {
+      "name": "Spiteful Torrent",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "template",
+        "difficult terrain",
+        "Start of Turn",
+        "AP"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 45",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/spiteful-torrent",
+      "page": "AJ:WER, p. 45",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "3",
+          "owbId": "spiteful torrent"
+        }
+      ]
+    },
+    "durthu's wrath": {
+      "name": "Durthu's Wrath",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Level 4",
+      "type": "Assailment",
+      "castingValue": "9+",
+      "range": "Combat",
+      "rules": [
+        "fighting rank",
+        "Ward",
+        "Regeneration"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 45",
+      "sourceUpdated": "2025 July 02",
+      "url": "spell/durthus-wrath",
+      "page": "AJ:WER, p. 45",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "4",
+          "owbId": "durthu's wrath"
+        }
+      ]
+    },
+    "hidden pathways": {
+      "name": "Hidden Pathways",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Level 5",
+      "type": "Conveyance",
+      "castingValue": "8+",
+      "range": "12\"",
+      "rules": [
+        "Start of Turn",
+        "Reserve Move",
+        "Quick Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 45",
+      "sourceUpdated": "2025 June 18",
+      "url": "spell/hidden-pathways",
+      "page": "AJ:WER, p. 45",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "5",
+          "owbId": "hidden pathways"
+        }
+      ]
+    },
+    "sapping blight": {
+      "name": "Sapping Blight",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Level 6",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 45",
+      "sourceUpdated": "2025 June 18",
+      "url": "spell/sapping-blight",
+      "page": "AJ:WER, p. 45",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "6",
+          "owbId": "sapping blight"
+        }
+      ]
+    },
+    "swirling mists": {
+      "name": "Swirling Mists",
+      "lore": "Lore of the Wilds",
+      "loreUrl": "the-lores-of-magic/lore-of-the-wilds",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn"
+      ],
+      "pageReference": "Arcane Journal: Wood Elf Realms, p. 44",
+      "sourceUpdated": "2025 June 18",
+      "url": "spell/swirling-mists",
+      "page": "AJ:WER, p. 44",
+      "owbLores": [
+        {
+          "lore": "lore-of-the-wilds",
+          "index": "signature",
+          "owbId": "swirling-mists"
+        }
+      ]
+    },
+    "acidic bile": {
+      "name": "Acidic Bile",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Level 1",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "template",
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2024 April 12",
+      "url": "spell/acidic-bile",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "1",
+          "owbId": "acidic bile"
+        }
+      ]
+    },
+    "troll brainz": {
+      "name": "Troll Brainz",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Level 2",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "Stupidity",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2024 April 12",
+      "url": "spell/troll-brainz",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "2",
+          "owbId": "troll brainz"
+        }
+      ]
+    },
+    "ravenous recourse": {
+      "name": "Ravenous Recourse",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Level 3",
+      "type": "Conveyance",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Stupidity",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2024 April 12",
+      "url": "spell/ravenous-recourse",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "3",
+          "owbId": "ravenous recourse"
+        }
+      ]
+    },
+    "foetid whirlpool": {
+      "name": "Foetid Whirlpool",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Level 4",
+      "type": "Magical Vortex",
+      "castingValue": "9+",
+      "range": "18\"",
+      "rules": [
+        "Remains in Play",
+        "template",
+        "difficult terrain",
+        "Start of Turn"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/foetid-whirlpool",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "4",
+          "owbId": "foetid whirlpool"
+        }
+      ]
+    },
+    "torrent of filth": {
+      "name": "Torrent of Filth",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Level 5",
+      "type": "Assailment",
+      "castingValue": "7+",
+      "range": "Combat",
+      "rules": [
+        "AP"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/torrent-of-filth",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "5",
+          "owbId": "torrent of filth"
+        }
+      ]
+    },
+    "rapid regeneration": {
+      "name": "Rapid Regeneration",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Level 6",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "12\"",
+      "rules": [
+        "Start of Turn",
+        "Flammable",
+        "Regeneration (5+)"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2025 July 03",
+      "url": "spell/rapid-regeneration",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "6",
+          "owbId": "rapid regeneration"
+        }
+      ]
+    },
+    "big smartz": {
+      "name": "Big Smartz",
+      "lore": "Lore of Troll Magic",
+      "loreUrl": "the-lores-of-magic/lore-of-troll-magic",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Remains in Play",
+        "Command range",
+        "Stupidity",
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "",
+      "sourceUpdated": "2024 April 12",
+      "url": "spell/big-smartz",
+      "page": "",
+      "owbLores": [
+        {
+          "lore": "troll-magic",
+          "index": "signature",
+          "owbId": "big smartz"
+        }
+      ]
+    },
+    "hellish vigour": {
+      "name": "Hellish Vigour",
+      "lore": "Lore of Undeath",
+      "loreUrl": "the-lores-of-magic/lore-of-undeath",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "7+/10+",
+      "range": "Self",
+      "rules": [
+        "Necromantic Undead",
+        "Command range",
+        "Reserve Move",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Vampire Counts, p. 29",
+      "sourceUpdated": "2024 April 11",
+      "url": "spell/hellish-vigour",
+      "page": "VC, p. 29",
+      "owbLores": [
+        {
+          "lore": "lore-of-undeath",
+          "index": "signature",
+          "owbId": "hellish vigour"
+        }
+      ]
+    },
+    "raise dead": {
+      "name": "Raise Dead",
+      "lore": "Lore of Undeath",
+      "loreUrl": "the-lores-of-magic/lore-of-undeath",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "10+",
+      "range": "12\"",
+      "rules": [
+        "charge",
+        "Regular Infantry",
+        "Necromantic Undead",
+        "Regeneration (6+)",
+        "Skirmishers",
+        "The Newly Dead",
+        "Victory Points",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Vampire Counts, p. 29",
+      "sourceUpdated": "2024 April 05",
+      "url": "spell/raise-dead",
+      "page": "VC, p. 29",
+      "owbLores": [
+        {
+          "lore": "lore-of-undeath",
+          "index": "signature",
+          "owbId": "raise dead"
+        }
+      ]
+    },
+    "vanhal's danse macabre": {
+      "name": "Vanhal's Danse Macabre",
+      "lore": "Lore of Undeath",
+      "loreUrl": "the-lores-of-magic/lore-of-undeath",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "8+/12+",
+      "range": "12\"",
+      "rules": [
+        "Start of Turn",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Vampire Counts, p. 29",
+      "sourceUpdated": "2024 February 16",
+      "url": "spell/vanhals-danse-macabre",
+      "page": "VC, p. 29",
+      "owbLores": [
+        {
+          "lore": "lore-of-undeath",
+          "index": "signature",
+          "owbId": "vanhal's danse macabre"
+        }
+      ]
+    },
+    "constellation of the dragon": {
+      "name": "Constellation of the Dragon",
+      "lore": "Lore of Yang",
+      "loreUrl": "the-lores-of-magic/lore-of-yang",
+      "level": "Signature Spell",
+      "type": "Magic Missile",
+      "castingValue": "7+/11+",
+      "range": "18\"",
+      "rules": [
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 46",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/constellation-of-the-dragon",
+      "page": "AJ:AoGC, p. 46",
+      "owbLores": [
+        {
+          "lore": "lore-of-yang",
+          "index": "signature",
+          "owbId": "constellation of the dragon"
+        }
+      ]
+    },
+    "great bastion": {
+      "name": "Great Bastion",
+      "lore": "Lore of Yang",
+      "loreUrl": "the-lores-of-magic/lore-of-yang",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "Ward save",
+        "Dangerous Terrain",
+        "march",
+        "charge",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 46",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/great-bastion",
+      "page": "AJ:AoGC, p. 46",
+      "owbLores": [
+        {
+          "lore": "lore-of-yang",
+          "index": "signature",
+          "owbId": "great bastion"
+        }
+      ]
+    },
+    "might of heaven & earth": {
+      "name": "Might of Heaven & Earth",
+      "lore": "Lore of Yang",
+      "loreUrl": "the-lores-of-magic/lore-of-yang",
+      "level": "Signature Spell",
+      "type": "Enchantment",
+      "castingValue": "9+/12+",
+      "range": "Self",
+      "rules": [
+        "Flaming Attacks",
+        "Command range",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 46",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/might-of-heaven-and-earth",
+      "page": "AJ:AoGC, p. 46",
+      "owbLores": [
+        {
+          "lore": "lore-of-yang",
+          "index": "signature",
+          "owbId": "might of heaven & earth"
+        }
+      ]
+    },
+    "accursed mirror": {
+      "name": "Accursed Mirror",
+      "lore": "Lore of Yin",
+      "loreUrl": "the-lores-of-magic/lore-of-yin",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn",
+        "Shooting phase",
+        "Combat phase",
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 47",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/accursed-mirror",
+      "page": "AJ:AoGC, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-yin",
+          "index": "signature",
+          "owbId": "accursed mirror"
+        }
+      ]
+    },
+    "ancestral warriors": {
+      "name": "Ancestral Warriors",
+      "lore": "Lore of Yin",
+      "loreUrl": "the-lores-of-magic/lore-of-yin",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "7+/11+",
+      "range": "Combat",
+      "rules": [
+        "AP",
+        "Armour Bane (2)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 47",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/ancestral-warriors",
+      "page": "AJ:AoGC, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-yin",
+          "index": "signature",
+          "owbId": "ancestral warriors"
+        }
+      ]
+    },
+    "spirits of wind & shadow": {
+      "name": "Spirits of Wind & Shadow",
+      "lore": "Lore of Yin",
+      "loreUrl": "the-lores-of-magic/lore-of-yin",
+      "level": "Signature Spell",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn",
+        "Random Movement (D6)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Arcane Journal: Armies of Grand Cathay, p. 47",
+      "sourceUpdated": "2025 July 14",
+      "url": "spell/spirits-of-wind-and-shadow",
+      "page": "AJ:AoGC, p. 47",
+      "owbLores": [
+        {
+          "lore": "lore-of-yin",
+          "index": "signature",
+          "owbId": "spirits of wind & shadow"
+        }
+      ]
+    },
+    "deathly cabal": {
+      "name": "Deathly Cabal",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Level 1",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Fear",
+        "Terror"
+      ],
+      "pageReference": "Rulebook, p. 333",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/deathly-cabal",
+      "page": "RB, p. 333",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "1",
+          "owbId": "deathly cabal"
+        }
+      ]
+    },
+    "unquiet spirits": {
+      "name": "Unquiet Spirits",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Level 2",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "Ward",
+        "Regeneration"
+      ],
+      "pageReference": "Rulebook, p. 333",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/unquiet-spirits",
+      "page": "RB, p. 333",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "2",
+          "owbId": "unquiet spirits"
+        }
+      ]
+    },
+    "spiritual vortex": {
+      "name": "Spiritual Vortex",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Level 3",
+      "type": "Magical Vortex",
+      "castingValue": "10+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "dangerous terrain",
+        "Inspiring Presence"
+      ],
+      "pageReference": "Rulebook, p. 333",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/spiritual-vortex",
+      "page": "RB, p. 333",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "3",
+          "owbId": "spiritual vortex"
+        }
+      ]
+    },
+    "curse of years": {
+      "name": "Curse of Years",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Level 4",
+      "type": "Hex",
+      "castingValue": "9+",
+      "range": "15\"",
+      "rules": [
+        "Start of Turn"
+      ],
+      "pageReference": "Rulebook, p. 333",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/curse-of-years",
+      "page": "RB, p. 333",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "4",
+          "owbId": "curse of years"
+        }
+      ]
+    },
+    "spectral steed": {
+      "name": "Spectral Steed",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Level 5",
+      "type": "Conveyance",
+      "castingValue": "9+",
+      "range": "12\"",
+      "rules": [
+        "Remains in Play",
+        "infantry",
+        "Ethereal",
+        "Fly (10)",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 333",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/spectral-steed",
+      "page": "RB, p. 333",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "5",
+          "owbId": "spectral steed"
+        }
+      ]
+    },
+    "spirit leech": {
+      "name": "Spirit Leech",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Level 6",
+      "type": "Hex",
+      "castingValue": "8+",
+      "range": "18\"",
+      "rules": [
+        "Inspiring Presence",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 333",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/spirit-leech",
+      "page": "RB, p. 333",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "6",
+          "owbId": "spirit leech"
+        }
+      ]
+    },
+    "the dwellers below": {
+      "name": "The Dwellers Below",
+      "lore": "Necromancy",
+      "loreUrl": "the-lores-of-magic/necromancy",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "7+",
+      "range": "Combat",
+      "rules": [
+        "template",
+        "AP",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 332",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/the-dwellers-below",
+      "page": "RB, p. 332",
+      "owbLores": [
+        {
+          "lore": "necromancy",
+          "index": "signature",
+          "owbId": "the dwellers below"
+        }
+      ]
+    },
+    "light of death": {
+      "name": "Light of Death",
+      "lore": "Tomb Kings of Khemri",
+      "loreUrl": "army/tomb-kings-of-khemri",
+      "level": "Bound Spell",
+      "type": "Magic Missile",
+      "castingValue": "7+",
+      "range": "36\"",
+      "rules": [
+        "Leadership test",
+        "AP",
+        "Multiple Wounds (2)",
+        "armour",
+        "Regeneration",
+        "Ward saves"
+      ],
+      "pageReference": "Ravening Hordes, p. 149",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/light-of-death",
+      "page": "RH, p. 149",
+      "owbLores": []
+    },
+    "light of protection": {
+      "name": "Light of Protection",
+      "lore": "Tomb Kings of Khemri",
+      "loreUrl": "army/tomb-kings-of-khemri",
+      "level": "Bound Spell",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Remains in Play",
+        "Bound spell"
+      ],
+      "pageReference": "Ravening Hordes, p. 149",
+      "sourceUpdated": "2024 June 27",
+      "url": "spell/light-of-protection",
+      "page": "RH, p. 149",
+      "owbLores": []
+    },
+    "vindictive glare": {
+      "name": "Vindictive Glare",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Level 1",
+      "type": "Magic Missile",
+      "castingValue": "8+",
+      "range": "21\"",
+      "rules": [
+        "Multiple Wounds (D3)",
+        "Ward",
+        "Regeneration"
+      ],
+      "pageReference": "Rulebook, p. 335",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/vindictive-glare",
+      "page": "RB, p. 335",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "1",
+          "owbId": "vindictive glare"
+        }
+      ]
+    },
+    "hand of mork": {
+      "name": "Hand of Mork (or Gork)",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Level 2",
+      "type": "Conveyance",
+      "castingValue": "7+",
+      "range": "18\"",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 335",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/hand-of-mork-or-gork",
+      "page": "RB, p. 335",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "2",
+          "owbId": "hand of mork (or gork)"
+        }
+      ]
+    },
+    "bad moon rizin'": {
+      "name": "Bad Moon Rizin'",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Level 3",
+      "type": "Hex",
+      "castingValue": "10+",
+      "range": "15\"",
+      "rules": [
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 335",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/bad-moon-rizin",
+      "page": "RB, p. 335",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "3",
+          "owbId": "bad moon rizin'"
+        }
+      ]
+    },
+    "evil sun shinin'": {
+      "name": "Evil Sun Shinin'",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Level 4",
+      "type": "Enchantment",
+      "castingValue": "9+",
+      "range": "Self",
+      "rules": [
+        "Start of Turn",
+        "Armour Piercing",
+        "Links",
+        "Sitemap"
+      ],
+      "pageReference": "Rulebook, p. 335",
+      "sourceUpdated": "2024 February 12",
+      "url": "spell/evil-sun-shinin",
+      "page": "RB, p. 335",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "4",
+          "owbId": "evil sun shinin'"
+        }
+      ]
+    },
+    "'ere we go!": {
+      "name": "'Ere We Go!",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Level 5",
+      "type": "Enchantment",
+      "castingValue": "8+",
+      "range": "Self",
+      "rules": [
+        "Declare Charges & Charge Reactions"
+      ],
+      "pageReference": "Rulebook, p. 335",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/ere-we-go",
+      "page": "RB, p. 335",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "5",
+          "owbId": "'ere we go!"
+        }
+      ]
+    },
+    "foot of gork": {
+      "name": "Foot of Gork (or Mork)",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Level 6",
+      "type": "Magical Vortex",
+      "castingValue": "8+",
+      "range": "15\"",
+      "rules": [
+        "Remains in Play",
+        "difficult terrain",
+        "Start of Turn",
+        "AP"
+      ],
+      "pageReference": "Rulebook, p. 335",
+      "sourceUpdated": "2025 June 25",
+      "url": "spell/foot-of-gork-or-mork",
+      "page": "RB, p. 335",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "6",
+          "owbId": "foot of gork (or mork)"
+        }
+      ]
+    },
+    "fist of gork": {
+      "name": "Fist of Gork (or Mork)",
+      "lore": "Waaagh! Magic",
+      "loreUrl": "the-lores-of-magic/waaagh-magic",
+      "level": "Signature Spell",
+      "type": "Assailment",
+      "castingValue": "8+",
+      "range": "Combat",
+      "rules": [
+        "template",
+        "AP"
+      ],
+      "pageReference": "Rulebook, p. 334",
+      "sourceUpdated": "2026 March 26",
+      "url": "spell/fist-of-gork-or-mork",
+      "page": "RB, p. 334",
+      "owbLores": [
+        {
+          "lore": "waaagh-magic",
+          "index": "signature",
+          "owbId": "fist of gork (or mork)"
+        }
+      ]
+    }
+  }
+}

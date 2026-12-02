@@ -752,6 +752,12 @@
     .gear-mapping[open] > summary { margin-bottom: .5rem; }
     @media (max-width: 560px) { .wizard-dispels { grid-template-columns: 1fr; } .appbar .dice-toggle span { display: none; } }
 
+    .spell-facts { color: var(--muted); font-size: .68rem; }
+    .lazy-rule[open] .spell-facts { color: var(--text-2); }
+    .spell-detail { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-bottom: .55rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+    .spell-detail span { display: inline-flex; gap: .35rem; color: var(--text); font-size: .76rem; }
+    .spell-detail b { color: var(--muted); font: 700 .6rem/1.7 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .appbar { flex-wrap: wrap; gap: .6rem; }
@@ -1428,6 +1434,18 @@
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
       let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, scoutingLoadError = '', scoutingLoadPromise = null;
       let lowHammerWizardMappings = null;
+      let oldWorldSpells = null;
+      fetch(new URL('Mord-World/old-world-spells.json',window.location.href)).then(response => response.ok ? response.json() : null).then(json => { oldWorldSpells = json?.spells || null; if (oldWorldSpells) { renderBuilderPreview?.(); if (typeof refreshBattleMode === 'function') refreshBattleMode(); } }).catch(() => {});
+      const spellKey = value => String(value || '').toLowerCase().replace(/\s*\((?:or )?[^)]*\)\s*/g,' ').replace(/[’'`]/g,'').replace(/[-_]+/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+      function spellFacts(spellId) {
+        if (!oldWorldSpells) return null;
+        const key = spellKey(spellId);
+        return oldWorldSpells[key] || Object.values(oldWorldSpells).find(spell => spellKey(spell.name) === key || (spell.owbLores || []).some(entry => spellKey(entry.owbId) === key)) || null;
+      }
+      function spellFactsLine(spellId) {
+        const facts = spellFacts(spellId);
+        return facts ? [facts.type, facts.castingValue && `CV ${facts.castingValue}`, facts.range && facts.range !== 'N/A' ? facts.range : ''].filter(Boolean).join(' · ') : '';
+      }
       let mordheimLoadoutCatalog = null;
       const factionCatalogs = new Map();
       function factionFromCampaignName() {
@@ -1903,7 +1921,7 @@
           ${proxy?.note ? `<p class="hint">${safe(proxy.note)}</p>` : ''}
           ${stats ? `<div class="scout-table-wrap"><table class="profile-table"><thead><tr><th>Mordheim model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(proxy?.model || legacyProfile?.matchedModel || 'Wizard')}</td>${statKeys.map(key => `<td>${safe(stats[key] || '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="hint">No wizard proxy has been mapped for this faction.</p>'}
           <div class="field" style="margin:.65rem 0"><label>Spell lore</label><select data-lowhammer-wizard-lore data-id="${safe(unit.id)}"><option value="">Choose an available lore…</option>${lores.map(id => `<option value="${safe(id)}" ${id === lore ? 'selected' : ''}>${safe(displayName(id))}</option>`).join('')}</select></div>
-          ${lore ? `<strong class="build-options-title">Known spells · choose exactly 3</strong><div class="build-options">${Object.entries(entries).map(([id,details]) => `<label><input type="checkbox" data-lowhammer-known-spell data-id="${safe(unit.id)}" data-spell="${safe(id)}" ${known.includes(id) ? 'checked' : ''} ${!known.includes(id) && known.length >= 3 ? 'disabled' : ''}>${safe(spellLabel(id))}${details.index === 'signature' ? ' · Signature' : ''}</label>`).join('')}</div>` : ''}
+          ${lore ? `<strong class="build-options-title">Known spells · choose exactly 3</strong><div class="build-options">${Object.entries(entries).map(([id,details]) => `<label><input type="checkbox" data-lowhammer-known-spell data-id="${safe(unit.id)}" data-spell="${safe(id)}" ${known.includes(id) ? 'checked' : ''} ${!known.includes(id) && known.length >= 3 ? 'disabled' : ''}><span>${safe(spellFacts(id)?.name || spellLabel(id))}${details.index === 'signature' ? ' · Signature' : ''}${spellFactsLine(id) ? `<span class="build-option-note">${safe(spellFactsLine(id))}</span>` : ''}</span></label>`).join('')}</div>` : ''}
           <p class="hint" style="margin-top:.6rem">Scrolls, casting and dispels are tracked in Battle mode.</p>
         </details>`;
       }
@@ -2183,29 +2201,46 @@
       async function fetchRuleText(path) {
         if (!path) return '';
         if (ruleTextCache.has(path)) return ruleTextCache.get(path);
+        try { const stored = localStorage.getItem(`low-hammer-rule:${path}`); if (stored) { ruleTextCache.set(path,Promise.resolve(stored)); return stored; } } catch (_) {}
         const promise = (async () => {
           const response = await fetch(`https://tow.whfb.app/${path}?minimal=true&utm_source=conquest-roster`);
           if (!response.ok) throw new Error(String(response.status));
           const parsed = new DOMParser().parseFromString(await response.text(),'text/html');
+          const spell = parsed.querySelector('.spell');
+          if (spell) {
+            const flavour = spell.querySelector('.section-intro')?.textContent.trim() || '';
+            const effect = [...spell.querySelectorAll('article:not(.section-intro) > p, article:not(.section-intro) > ul > li')].map(node => node.textContent.trim()).filter(Boolean).join('\n\n');
+            const text = [flavour && `“${flavour}”`,effect].filter(Boolean).join('\n\n');
+            try { localStorage.setItem(`low-hammer-rule:${path}`,text); } catch (_) {}
+            return text;
+          }
           const scope = parsed.querySelector('section.rule-description, .rule-description, main article, article, main') || parsed.body;
           const tables = [...scope.querySelectorAll('table')].map(table => [...table.querySelectorAll('tr')].map(row => [...row.querySelectorAll('th,td')].map(cell => cell.textContent.trim()).filter(Boolean).join(' · ')).filter(Boolean).join('\n')).filter(Boolean);
           const paragraphs = [...scope.querySelectorAll('p, li')].filter(node => !node.closest('nav,footer,.metadata') && node.textContent.trim().length > 12).map(node => node.textContent.trim());
-          return [...tables,...paragraphs].join('\n\n');
+          const text = [...tables,...paragraphs].join('\n\n');
+          try { if (text) localStorage.setItem(`low-hammer-rule:${path}`,text); } catch (_) {}
+          return text;
         })().catch(() => { ruleTextCache.delete(path); return null; });
         ruleTextCache.set(path,promise);
         return promise;
       }
-      function lazyRuleMarkup(name, extraClass = '') {
-        const entry = ruleIndexEntry(name);
+      function lazyRuleMarkup(name, extraClass = '', override = null) {
+        const entry = override || ruleIndexEntry(name);
         if (!entry?.url) return `<span class="gear-chip ${extraClass}">${safe(name)}</span>`;
-        return `<details class="lazy-rule ${extraClass}" data-rule-path="${safe(entry.url)}"><summary>${safe(name)}${entry.page ? `<span class="rule-page">${safe(entry.page)}</span>` : ''}</summary><div class="lazy-rule-body">Loading…</div></details>`;
+        return `<details class="lazy-rule ${extraClass}" data-rule-path="${safe(entry.url)}"><summary>${safe(name)}${entry.facts ? `<span class="spell-facts">${safe(entry.facts)}</span>` : ''}${entry.page ? `<span class="rule-page">${safe(entry.page)}</span>` : ''}</summary><div class="lazy-rule-body">${entry.detail ? `<div class="spell-detail">${entry.detail}</div>` : ''}<div data-rule-text>Loading…</div></div></details>`;
+      }
+      function spellChipMarkup(spellId) {
+        const facts = spellFacts(spellId);
+        if (!facts) return lazyRuleMarkup(spellLabel(spellId),'spell');
+        const detail = [['Lore',facts.lore],['Level',facts.level],['Type',facts.type],['Casting value',facts.castingValue],['Range',facts.range],['Rules',(facts.rules || []).join(', ')]].filter(([,value]) => value).map(([label,value]) => `<span><b>${safe(label)}</b>${safe(value)}</span>`).join('');
+        return lazyRuleMarkup(facts.name,'spell',{ url:facts.url, page:facts.page, facts:spellFactsLine(spellId), detail });
       }
       document.addEventListener('toggle', event => {
         const details = event.target;
         if (!(details instanceof HTMLDetailsElement) || !details.open || !details.matches('.lazy-rule') || details.dataset.loaded) return;
         details.dataset.loaded = 'true';
-        const body = details.querySelector('.lazy-rule-body');
-        fetchRuleText(details.dataset.rulePath).then(text => {
+        const body = details.querySelector('[data-rule-text]') || details.querySelector('.lazy-rule-body');
+        Promise.resolve(fetchRuleText(details.dataset.rulePath)).then(text => {
           body.innerHTML = text ? safe(text).replace(/\n/g,'<br>') : `Couldn’t load the rules text. <a href="https://tow.whfb.app/${safe(details.dataset.rulePath)}" target="_blank" rel="noreferrer">Open ↗</a>`;
           if (!text) delete details.dataset.loaded;
         });
@@ -2219,7 +2254,7 @@
         const turn = Math.max(1,Number(wizard.turn) || 1);
         const castThisTurn = Number(wizard.castTurn) === turn;
         const id = safe(unit.id);
-        const spellChip = spell => lazyRuleMarkup(spellLabel(spell),'spell');
+        const spellChip = spell => spellChipMarkup(spell);
         return `<section class="wizard-battle" data-wizard-battle="${id}">
           <div class="wizard-battle-head"><h4>Level-0 wizard</h4><div class="wizard-turn"><button type="button" class="button small ghost" data-lh-action="turn" data-delta="-1" data-id="${id}" aria-label="Previous turn">−</button><span>Turn <strong>${turn}</strong></span><button type="button" class="button small ghost" data-lh-action="turn" data-delta="1" data-id="${id}" aria-label="Next turn">+</button></div></div>
           <div class="wizard-spells">${known.length ? known.map(spellChip).join('') : '<span class="hint">No known spells chosen — pick 3 in the unit editor.</span>'}</div>
