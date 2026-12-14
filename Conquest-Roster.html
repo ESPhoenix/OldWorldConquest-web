@@ -764,6 +764,12 @@
     .build-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
     .build-fieldset:disabled { opacity: .55; }
 
+    .row-absent td { opacity: .55; }
+    .row-absent td:first-child { opacity: 1; }
+    .mordheim-battle-card.is-absent { opacity: .6; }
+    .absent-note { color: #f0a08f; font-style: normal; }
+    .loadout-reset { margin-left: .5rem; vertical-align: middle; text-transform: none; letter-spacing: 0; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .appbar { flex-wrap: wrap; gap: .6rem; }
@@ -2199,7 +2205,8 @@
               : (comparison && scoutingStatRaised(original,base)) || (row._base && baseMaximum !== null && sourceMaximum !== null && baseMaximum > sourceMaximum) ? 'stat-increased' : '';
             return `<td class="${changedClass}">${editing ? `<input class="characteristic-input" type="text" inputmode="text" aria-label="${safe(modelName)} ${key}" data-characteristic-key="${key}" value="${safe(value)}" placeholder="${safe(base)}">` : safe(value)}</td>`;
           }).join('');
-          return `<tr><td>${safe(modelName)}</td>${values}</tr>`;
+          const absentReason = champion ? heroUnavailableReason(champion.command) : '';
+          return `<tr class="${absentReason ? 'row-absent' : ''}"><td>${safe(modelName)}${absentReason ? ` <span class="hero-chip danger">Absent · ${safe(absentReason)}</span>` : ''}</td>${values}</tr>`;
         }).join('')}</tbody></table></div>` : '<p class="hint">No profile.</p>';
         const campaignRulesMarkup = stats.map(row => {
           const modelName = String(row.Name || 'Model');
@@ -2335,8 +2342,19 @@
         wizard.scrolls[Number(select.dataset.lhScroll)] = select.value;
         save(); refreshBattleMode();
       });
+      function heroUnavailableReason(record) {
+        const status = heroStatus(record);
+        return status.captured ? 'Captured' : status.missGames ? `Recovering · ${status.missGames} game${status.missGames === 1 ? '' : 's'}` : '';
+      }
+      function unitAbsentHeroes(unit) {
+        if (unit?.build?.lowHammerWizard) { const reason = heroUnavailableReason(unit.build.lowHammerWizard); return reason ? [{ label:'Wizard', reason, record:unit.build.lowHammerWizard, whole:true }] : []; }
+        return (unit?.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '') && heroUnavailableReason(command)).map(command => ({ label:scoutingCommandLabel(command.name_en) || 'Champion', reason:heroUnavailableReason(command), record:command, whole:false }));
+      }
+      function tickAbsentHeroes() {
+        data.units.forEach(unit => unitAbsentHeroes(unit).forEach(({record}) => { if (Number(record.mordheimMissGames) > 0) record.mordheimMissGames = Number(record.mordheimMissGames) - 1; }));
+      }
       function unitConditionChips(unit) {
-        const chips = [];
+        const chips = unitAbsentHeroes(unit).map(({label,reason,whole}) => `<span class="hero-chip danger" title="${whole ? 'This model' : `The ${safe(label)}`} must sit out the next game">${safe(label)} absent · ${safe(reason)}</span>`);
         const wounds = scoutingStatMaximum(unitProfile(unit.build)[0]?.W) || 1;
         if (unit.injury === 'Critical Injury') chips.push(`<span class="hero-chip injury" title="Critical injury: starts the next battle with 50% wounds allocated">Starts with ${Math.ceil(wounds / 2)} wound${Math.ceil(wounds / 2) === 1 ? '' : 's'} lost</span>`);
         if (unit.injury === 'Major Injury') chips.push('<span class="hero-chip injury" title="Major injury: starts the next battle with 1 wound allocated">Starts with 1 wound lost</span>');
@@ -3769,8 +3787,8 @@
       function heroConditionChips(record, { compact = false } = {}) {
         const chips = [];
         const status = heroStatus(record);
-        if (status.captured) chips.push('<span class="hero-chip danger">Captured</span>');
-        if (status.missGames) chips.push(`<span class="hero-chip warn">Misses ${status.missGames} game${status.missGames === 1 ? '' : 's'}</span>`);
+        if (status.captured && !compact) chips.push('<span class="hero-chip danger">Captured</span>');
+        if (status.missGames && !compact) chips.push(`<span class="hero-chip warn">Misses ${status.missGames} game${status.missGames === 1 ? '' : 's'}</span>`);
         (record?.mordheimInjuries || []).filter(injury => injury.stats || injury.rule).forEach(injury => {
           const stats = Object.entries(injury.stats || {}).map(([key,value]) => `${value > 0 ? '+' : '−'}${Math.abs(value)} ${key}`).join(' ');
           chips.push(`<span class="hero-chip injury" title="${safe(injury.effect || '')}">${safe(compact ? (stats || injury.rule?.name || injury.name) : injury.name)}${!compact && stats ? ` <b>${safe(stats)}</b>` : ''}</span>`);
@@ -3894,8 +3912,10 @@
         const rows = data.units.map(unit => {
           const injury = unitNeedsInjuryRoll(unit);
           const named = unit.named;
+          const absent = unitAbsentHeroes(unit);
+          const wholeAbsent = absent.some(item => item.whole);
           return `<article class="am-unit" data-am-unit="${safe(unit.id)}">
-            <label class="am-check"><input type="checkbox" data-am-took-part checked><span><strong>${safe(unit.name || 'Unit')}</strong><small>${unitPoints(unit)} pts${named ? ' · named' : injury ? ' · injury roll' : ` · ${Number(unit.models) || 1} models`}</small></span></label>
+            <label class="am-check"><input type="checkbox" data-am-took-part ${wholeAbsent ? '' : 'checked'}><span><strong>${safe(unit.name || 'Unit')}</strong><small>${absent.length ? `<em class="absent-note">${absent.map(item => `${safe(item.label)} absent`).join(', ')}</em> · ` : ''}${unitPoints(unit)} pts${named ? ' · named' : injury ? ' · injury roll' : ` · ${Number(unit.models) || 1} models`}</small></span></label>
             ${named ? '<span class="hint">—</span>' : injury
               ? `<label class="am-check small"><input type="checkbox" data-am-slain><span>Slain</span></label>`
               : `<div class="field"><label>Slain</label><input type="number" min="0" max="${Math.max(1,Number(unit.models) || 1)}" step="1" value="0" data-am-casualties data-stepper></div>`}
@@ -4014,6 +4034,7 @@
         const { gold, units, outcome, context } = aftermathState;
         const body = $('#aftermathBody');
         data.aftermathCount = (Number(data.aftermathCount) || 0) + 1;
+        tickAbsentHeroes();
         data.units.forEach(unit => { delete unit.upgradeUnlocked; });
         const goldTotal = gold.reduce((sum,item) => sum + item.value,0);
         if (goldTotal) addLedger(`Aftermath · ${outcome}${context.opponent ? ` vs ${context.opponent}` : ''}`,goldTotal);
@@ -4235,8 +4256,8 @@
           const logged = battleLog[hero.key] || {};
           return `<article class="pg-hero" data-pg-hero="${safe(hero.key)}">
             <div class="pg-hero-name"><strong>${safe(hero.name)}</strong><small>${safe(hero.model)} · ${safe(hero.champion)}${reason ? ` · <em>${safe(reason)}</em>` : ''}</small></div>
-            <div class="field"><label class="visually-hidden" for="pg-state-${safe(hero.key)}">Outcome</label><select id="pg-state-${safe(hero.key)}" data-pg-state data-segmented><option value="fine"${reason || logged.ooa ? '' : ' selected'}>Fought</option><option value="ooa"${logged.ooa && !reason ? ' selected' : ''}>Out of action</option><option value="absent"${reason ? ' selected' : ''}>Absent</option></select></div>
-            <div class="field pg-kills"><label for="pg-kills-${safe(hero.key)}">Enemies OOA</label><input id="pg-kills-${safe(hero.key)}" type="number" min="0" max="20" step="1" value="${Number(logged.kills) || 0}" data-pg-kills data-stepper></div>
+            <div class="field"><label class="visually-hidden" for="pg-state-${safe(hero.key)}">Outcome</label>${reason ? `<select id="pg-state-${safe(hero.key)}" data-pg-state hidden><option value="absent" selected>Absent</option></select><span class="hero-chip danger">Absent · ${safe(reason)}</span>` : `<select id="pg-state-${safe(hero.key)}" data-pg-state data-segmented><option value="fine"${logged.ooa ? '' : ' selected'}>Fought</option><option value="ooa"${logged.ooa ? ' selected' : ''}>Out of action</option><option value="absent">Absent</option></select>`}</div>
+            ${reason ? '<span></span>' : `<div class="field pg-kills"><label for="pg-kills-${safe(hero.key)}">Enemies OOA</label><input id="pg-kills-${safe(hero.key)}" type="number" min="0" max="20" step="1" value="${Number(logged.kills) || 0}" data-pg-kills data-stepper></div>`}
           </article>`;
         }).join('');
         $('#postGameBody').innerHTML = `<div class="pg-setup">
@@ -4557,6 +4578,7 @@
             ...heroMappedRules(command).map(rule => ({ ...rule, section:'Injury' }))
           ];
           participants.push({
+            unavailable:heroUnavailableReason(command),
             cardId:`mordheim-battle-card-hero-${unit.id}-${commandIndex}`,
             key:`hero-${unit.id}-${commandIndex}`,
             title,
@@ -4577,6 +4599,7 @@
           const row = unitProfile(unit.build)[0];
           const model = singularModelName(row?.Name || 'Wizard');
           participants.push({
+            unavailable:heroUnavailableReason(wizard),
             cardId:`mordheim-battle-card-hero-${unit.id}-wizard`,
             key:`hero-${unit.id}-lowhammer-wizard`,
             title:String(wizard.mordheimCustomName || '').trim() || model,
@@ -4660,6 +4683,7 @@
             const statKeys = scoutingCatalog.statOrder || ['M','WS','BS','S','T','W','I','A','Ld'];
             const statsMarkup = participant.stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(participant.profile?.matchedModel || participant.equivalent)}</td>${statKeys.map(key => `<td>${safe(participant.stats[key] ?? '—')}</td>`).join('')}</tr></tbody></table></div>` : '';
             const rulesMarkup = participant.ruleRefs.length ? `<p class="mordheim-battle-rules"><strong>Rules:</strong></p><div class="mordheim-battle-rule-links">${participant.ruleRefs.map(rule => `<a href="#${safe(rule.id)}" data-mordheim-battle-link data-target-id="${safe(rule.id)}">${rule.section ? `${safe(rule.section)} · ` : ''}${safe(rule.name)}</a>`).join('')}</div>` : '<p class="mordheim-battle-rules">No mapped special rules.</p>';
+            if (participant.unavailable) return `<article class="battle-mode-unit mordheim-battle-card is-absent" id="${safe(participant.cardId)}"><h3><span>${safe(participant.title)}</span><span class="hero-chip danger">Absent · ${safe(participant.unavailable)}</span></h3><p class="mordheim-battle-subtitle">${safe(participant.equivalent)} · sits out this game</p></article>`;
             return `<article class="battle-mode-unit mordheim-battle-card" id="${safe(participant.cardId)}"><h3><span>${safe(participant.title)}</span><span class="scout-type-tag ${participant.type === 'Hero' ? 'hero' : 'henchman'}">${safe(participant.type)}</span></h3><p class="mordheim-battle-subtitle">${safe(participant.equivalent)}${participant.warband ? ` · ${safe(participant.warband)}` : ''}</p>${mordheimLogControls(participant,log[participant.key] || {})}${statsMarkup}${mordheimGearTable(participant.equipmentRows)}${participant.wizardUnit ? lowHammerWizardBattleMarkup(participant.wizardUnit) : ''}${rulesMarkup}</article>`;
           }).join('');
           const ruleEntries = [...rulesByKey.values()].map(rule => `<article class="mordheim-rule-entry" id="${safe(rule.id)}"><h4>${safe(rule.name)}</h4>${rule.description ? `<p>${safe(rule.description)}</p>` : '<p>No description is available.</p>'}<div class="mordheim-rule-backlinks"><strong>Unit cards:</strong>${rule.participants.map(item => `<a href="#${safe(item.cardId)}" data-mordheim-battle-link data-target-id="${safe(item.cardId)}">${safe(item.title)}</a>`).join('')}</div></article>`).join('');
@@ -4797,7 +4821,7 @@
         const categories = [['melee','Hand-to-hand weapons'],['ranged','Missile weapons'],['armour','Armour'],['equipment','Other equipment']];
         const ownerType = wizard ? 'wizard' : 'unit';
         const source = catalog.sourceFile || catalog.sourceUrl || 'Mordheim warband equipment list';
-        return `<section class="scout-equipment-section mordheim-loadout-editor"><h4>Mordheim loadout · ${safe(catalog.model || 'Mapped model')}</h4><p class="scout-equipment-intro">Equip this model from its Mordheim rules list. Listed costs are in gc; availability and warband restrictions still apply. Source: ${safe(source)}</p>${catalog.restrictions ? `<p class="scout-note">${safe(catalog.restrictions)}</p>` : ''}<div class="scout-equipment-choice"><label for="mordheimItem-${safe(unit.id)}-${ownerType}">Available item</label><select id="mordheimItem-${safe(unit.id)}-${ownerType}" data-mordheim-item-select><option value="">Choose equipment…</option>${categories.map(([category,label]) => {
+        return `<section class="scout-equipment-section mordheim-loadout-editor"><h4>Mordheim loadout · ${safe(catalog.model || 'Mapped model')}${owner?.mordheimLoadoutEdited ? ` <button type="button" class="button small ghost loadout-reset" data-action="reset-mordheim-loadout" data-id="${safe(unit.id)}" data-owner-type="${wizard ? 'wizard' : 'unit'}">Reset to Old World gear</button>` : ''}</h4><p class="scout-equipment-intro">Separate from the Old World unit's gear — kit the hero out for the streets.</p><p class="scout-equipment-intro">Equip this model from its Mordheim rules list. Listed costs are in gc; availability and warband restrictions still apply. Source: ${safe(source)}</p>${catalog.restrictions ? `<p class="scout-note">${safe(catalog.restrictions)}</p>` : ''}<div class="scout-equipment-choice"><label for="mordheimItem-${safe(unit.id)}-${ownerType}">Available item</label><select id="mordheimItem-${safe(unit.id)}-${ownerType}" data-mordheim-item-select><option value="">Choose equipment…</option>${categories.map(([category,label]) => {
           const options = catalog.items.map((item,itemIndex) => ({item,itemIndex})).filter(({item}) => item.category === category);
           return options.length ? `<optgroup label="${safe(label)}">${options.map(({item,itemIndex}) => `<option value="${itemIndex}">${safe(item.name)} · ${safe(item.costLabel || 'cost unlisted')}</option>`).join('')}</optgroup>` : '';
         }).join('')}</select><label>Qty <input type="number" min="1" max="20" value="1" data-mordheim-item-amount></label><button class="button small" type="button" data-action="add-mordheim-loadout" data-id="${safe(unit.id)}" data-owner-type="${ownerType}">Equip item</button></div><div class="scout-rules">${entries.map((item,index) => {
@@ -5737,6 +5761,14 @@
         const action = event.target.closest('[data-action]');
         if (!action) return;
         const { action: name, id, index } = action.dataset;
+        if (name === 'reset-mordheim-loadout') {
+          const unit = data.units.find(entry => entry.id === id);
+          const owner = action.dataset.ownerType === 'wizard' ? unit?.build?.lowHammerWizard : unit;
+          if (!owner) return;
+          delete owner.mordheimLoadout; delete owner.mordheimLoadoutEdited;
+          save(); renderScoutingWarband(); toast('Loadout reset to the Old World gear');
+          return;
+        }
         if (name === 'add-mordheim-loadout' || name === 'remove-mordheim-loadout') {
           const unit = data.units.find(entry => entry.id === id);
           if (!unit?.build) return;
