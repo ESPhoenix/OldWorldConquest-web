@@ -1,0 +1,175 @@
+{
+  "description": "Old World scenarios from the Arcane Journals, condensed in our own words for campaign use. Bonus VP are written as {N} and scaled to the campaign's points limit. 'fits' scores how well each quest suits each role (0-3).",
+  "scenarios": [
+    {
+      "id": "storming-of-khazid-vosk",
+      "name": "The Storming of Khazid Vosk",
+      "source": "Arcane Journal: Dwarfen Mountain Holds, pp. 20–21",
+      "writtenFor": 3000,
+      "tags": ["siege", "gatehouse", "ambush", "hills"],
+      "hook": "A relief army marches to retake a captured hold, and its occupiers pour out of the gates to meet it.",
+      "attacker": "the relief army",
+      "defender": "the hold's occupiers",
+      "setup": "A rocky, wooded hillside at the hold's gates. The defender deploys first beyond the gatehouse, leaving its own zone empty but for two great pillars; the attacker deploys opposite.",
+      "objective": "Each side scores {50} VP for every unit with at least half its models inside the defender's zone at the end; fleeing units don't count.",
+      "rules": [
+        { "name": "Mountains Crawling", "text": "Up to six defender units, no more than three of them characters, gain Ambushers." },
+        { "name": "Entrenched Besiegers", "text": "After deployment the attacker may entrench any units; defender units that end a move in the attacker's zone take a Dangerous Terrain test." },
+        { "name": "Gatehouse", "text": "A 12\" clear area at the defender's edge; units inside re-roll failed Panic and Rally tests." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Defend Your Realm": 3, "Search for the Artefact": 1, "Scout Fertile Lands": 1, "Master of Magic": 0 },
+        "defender": { "Defend Your Realm": 3, "Search for the Artefact": 1, "Master of Magic": 0, "Scout Fertile Lands": 0 }
+      }
+    },
+    {
+      "id": "battle-of-stirhugel-hills",
+      "name": "The Battle of Stirhügel Hills",
+      "source": "Arcane Journal: Empire of Man, pp. 20–21",
+      "writtenFor": 2500,
+      "tags": ["forest", "reserves", "monolith", "control point"],
+      "hook": "One army must find and topple a profane idol in a woodland clearing while the other closes in from every side.",
+      "attacker": "the warhost guarding the idol",
+      "defender": "the force sent to destroy it",
+      "setup": "Wooded lowlands with a Herdstone (arcane monolith and monument of glory) at the centre. Split the table into six equal zones; players alternate placing one non-character unit in a different zone until each has three, then may attach one character each. Everything else waits in reserve.",
+      "objective": "Whoever controls the Herdstone at the end scores {150} VP.",
+      "rules": [
+        { "name": "Reinforcements", "text": "Reserves may arrive in any Compulsory Moves sub-phase, even on turn one, from a table edge within one of the zones where that player placed a unit (roll a D3 to choose)." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Master of Magic": 2, "Search for the Artefact": 2, "Scout Fertile Lands": 2, "Defend Your Realm": 1 },
+        "defender": { "Search for the Artefact": 3, "Master of Magic": 2, "Defend Your Realm": 1, "Scout Fertile Lands": 1 }
+      }
+    },
+    {
+      "id": "battle-of-chalons",
+      "name": "The Battle of Châlons",
+      "source": "Arcane Journal: High Elf Realms, pp. 20–21",
+      "writtenFor": 2500,
+      "tags": ["forest", "night", "lure", "wizards", "monolith"],
+      "hook": "Woodsmen goad a warherd away from its sacred stone so they can strike at the sorcerers who tend it.",
+      "attacker": "the woodsmen",
+      "defender": "the warherd and its sorcerers",
+      "setup": "A forest with a Herdstone in the defender's half. The defender places at least one Wizard within 3\" of it and deploys the rest of the army in their zone; the attacker deploys afterwards.",
+      "objective": "The Herdstone's controller scores {150} VP. The defender scores {100} VP for each of their Wizards alive at the end, and the attacker {100} VP for each enemy Wizard slain.",
+      "rules": [
+        { "name": "Drawn to Battle", "text": "Every defender unit is Impetuous; units that already were subtract 1 when rolling to see if they must charge." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Master of Magic": 3, "Scout Fertile Lands": 2, "Search for the Artefact": 1, "Defend Your Realm": 0 },
+        "defender": { "Master of Magic": 3, "Defend Your Realm": 1, "Search for the Artefact": 1, "Scout Fertile Lands": 0 }
+      }
+    },
+    {
+      "id": "battle-of-matorea",
+      "name": "The Battle of Matorea",
+      "source": "Arcane Journal: Kingdom of Bretonnia, pp. 22–23",
+      "writtenFor": 3000,
+      "tags": ["last stand", "hill", "relief force", "landing"],
+      "hook": "A besieged force holds a fortified hilltop against invaders until a relief column can reach it.",
+      "attacker": "the invaders",
+      "defender": "the besieged garrison and its relief column",
+      "setup": "A fortified hill up to 16\" wide with one rocky slope (dangerous terrain) and a flat summit fenced with stakes along one edge. The defender deploys the main force first and holds the relief force off the table; the attacker deploys afterwards.",
+      "objective": "The defender scores {250} VP if no attacking models stand on the summit at the end; the attacker scores {250} VP if only they do.",
+      "split": { "side": "defender", "parts": [ { "label": "Main force", "share": 0.58 }, { "label": "Relief force", "share": 0.42 } ], "attackerShare": 1 },
+      "rules": [
+        { "name": "Relief Column", "text": "From round two, roll one D6 for the whole relief force as Ambushers; when it arrives it all enters together from one chosen edge." },
+        { "name": "Blessed Rescuers", "text": "The relief force gains a 6+ ward save." },
+        { "name": "Staked Defences", "text": "The stakes are a low linear obstacle; charges against them are disordered, and cavalry or chariots that finish a charge touching them take a Peril test." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Defend Your Realm": 2, "Scout Fertile Lands": 2, "Search for the Artefact": 1, "Master of Magic": 0 },
+        "defender": { "Defend Your Realm": 3, "Search for the Artefact": 1, "Master of Magic": 0, "Scout Fertile Lands": 0 }
+      }
+    },
+    {
+      "id": "ambush-at-winters-teeth-pass",
+      "name": "Ambush at Winter's Teeth Pass",
+      "source": "Arcane Journal: Orc and Goblin Tribes, pp. 20–21",
+      "writtenFor": 2500,
+      "tags": ["ambush", "convoy", "mountain pass", "snow", "pincer"],
+      "hook": "Raiders spring a trap from both sides of a mountain pass on a laden caravan racing for a fortified outpost.",
+      "attacker": "the raiders",
+      "defender": "the caravan and its escort",
+      "setup": "A snowy pass between cliffs with a 6\" road running east to west down the middle. The defender places three goods carts on the road and deploys; the attacker splits their army into two roughly equal halves, one on each flank.",
+      "objective": "The defender scores {100} VP for each cart that leaves by the east edge and {100} VP if their leader escapes the same way; the attacker scores {100} VP for each cart destroyed and {100} VP if their general slays the enemy leader.",
+      "split": { "side": "defender", "parts": [ { "label": "Caravan guard", "share": 0.4 }, { "label": "Escort", "share": 0.6 } ], "attackerShare": 1 },
+      "rules": [
+        { "name": "Late Snows", "text": "Infantry and carts may only march while on the road." },
+        { "name": "Fleeing to Safety", "text": "Defending units or carts that reach the east edge leave the battle safely rather than being destroyed." },
+        { "name": "Goods Carts", "text": "Each cart is a single model with S4, T5, 3 Wounds and one crew." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Search for the Artefact": 3, "Defend Your Realm": 1, "Scout Fertile Lands": 1, "Master of Magic": 0 },
+        "defender": { "Scout Fertile Lands": 3, "Search for the Artefact": 2, "Defend Your Realm": 1, "Master of Magic": 0 }
+      }
+    },
+    {
+      "id": "clash-on-the-zandri-road",
+      "name": "Clash on the Zandri Road",
+      "source": "Arcane Journal: Tomb Kings of Khemri, pp. 22–23",
+      "writtenFor": 2500,
+      "tags": ["badlands", "road", "recovery", "duel"],
+      "hook": "A priest-led army comes to reclaim a fallen king's preserved body, held as a trophy by a brutish warlord.",
+      "attacker": "the warlord's horde",
+      "defender": "the priest's army",
+      "setup": "Sparse badlands of rocks, rises and scrub with a road down the western edge. The defender deploys first; the attacker follows, with their general placed at the centre of the army.",
+      "objective": "If either general falls, mark where. At the end, the side with the greater Unit Strength within 6\" of each marker, ignoring fleeing models, scores {200} VP for it.",
+      "rules": [],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Search for the Artefact": 2, "Defend Your Realm": 1, "Scout Fertile Lands": 2, "Master of Magic": 1 },
+        "defender": { "Search for the Artefact": 3, "Master of Magic": 2, "Defend Your Realm": 1, "Scout Fertile Lands": 1 }
+      }
+    },
+    {
+      "id": "ruins-of-hollum",
+      "name": "The Ruins of Hollum",
+      "source": "Arcane Journal: Warriors of Chaos, pp. 20–21",
+      "writtenFor": 2500,
+      "tags": ["ruins", "ritual", "monument", "challenges", "ambush"],
+      "hook": "An army marches on a warlord who has spent days communing with dark powers at a monument in a ruined town.",
+      "attacker": "the marching army",
+      "defender": "the warlord and her followers",
+      "setup": "A ruined town with a great monument (arcane monolith and monument of glory) in the defender's area. The defender deploys first, holding at least one unit back as Ambushers; the attacker deploys afterwards.",
+      "objective": "The defender scores {50} VP for each enemy character slain in a challenge; the attacker scores {50} VP for each of their characters alive and not fleeing at the end.",
+      "rules": [
+        { "name": "Judgement of the Gods", "text": "Defending characters may re-roll on any table of gifts or rewards their army uses." },
+        { "name": "Reinforcements", "text": "Ambushers may only enter from the southern edge, and any that cannot fit wait a turn." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Defend Your Realm": 2, "Search for the Artefact": 2, "Master of Magic": 1, "Scout Fertile Lands": 1 },
+        "defender": { "Master of Magic": 3, "Search for the Artefact": 2, "Defend Your Realm": 1, "Scout Fertile Lands": 0 }
+      }
+    },
+    {
+      "id": "prophet-and-the-hunter",
+      "name": "The Prophet & the Hunter",
+      "source": "Arcane Journal: Wood Elf Realms, pp. 20–21",
+      "writtenFor": 2500,
+      "tags": ["hunt", "ambush", "escape", "forest", "assassination"],
+      "hook": "A vengeful hunter tracks a prophet into the deep woods, walks into a trap, and must make the kill and cut a way out.",
+      "attacker": "the hunters",
+      "defender": "the prophet's warhost",
+      "setup": "A forest battlefield with a Herdstone. The defender deploys the main force first and holds the ambushing force back; the attacker then deploys everything.",
+      "objective": "The defender scores {250} VP if the enemy general is slain. Once the enemy prophet (their general) is dead, the attacker scores {50} VP for each unit that fights its way off the table.",
+      "split": { "side": "defender", "parts": [ { "label": "Main force", "share": 0.43 }, { "label": "Ambushing force", "share": 0.57 } ], "attackerShare": 0.71 },
+      "rules": [
+        { "name": "Roaming Warherds", "text": "Every unit in the ambushing force gains Ambushers." },
+        { "name": "Fighting to Safety", "text": "After the prophet falls, attacking units that touch or cross any table edge leave as survivors." },
+        { "name": "Vengeful Wrath", "text": "Every attacking unit is Impetuous." }
+      ],
+      "length": "6 rounds, attacker first",
+      "fits": {
+        "attacker": { "Scout Fertile Lands": 3, "Defend Your Realm": 2, "Master of Magic": 1, "Search for the Artefact": 1 },
+        "defender": { "Master of Magic": 3, "Defend Your Realm": 1, "Search for the Artefact": 1, "Scout Fertile Lands": 0 }
+      }
+    }
+  ]
+}

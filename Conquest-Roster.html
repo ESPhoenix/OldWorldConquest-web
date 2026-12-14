@@ -770,6 +770,12 @@
     .absent-note { color: #f0a08f; font-style: normal; }
     .loadout-reset { margin-left: .5rem; vertical-align: middle; text-transform: none; letter-spacing: 0; }
 
+    .scenario-card { margin: .4rem 0 .6rem; }
+    .campaign-result-form .campaign-objectives { grid-column: 1 / -1; order: -1; margin: 0 0 .2rem; }
+    .scenario-card p { margin: .35rem 0; }
+    .scenario-rules { margin: .4rem 0; padding-left: 1.1rem; color: var(--text-2); font: .8rem/1.5 var(--ui); }
+    .scenario-rules li { margin: .2rem 0; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .appbar { flex-wrap: wrap; gap: .6rem; }
@@ -2749,12 +2755,79 @@
         campaign.scenarioSelections[index] = selected;
         return true;
       }
+      /* Old World scenarios (Arcane Journals): themed pools per quest pairing */
+      let arcaneScenarios = [];
+      fetch(new URL('Mord-World/Old_World_Arcane_Scenarios.json',window.location.href)).then(response => response.ok ? response.json() : null).then(json => {
+        arcaneScenarios = json?.scenarios || [];
+        if (arcaneScenarios.length && typeof renderChallengeCampaign === 'function') renderChallengeCampaign();
+      }).catch(() => {});
+      function arcanePoolFor(campaign) {
+        return arcaneScenarios.map(scenario => {
+          const fit = (role,quest) => Number(scenario.fits?.[role]?.[quest] || 0);
+          const aAttacks = fit('attacker',campaign.questA) + fit('defender',campaign.questB);
+          const bAttacks = fit('attacker',campaign.questB) + fit('defender',campaign.questA);
+          return { id:scenario.id, score:Math.max(aAttacks,bAttacks), attacker:aAttacks > bAttacks ? 'a' : bAttacks > aAttacks ? 'b' : null };
+        }).sort((x,y) => y.score - x.score).slice(0,3);
+      }
+      function campaignPointsLimit(campaign) {
+        const limits = [campaign.challengerId,campaign.challengedId].map(id => Number(rosterById(id)?.data?.builder?.pointsLimit) || 0).filter(Boolean);
+        return limits.length ? Math.min(...limits) : 500;
+      }
+      function ensureCampaignOldWorldScenario(campaign,index) {
+        if (!arcaneScenarios.length) return false;
+        campaign.owSelections ||= {};
+        if (campaign.owSelections[index] && arcaneScenarios.some(scenario => scenario.id === campaign.owSelections[index].id)) return false;
+        const pool = arcanePoolFor(campaign);
+        if (!pool.length) return false;
+        const key = `${campaign.questA}|||${campaign.questB}`;
+        campaign.owDeck ||= {};
+        campaign.owDeck[key] ||= shuffledCampaignPool(pool.map(entry => entry.id));
+        const used = Object.entries(campaign.owSelections).filter(([stage]) => Number(stage) !== index).map(([,selection]) => selection.id);
+        const id = campaign.owDeck[key].find(candidate => !used.includes(candidate)) || campaign.owDeck[key][0];
+        const previousWinner = campaign.results[index - 1]?.winner;
+        const attacker = pool.find(entry => entry.id === id)?.attacker || (previousWinner === 'a' ? 'b' : previousWinner === 'b' ? 'a' : 'a');
+        campaign.owSelections[index] = { id, attacker };
+        return true;
+      }
+      function campaignOldWorldScenarioAt(campaign,index) {
+        const selection = campaign.owSelections?.[index];
+        const scenario = selection && arcaneScenarios.find(entry => entry.id === selection.id);
+        return scenario ? { scenario, attacker:selection.attacker } : null;
+      }
+      function scaledVp(value, scale) { return Math.max(5,Math.round(Number(value) * scale / 5) * 5); }
+      function oldWorldScenarioMarkup(campaign,index,aName,bName,played) {
+        const found = campaignOldWorldScenarioAt(campaign,index);
+        if (!found) return '';
+        const { scenario, attacker } = found;
+        const attackerName = attacker === 'a' ? aName : bName, defenderName = attacker === 'a' ? bName : aName;
+        if (played) return `<p class="campaign-note"><strong>${safe(scenario.name)}</strong>, with ${safe(attackerName)} attacking.</p>`;
+        const points = campaignPointsLimit(campaign);
+        const scale = points / (Number(scenario.writtenFor) || points);
+        const objective = safe(scenario.objective).replace(/\{(\d+)\}/g,(_,value) => `<b>${scaledVp(value,scale)}</b>`);
+        const round5 = value => Math.round(value / 5) * 5;
+        const split = scenario.split ? (() => {
+          const splitter = scenario.split.side === 'defender' ? defenderName : attackerName, other = scenario.split.side === 'defender' ? attackerName : defenderName;
+          const parts = scenario.split.parts.map(part => `${round5(points * part.share)} pts ${part.label.toLowerCase()}`);
+          const otherPoints = round5(points * (scenario.split.attackerShare ?? 1));
+          return `<p><b>Forces:</b> ${safe(splitter)} fields a ${safe(parts.join(' and a '))}${otherPoints !== points ? `, while ${safe(other)} fields ${otherPoints} pts` : ''}.</p>`;
+        })() : '';
+        return `<div class="scenario-card">
+          <p><strong>${safe(scenario.name)}</strong>: ${safe(scenario.hook)} <strong>${safe(attackerName)}</strong> attacks as ${safe(scenario.attacker)}, and <strong>${safe(defenderName)}</strong> defends as ${safe(scenario.defender)}.</p>
+          <p><b>Setup:</b> ${safe(scenario.setup)}</p>
+          ${split}
+          <p><b>Objective:</b> Standard Victory Points, plus the following. ${objective}</p>
+          ${scenario.rules?.length ? `<ul class="scenario-rules">${scenario.rules.map(rule => `<li><b>${safe(rule.name)}.</b> ${safe(rule.text)}</li>`).join('')}</ul>` : ''}
+          <p class="campaign-note">${safe(scenario.length)} · ${safe(scenario.source)}${Math.abs(scale - 1) > 0.01 ? ` · written for ${Number(scenario.writtenFor).toLocaleString()} pts, bonuses scaled to ${points}` : ''}</p>
+        </div>`;
+      }
       function campaignBranchPreview(campaign,index,type,matchup,aName,bName) {
         const nextType = campaign.shape[index + 1];
         if (type === 'M') {
           if (nextType === 'O') {
             const theme = SCENARIO_BOONS[matchup?.scenario]?.name || 'scenario-themed boon';
-            return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle; in a draw, meeting the objective still earns a mark.</div>`;
+            const pool = arcanePoolFor(campaign).map(entry => arcaneScenarios.find(scenario => scenario.id === entry.id)?.name).filter(Boolean);
+            const poolText = pool.length ? ` (${pool.length > 1 ? `${pool.slice(0,-1).join(', ')} or ${pool[pool.length - 1]}` : pool[0]})` : '';
+            return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle${safe(poolText)}; in a draw, meeting the objective still earns a mark.</div>`;
           }
           if (nextType === 'M') return '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>';
           return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
@@ -2890,6 +2963,10 @@
             const objectiveB = mordheimQuestObjective(campaign.questB,roleB,matchup.scenario);
             if (!result) details += `<p><b>Objective:</b> ${safe(missionObjective)}</p><div class="campaign-objectives"><div class="campaign-objective"><strong>${safe(aName)} · ${safe(campaign.questA)}</strong><p>${safe(objectiveA.focus)}${objectiveA.credit ? ` ${safe(objectiveA.credit)}` : ''}</p></div><div class="campaign-objective"><strong>${safe(bName)} · ${safe(campaign.questB)}</strong><p>${safe(objectiveB.focus)}${objectiveB.credit ? ` ${safe(objectiveB.credit)}` : ''}</p></div></div>`;
           }
+          if (type === 'O' && (current || result)) {
+            scenarioSelectionChanged = ensureCampaignOldWorldScenario(campaign,index) || scenarioSelectionChanged;
+            details += oldWorldScenarioMarkup(campaign,index,aName,bName,Boolean(result));
+          }
           if (type === 'O' && index > 0 && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon) {
             const boon = campaign.results[index - 1].boon;
             if (!result) details += `<div class="success-box"><strong>${safe(challengeSideName(campaign,campaign.results[index - 1].winner))} holds the ${safe(boon.name || boon.title)}:</strong> ${safe(boon.effect)}</div>`;
@@ -2936,6 +3013,8 @@
         campaign.results = [];
         campaign.scenarioSelections = {};
         campaign.scenarioDeck = {};
+        campaign.owSelections = {};
+        campaign.owDeck = {};
         for (const attackerQuest of CHALLENGE_QUESTS) for (const defenderQuest of CHALLENGE_QUESTS) {
           const cell = challengeMatrix[attackerQuest][defenderQuest];
           campaign.scenarioDeck[campaignCellKey(attackerQuest,defenderQuest)] = shuffledCampaignPool(cell.scenarios.map(scenario => scenario.id));
@@ -3076,9 +3155,9 @@
         const roster = rosterById(ownRosterId);
         if (!roster) return null;
         const type = campaign.shape[index];
-        const scenario = type === 'M' ? campaignRecordedScenarioAt(campaign,index,result) : null;
+        const scenario = type === 'M' ? campaignRecordedScenarioAt(campaign,index,result) : campaignOldWorldScenarioAt(campaign,index) ? { scenario:campaignOldWorldScenarioAt(campaign,index).scenario.name } : null;
         const outcome = result.winner === 'draw' ? 'Draw' : result.winner === side ? 'Win' : 'Loss';
-        const plan = type === 'M' ? `Mordheim · ${scenario?.scenario || 'Scenario'}` : 'Old World';
+        const plan = type === 'M' ? `Mordheim · ${scenario?.scenario || 'Scenario'}` : `Old World${scenario?.scenario ? ` · ${scenario.scenario}` : ''}`;
         const notes = [`Game ${index + 1} of ${campaign.shape.length}${scenario?.scenario ? ` at ${scenario.scenario}` : ''}: ${campaignResultSummary(campaign,index,result)}`];
         return {
           id:uid(), challengeId:campaign.id, stageIndex:index, date:result.date || String(campaign.createdAt || today()).slice(0,10),
