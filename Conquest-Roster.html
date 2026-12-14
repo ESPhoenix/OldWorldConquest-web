@@ -758,6 +758,12 @@
     .spell-detail span { display: inline-flex; gap: .35rem; color: var(--text); font-size: .76rem; }
     .spell-detail b { color: var(--muted); font: 700 .6rem/1.7 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
 
+    .lock-tag { color: var(--warning); font-weight: 700; }
+    .lock-tag.open { color: var(--green); }
+    .lock-note { margin: .5rem 0 0; color: var(--muted); font-size: .76rem; }
+    .build-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .build-fieldset:disabled { opacity: .55; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .appbar { flex-wrap: wrap; gap: .6rem; }
@@ -1931,10 +1937,27 @@
         if (sourceCategory === 'characters') return rawUnitCanBeLowHammerWizard(raw) ? 'wizard' : 'character';
         return ({ special:'special', rare:'rare' })[category] || 'other';
       }
-      function addCatalogUnit() {
+      function campaignUnderway() { return (Number(data.aftermathCount) || 0) > 0 || (data.battles || []).some(entry => entry.challengeId || /Conquest|Aftermath/i.test(`${entry.plan} ${entry.notes}`)); }
+      function unitBuildLocked(unit) { return Boolean(unit?.build) && campaignUnderway() && !unit.upgradeUnlocked; }
+      function recruitCost(unit) {
+        const base = conquestCosts(unit).add;
+        if (unit.role === 'character' || unit.role === 'wizard') return base;
+        const discount = Math.max(0,...data.territories.filter(territory => territory.type === 'large-settlement').map(territory => territory.upgraded ? 3 : 2));
+        return Math.max(1,base - discount);
+      }
+      async function addCatalogUnit() {
         const draft = data.builder.pending;
         if (!draft) return;
         const unit = { ...deepCopy(draft), id: uid(), build: deepCopy(draft.build) };
+        if (campaignUnderway()) {
+          unit.points = getBuiltUnitPoints(unit.build);
+          const cost = recruitCost(unit);
+          if (goldBalance() < cost) { toast(`Recruiting ${unit.name} costs ${cost} gold — you have ${goldBalance()}`); return; }
+          const ok = await confirmDialog({ title:'Recruit unit', confirmLabel:`Recruit · ${cost} gold`, message:`Add <strong style="color:var(--text)">${escapeHtml(unit.name)}</strong> (${unit.points} pts) to your order of battle for <strong style="color:var(--gold)">${cost} gold</strong>? New units join at 0 renown.` });
+          if (!ok) return;
+          addLedger(`Recruit ${unit.name}`,-cost);
+          unit.renown = 0;
+        }
         unit.build.expanded = false;
         unit.points = getBuiltUnitPoints(unit.build);
         data.units.push(unit);
@@ -2312,6 +2335,15 @@
         wizard.scrolls[Number(select.dataset.lhScroll)] = select.value;
         save(); refreshBattleMode();
       });
+      function unitConditionChips(unit) {
+        const chips = [];
+        const wounds = scoutingStatMaximum(unitProfile(unit.build)[0]?.W) || 1;
+        if (unit.injury === 'Critical Injury') chips.push(`<span class="hero-chip injury" title="Critical injury: starts the next battle with 50% wounds allocated">Starts with ${Math.ceil(wounds / 2)} wound${Math.ceil(wounds / 2) === 1 ? '' : 's'} lost</span>`);
+        if (unit.injury === 'Major Injury') chips.push('<span class="hero-chip injury" title="Major injury: starts the next battle with 1 wound allocated">Starts with 1 wound lost</span>');
+        if (Number(unit.casualties) > 0) chips.push(`<span class="hero-chip warn" title="Casualty score: remove these models after the unit is first set up">−${Number(unit.casualties)} model${Number(unit.casualties) === 1 ? '' : 's'} at deployment</span>`);
+        if (unit.upgradeUnlocked) chips.push('<span class="hero-chip good">Upgrade open</span>');
+        return chips.join('');
+      }
       function owGearNames(unit) {
         return [...new Set(String(unitEquipmentSummary(unit) || '').split(/\s+·\s+|,\s*|\s+and\s+/).map(name => name.trim()).filter(name => name && !/^on foot$/i.test(name)))];
       }
@@ -2337,7 +2369,7 @@
         if (!data.units.length) {
           root.innerHTML = '<div class="empty">No units yet.</div>';
         } else {
-          root.innerHTML = data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}${unit.injury && unit.injury !== 'None' ? ` <span class="hero-chip injury">${safe(unit.injury)}</span>` : ''}</h3>${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
+          root.innerHTML = data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}</h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
         }
         dialog.showModal();
       }
@@ -3392,7 +3424,7 @@
         const expandedBuildCards = new Set(activeUnitId && dialogContent?.querySelector('[data-build-main][open]') ? [activeUnitId] : []);
         const expandedReferences = new Set(activeUnitId && dialogContent?.querySelector('.unit-reference[open]') ? [activeUnitId] : []);
         root.innerHTML = data.units.map((u, i) => `<article class="unit-card ${u.general ? 'is-general' : ''} ${['character','wizard'].includes(u.role) ? 'is-hero' : 'is-troop'}" data-id="${safe(u.id)}" data-order-type="unit" data-order-key="${safe(u.id)}" draggable="true">
-          <div class="unit-top"><div class="unit-summary"><div class="unit-title"><span class="unit-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="unit-number">${i + 1}</span><strong>${safe(u.name || 'Unnamed unit')}</strong><span class="unit-type-tag ${['character','wizard'].includes(u.role) ? 'hero' : 'troop'}">${['character','wizard'].includes(u.role) ? 'Hero' : 'Troop'}</span></div>${unitChampionNameMarkup(u)}<div class="unit-equipment"><span>Equipment</span><strong>${safe(unitEquipmentSummary(u))}</strong></div><div class="unit-renown"><span class="renown-label">Renown</span>${u.named ? '<span class="badge">Named · no renown</span>' : `<span class="renown-track" role="img" aria-label="${Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0)))} of 30 renown earned${Number(u.renown) > 30 ? `; ${Number(u.renown)} total` : ''}" title="${Number(u.renown) || 0} renown">${Array.from({length:30},(_,slot) => `<span class="renown-box ${slot < Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0))) ? 'earned' : ''}"></span>`).join('')}</span>`}<span class="badge">${safe(rankFor(u))}</span></div></div><span class="unit-cost" aria-label="${unitPoints(u).toLocaleString()} points" title="${unitPoints(u).toLocaleString()} points">${unitPoints(u).toLocaleString()}<small>points</small></span></div>
+          <div class="unit-top"><div class="unit-summary"><div class="unit-title"><span class="unit-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="unit-number">${i + 1}</span><strong>${safe(u.name || 'Unnamed unit')}</strong><span class="unit-type-tag ${['character','wizard'].includes(u.role) ? 'hero' : 'troop'}">${['character','wizard'].includes(u.role) ? 'Hero' : 'Troop'}</span></div>${unitChampionNameMarkup(u)}${unitConditionChips(u) ? `<div class="hero-chips">${unitConditionChips(u)}</div>` : ''}<div class="unit-equipment"><span>Equipment</span><strong>${safe(unitEquipmentSummary(u))}</strong></div><div class="unit-renown"><span class="renown-label">Renown</span>${u.named ? '<span class="badge">Named · no renown</span>' : `<span class="renown-track" role="img" aria-label="${Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0)))} of 30 renown earned${Number(u.renown) > 30 ? `; ${Number(u.renown)} total` : ''}" title="${Number(u.renown) || 0} renown">${Array.from({length:30},(_,slot) => `<span class="renown-box ${slot < Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0))) ? 'earned' : ''}"></span>`).join('')}</span>`}<span class="badge">${safe(rankFor(u))}</span></div></div><span class="unit-cost" aria-label="${unitPoints(u).toLocaleString()} points" title="${unitPoints(u).toLocaleString()} points">${unitPoints(u).toLocaleString()}<small>points</small></span></div>
           <button class="unit-details-button" type="button" data-open-unit-details data-unit-id="${safe(u.id)}" data-unit-title="${safe(u.name || 'Unnamed unit')}">Edit details</button>
           <template data-unit-details><div class="unit-editor-content">
           <div class="record-head"><span class="hint"></span><button class="button danger small no-print" data-action="remove-unit" data-id="${safe(u.id)}" type="button">Remove unit</button></div>
@@ -3402,10 +3434,10 @@
             <div class="field wide"><label>Name</label><input data-collection="units" data-id="${safe(u.id)}" data-field="name" value="${safe(u.name)}" placeholder="Unit name"></div>
             <div class="field"><label>Role</label><select data-collection="units" data-id="${safe(u.id)}" data-field="role">${ROLES.map(([v, label]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
             <div class="field"><label>Points</label><input type="number" min="0" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="points" value="${safe(u.build ? getBuiltUnitPoints(u.build) : u.points)}" ${u.build ? 'readonly title="Calculated from the selected unit and options"' : ''}></div>
-            <div class="field"><label>Models</label><input type="number" min="${Number(u.build?.minimum || 1)}" ${u.build?.maximum ? `max="${Number(u.build.maximum)}"` : ''} step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="models" value="${safe(u.models)}"></div>
-            <div class="field"><label>Renown</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="renown" value="${safe(u.renown)}" ${u.named ? 'disabled title="Named characters do not gain renown"' : ''}></div>
-            <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}"></div>
-            <div class="field"><label>Injury</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury"><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
+            <div class="field"><label>Models</label><input type="number" min="${Number(u.build?.minimum || 1)}" ${u.build?.maximum ? `max="${Number(u.build.maximum)}"` : ''} step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="models" value="${safe(u.models)}" ${unitBuildLocked(u) ? 'disabled title="Add models as an upgrade in the aftermath"' : ''}></div>
+            <div class="field"><label>Renown</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="renown" value="${safe(u.renown)}" ${u.named ? 'disabled title="Named characters do not gain renown"' : campaignUnderway() ? 'readonly title="Renown is earned in the aftermath"' : ''}></div>
+            <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}" ${campaignUnderway() ? 'readonly title="Casualties are rolled and recuperated in the aftermath"' : ''}></div>
+            <div class="field"><label>Injury</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury" ${campaignUnderway() ? 'disabled title="Injuries are rolled in the aftermath"' : ''}><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
              <div class="field"><label>Wizard level</label><input type="number" min="0" max="4" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="wizardLevel" value="${safe(u.build?.lowHammerWizard ? 0 : u.wizardLevel)}" ${u.role !== 'wizard' || u.build?.lowHammerWizard ? 'disabled' : ''}></div>
             <div class="field"><label>Extra slots</label><div class="slot-box">${SLOTS.map(([key, label]) => `<label><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="extra" value="${key}" ${(u.extra || []).includes(key) ? 'checked' : ''}>${safe(label)}</label>`).join('')}</div></div>
              <div class="field"><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="general" ${u.general ? 'checked' : ''} ${u.named || u.build?.lowHammerWizard ? 'disabled title="This model cannot be a campaign general"' : ''}> General</label><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="named" ${u.named ? 'checked' : ''}> Named character</label></div>
@@ -3414,7 +3446,7 @@
             <div class="field"><label>Veteran abilities</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="abilities" placeholder="Record abilities earned">${safe(u.abilities)}</textarea></div>
             <div class="field"><label>Notes</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="notes" placeholder="Equipment, upgrades, injury details…">${safe(u.notes)}</textarea></div>
           </div>
-           ${u.build ? `<details class="build-details" data-build-main data-unit-id="${safe(u.id)}" style="margin-top:.7rem" ${(u.build.expanded || expandedBuildCards.has(u.id)) ? 'open' : ''}><summary>Configure unit · ${safe(displayName(u.build.category))} · ${safe(displayName(u.build.composition))}</summary><div class="builder-choices">${buildChoiceGroup(u,'equipment','Weapons & equipment')}${buildChoiceGroup(u,'armor','Armour')}${buildChoiceGroup(u,'mounts','Mount')}${renderBuildToggles(u,'options','Unit options')}${renderBuildToggles(u,'command','Command options')}${renderBuilderMagic(u)}${u.build.lowHammerWizard ? renderLowHammerWizard(u) : renderBuilderSpells(u)}${renderBuilderDetachments(u)}</div></details>` : ''}
+           ${u.build ? `<details class="build-details" data-build-main data-unit-id="${safe(u.id)}" style="margin-top:.7rem" ${(u.build.expanded || expandedBuildCards.has(u.id)) ? 'open' : ''}><summary>Configure unit · ${safe(displayName(u.build.category))} · ${safe(displayName(u.build.composition))}${unitBuildLocked(u) ? ' · <span class="lock-tag">locked</span>' : u.upgradeUnlocked ? ' · <span class="lock-tag open">upgrade open</span>' : ''}</summary>${unitBuildLocked(u) ? '<p class="lock-note">Upgrades are bought in the aftermath (Order of battle step) for gold, once per unit per aftermath.</p>' : ''}<fieldset class="build-fieldset" ${unitBuildLocked(u) ? 'disabled' : ''}><div class="builder-choices">${buildChoiceGroup(u,'equipment','Weapons & equipment')}${buildChoiceGroup(u,'armor','Armour')}${buildChoiceGroup(u,'mounts','Mount')}${renderBuildToggles(u,'options','Unit options')}${renderBuildToggles(u,'command','Command options')}${renderBuilderMagic(u)}${u.build.lowHammerWizard ? renderLowHammerWizard(u) : renderBuilderSpells(u)}${renderBuilderDetachments(u)}</div></fieldset></details>` : ''}
           </div></template>
         </article>`).join('');
         refreshUnitDetailsDialog();
@@ -3963,8 +3995,12 @@
           const known = String(unit?.abilities || '');
           const choices = VETERAN_ABILITIES.filter(([name]) => !known.includes(name));
           const rankUp = tierAfter > tierBefore && !(entry.destroyed);
-          const picks = rankUp && !character ? Array.from({ length:tierAfter - tierBefore },(_,index) => `<select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Veteran ability…</option>${choices.map(([name,text]) => `<option value="${safe(name)}" title="${safe(text)}">${safe(name)}</option>`).join('')}</select>`).join('') : '';
-          return `<div class="am-renown"><div><strong>${safe(entry.name)}</strong><small>${entry.renown.map(item => `${safe(item.label)} +${item.value}`).join(' · ')}${entry.forgedDice ? ` · Forged +${entry.forgedDice[0] + entry.forgedDice[1]}` : ''}</small></div><span class="pg-xp">+${total} <small>→ ${before + total}</small></span>${rankUp ? `<div class="am-rankup"><span class="hero-chip good">${safe(rankFor({ ...unit, renown:before + total }).split(' · ')[0])}</span>${character ? '<span class="hint">+1 magic item slot</span>' : picks}</div>` : ''}</div>`;
+          const vaultItems = data.vault.filter(item => !item.assigned && item.name && item.kind !== 'Spell');
+          const vaultOptions = vaultItems.length ? `<optgroup label="Magic item from the vault">${vaultItems.map(item => `<option value="vault:${safe(item.id)}">${safe(item.name)} · ${safe(item.kind)}</option>`).join('')}</optgroup>` : '';
+          const picks = rankUp ? Array.from({ length:tierAfter - tierBefore },(_,index) => character
+            ? (vaultItems.length ? `<select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Equip a vault item (optional)…</option>${vaultOptions}</select>` : '')
+            : `<select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Veteran ability…</option><optgroup label="Veteran abilities">${choices.map(([name,text]) => `<option value="${safe(name)}" title="${safe(text)}">${safe(name)}</option>`).join('')}</optgroup>${vaultOptions}</select>`).join('') : '';
+          return `<div class="am-renown"><div><strong>${safe(entry.name)}</strong><small>${entry.renown.map(item => `${safe(item.label)} +${item.value}`).join(' · ')}${entry.forgedDice ? ` · Forged +${entry.forgedDice[0] + entry.forgedDice[1]}` : ''}</small></div><span class="pg-xp">+${total} <small>→ ${before + total}</small></span>${rankUp ? `<div class="am-rankup"><span class="hero-chip good">${safe(rankFor({ ...unit, renown:before + total }).split(' · ')[0])}</span>${character ? `<span class="hint">+1 magic item slot</span>${picks}` : picks}</div>` : ''}</div>`;
         }).join('') || '<p class="hint">No renown gained.</p>';
         $('#aftermathBody').innerHTML = `<section class="am-section"><h3>Gold <span class="pg-xp">+${goldTotal}</span></h3><div class="am-lines">${gold.map(item => `<span>${safe(item.label)}<b>+${item.value}</b></span>`).join('')}</div></section>
           <section class="am-section"><h3>Injuries &amp; casualties</h3>${injuries}</section>
@@ -3977,6 +4013,8 @@
       function applyAftermathResults() {
         const { gold, units, outcome, context } = aftermathState;
         const body = $('#aftermathBody');
+        data.aftermathCount = (Number(data.aftermathCount) || 0) + 1;
+        data.units.forEach(unit => { delete unit.upgradeUnlocked; });
         const goldTotal = gold.reduce((sum,item) => sum + item.value,0);
         if (goldTotal) addLedger(`Aftermath · ${outcome}${context.opponent ? ` vs ${context.opponent}` : ''}`,goldTotal);
         if (aftermathState.injuryRerollUsed) addLedger('Injury re-roll',-1);
@@ -3999,8 +4037,16 @@
           }
           if (!entry.named && entry.injury?.key !== 'killed') {
             unit.renown = (Number(unit.renown) || 0) + aftermathRenown(entry);
-            const abilities = [...body.querySelectorAll(`[data-am-ability="${CSS.escape(entry.id)}"]`)].map(select => select.value).filter(Boolean);
+            const picks = [...body.querySelectorAll(`[data-am-ability="${CSS.escape(entry.id)}"]`)].map(select => select.value).filter(Boolean);
+            const abilities = picks.filter(value => !value.startsWith('vault:'));
             if (abilities.length) unit.abilities = [String(unit.abilities || '').trim(),...abilities].filter(Boolean).join('\n');
+            picks.filter(value => value.startsWith('vault:')).forEach(value => {
+              const item = data.vault.find(entry_ => entry_.id === value.slice(6));
+              if (!item || item.assigned) return;
+              item.assigned = unit.id;
+              unit.magicItems = [String(unit.magicItems || '').trim(),item.name].filter(Boolean).join('\n');
+              notes.push(`${unit.name} takes ${item.name} from the vault`);
+            });
           }
         });
         const removed = [];
@@ -4042,16 +4088,25 @@
           ? `<div class="pg-injury lucky"><div class="pg-dice">${exploration.dice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${exploration.roll} · ${exploration.type === 'special' ? 'Special territory' : safe(territoryName(exploration.type))}</strong><small>${exploration.claimed ? 'Claimed' : exploration.type === 'special' ? 'Pick any result from 21–42.' : '10 gold to claim.'}</small></div></div>
              ${exploration.claimed ? '' : `<div class="am-row">${exploration.type === 'special' ? `<select id="amSpecialTerritory">${TERRITORY_ROLLS.filter(([max]) => max >= 22 && max <= 42).map(([,type]) => `<option value="${type}">${safe(territoryName(type))}</option>`).join('')}</select>` : ''}${data.territories.length >= capacity ? `<select id="amReplaceTerritory"><option value="">Replace…</option>${data.territories.map(territory => `<option value="${safe(territory.id)}">${safe(territory.name || territoryName(territory.type))}</option>`).join('')}</select>` : ''}<button class="button small primary" type="button" data-am-action="claim" ${balance < 10 ? 'disabled' : ''}>Claim · 10 gold</button></div>`}`
           : `<div class="am-row"><button class="button small" type="button" data-am-action="explore" ${balance < 10 ? 'disabled title="Needs 10 gold to claim"' : ''}><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Exploration roll</button><span class="hint">${data.territories.length}/${capacity} territories</span></div>`;
+        const wellspringPicks = data.territories.filter(territory => territory.type === 'wellspring').reduce((sum,territory) => sum + (territory.upgraded ? 2 : 1),0);
+        const wellspringUsed = Object.keys(used).filter(key => key.startsWith('wellspring-')).length;
         const recuperate = data.units.filter(unit => Number(unit.casualties) > 0).map(unit => {
           const cost = conquestCosts(unit).recuperate;
           const done = used[`recuperate-${unit.id}`];
-          return `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">casualties ${Number(unit.casualties)}</span></span>${done ? `<span class="hero-chip">${safe(done)}</span>` : `<button class="button small" type="button" data-am-action="recuperate" data-unit-id="${safe(unit.id)}" ${balance < cost ? 'disabled' : ''}>Recuperate · ${cost} gold</button>`}</div>`;
+          const wellspring = used[`wellspring-${unit.id}`];
+          return `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">casualties ${Number(unit.casualties)}</span></span>${done ? `<span class="hero-chip">${safe(done)}</span>` : `${wellspringPicks ? `<label class="am-check small" title="Wellspring: treated as not having taken part (heals on 2+)"><input type="checkbox" data-am-wellspring="${safe(unit.id)}" ${wellspring ? 'checked' : ''} ${!wellspring && wellspringUsed >= wellspringPicks ? 'disabled' : ''}><span>Wellspring</span></label>` : ''}<button class="button small" type="button" data-am-action="recuperate" data-unit-id="${safe(unit.id)}" ${balance < cost ? 'disabled' : ''}>Recuperate · ${cost} gold</button>`}</div>`;
+        }).join('');
+        const upgrades = data.units.filter(unit => unit.build).map(unit => {
+          const cost = conquestCosts(unit).upgrade;
+          return `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">${unitPoints(unit)} pts</span></span>${unit.upgradeUnlocked ? '<span class="hero-chip good">Upgrade open · edit on the Army tab</span>' : `<button class="button small ghost" type="button" data-am-action="upgrade" data-unit-id="${safe(unit.id)}" ${balance < cost ? 'disabled' : ''}>Upgrade · ${cost} gold</button>`}</div>`;
         }).join('');
         $('#aftermathBody').innerHTML = `${general}${removed}
           <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && challengeBook.active?.id === aftermathState.context.challengeId ? campaignProgressMarkup(challengeBook.active,aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
           <section class="am-section"><h3>Stronghold</h3><div class="am-row"><span class="am-grow">${safe(data.campaign.strongholdLevel)} <span class="hint">barracks ${barracks}/${caps.barracks}</span></span>${upgrade && !used.stronghold ? `<button class="button small" type="button" data-am-action="stronghold" ${balance < upgrade[1] ? 'disabled' : ''}>${safe(upgrade[0].split(' ')[0])} · ${upgrade[1]} gold</button>` : ''}${!used.barracks && barracks < caps.barracks && totalUnitLimit() < 30 ? `<button class="button small" type="button" data-am-action="barracks" ${balance < 5 ? 'disabled' : ''}>Barracks · 5 gold</button>` : ''}</div></section>
           <section class="am-section"><h3>Territories</h3>${explorationMarkup}</section>
-          <section class="am-section"><h3>Order of battle</h3>${recuperate || '<p class="hint">No units to recuperate.</p>'}</section>`;
+          <section class="am-section"><h3>Recuperate</h3>${recuperate || '<p class="hint">No casualties to recover.</p>'}</section>
+          <section class="am-section"><h3>Upgrade units</h3>${upgrades || '<p class="hint">No units.</p>'}</section>
+          <section class="am-section"><h3>Recruit</h3><p class="hint">Add units on the Army tab; the recruiting cost is charged in gold when you add them.</p></section>`;
         $('#aftermathBack').hidden = true;
         $('#aftermathNext').textContent = 'Finish';
         aftermathHeader();
@@ -4105,12 +4160,21 @@
           exploration.claimed = true;
           toast(`${territoryName(type)} claimed`);
         }
+        if (action === 'upgrade') {
+          const unit = data.units.find(item => item.id === button.dataset.unitId);
+          if (!unit || unit.upgradeUnlocked) return;
+          const cost = conquestCosts(unit).upgrade;
+          if (goldBalance() < cost) return;
+          addLedger(`Upgrade ${unit.name}`,-cost);
+          unit.upgradeUnlocked = true;
+          toast(`${unit.name} can be upgraded on the Army tab until the next battle`);
+        }
         if (action === 'recuperate') {
           const unit = data.units.find(item => item.id === button.dataset.unitId);
           if (!unit) return;
           const cost = conquestCosts(unit).recuperate;
           if (goldBalance() < cost) return;
-          const tookPart = aftermathState.units?.find(entry => entry.id === unit.id)?.tookPart !== false;
+          const tookPart = aftermathState.units?.find(entry => entry.id === unit.id)?.tookPart !== false && !used[`wellspring-${unit.id}`];
           const [dice] = await rollDice([{ label:`${unit.name} · Recuperate (${tookPart ? '4+' : '2+'} heals)`, count:Number(unit.casualties) || 0, sides:6 }],{ title:'Recuperation' });
           const healed = dice.filter(value => value >= (tookPart ? 4 : 2)).length;
           addLedger(`Recuperate ${unit.name}`,-cost);
@@ -6064,6 +6128,13 @@
         }
         const action = event.target.closest('[data-am-action]');
         if (action) handleAftermathAction(action);
+      });
+      $('#aftermathDialog').addEventListener('change', event => {
+        const box = event.target.closest('[data-am-wellspring]');
+        if (!box || !aftermathState) return;
+        const key = `wellspring-${box.dataset.amWellspring}`;
+        if (box.checked) aftermathState.actionsUsed[key] = true; else delete aftermathState.actionsUsed[key];
+        renderAftermathManage();
       });
       $('#aftermathNext').addEventListener('click', () => {
         if (!aftermathState) return;
