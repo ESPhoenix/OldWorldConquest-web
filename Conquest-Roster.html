@@ -2754,10 +2754,10 @@
         if (type === 'M') {
           if (nextType === 'O') {
             const theme = SCENARIO_BOONS[matchup?.scenario]?.name || 'scenario-themed boon';
-            return `<div class="campaign-branches"><strong>Possible branches</strong><ul><li>${safe(aName)} wins → A can earn quest progress and receives ${safe(theme)} for the next Old World battle.</li><li>${safe(bName)} wins → B can earn quest progress and receives ${safe(theme)} for the next Old World battle.</li><li>Draw → check each objective for quest progress; no boon is awarded.</li></ul></div>`;
+            return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle; in a draw, meeting the objective still earns a mark.</div>`;
           }
-          if (nextType === 'M') return '<div class="campaign-branches"><strong>Possible branches</strong>Record quest progress from this result; roles stay the same for the linked Mordheim mission.</div>';
-          return `<div class="campaign-branches"><strong>Possible branches</strong>${safe(aName)} or ${safe(bName)} can claim the campaign with a win; a draw leaves it contested.</div>`;
+          if (nextType === 'M') return '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>';
+          return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
         }
         if (nextType === 'M') {
           const before = campaignRolesAt(campaign,index);
@@ -2772,12 +2772,14 @@
             const defenderName = candidate.roles.defender === 'a' ? aName : bName;
             const outcome = candidate.winner === 'draw' ? 'Draw' : `${candidate.winner === 'a' ? aName : bName} wins`;
             const options = matchupAfter.scenarios.map(scenario => scenario.scenario).join(', ');
-            return `<li>${safe(outcome)} → ${safe(defenderName)} defends; ${safe(attackerName)} attacks. Next scenario is randomly drawn from: ${safe(options)}.</li>`;
+            const list = matchupAfter.scenarios.map(scenario => scenario.scenario);
+            const options_ = list.length > 1 ? `${list.slice(0,-1).join(', ')} or ${list[list.length - 1]}` : list[0] || 'a scenario';
+            return `<li><b>${safe(outcome)}</b> — ${safe(defenderName)} defends against ${safe(attackerName)} in ${safe(options_)}.</li>`;
           }).join('');
-          return `<div class="campaign-branches"><strong>Possible branches into Mordheim</strong><ul>${branches}</ul></div>`;
+          return `<div class="campaign-branches"><strong>Next Mordheim game</strong><ul>${branches}</ul></div>`;
         }
-        if (nextType === 'O') return '<div class="campaign-branches"><strong>Possible branches</strong>The next Old World battle follows; the most recent Old World result before a Mordheim game will set its attacker and defender.</div>';
-        return `<div class="campaign-branches"><strong>Possible branches</strong>${safe(aName)} or ${safe(bName)} can claim the campaign with a win; a draw leaves it contested.</div>`;
+        if (nextType === 'O') return '';
+        return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
       }
       function mordheimScenarioQualifiesForScout(scenario) {
         const source = SCENARIO_BOONS[scenario];
@@ -2786,26 +2788,26 @@
       function mordheimQuestObjective(quest,role,scenario) {
         const scoutEligible = mordheimScenarioQualifiesForScout(scenario);
         const focus = {
-          'Search for the Artefact':role === 'attacker' ? 'Relic hunters: seize the treasure or artifact before the rival warband.' : 'Relic guardians: recover or defend the prize and deny it to the rival warband.',
-          'Master of Magic':role === 'attacker' ? 'Arcane pursuit: claim the lore, tome, wand, or magical source at stake.' : 'Arcane wardens: secure the lore or magical prize before it is lost or stolen.',
-          'Defend Your Realm':role === 'attacker' ? 'Take the contested ground and dislodge its defenders.' : 'Hold the ground and deny the attackers their objective.',
-          'Scout Fertile Lands':role === 'attacker' ? 'Scouts: map and force a passage through the route.' : 'Rearguard: protect the route and stop the scouts.'
-        }[quest] || 'Pursue your warband’s campaign objective.';
+          'Search for the Artefact':role === 'attacker' ? 'Seize the relic before the rival warband does.' : 'Guard the relic and keep it from the rival warband.',
+          'Master of Magic':role === 'attacker' ? 'Claim the lore or magical source at stake.' : 'Secure the magical prize before it is lost or stolen.',
+          'Defend Your Realm':role === 'attacker' ? 'Take the contested ground from its defenders.' : 'Hold the ground against the attackers.',
+          'Scout Fertile Lands':role === 'attacker' ? 'Force a passage through and map the route.' : 'Stop the scouts and protect the route.'
+        }[quest] || 'Pursue your campaign objective.';
         let credit;
         if (quest === 'Scout Fertile Lands') {
           credit = scoutEligible
-            ? `This ${SCENARIO_BOONS[scenario].theme.toLowerCase()} matchup qualifies. If your warband fulfills the published scenario objective above, Scout Fertile Lands completes (normal reward; not +1 point), regardless of the recorded battle result. If you do not fulfill that objective, you gain no Scout credit—even if you win.`
-            : `This matchup does not qualify for Scout Fertile Lands. It awards no Scout quest point or completion; use the Old World edge objective or spend 1 Gold under the Conquest rules.`;
+            ? 'Meeting the scenario objective completes Scout Fertile Lands, whatever the result.'
+            : 'This scenario can’t advance Scout Fertile Lands; use an Old World battle instead.';
         } else {
-          credit = 'Gain 1 Campaign Quest Mark (record as +1 quest point) if you win. On a draw, gain 1 only if you achieved the published scenario objective above. On a loss without objective success, gain 0. Quest progress is capped at the normal 3-point completion threshold.';
+          credit = '';
         }
         return { focus, credit };
       }
       function oldWorldQuestRule(quest) {
-        if (quest === 'Search for the Artefact') return { kind:'count', label:'Friendly units wholly within the opponent’s territory at battle end', detail:'Gain 1 quest point per qualifying unit. You may spend 1 Gold for +1 quest point.' };
-        if (quest === 'Master of Magic') return { kind:'count', label:'Friendly Wizard casting rolls of 8+', detail:'Gain 1 quest point per qualifying casting roll. You may spend 1 Gold for +1 quest point.' };
-        if (quest === 'Defend Your Realm') return { kind:'count', label:'Friendly units wholly within your territory at battle end', detail:'Gain 1 quest point per qualifying unit. You may spend 1 Gold for +1 quest point.' };
-        return { kind:'scout', label:'Any friendly unit wholly within 4″ of a battlefield edge and wholly outside your territory at battle end', detail:'Meet this condition to complete the quest, or spend 1 Gold to complete it.' };
+        if (quest === 'Search for the Artefact') return { kind:'count', label:'Units in enemy territory', detail:'One quest point for each unit wholly within the enemy’s territory at the end.' };
+        if (quest === 'Master of Magic') return { kind:'count', label:'Casting rolls of 8+', detail:'One quest point for each casting roll of 8+ by a friendly Wizard.' };
+        if (quest === 'Defend Your Realm') return { kind:'count', label:'Units in your territory', detail:'One quest point for each unit wholly within your own territory at the end.' };
+        return { kind:'scout', label:'Edge reached', detail:'Completes if a unit ends wholly within 4″ of a table edge and outside your territory.' };
       }
       function campaignRosterGold(rosterId) {
         const roster = rosterById(rosterId);
@@ -2819,18 +2821,18 @@
         const rosterId = side === 'a' ? campaign.challengerId : campaign.challengedId;
         const name = challengeSideName(campaign,side);
         const objectiveControl = editable ? rule.kind === 'count'
-          ? `<div class="campaign-objective-controls"><label for="questCount${suffix}${stageIndex}">Qualifying events</label><input class="campaign-objective-count" id="questCount${suffix}${stageIndex}" name="questCount${suffix}" type="number" min="0" step="1" value="0"><label><input type="checkbox" name="questGold${suffix}"> Spend 1 Gold for +1 point</label></div>`
-          : `<div class="campaign-objective-controls"><label><input type="checkbox" name="questScout${suffix}"> Condition met</label><label><input type="checkbox" name="questGold${suffix}"> Spend 1 Gold to complete</label></div>`
+          ? `<div class="campaign-objective-controls"><label for="questCount${suffix}${stageIndex}">${safe(rule.label)}</label><input class="campaign-objective-count" id="questCount${suffix}${stageIndex}" name="questCount${suffix}" type="number" min="0" step="1" value="0" data-stepper><label><input type="checkbox" name="questGold${suffix}"> +1 for 1 gold (${campaignRosterGold(rosterId)} held)</label></div>`
+          : `<div class="campaign-objective-controls"><label><input type="checkbox" name="questScout${suffix}"> ${safe(rule.label)}</label><label><input type="checkbox" name="questGold${suffix}"> Complete for 1 gold (${campaignRosterGold(rosterId)} held)</label></div>`
           : '';
-        return `<div class="campaign-objective"><strong>${safe(name)} · ${safe(quest)}</strong><p><b>Objective:</b> ${safe(rule.label)}</p><p>${safe(rule.detail)}${editable ? ` Gold available: ${campaignRosterGold(rosterId)}.` : ''}</p>${objectiveControl}</div>`;
+        return `<div class="campaign-objective"><strong>${safe(name)} · ${safe(quest)}</strong><p>${safe(rule.detail)}</p>${objectiveControl}</div>`;
       }
       function campaignProgressMarkup(campaign,side) {
         const quest = campaign[`quest${side.toUpperCase()}`];
         const progress = Number(campaign[`progress${side.toUpperCase()}`] || 0);
         const marks = Number(campaign[`marks${side.toUpperCase()}`] || 0);
         const complete = Boolean(campaign[`complete${side.toUpperCase()}`]);
-        const track = quest === 'Scout Fertile Lands' ? (complete ? 'Quest completed' : 'Route objective required') : `${Math.min(3,progress)} / 3 quest points`;
-        return `<div class="campaign-player-state"><strong>${safe(challengeRosterName(campaign[side === 'a' ? 'challengerId' : 'challengedId'],campaign[side === 'a' ? 'challengerName' : 'challengedName']))}</strong>${safe(quest || 'Quest not selected')} · ${safe(track)}<br>Campaign marks earned: ${marks}${complete ? '<br><span class="badge good">Quest complete · claim its normal reward</span>' : ''}</div>`;
+        const track = quest === 'Scout Fertile Lands' ? (complete ? 'complete' : 'route not yet found') : `${Math.min(3,progress)}/3`;
+        return `<div class="campaign-player-state"><strong>${safe(challengeRosterName(campaign[side === 'a' ? 'challengerId' : 'challengedId'],campaign[side === 'a' ? 'challengerName' : 'challengedName']))}</strong>${safe(quest || 'No quest')} · ${safe(track)}${marks > Math.min(3,progress) ? ` · ${marks} marks` : ''}${complete ? ' <span class="badge good">Complete</span>' : ''}</div>`;
       }
       function renderChallengeCampaign() {
         const root = $('#challengeRoot');
@@ -2844,21 +2846,21 @@
         const campaign = challengeBook.active;
         const activeState = campaign && ['pending','accepted','active','complete'].includes(campaign.status);
         const opponents = rosterBook.rosters.filter(roster => roster.id !== activeRosterId);
-        const previous = campaign && !activeState ? `<div class="success-box"><strong>Previous challenge: ${safe(campaignRosterName(campaign.challengerId,campaign.challengerName))} vs ${safe(campaignRosterName(campaign.challengedId,campaign.challengedName))}</strong> · ${campaign.status === 'complete' ? 'Campaign complete.' : 'Challenge declined.'}</div>` : '';
-        const createForm = `<section class="record"><h3>Issue a challenge</h3>${opponents.length ? `<div class="grid"><div class="field"><label for="challengeOpponent">Challenge another saved roster</label><select id="challengeOpponent">${opponents.map(roster => `<option value="${safe(roster.id)}">${safe(roster.name)}</option>`).join('')}</select></div><div class="field"><label>Your roster</label><input value="${safe(challengeRosterName(activeRosterId))}" disabled></div></div><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="create">Create challenge</button></div>` : '<div class="empty">Create a second roster to issue a challenge.</div>'}</section>`;
+        const previous = campaign && !activeState ? `<div class="success-box"><strong>${safe(campaignRosterName(campaign.challengerId,campaign.challengerName))} vs ${safe(campaignRosterName(campaign.challengedId,campaign.challengedName))}</strong> · ${campaign.status === 'complete' ? 'finished' : 'declined'}</div>` : '';
+        const createForm = `<section class="record">${opponents.length ? `<div class="grid"><div class="field"><label for="challengeOpponent">Opponent</label><select id="challengeOpponent">${opponents.map(roster => `<option value="${safe(roster.id)}">${safe(roster.name)}</option>`).join('')}</select></div><div class="field"><label>Your roster</label><input value="${safe(challengeRosterName(activeRosterId))}" disabled></div></div><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="create">Create challenge</button></div>` : '<div class="empty">Create a second roster to issue a challenge.</div>'}</section>`;
         if (!activeState) { root.innerHTML = `${previous}${createForm}${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}`; return; }
         const aName = challengeRosterName(campaign.challengerId,campaign.challengerName);
         const bName = challengeRosterName(campaign.challengedId,campaign.challengedName);
         if (campaign.status === 'pending') {
           const isTarget = activeRosterId === campaign.challengedId;
-          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge pending</strong><span class="badge">${safe(aName)} → ${safe(bName)}</span></div><p class="hint">${isTarget ? 'You are on the challenged roster. Accept or decline this challenge.' : `Switch the active roster to “${safe(bName)}” so that player can accept or decline.`}</p><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="accept" ${isTarget ? '' : 'disabled'}>Accept challenge</button><button class="button danger" type="button" data-challenge-action="decline" ${isTarget ? '' : 'disabled'}>Decline</button></div></section>`;
+          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge pending</strong><span class="badge">${safe(aName)} → ${safe(bName)}</span></div><p class="hint">${isTarget ? `${safe(aName)} has challenged you.` : `Waiting for ${safe(bName)} — switch to their roster to answer.`}</p><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="accept" ${isTarget ? '' : 'disabled'}>Accept challenge</button><button class="button danger" type="button" data-challenge-action="decline" ${isTarget ? '' : 'disabled'}>Decline</button></div></section>`;
           return;
         }
         if (campaign.status === 'accepted') {
           const rosterA = rosterById(campaign.challengerId), rosterB = rosterById(campaign.challengedId);
           const defaultA = CHALLENGE_QUESTS.includes(rosterA?.data?.campaign?.quest) ? rosterA.data.campaign.quest : '';
           const defaultB = CHALLENGE_QUESTS.includes(rosterB?.data?.campaign?.quest) ? rosterB.data.campaign.quest : '';
-          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field full"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div><div class="field full"><label for="challengeLocation">Campaign location (optional)</label><input id="challengeLocation" data-challenge-field="location" value="${safe(campaign.location || '')}" placeholder="Border town, river crossing…"></div></div><p class="campaign-note">Quest marks earned here are tracked with this challenge. Update each roster's Quest Log and apply normal rewards when appropriate.</p>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Generate campaign</button></div></section>`;
+          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field full"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div><div class="field full"><label for="challengeLocation">Location (optional)</label><input id="challengeLocation" data-challenge-field="location" value="${safe(campaign.location || '')}" placeholder="Border town, river crossing…"></div></div>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Generate campaign</button></div></section>`;
           return;
         }
         root.innerHTML = renderActiveChallenge(campaign,aName,bName);
@@ -2878,41 +2880,39 @@
           const matchup = roles?.matchup;
           const title = `${type === 'M' ? 'Mordheim' : 'Old World'} battle ${counts[type]}`;
           let details = type === 'M'
-            ? roles ? `<p><strong>${safe(aName)}</strong> (${roles.attacker === 'a' ? 'attacker' : 'defender'}) vs <strong>${safe(bName)}</strong> (${roles.attacker === 'b' ? 'attacker' : 'defender'}).</p>${matchup ? `<p><strong>${safe(matchup.scenario)}</strong> — ${safe(matchup.hook)}</p>` : '<p class="warn-box">Quest matchup unavailable; check the local matchup matrix.</p>'}` : '<p>Attacker/defender roles and the matchup scenario will be set from the preceding Old World result.</p>'
-            : `<p>Fight a normal Conquest Old World battle. Use any boon earned from the preceding Mordheim game.</p><div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,false)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,false)}</div>`;
+            ? roles ? (matchup ? `<p><strong>${safe(matchup.scenario)}</strong>: ${safe(matchup.hook)} <strong>${safe(roles.attacker === 'a' ? aName : bName)}</strong> attacks and <strong>${safe(roles.attacker === 'a' ? bName : aName)}</strong> defends.</p>` : '<p class="warn-box">Quest matchup unavailable.</p>') : '<p class="campaign-note">Set by the previous Old World result.</p>'
+            : '';
           if (type === 'M' && roles && matchup) {
             const roleA = roles.attacker === 'a' ? 'attacker' : 'defender';
             const roleB = roles.attacker === 'b' ? 'attacker' : 'defender';
             const missionObjective = SCENARIO_OBJECTIVES[matchup.scenario] || 'Use the selected scenario’s published victory condition.';
             const objectiveA = mordheimQuestObjective(campaign.questA,roleA,matchup.scenario);
             const objectiveB = mordheimQuestObjective(campaign.questB,roleB,matchup.scenario);
-            details += `<p class="campaign-note">Randomly selected from this quest matchup’s 3 thematic scenarios; this campaign avoids repeating a Mordheim scenario when possible.</p>`;
-            details += `<p class="campaign-note">The matchup’s attacker/defender labels set the story roles. Follow the scenario’s own setup to determine its actual attacker/defender where it differs.</p><div class="campaign-objectives"><div class="campaign-objective"><strong>${safe(aName)} · ${safe(campaign.questA)} · story role: ${safe(roleA)}</strong><p><b>Quest focus:</b> ${safe(objectiveA.focus)}</p><p><b>Scenario condition:</b> ${safe(missionObjective)}</p><p><b>Quest credit:</b> ${safe(objectiveA.credit)}</p></div><div class="campaign-objective"><strong>${safe(bName)} · ${safe(campaign.questB)} · story role: ${safe(roleB)}</strong><p><b>Quest focus:</b> ${safe(objectiveB.focus)}</p><p><b>Scenario condition:</b> ${safe(missionObjective)}</p><p><b>Quest credit:</b> ${safe(objectiveB.credit)}</p></div></div>`;
+            if (!result) details += `<p><b>Objective:</b> ${safe(missionObjective)}</p><div class="campaign-objectives"><div class="campaign-objective"><strong>${safe(aName)} · ${safe(campaign.questA)}</strong><p>${safe(objectiveA.focus)}${objectiveA.credit ? ` ${safe(objectiveA.credit)}` : ''}</p></div><div class="campaign-objective"><strong>${safe(bName)} · ${safe(campaign.questB)}</strong><p>${safe(objectiveB.focus)}${objectiveB.credit ? ` ${safe(objectiveB.credit)}` : ''}</p></div></div>`;
           }
           if (type === 'O' && index > 0 && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon) {
             const boon = campaign.results[index - 1].boon;
-            details += `<div class="success-box"><strong>${safe(boon.title)}</strong><br>${safe(boon.effect)}</div>`;
+            if (!result) details += `<div class="success-box"><strong>${safe(challengeSideName(campaign,campaign.results[index - 1].winner))} holds the ${safe(boon.name || boon.title)}:</strong> ${safe(boon.effect)}</div>`;
           }
           if (result) {
             const winnerText = result.winner === 'draw' ? 'Draw' : `${result.winner === 'a' ? safe(aName) : safe(bName)} wins`;
-            details += `<p><strong>Result:</strong> ${winnerText}</p>`;
-            if (result.messages?.length) details += `<p>${result.messages.map(safe).join('<br>')}</p>`;
-            if (result.boon) details += `<div class="success-box"><strong>${safe(result.boon.title)}</strong> · ${safe(result.boon.theme)}<br>${safe(result.boon.effect)}<br><span class="campaign-note">${safe(result.boon.story)}</span></div>`;
+            details += `<p class="campaign-result">${safe(campaignResultSummary(campaign,index,result))}</p>`;
           } else if (current) {
-            details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Battle result</label><select id="campaignWinner${index}" name="winner" required><option value="">Record result…</option><option value="a">${safe(aName)} wins</option><option value="b">${safe(bName)} wins</option><option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Did each warband achieve the published scenario objective above?</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>`;
+            details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Result</label><select id="campaignWinner${index}" name="winner" required><option value="">Choose…</option><option value="a">${safe(aName)} wins</option><option value="b">${safe(bName)} wins</option><option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>`;
             details += campaignBranchPreview(campaign,index,type,matchup,aName,bName);
           }
-          return `<article class="campaign-battle ${result ? 'done' : current ? 'current' : ''}"><h3><span>${index + 1}. ${safe(title)}</span><span class="badge ${result ? 'good' : current ? 'warn' : ''}">${result ? 'Resolved' : current ? 'Current battle' : 'Upcoming'}</span></h3>${details}</article>`;
+          return `<article class="campaign-battle ${result ? 'done' : current ? 'current' : ''}"><h3><span>${index + 1}. ${safe(title)}</span><span class="badge ${result ? 'good' : current ? 'warn' : ''}">${result ? 'Played' : current ? 'Next' : 'Upcoming'}</span></h3>${details}</article>`;
         }).join('');
         if (scenarioSelectionChanged) saveChallengeBook();
         const completed = campaign.status === 'complete';
         const shapeLabel = shape.join(' · ').replaceAll('M','Mordheim').replaceAll('O','Old World');
         const location = campaign.location || 'the contested borderlands';
-        const premise = `Seeking ${campaign.questA}, ${aName} has entered ${location}; ${bName} stands in the way while pursuing ${campaign.questB}. Their conflict will unfold through ${shapeLabel}.`;
+        const questAim = quest => ({ 'Search for the Artefact':'a lost artefact', 'Master of Magic':'arcane mastery', 'Defend Your Realm':'the safety of its realm', 'Scout Fertile Lands':'fertile new lands' })[quest] || 'its own ends';
+        const premise = `${aName} has marched into ${location} in search of ${questAim(campaign.questA)}, and ${bName}, chasing ${questAim(campaign.questB)}, stands in its way.`;
         const epilogue = completed ? campaign.finalWinner === 'draw'
-          ? `${aName} and ${bName} withdraw with the campaign objective unresolved.`
-          : `${campaign.finalWinner === 'a' ? aName : bName} claims the field; the rival force survives to pursue its unfinished quest.` : '';
-        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner"><strong>Campaign premise.</strong> ${safe(premise)}</div><div class="campaign-shape">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><p class="campaign-note">${shape.length} games · ${safe(shapeLabel)} · length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}${campaign.location ? ` · ${safe(campaign.location)}` : ''}</p><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box"><strong>Campaign epilogue.</strong> ${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Start another challenge</button>' : ''}</div>`;
+          ? `Neither ${aName} nor ${bName} could claim ${location}.`
+          : `${campaign.finalWinner === 'a' ? aName : bName} holds ${location}, though its rival lives to fight on.` : '';
+        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Start another challenge</button>' : ''}</div>`;
       }
       function initialCampaignProgress(rosterId,quest) {
         const roster = rosterById(rosterId);
@@ -2956,19 +2956,19 @@
         if (campaign[completeKey]) return '';
         const scoutEligible = mordheimScenarioQualifiesForScout(scenario);
         if (quest === 'Scout Fertile Lands') {
-          if (!objective || !scoutEligible) return `${challengeSideName(campaign,side)} does not earn Scout Fertile Lands progress from this objective.`;
+          if (!objective || !scoutEligible) return `${challengeSideName(campaign,side)} makes no progress on Scout Fertile Lands.`;
           campaign[completeKey] = true;
           campaign[marksKey] = Number(campaign[marksKey] || 0) + 1;
-          return `${challengeSideName(campaign,side)} completes Scout Fertile Lands; claim its normal reward.`;
+          return `${challengeSideName(campaign,side)} completes Scout Fertile Lands and claims its reward.`;
         }
-        if (!won && !(draw && objective)) return `${challengeSideName(campaign,side)} gains no Campaign Quest Mark for ${quest} from this Mordheim result.`;
+        if (!won && !(draw && objective)) return `${challengeSideName(campaign,side)} earns no quest mark.`;
         campaign[progressKey] = Math.min(3,Number(campaign[progressKey] || 0) + 1);
         campaign[marksKey] = Number(campaign[marksKey] || 0) + 1;
         if (campaign[progressKey] >= 3) {
           campaign[completeKey] = true;
-          return `${challengeSideName(campaign,side)} completes ${quest}; claim its normal reward.`;
+          return `${challengeSideName(campaign,side)} completes ${quest} and claims its reward.`;
         }
-        return `${challengeSideName(campaign,side)} earns one quest mark (${campaign[progressKey]}/3).`;
+        return `${challengeSideName(campaign,side)} earns a quest mark (${campaign[progressKey]}/3).`;
       }
       function oldWorldQuestInput(form,side) {
         const suffix = side.toUpperCase();
@@ -2992,27 +2992,27 @@
         const quest = campaign[`quest${suffix}`];
         const progressKey = `progress${suffix}`, marksKey = `marks${suffix}`, completeKey = `complete${suffix}`;
         const name = challengeSideName(campaign,side);
-        if (campaign[completeKey]) return `${name} had already completed ${quest}; no additional quest progress.`;
+        if (campaign[completeKey]) return `${name} has already completed ${quest}.`;
         if (quest === 'Scout Fertile Lands') {
           const spent = shouldSpendQuestGold(campaign,side,input);
-          if (!input.condition && !spent) return `${name} does not complete Scout Fertile Lands; no quest progress gained.`;
+          if (!input.condition && !spent) return `${name} doesn’t complete Scout Fertile Lands.`;
           campaign[completeKey] = true;
           campaign[marksKey] = Number(campaign[marksKey] || 0) + 1;
-          return `${name} completes Scout Fertile Lands${spent ? ' by spending 1 Gold' : ' by reaching the battlefield edge outside their territory'}; make 2 exploration rolls in the aftermath.`;
+          return `${name} completes Scout Fertile Lands${spent ? ' for 1 gold' : ''} and makes two exploration rolls in the aftermath.`;
         }
         const before = Number(campaign[progressKey] || 0);
         const remaining = Math.max(0,3 - before);
         let gained = Math.min(remaining,input.count);
         let spent = false;
         if (gained < remaining && shouldSpendQuestGold(campaign,side,input)) { gained++; spent = true; }
-        if (!gained) return `${name} gains no quest points for ${quest} this battle.`;
+        if (!gained) return `${name} earns no quest points.`;
         campaign[progressKey] = before + gained;
         campaign[marksKey] = Number(campaign[marksKey] || 0) + gained;
         if (campaign[progressKey] >= 3) {
           campaign[completeKey] = true;
-          return `${name} gains ${gained} quest point${gained === 1 ? '' : 's'} for ${quest}${spent ? ' (including 1 Gold)' : ''}, reaching 3/3 and completing it. Claim the normal reward.`;
+          return `${name} earns ${gained} quest point${gained === 1 ? '' : 's'}${spent ? ', one bought with gold,' : ''} and completes ${quest}.`;
         }
-        return `${name} gains ${gained} quest point${gained === 1 ? '' : 's'} for ${quest}${spent ? ' (including 1 Gold)' : ''}, now ${campaign[progressKey]}/3.`;
+        return `${name} earns ${gained} quest point${gained === 1 ? '' : 's'}${spent ? ', one bought with gold' : ''} (${campaign[progressKey]}/3).`;
       }
       function addCampaignQuestGoldExpense(campaign,side) {
         const rosterId = side === 'a' ? campaign.challengerId : campaign.challengedId;
@@ -3042,6 +3042,34 @@
         const cell = challengeMatrix?.[questA]?.[questD];
         return cell ? { scenario:cell.scenario, hook:cell.hook } : null;
       }
+      function campaignResultSummary(campaign,index,result) {
+        const after = campaign.results[index + 1]?.before || campaign;
+        const before = result.before || {};
+        const joinAnd = list => list.length > 1 ? `${list.slice(0,-1).join(', ')} and ${list[list.length - 1]}` : list[0] || '';
+        const type = campaign.shape[index];
+        const gain = side => {
+          const key = side.toUpperCase();
+          const quest = campaign[`quest${key}`];
+          const completed = !before[`complete${key}`] && after[`complete${key}`];
+          const delta = Math.max(0,Number(after[`progress${key}`] || 0) - Number(before[`progress${key}`] || 0));
+          if (completed) return `completion of ${quest}${quest === 'Scout Fertile Lands' && type === 'O' ? ' with two exploration rolls' : ''}`;
+          if (!delta) return '';
+          return `${type === 'M' ? (delta === 1 ? 'a quest mark' : `${delta} quest marks`) : `${delta} quest point${delta === 1 ? '' : 's'}`} (${Math.min(3,Number(after[`progress${key}`] || 0))}/3)`;
+        };
+        const name = side => challengeSideName(campaign,side);
+        const boonName = result.boon ? (result.boon.name || String(result.boon.title || '').replace(/ from .*$/,'')) : '';
+        if (result.winner === 'draw') {
+          const gains = ['a','b'].map(side => gain(side) ? `${name(side)} taking ${gain(side)}` : '').filter(Boolean);
+          return gains.length ? `A draw, with ${joinAnd(gains)}.` : 'A draw, and neither side makes quest progress.';
+        }
+        const winner = result.winner, loser = winner === 'a' ? 'b' : 'a';
+        const extras = [gain(winner), boonName ? `the ${boonName} for the next battle` : ''].filter(Boolean);
+        const loserGain = gain(loser);
+        let sentence = `${name(winner)} wins${extras.length ? `, taking ${joinAnd(extras)}` : ''}`;
+        if (loserGain) sentence += `, while ${name(loser)} still takes ${loserGain}`;
+        else if (!extras.length) sentence += ', though neither side makes quest progress';
+        return `${sentence}.`;
+      }
       function campaignBattleLogEntry(campaign,index,side,result) {
         const ownRosterId = side === 'a' ? campaign.challengerId : campaign.challengedId;
         const otherSide = side === 'a' ? 'b' : 'a';
@@ -3049,17 +3077,12 @@
         if (!roster) return null;
         const type = campaign.shape[index];
         const scenario = type === 'M' ? campaignRecordedScenarioAt(campaign,index,result) : null;
-        const outcome = result.winner === 'draw' ? 'Draw' : result.winner === side ? 'Campaign win' : 'Campaign loss';
-        const plan = type === 'M' ? `Mordheim · ${scenario?.scenario || 'Scenario'}` : 'The Old World · Conquest';
-        const notes = [
-          `Challenge campaign: ${campaign.questA} vs ${campaign.questB}. Game ${index + 1} of ${campaign.shape.length}.`,
-          scenario?.hook ? `Story: ${scenario.hook}` : '',
-          ...(result.messages || []),
-          result.boon ? `Next Old World boon for ${challengeSideName(campaign,result.winner)}: ${result.boon.title} — ${result.boon.effect}` : ''
-        ].filter(Boolean);
+        const outcome = result.winner === 'draw' ? 'Draw' : result.winner === side ? 'Win' : 'Loss';
+        const plan = type === 'M' ? `Mordheim · ${scenario?.scenario || 'Scenario'}` : 'Old World';
+        const notes = [`Game ${index + 1} of ${campaign.shape.length}${scenario?.scenario ? ` at ${scenario.scenario}` : ''}: ${campaignResultSummary(campaign,index,result)}`];
         return {
           id:uid(), challengeId:campaign.id, stageIndex:index, date:result.date || String(campaign.createdAt || today()).slice(0,10),
-          opponent:challengeSideName(campaign,otherSide), points:'Campaign', result:outcome, plan, notes:notes.join(' ')
+          opponent:challengeSideName(campaign,otherSide), points:'', result:outcome, plan, notes:notes.join(' ')
         };
       }
       function ensureCampaignBattleLogs(campaign) {
@@ -3114,7 +3137,8 @@
           title:`${source.name} from ${scenario}`,
           theme:source.theme,
           effect:source.effect,
-          story:`${winnerName} turns the ${scenario} victory into an advantage while pursuing ${questPursuit}.`
+          name:source.name,
+          story:`${winnerName} carries the victory at ${scenario} into the pursuit of ${questPursuit}.`
         };
       }
       function recordChallengeResult(campaign,index) {
@@ -3489,7 +3513,7 @@
       function renderBattles() {
         const root = $('#battleList');
         if (!data.battles.length) { root.innerHTML = '<div class="empty">No battles yet.</div>'; return; }
-        root.innerHTML = data.battles.slice().reverse().map((b, i) => `<article class="record" style="margin-top:.65rem"><div class="record-head"><strong>${safe(b.date)} · ${safe(b.opponent || 'Battle')}</strong><button class="button danger small no-print" data-action="remove-battle" data-id="${safe(b.id)}" type="button">Remove</button></div><div class="hint">${safe(b.points || '—')} points · ${safe(b.result || 'Result unrecorded')} · ${safe(b.plan || 'No battleplan')}</div>${b.notes ? `<p style="margin:.5rem 0 0;font-size:.85rem">${safe(b.notes)}</p>` : ''}</article>`).join('');
+        root.innerHTML = data.battles.slice().reverse().map((b, i) => `<article class="record" style="margin-top:.65rem"><div class="record-head"><strong>${safe(b.date)} · ${safe(b.opponent || 'Battle')}</strong><button class="button danger small no-print" data-action="remove-battle" data-id="${safe(b.id)}" type="button">Remove</button></div><div class="hint">${[/^\d+$/.test(String(b.points || '').trim()) ? `${b.points} pts` : '',String(b.result || '').replace(/^Campaign (win|loss)$/i,(_,w) => w[0].toUpperCase() + w.slice(1)),b.plan].filter(Boolean).map(safe).join(' · ')}</div>${b.notes ? `<p style="margin:.5rem 0 0;font-size:.85rem">${safe(b.notes)}</p>` : ''}</article>`).join('');
       }
       function renderQuestHistory() {
         const root = $('#questHistory');
@@ -3651,16 +3675,14 @@
         const selectedMarkup = selected.length ? selected.map(skillId => {
           const skill = scoutingSkillEntry(skillId);
           return `<div class="scout-skill-row"><span><strong>${safe(displayName(skillId))}</strong><small>${safe(skill?.category || 'Skill')} · ${safe(skill?.match || 'unmapped')} Old World match</small>${scoutingSkillRuleDetailsMarkup(skillId)}</span><button class="button danger small no-print" type="button" aria-label="Remove ${safe(displayName(skillId))}" data-action="remove-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" data-skill-id="${safe(skillId)}">Remove</button></div>`;
-        }).join('') : '<p class="scout-intro">No skills recorded for this hero yet.</p>';
+        }).join('') : '';
         const optionMarkup = options.map(([skillId,skill]) => `<option value="${safe(skillId)}">${safe(displayName(skillId))} · ${safe(skill.category || 'Skill')}</option>`).join('');
         const profileId = scoutingProfileFor(unit?.build,command)?.mapping?.profileId;
         const access = scoutingSkillAccess?.units?.[profileId];
         const accessNote = access?.categories?.length
-          ? `Available categories: ${access.categories.join(', ')}.`
-          : access?.status === 'unpublished'
-            ? 'This warband’s skill table is unpublished in the local reference, so no standard skills are offered.'
-            : 'No standard skill-table access is mapped for this profile, so no standard skills are offered.';
-        return `<section class="scout-skill-editor"><h4>Mordheim skills</h4><p class="scout-intro">Recorded skills are saved to this Hero and their rules are shown below. ${safe(accessNote)} Warband-specific skills are not in the standard skills catalogue.</p>${selectedMarkup}<div class="scout-skill-add"><label class="visually-hidden" for="scout-skill-${safe(unit.id)}-${commandIndex}">Choose a Mordheim skill</label><select id="scout-skill-${safe(unit.id)}-${commandIndex}" data-scouting-skill-select ${options.length ? '' : 'disabled'}><option value="">${options.length ? 'Choose a skill…' : 'No additional standard skills available'}</option>${optionMarkup}</select><button class="button small primary no-print" type="button" data-action="add-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" ${options.length ? '' : 'disabled'}>Add skill</button></div></section>`;
+          ? `Skill lists: ${access.categories.join(', ')}.`
+          : 'No standard skill lists for this model; warband-specific skills are recorded by hand.';
+        return `<section class="scout-skill-editor"><h4>Mordheim skills</h4><p class="scout-intro">${safe(accessNote)}</p>${selectedMarkup}<div class="scout-skill-add"><label class="visually-hidden" for="scout-skill-${safe(unit.id)}-${commandIndex}">Choose a Mordheim skill</label><select id="scout-skill-${safe(unit.id)}-${commandIndex}" data-scouting-skill-select ${options.length ? '' : 'disabled'}><option value="">${options.length ? 'Choose a skill…' : 'No additional standard skills available'}</option>${optionMarkup}</select><button class="button small primary no-print" type="button" data-action="add-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" ${options.length ? '' : 'disabled'}>Add skill</button></div></section>`;
       }
       /* ---------- Mordheim heroes: advancement thresholds, serious injuries, post-game ---------- */
       const HERO_ADVANCE_THRESHOLDS = [2,4,6,8,11,14,17,20,24,28,32,36,41,46,51,57,63,69,76,83,90];
@@ -4047,14 +4069,14 @@
           if (!unit || !entry.tookPart) return;
           unit.injury = 'None';
           if (entry.injury) {
-            notes.push(`${entry.name}: ${entry.injury.name}`);
+            { const phrase = { critical:'suffers a critical injury', major:'suffers a major injury', minor:'shrugs off a minor injury', forged:'is forged in battle' }[entry.injury.key]; if (phrase) notes.push(`${entry.name} ${phrase}`); }
             if (entry.injury.key === 'critical') unit.injury = 'Critical Injury';
             if (entry.injury.key === 'major') unit.injury = 'Major Injury';
           }
           if (entry.casualtyDice?.length) {
             const ones = entry.casualtyDice.filter(value => value === 1).length;
             unit.casualties = (Number(unit.casualties) || 0) + ones;
-            if (ones) notes.push(`${entry.name}: +${ones} casualties`);
+            if (ones) notes.push(`${entry.name} takes ${ones} casualt${ones === 1 ? 'y' : 'ies'}`);
           }
           if (!entry.named && entry.injury?.key !== 'killed') {
             unit.renown = (Number(unit.renown) || 0) + aftermathRenown(entry);
@@ -4080,14 +4102,14 @@
           if (unit.general) generalKilled = true;
           if (String(unit.magicItems || '').trim()) data.vault.push({ id:uid(), kind:'Magic Item', name:String(unit.magicItems).trim(), assigned:'' });
           data.units.splice(data.units.indexOf(unit),1);
-          removed.push(`${entry.name} ${killed ? 'killed' : 'lost (casualties)'}`);
+          removed.push(`${entry.name} ${killed ? 'is killed' : 'is lost to casualties'}`);
         });
         if (generalKilled) data.campaign.generalName = '';
         aftermathState.generalKilled = generalKilled;
         aftermathState.removed = removed;
-        const summary = [`Gold +${goldTotal}`,...notes,...removed].join('\n');
+        const summary = `Aftermath: +${goldTotal} gold${[...notes,...removed].length ? `; ${[...notes,...removed].join('; ')}` : ''}.`;
         const logEntry = context.challengeId ? data.battles.find(entry => entry.challengeId === context.challengeId && Number(entry.stageIndex) === Number(context.stageIndex)) : null;
-        if (logEntry) logEntry.notes = [logEntry.notes,`Aftermath: ${summary}`].filter(Boolean).join('\n');
+        if (logEntry) logEntry.notes = [logEntry.notes,summary].filter(Boolean).join('\n');
         else data.battles.push({ id:uid(), date:today(), opponent:context.opponent || 'Old World battle', points:String(aftermathState.points), result:outcome, plan:'Conquest', notes:summary });
         save(); renderAll();
         renderAftermathManage();
@@ -4322,10 +4344,15 @@
           return outcome;
         })());
         results.filter(outcome => outcome.dead).forEach(outcome => killMordheimHero(outcome.hero,outcome.dead));
-        const summary = results.map(outcome => `${outcome.hero.name}: ${outcome.dead ? outcome.dead : outcome.state === 'absent' ? 'absent' : `+${outcome.xp} XP`}${outcome.injuries.filter(injury => injury.key !== 'multiple').map(injury => ` · ${injury.name}`).join('')}`).join('\n');
+        const summary = `Heroes: ${results.map(outcome => {
+          const injuries = outcome.injuries.filter(injury => injury.key !== 'multiple' && injury.key !== 'full-recovery').map(injury => injury.name.toLowerCase());
+          if (outcome.dead) return `${outcome.hero.name} ${outcome.dead === 'Dead' ? 'dies' : `is lost (${outcome.dead.toLowerCase()})`}`;
+          if (outcome.state === 'absent') return `${outcome.hero.name} sits out`;
+          return `${outcome.hero.name} +${outcome.xp} XP${injuries.length ? ` with ${injuries.join(' and ')}` : ''}`;
+        }).join('; ')}.`;
         const context = postGameState.context || {};
         const logEntry = context.challengeId ? data.battles.find(entry => entry.challengeId === context.challengeId && Number(entry.stageIndex) === Number(context.stageIndex)) : null;
-        if (logEntry) logEntry.notes = [logEntry.notes,`Warband: ${summary.replace(/\n/g,' · ')}`].filter(Boolean).join('\n');
+        if (logEntry) logEntry.notes = [logEntry.notes,summary].filter(Boolean).join('\n');
         else data.battles.push({ id:uid(), date:today(), opponent:opponent || 'Mordheim skirmish', points:'', result, plan:'Mordheim', notes:summary });
         postGameState.results = results;
         postGameState.resolving = false;
@@ -4412,13 +4439,13 @@
         }
         const noSkillOptions = false;
         const needsChoice = pending?.type === 'stat-choice' || (pending?.type === 'skill' && isHeroKind(kind) && heroSkillOptions(kind,id,commandIndex).length > 0);
-        const prompt = ready ? `<div class="scout-xp-prompt" role="status" aria-live="polite"><h5>${pending ? 'Advance roll result' : 'Advance ready'}</h5>${pending ? `<p><strong>2D6:</strong> ${pending.first} + ${pending.second} = ${pending.total}</p><p>${safe(pending.result)}</p>${pendingControls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="complete-scouting-advance" data-advance-record-button ${target} ${needsChoice || noSkillOptions ? 'disabled' : ''}>Record advance &amp; continue</button></div>` : `<p>Roll and resolve the Mordheim advance for this ${isHeroKind(kind) ? 'Hero' : 'Henchman group'}.</p><div class="scout-xp-actions"><button class="button small primary" type="button" data-action="roll-scouting-advance" ${target}>Roll 2D6</button></div>`}</div>` : '';
+        const prompt = ready ? `<div class="scout-xp-prompt" role="status" aria-live="polite"><h5>${pending ? `Rolled ${pending.first} + ${pending.second} = ${pending.total}` : 'Advance ready'}</h5>${pending ? `<p>${safe(pending.result)}</p>${pendingControls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="complete-scouting-advance" data-advance-record-button ${target} ${needsChoice || noSkillOptions ? 'disabled' : ''}>Record advance</button></div>` : `<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="roll-scouting-advance" ${target}>Roll 2D6</button></div>`}</div>` : '';
         return prompt;
       }
       function scoutingExperienceMarkup(record, kind, id, commandIndex = '') {
         const { experience, next, ready } = scoutingExperience(record);
         const target = `data-xp-kind="${kind}" data-xp-id="${safe(id)}" data-xp-command-index="${commandIndex}"`;
-        const status = ready ? `Level-up ready — make an advance roll now (marker at ${next} XP).` : `${next - experience} XP until the next advance (at ${next} XP).`;
+        const status = ready ? `Advance earned at ${next} XP.` : `${next - experience} XP to the next advance at ${next}.`;
         const pending = record?.mordheimPendingAdvance;
         const boxCount = Math.max(30,Math.ceil((experience + 12) / 12) * 12);
         const boxes = Array.from({length:boxCount},(_,index) => {
@@ -4448,17 +4475,17 @@
         let result = '';
         let type = 'special', choices = [];
         if (isHeroKind(kind)) {
-          if (total <= 5 || total >= 10) { type = 'skill'; result = 'New Skill. Select an available standard skill for this Hero.'; }
-          else if (total === 6) { type = 'stat'; result = `Characteristic increase: ${(await subRoll('1–3 Strength, 4–6 Attack')) <= 3 ? '+1 Strength' : '+1 Attack'}.`; }
-          else if (total === 7) { type = 'stat-choice'; choices = ['Weapon Skill','Ballistic Skill']; result = 'Characteristic increase: choose +1 Weapon Skill or +1 Ballistic Skill.'; }
-          else if (total === 8) { type = 'stat'; result = `Characteristic increase: ${(await subRoll('1–3 Initiative, 4–6 Leadership')) <= 3 ? '+1 Initiative' : '+1 Leadership'}.`; }
-          else { type = 'stat'; result = `Characteristic increase: ${(await subRoll('1–3 Wound, 4–6 Toughness')) <= 3 ? '+1 Wound' : '+1 Toughness'}.`; }
+          if (total <= 5 || total >= 10) { type = 'skill'; result = 'A new skill.'; }
+          else if (total === 6) { type = 'stat'; result = `${(await subRoll('1–3 Strength, 4–6 Attack')) <= 3 ? '+1 Strength' : '+1 Attack'}.`; }
+          else if (total === 7) { type = 'stat-choice'; choices = ['Weapon Skill','Ballistic Skill']; result = 'Choose +1 Weapon Skill or +1 Ballistic Skill.'; }
+          else if (total === 8) { type = 'stat'; result = `${(await subRoll('1–3 Initiative, 4–6 Leadership')) <= 3 ? '+1 Initiative' : '+1 Leadership'}.`; }
+          else { type = 'stat'; result = `${(await subRoll('1–3 Wound, 4–6 Toughness')) <= 3 ? '+1 Wound' : '+1 Toughness'}.`; }
         } else if (total <= 4) { type = 'stat'; result = 'Advance: +1 Initiative for the henchman group.'; }
         else if (total === 5) { type = 'stat'; result = 'Advance: +1 Strength for the henchman group.'; }
         else if (total <= 7) { type = 'stat-choice'; choices = ['Ballistic Skill','Weapon Skill']; result = 'Advance: choose +1 Ballistic Skill or +1 Weapon Skill for the henchman group.'; }
         else if (total === 8) { type = 'stat'; result = 'Advance: +1 Attack for the henchman group.'; }
         else if (total === 9) { type = 'stat'; result = 'Advance: +1 Leadership for the henchman group.'; }
-        else result = 'The lad’s got talent! Promote one henchman to a Hero (subject to your warband’s Hero limit); the group rolls again for its remaining members.';
+        else result = 'The lad’s got talent! One henchman becomes a Hero if your warband has room, and the rest of the group rolls again.';
         record.mordheimPendingAdvance = { first, second, total, type, choices, result, atExperience:state.next };
         save();
         renderScoutingWarband();
@@ -5509,7 +5536,7 @@
         if (el.matches('[data-advance-skill-select]')) {
           const details = el.closest('.scout-xp-prompt')?.querySelector('[data-advance-skill-details]');
           const recordButton = el.closest('.scout-xp-prompt')?.querySelector('[data-advance-record-button]');
-          if (details) details.innerHTML = el.value ? scoutingSkillRuleDetailsMarkup(el.value) : '<p class="scout-intro">Choose a skill to read its rule before recording the advance.</p>';
+          if (details) details.innerHTML = el.value ? scoutingSkillRuleDetailsMarkup(el.value) : '';
           if (recordButton) recordButton.disabled = !el.value;
           return;
         }
