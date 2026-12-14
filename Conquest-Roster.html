@@ -2808,7 +2808,7 @@
           const rosterA = rosterById(campaign.challengerId), rosterB = rosterById(campaign.challengedId);
           const defaultA = CHALLENGE_QUESTS.includes(rosterA?.data?.campaign?.quest) ? rosterA.data.campaign.quest : '';
           const defaultB = CHALLENGE_QUESTS.includes(rosterB?.data?.campaign?.quest) ? rosterB.data.campaign.quest : '';
-          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field full"><label for="challengeLocation">Campaign location (optional)</label><input id="challengeLocation" data-challenge-field="location" value="${safe(campaign.location || '')}" placeholder="Border town, river crossing…"></div></div><p class="campaign-note">Quest marks earned here are tracked with this challenge. Update each roster's Quest Log and apply normal rewards when appropriate.</p>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Roll shape &amp; generate campaign</button></div></section>`;
+          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field full"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div><div class="field full"><label for="challengeLocation">Campaign location (optional)</label><input id="challengeLocation" data-challenge-field="location" value="${safe(campaign.location || '')}" placeholder="Border town, river crossing…"></div></div><p class="campaign-note">Quest marks earned here are tracked with this challenge. Update each roster's Quest Log and apply normal rewards when appropriate.</p>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Generate campaign</button></div></section>`;
           return;
         }
         root.innerHTML = renderActiveChallenge(campaign,aName,bName);
@@ -2874,11 +2874,15 @@
         campaign.location = $('#challengeLocation').value.trim();
         if (!CHALLENGE_QUESTS.includes(campaign.questA) || !CHALLENGE_QUESTS.includes(campaign.questB)) { alert('Both players must choose a quest.'); return; }
         if (!challengeMatrix) { alert(challengeMatrixError || 'The quest matchup matrix has not loaded yet.'); return; }
-        const [[lengthRoll],[shapeRoll]] = await rollDice([{ label:'Campaign length · 1–3 three games, 4–6 four games', count:1, sides:6 },{ label:'Campaign shape', count:1, sides:4 }],{ title:'Generate campaign' });
+        const firstGame = ['M','O'].includes($('#challengeFirstGame')?.value) ? $('#challengeFirstGame').value : 'random';
+        campaign.firstGame = firstGame;
+        const [[lengthRoll]] = await rollDice([{ label:'Campaign length · 1–3 three games, 4–6 four games', count:1, sides:6 }],{ title:'Generate campaign' });
         const length = lengthRoll <= 3 ? 3 : 4;
+        const shapes = CHALLENGE_SHAPES[length].filter(shape => firstGame === 'random' || shape[0] === firstGame);
+        const [[shapeRoll]] = await rollDice([{ label:`Campaign shape${firstGame === 'random' ? '' : ` · starting with ${firstGame === 'M' ? 'Mordheim' : 'Old World'}`} (D${shapes.length})`, count:1, sides:shapes.length }],{ title:'Generate campaign' });
         campaign.lengthRoll = lengthRoll;
         campaign.shapeRoll = shapeRoll;
-        campaign.shape = deepCopy(CHALLENGE_SHAPES[length][shapeRoll - 1]);
+        campaign.shape = deepCopy(shapes[shapeRoll - 1]);
         campaign.results = [];
         campaign.scenarioSelections = {};
         campaign.scenarioDeck = {};
