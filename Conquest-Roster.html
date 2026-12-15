@@ -829,6 +829,9 @@
     .muster-gauge { margin-bottom: .6rem; }
     .muster-gauge .hint { margin: .35rem 0 0; }
     .muster-hire { display: flex; align-items: center; gap: .6rem; margin: .8rem 0; }
+    .recruit-locked { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); }
+    .recruit-locked p { margin: 0; max-width: 60ch; }
+    #hireSlot #builderCompositionField, #hireSlot #builderCompositionField + .field[hidden] { display: none; }
     .muster-list { display: grid; gap: .1rem; }
     .muster-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .7rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
     .muster-name { display: grid; gap: .1rem; min-width: 0; }
@@ -1081,11 +1084,13 @@
     <section class="panel" id="panel-army" role="tabpanel" aria-labelledby="tab-army" hidden>
       <section class="card builder-card">
         <div class="section-head">
-          <h2>Recruit</h2>
+          <h2>Starting army</h2>
           <div class="campaign-shape" style="margin:0"><span>500 pts</span><span>Core ≥ 2</span><span>Special ≤ 1</span><span>Champions ≥ 3</span><span>Lvl 0 Wizard ≤ 1</span></div>
         </div>
+        <div id="recruitLocked" class="recruit-locked" hidden><p>Your starting army is set. New units are hired with gold from the Domain tab, and existing units are upgraded in the aftermath.</p><button class="button small" type="button" data-goto-hire><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Hire units</button></div>
+        <div id="recruitHome"><div id="recruitCore">
         <div class="builder-controls">
-          <div class="field"><label for="builderComposition">Composition</label><select id="builderComposition" data-scope="builder" data-field="composition"><option value="">—</option></select></div>
+          <div class="field" id="builderCompositionField"><label for="builderComposition">Composition</label><select id="builderComposition" data-scope="builder" data-field="composition"><option value="">—</option></select></div>
           <div class="field" hidden><label for="compositionRule">Matched-play rule</label><select id="compositionRule" data-scope="builder" data-field="compositionRule"><option value="open-war">Open War / Standard</option><option value="grand-melee">Grand Melee</option><option value="combined-arms">Combined Arms</option><option value="grand-melee-combined-arms">Grand Melee + Combined Arms</option><option value="battle-march">Battle March</option></select></div>
           <div class="field" style="grid-column:span 2"><label for="builderCategory">Category</label><select id="builderCategory" data-scope="builder" data-field="category" data-segmented><option value="core">Core</option><option value="special">Special</option><option value="characters">Lvl 0 Wizard</option></select></div>
           <div class="field" id="builderForeignArmyField" hidden><label for="builderForeignArmy">Ally / mercenary faction</label><select id="builderForeignArmy" data-scope="builder" data-field="foreignChoice"></select></div>
@@ -1097,6 +1102,7 @@
         </div>
         <div id="builderUnitPreview" class="builder-preview"></div>
         <div id="builderStatus" class="hint" style="margin-top:.7rem" role="status" aria-live="polite"></div>
+        </div></div>
         <div id="builderSummary"></div>
         <div id="compositionChecks"></div>
       </section>
@@ -1167,6 +1173,11 @@
           </div>
           <p class="hint">For corrections only — gold isn't charged here.</p>
         </details>
+      </section>
+      <section class="card builder-card" id="hireCard" hidden>
+        <div class="section-head"><h2>Hire</h2><span class="hint" id="hireGold"></span></div>
+        <p class="hint" style="margin:0 0 .6rem">Each new unit costs 3–10 gold by its points value and joins at 0 renown.</p>
+        <div id="hireSlot"></div>
       </section>
       <div class="layout">
         <div class="stack">
@@ -2059,6 +2070,17 @@
         const discount = Math.max(0,...data.territories.filter(territory => territory.type === 'large-settlement').map(territory => territory.upgraded ? 3 : 2));
         return Math.max(1,base - discount);
       }
+      function placeRecruiter() {
+        const core = $('#recruitCore');
+        if (!core) return;
+        const hiring = campaignUnderway();
+        const target = hiring ? $('#hireSlot') : $('#recruitHome');
+        if (target && core.parentElement !== target) target.appendChild(core);
+        $('#hireCard').hidden = !hiring;
+        $('#recruitLocked').hidden = !hiring;
+        $('#hireGold').textContent = `${goldBalance()} gold · ${data.units.length}/${totalUnitLimit()} units`;
+        setHireLabel();
+      }
       function setHireLabel() {
         const button = $('#addCatalogUnit');
         if (!button) return;
@@ -2073,6 +2095,7 @@
         if (campaignUnderway()) {
           unit.points = getBuiltUnitPoints(unit.build);
           const cost = recruitCost(unit);
+          if (data.units.length >= totalUnitLimit()) { toast(`Your order of battle is full (${totalUnitLimit()} units) — build barracks to grow it`); return; }
           if (goldBalance() < cost) { toast(`Recruiting ${unit.name} costs ${cost} gold — you have ${goldBalance()}`); return; }
           const ok = await confirmDialog({ title:'Recruit unit', confirmLabel:`Recruit · ${cost} gold`, message:`Add <strong style="color:var(--text)">${escapeHtml(unit.name)}</strong> (${unit.points} pts) to your order of battle for <strong style="color:var(--gold)">${cost} gold</strong>? New units join at 0 renown.` });
           if (!ok) return;
@@ -4766,14 +4789,15 @@
         }).join('') || '<div class="empty">No units yet.</div>';
         root.innerHTML = `<div class="muster-gauge"><div class="quest-progress-label"><span>Order of battle</span><strong>${count} / ${limit} units</strong></div><div class="quest-progress-track"><div class="quest-progress-fill" style="width:${pct}%"></div></div><p class="hint">${startInfo().units} from a ${safe(data.campaign.startingSize)} plus 2 per barracks (${Number(data.campaign.barracks) || 0} built), up to 30 · ${totalPoints().toLocaleString()} pts fielded.</p></div>
           <div class="hero-chips">${slots}</div>
-          <div class="muster-hire"><button type="button" class="button primary small" data-muster-hire><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Hire a unit</button><span class="hint">${campaignUnderway() ? 'Costs 3–10 gold by points value' : 'Free until your first battle'}</span></div>
+          <div class="muster-hire">${campaignUnderway() ? `<button type="button" class="button primary small" data-muster-hire><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Hire a unit</button><span class="hint">Costs 3–10 gold by points value</span>` : `<button type="button" class="button small" data-goto-army>Build starting army</button><span class="hint">Hiring opens after your first battle</span>`}</div>
           <div class="muster-list">${rows}</div>
           <details class="disclosure muster-costs"><summary>Gold costs</summary><div class="disclosure-body"><table class="income-table"><thead><tr><th>Unit value</th><th>Hire</th><th>Recuperate</th><th>Upgrade</th></tr></thead><tbody>${CONQUEST_COST_TABLE.map(([max,add,rec,up],index) => `<tr><td>${index ? `${CONQUEST_COST_TABLE[index - 1][0] + 1}–` : '0–'}${Number.isFinite(max) ? max : '+'}</td><td>${add}</td><td>${rec}</td><td>${up}</td></tr>`).join('')}</tbody></table></div></details>`;
       }
       document.addEventListener('click', async event => {
         const hex = event.target.closest('[data-hex]');
         if (hex && !hex.classList.contains('hex-wild')) { domainSelection = hex.dataset.hex; renderDomainMap(); return; }
-        if (event.target.closest('[data-muster-hire]')) { setTab('army'); $('#builderUnit')?.focus(); toast(campaignUnderway() ? 'Pick a unit — its hiring cost is charged when you add it' : 'Pick a unit to add'); return; }
+        if (event.target.closest('[data-muster-hire], [data-goto-hire]')) { setTab('domain'); placeRecruiter(); requestAnimationFrame(() => { $('#hireCard').scrollIntoView({ block:'start' }); $('#builderUnit')?.focus(); }); return; }
+        if (event.target.closest('[data-goto-army]')) { setTab('army'); requestAnimationFrame(() => $('#builderUnit')?.focus()); return; }
         const edit = event.target.closest('[data-muster-edit]');
         if (edit) { setTab('army'); requestAnimationFrame(() => $$('[data-open-unit-details]').find(button => button.dataset.unitId === edit.dataset.musterEdit)?.click()); return; }
         const button = event.target.closest('[data-domain-action]');
@@ -5978,7 +6002,7 @@
       function renderAll() {
         syncEnhancements();
         if (typeof renderDomainMap === 'function') { renderDomainMap(); renderMuster(); }
-        renderTerritories(); renderUnits(); renderBuilderPreview(); renderVault(); renderLedger(); renderBattles(); renderQuestHistory(); renderScoutingWarband(); renderChallengeCampaign(); updateSummaries(); renderBuilderValidation();
+        placeRecruiter(); renderTerritories(); renderUnits(); renderBuilderPreview(); renderVault(); renderLedger(); renderBattles(); renderQuestHistory(); renderScoutingWarband(); renderChallengeCampaign(); updateSummaries(); renderBuilderValidation();
       }
       function setTab(name) {
         try { sessionStorage.setItem('low-hammer-tab', name); } catch (_) {}
