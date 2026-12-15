@@ -776,6 +776,66 @@
     .scenario-rules { margin: .4rem 0; padding-left: 1.1rem; color: var(--text-2); font: .8rem/1.5 var(--ui); }
     .scenario-rules li { margin: .2rem 0; }
 
+
+    /* ---------- Domain map ---------- */
+    .domain-card .section-head { align-items: flex-start; }
+    .domain-name { min-width: 14rem; }
+    .domain-turn { margin-top: .5rem; }
+    .turn-label { align-self: center; margin-right: .2rem; color: var(--muted); font: 700 .6rem var(--ui); letter-spacing: .12em; text-transform: uppercase; }
+    .domain-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 1.2rem; align-items: start; }
+    .domain-map { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: radial-gradient(circle at 50% 50%, #c9a45c12, transparent 65%), var(--field); }
+    .domain-svg { display: block; width: 100%; height: auto; max-height: 560px; }
+    .hex polygon { stroke-width: 1.5; transition: fill .15s, stroke .15s; }
+    .hex use { pointer-events: none; }
+    .hex text { fill: var(--text-2); font: 600 7.5px var(--ui); text-anchor: middle; pointer-events: none; letter-spacing: .02em; }
+    .hex:not(.hex-wild) { cursor: pointer; outline: none; }
+    .hex-wild polygon { fill: #1a1718; stroke: #221e1f; }
+    .hex-wild use { color: #3a3435; }
+    .hex-built polygon { fill: #2a2320; stroke: #c9a45c88; }
+    .hex-built use { color: var(--gold); }
+    .hex-built text { fill: var(--text); }
+    .hex-available polygon { fill: #1f2a1e; stroke: var(--green); stroke-dasharray: 4 3; }
+    .hex-available use { color: var(--green); }
+    .hex-open polygon { fill: #1d1b1c; stroke: #4d4546; stroke-dasharray: 4 3; }
+    .hex-open use { color: #6a6062; }
+    .hex-locked polygon { fill: #161415; stroke: #2a2526; }
+    .hex-locked use { color: #4a4243; }
+    .hex-stronghold polygon { fill: #3a1d19; stroke: var(--accent); stroke-width: 2.5; }
+    .hex-stronghold .hex-tier { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+    .hex-stronghold use { color: #f3d9a0; }
+    .hex-territory.hex-built polygon { fill: #232a2b; stroke: #8fb3b0aa; }
+    .hex-territory.hex-built use { color: #b9d6d2; }
+    .hex-upgraded polygon { stroke: var(--gold); stroke-width: 2.2; }
+    .hex-pip { fill: var(--gold); stroke: #1a1414; stroke-width: 1.5; }
+    .hex:not(.hex-wild):hover polygon, .hex:focus-visible polygon { filter: brightness(1.35); }
+    .hex-selected polygon { stroke: #fff !important; stroke-width: 2.5 !important; stroke-dasharray: none !important; }
+    .domain-inspector { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); min-height: 12rem; }
+    .domain-inspector h3 { margin: 0 0 .5rem; color: var(--text); font: 600 1rem var(--display); letter-spacing: .03em; text-transform: none; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+    .domain-inspector p { margin: .3rem 0; color: var(--text-2); font-size: .84rem; }
+    .insp-next { color: var(--muted) !important; }
+    .insp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .8rem; }
+    .insp-actions select { width: auto; min-width: 11rem; }
+    .domain-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .7rem; color: var(--muted); font-size: .72rem; }
+    .domain-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+    .lg { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; }
+    .lg-built { background: #2a2320; border: 1px solid #c9a45c88; }
+    .lg-available { border: 1px dashed var(--green); background: #1f2a1e; }
+    .lg-locked { background: #161415; border: 1px solid #2a2526; }
+    .lg-pip { width: .55rem; height: .55rem; border-radius: 50%; background: var(--gold); }
+    .manual-adjust { margin-top: .8rem; }
+    .manual-adjust > summary { cursor: pointer; color: var(--muted); font: 600 .72rem var(--ui); }
+    .muster-gauge { margin-bottom: .6rem; }
+    .muster-gauge .hint { margin: .35rem 0 0; }
+    .muster-hire { display: flex; align-items: center; gap: .6rem; margin: .8rem 0; }
+    .muster-list { display: grid; gap: .1rem; }
+    .muster-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .7rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+    .muster-name { display: grid; gap: .1rem; min-width: 0; }
+    .muster-name strong { color: var(--text); font-size: .84rem; }
+    .muster-name small { color: var(--muted); font-size: .7rem; }
+    .muster-actions { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .muster-costs { margin-top: .8rem; }
+    @media (max-width: 820px) { .domain-layout { grid-template-columns: 1fr; } }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .appbar { flex-wrap: wrap; gap: .6rem; }
@@ -847,6 +907,29 @@
       <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
       <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="h-castle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V9h3v2h2V9h3v2h2V9h3v2h2V9h3v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4M7 5V2M7 2l3 1-3 1"/></symbol>
+      <symbol id="h-barracks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-5h6v5M7 4v4M17 4v4"/></symbol>
+      <symbol id="h-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 21V3M5 4h12l-3 4 3 4H5"/></symbol>
+      <symbol id="h-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="11" width="12" height="9" rx="1.5"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></symbol>
+      <symbol id="h-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></symbol>
+      <symbol id="h-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 5-4 1 2-5z"/></symbol>
+      <symbol id="h-keep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 21V8h2V5h2v3h2V5h2v3h2v13z"/><path d="M11 21v-3h2v3"/></symbol>
+      <symbol id="h-tower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 21V10h6v11zM8 10l4-7 4 7"/><path d="M12 14v2"/></symbol>
+      <symbol id="h-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+      <symbol id="h-pick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20 14 10M8 6c4-3 9-2 12 2-3-1-6-1-9 1M14 10l2 2"/></symbol>
+      <symbol id="h-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 11 12 5l8 6v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+      <symbol id="h-houses" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 13l5-4 5 4v7H2zM12 11l5-5 5 5v9H12"/><path d="M6 20v-3h2v3M16 20v-4h2v4"/></symbol>
+      <symbol id="h-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 21 11 3M16 21 13 3M12 7v2M12 13v2M12 18v2"/></symbol>
+      <symbol id="h-horse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4v8a5 5 0 0 0 10 0V4"/><path d="M5 4h4M15 4h4"/></symbol>
+      <symbol id="h-anvil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h13a5 5 0 0 1-5 5v2h3v3H7v-3h3v-2C6 13 3 11 3 8z"/></symbol>
+      <symbol id="h-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3 6 12h3l-4 6h14l-4-6h3z"/><path d="M12 18v3"/></symbol>
+      <symbol id="h-tree-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 9 5 15h6zM16 7l-4 8h8zM8 15v3M16 15v3"/></symbol>
+      <symbol id="h-paw" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.6"/><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="7" r="1.8"/><circle cx="14" cy="7" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/></symbol>
+      <symbol id="h-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+      <symbol id="h-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4l3 17M15 4l-3 17"/></symbol>
+      <symbol id="h-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+      <symbol id="h-ruins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21h18M5 21V9h3v12M10 21v-7h3v7M16 21V5h3v16M5 9l3-2M16 5l3 1"/></symbol>
+      <symbol id="h-banner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3v18M6 4h12v9l-6-2-6 2"/></symbol>
     </defs>
   </svg>
 
@@ -1060,19 +1143,29 @@
     </section>
 
     <section class="panel" id="panel-domain" role="tabpanel" aria-labelledby="tab-domain" hidden>
+      <section class="card domain-card">
+        <div class="section-head">
+          <div><h2>Domain</h2><div class="hero-chips domain-turn" id="domainTurn"></div></div>
+          <div class="field domain-name"><label for="strongholdName">Stronghold name</label><input id="strongholdName" data-scope="campaign" data-field="strongholdName" placeholder="Name your keep" autocomplete="off"></div>
+        </div>
+        <div class="domain-layout">
+          <div class="domain-map" id="domainMap"></div>
+          <aside class="domain-inspector" id="domainInspector" aria-live="polite"></aside>
+        </div>
+        <div class="domain-legend"><span><i class="lg lg-built"></i>Held</span><span><i class="lg lg-available"></i>Can build or claim</span><span><i class="lg lg-locked"></i>Needs a greater stronghold</span><span><i class="lg lg-pip"></i>Upgraded</span></div>
+        <details class="manual-adjust"><summary>Adjust by hand</summary>
+          <div class="grid three" style="margin-top:.7rem">
+            <div class="field"><label for="strongholdLevel">Tier</label><select id="strongholdLevel" data-scope="campaign" data-field="strongholdLevel" data-segmented><option value="Stronghold" data-short="Base">Stronghold</option><option value="Imposing Stronghold" data-short="Imposing">Imposing Stronghold</option><option value="Mighty Stronghold" data-short="Mighty">Mighty Stronghold</option></select></div>
+            <div class="field"><label for="barracks">Barracks</label><input id="barracks" type="number" min="0" step="1" data-scope="campaign" data-field="barracks" data-stepper></div>
+            <div class="field"><label for="outposts">Outposts</label><input id="outposts" type="number" min="0" step="1" data-scope="campaign" data-field="outposts" data-stepper></div>
+            <div class="field"><label>Territory capacity</label><div class="rank-line" id="territoryCapacity"></div></div>
+            <div class="field"><label>Max barracks / outposts</label><div class="rank-line" id="strongholdCaps"></div></div>
+          </div>
+          <p class="hint">For corrections only — gold isn't charged here.</p>
+        </details>
+      </section>
       <div class="layout">
         <div class="stack">
-          <section class="card">
-            <h2>Stronghold</h2>
-            <div class="grid">
-              <div class="field"><label for="strongholdName">Name</label><input id="strongholdName" data-scope="campaign" data-field="strongholdName" placeholder="Name your keep" autocomplete="off"></div>
-              <div class="field"><label for="strongholdLevel">Tier</label><select id="strongholdLevel" data-scope="campaign" data-field="strongholdLevel" data-segmented><option value="Stronghold" data-short="Base">Stronghold</option><option value="Imposing Stronghold" data-short="Imposing">Imposing Stronghold</option><option value="Mighty Stronghold" data-short="Mighty">Mighty Stronghold</option></select></div>
-              <div class="field"><label for="barracks">Barracks</label><input id="barracks" type="number" min="0" step="1" data-scope="campaign" data-field="barracks" data-stepper></div>
-              <div class="field"><label for="outposts">Outposts</label><input id="outposts" type="number" min="0" step="1" data-scope="campaign" data-field="outposts" data-stepper></div>
-              <div class="field"><label>Territory capacity</label><div class="rank-line" id="territoryCapacity"></div></div>
-              <div class="field"><label>Max barracks / outposts</label><div class="rank-line" id="strongholdCaps"></div></div>
-            </div>
-          </section>
           <section class="card">
             <div class="section-head">
               <div><h2>Territories</h2><p id="territoryHint"></p></div>
@@ -1082,6 +1175,10 @@
           </section>
         </div>
         <div class="stack">
+          <section class="card">
+            <h2>Muster</h2>
+            <div id="musterPanel"></div>
+          </section>
           <section class="card">
             <div class="section-head">
               <h2>Vault</h2>
@@ -1729,6 +1826,7 @@
         }).join('') : '<option value="">No units available for this selection</option>';
         if (data.builder.pending && units.some(unit => unit.id === data.builder.pending.build.id)) select.value = data.builder.pending.build.id;
         $('#addCatalogUnit').disabled = !data.builder.pending;
+        setHireLabel();
       }
       function cloneBuildData(raw, category) {
         const build = deepCopy(raw);
@@ -1957,6 +2055,13 @@
         const discount = Math.max(0,...data.territories.filter(territory => territory.type === 'large-settlement').map(territory => territory.upgraded ? 3 : 2));
         return Math.max(1,base - discount);
       }
+      function setHireLabel() {
+        const button = $('#addCatalogUnit');
+        if (!button) return;
+        const pending = data.builder.pending;
+        const label = pending && campaignUnderway() ? `Hire · ${recruitCost({ ...pending, points:getBuiltUnitPoints(pending.build) })} gold` : 'Add unit';
+        if (button.dataset.label !== label) { button.dataset.label = label; button.innerHTML = `<svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>${label}`; }
+      }
       async function addCatalogUnit() {
         const draft = data.builder.pending;
         if (!draft) return;
@@ -2010,7 +2115,7 @@
         const draft = { id:'pending', name:datasetUnitName(raw), role, extra:[], models:build.strength, points:0, renown:isFirstGeneral ? 5 : 0, casualties:0, injury:'None', wizardLevel:build.lowHammerWizard ? 0 : 1, general:isFirstGeneral, named:Boolean(raw.named), spells:'', magicItems:'', abilities:'', notes:'', build };
         draft.points = getBuiltUnitPoints(build);
         data.builder.pending = draft;
-        $('#addCatalogUnit').disabled = false;
+        $('#addCatalogUnit').disabled = false; setHireLabel();
         renderBuilderPreview(); save();
       }
       function renderBuilderPreview() {
@@ -2037,7 +2142,7 @@
           </div>
            <details class="build-details" data-pending-main open style="margin-top:.7rem"><summary>Configure</summary><div class="builder-choices">${buildChoiceGroup(unit,'equipment','Weapons & equipment')}${buildChoiceGroup(unit,'armor','Armour')}${buildChoiceGroup(unit,'mounts','Mount')}${renderBuildToggles(unit,'options','Unit options')}${renderBuildToggles(unit,'command','Command options')}${renderBuilderMagic(unit)}${build.lowHammerWizard ? renderLowHammerWizard(unit) : renderBuilderSpells(unit)}${renderBuilderDetachments(unit)}</div></details>
         </article>`;
-        $('#addCatalogUnit').disabled = false;
+        $('#addCatalogUnit').disabled = false; setHireLabel();
       }
       function getConfigUnit(id) {
         if (id === 'pending') return data.builder.pending;
@@ -3523,13 +3628,15 @@
       }
       function renderTerritories() {
         const root = $('#territoryList');
-        if (!data.territories.length) { root.innerHTML = '<div class="empty">No territories.</div>'; return; }
+        const underway = campaignUnderway();
+        const addButton = $('#addTerritory'); if (addButton) addButton.hidden = underway;
+        if (!data.territories.length) { root.innerHTML = `<div class="empty">${underway ? 'No territories — explore from the domain map.' : 'No territories — choose your starting lands on the map.'}</div>`; return; }
         root.innerHTML = data.territories.map((t, i) => `<article class="record" data-id="${safe(t.id)}">
           <div class="record-head"><strong>Territory ${i + 1}</strong><button class="button danger small no-print" data-action="remove-territory" data-id="${safe(t.id)}" type="button">Remove</button></div>
           <div class="territory-grid">
-            <div class="field"><label>Territory type</label><select data-collection="territories" data-id="${safe(t.id)}" data-field="type">${TERRITORIES.map(([v, label]) => `<option value="${v}" ${t.type === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
+            <div class="field"><label>Territory type</label><select data-collection="territories" data-id="${safe(t.id)}" data-field="type" ${underway ? 'disabled title="Territories change through exploration on the domain map"' : ''}>${TERRITORIES.map(([v, label]) => `<option value="${v}" ${t.type === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
             <div class="field"><label>Name / local name</label><input data-collection="territories" data-id="${safe(t.id)}" data-field="name" value="${safe(t.name)}" placeholder="Name this land"></div>
-            <label class="inline-check"><input type="checkbox" data-collection="territories" data-id="${safe(t.id)}" data-field="upgraded" ${t.upgraded ? 'checked' : ''}> Upgraded</label>
+            <label class="inline-check"><input type="checkbox" data-collection="territories" data-id="${safe(t.id)}" data-field="upgraded" ${t.upgraded ? 'checked' : ''} ${underway ? 'disabled title="Upgrade territories on the domain map"' : ''}> Upgraded</label>
             <button class="button danger small no-print" data-action="remove-territory" data-id="${safe(t.id)}" type="button">×</button>
             ${(t.type === 'custom' || t.type === 'necropolis') ? `<div class="field"><label>Order limit bonus</label><select data-collection="territories" data-id="${safe(t.id)}" data-field="effect"><option value="none">No automatic bonus</option>${LIMITS.map(([k, label]) => `<option value="${k}" ${t.effect === k ? 'selected' : ''}>${safe(label)}</option>`).join('')}<option value="wizard2" ${t.effect === 'wizard2' ? 'selected' : ''}>Wizard level 2</option><option value="wizard3" ${t.effect === 'wizard3' ? 'selected' : ''}>Wizard level 3 (4 upgraded)</option></select></div>` : ''}
             <div class="field ${t.type === 'custom' || t.type === 'necropolis' ? '' : 'full'}"><label>Notes / territory effect</label><input data-collection="territories" data-id="${safe(t.id)}" data-field="notes" value="${safe(t.notes)}" placeholder="Upgrade, special rule, or story note"></div>
@@ -4195,7 +4302,7 @@
       }
       function renderAftermathManage() {
         aftermathState.page = 'manage';
-        const used = aftermathState.actionsUsed;
+        const used = domainTurn().used;
         const balance = goldBalance();
         const caps = strongholdCaps(), { territoryCapacityBonus } = computedLimits();
         const capacity = caps.territories + territoryCapacityBonus;
@@ -4205,11 +4312,11 @@
         const characters = data.units.filter(unit => (unit.role === 'character' || unit.role === 'wizard') && !unit.named && !unit.build?.lowHammerWizard);
         const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint · +5 renown</button></div>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
         const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div></section>` : '';
-        const exploration = aftermathState.exploration;
+        const exploration = domainTurn().exploration && !domainTurn().exploration.declined ? domainTurn().exploration : null;
         const explorationMarkup = exploration
           ? `<div class="pg-injury lucky"><div class="pg-dice">${exploration.dice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${exploration.roll} · ${exploration.type === 'special' ? 'Special territory' : safe(territoryName(exploration.type))}</strong><small>${exploration.claimed ? 'Claimed' : exploration.type === 'special' ? 'Pick any result from 21–42.' : '10 gold to claim.'}</small></div></div>
              ${exploration.claimed ? '' : `<div class="am-row">${exploration.type === 'special' ? `<select id="amSpecialTerritory">${TERRITORY_ROLLS.filter(([max]) => max >= 22 && max <= 42).map(([,type]) => `<option value="${type}">${safe(territoryName(type))}</option>`).join('')}</select>` : ''}${data.territories.length >= capacity ? `<select id="amReplaceTerritory"><option value="">Replace…</option>${data.territories.map(territory => `<option value="${safe(territory.id)}">${safe(territory.name || territoryName(territory.type))}</option>`).join('')}</select>` : ''}<button class="button small primary" type="button" data-am-action="claim" ${balance < 10 ? 'disabled' : ''}>Claim · 10 gold</button></div>`}`
-          : `<div class="am-row"><button class="button small" type="button" data-am-action="explore" ${balance < 10 ? 'disabled title="Needs 10 gold to claim"' : ''}><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Exploration roll</button><span class="hint">${data.territories.length}/${capacity} territories</span></div>`;
+          : `<div class="am-row">${domainButton('explore','<svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Exploration roll',{},'')}<span class="hint">${data.territories.length}/${capacity} territories</span></div>`;
         const wellspringPicks = data.territories.filter(territory => territory.type === 'wellspring').reduce((sum,territory) => sum + (territory.upgraded ? 2 : 1),0);
         const wellspringUsed = Object.keys(used).filter(key => key.startsWith('wellspring-')).length;
         const recuperate = data.units.filter(unit => Number(unit.casualties) > 0).map(unit => {
@@ -4225,7 +4332,12 @@
         $('#aftermathBody').innerHTML = `${general}${removed}
           <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && challengeBook.active?.id === aftermathState.context.challengeId ? campaignProgressMarkup(challengeBook.active,aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
           <section class="am-section"><h3>Stronghold</h3><div class="am-row"><span class="am-grow">${safe(data.campaign.strongholdLevel)} <span class="hint">barracks ${barracks}/${caps.barracks}</span></span>${upgrade && !used.stronghold ? `<button class="button small" type="button" data-am-action="stronghold" ${balance < upgrade[1] ? 'disabled' : ''}>${safe(upgrade[0].split(' ')[0])} · ${upgrade[1]} gold</button>` : ''}${!used.barracks && barracks < caps.barracks && totalUnitLimit() < 30 ? `<button class="button small" type="button" data-am-action="barracks" ${balance < 5 ? 'disabled' : ''}>Barracks · 5 gold</button>` : ''}</div></section>
-          <section class="am-section"><h3>Territories</h3>${explorationMarkup}</section>
+          <section class="am-section"><h3>Territories</h3>${explorationMarkup}${data.territories.map(territory => {
+            const upgrade = TERRITORY_UPGRADES[territory.type];
+            const ruins = territory.type === 'ruins-of-myth' && territory.upgraded;
+            if (!(upgrade && !territory.upgraded) && !ruins) return '';
+            return `<div class="am-row"><span class="am-grow">${safe(territory.name || territoryName(territory.type))}</span>${upgrade && !territory.upgraded ? domainButton('territory-upgrade',`${safe(upgrade[1])} · ${upgrade[0]} gold`,{ id:territory.id },'ghost') : ''}${ruins ? domainButton('ruins','Search the ruins',{ id:territory.id },'ghost') : ''}</div>`;
+          }).join('')}</section>
           <section class="am-section"><h3>Recuperate</h3>${recuperate || '<p class="hint">No casualties to recover.</p>'}</section>
           <section class="am-section"><h3>Upgrade units</h3>${upgrades || '<p class="hint">No units.</p>'}</section>
           <section class="am-section"><h3>Recruit</h3><p class="hint">Add units on the Army tab; the recruiting cost is charged in gold when you add them.</p></section>`;
@@ -4235,7 +4347,10 @@
       }
       async function handleAftermathAction(button) {
         const action = button.dataset.amAction;
-        const used = aftermathState.actionsUsed;
+        const used = domainTurn().used;
+        const shared = { stronghold:['stronghold'], barracks:['barracks'], explore:['explore'], upgrade:['unit-upgrade'], recuperate:['recuperate'] }[action];
+        if (shared) { await domainAction(shared[0],{ id:button.dataset.unitId, wellspring:used[`wellspring-${button.dataset.unitId}`] }); renderAftermathManage(); return; }
+        if (action === 'claim') { await domainAction('claim',{ type:$('#amSpecialTerritory')?.value, replaceId:$('#amReplaceTerritory')?.value }); renderAftermathManage(); return; }
         if (action === 'general') {
           const unit = data.units.find(item => item.id === $('#amNewGeneral')?.value);
           if (!unit) return;
@@ -4263,10 +4378,10 @@
         if (action === 'explore') {
           const [dice] = await rollDice([{ label:'Exploration roll (D66)', count:2, sides:6, names:['Tens','Units'] }],{ title:'Exploration' });
           const roll = dice[0] * 10 + dice[1];
-          aftermathState.exploration = { dice, roll, type:TERRITORY_ROLLS.find(([max]) => roll <= max)[1], claimed:false };
+          domainTurn().exploration = { dice, roll, type:TERRITORY_ROLLS.find(([max]) => roll <= max)[1], claimed:false };
         }
         if (action === 'claim') {
-          const exploration = aftermathState.exploration;
+          const exploration = domainTurn().exploration;
           if (!exploration || goldBalance() < 10) return;
           const type = exploration.type === 'special' ? $('#amSpecialTerritory')?.value : exploration.type;
           if (data.territories.filter(territory => territory.type === type).length >= 3) { toast('You can never hold more than 3 of the same territory'); return; }
@@ -4312,6 +4427,362 @@
         $('#aftermathDialog').close();
       }
 
+      /* ---------- Domain: shared Conquest management actions (aftermath steps 5–7) ---------- */
+      const TERRITORY_UPGRADES = {
+        'titanic-menagerie':[10,'Imperial Menagerie'], 'bazaar':[10,'Large Bazaar'], 'wild-lands':[10,'Watchtower'], 'old-keep':[10,'Fortified Keep'],
+        'armoury':[15,'Forge'], 'forgotten-mine':[10,'Workshop'], 'arcane-nexus':[10,'Arcane Waypoint'], 'settlement':[10,'Guard House'], 'small-settlement':[10,'Guard House'],
+        'ancient-road':[10,'Trade Route'], 'stable':[10,'Trade Route'], 'wellspring':[15,'Divination Pool'], 'large-settlement':[15,'City Wall'],
+        'diamond-reserve':[15,'Diamond Mine'], 'ruins-of-myth':[15,'Explored']
+      };
+      const TERRITORY_TEXT = {
+        'titanic-menagerie':['+1 War Beast / Behemoth','+3 War Beast / Behemoth'], 'bazaar':['+1 magic item','+3 magic items'], 'wild-lands':['+1 Monstrous','+3 Monstrous'],
+        'old-keep':['+1 Character','+3 Characters'], 'armoury':['+1 War Machine / Chariot','+3 War Machine / Chariot'], 'wizards-tower':['Wizards may be level 2','Wizards may be level 2'],
+        'forgotten-mine':['+1 Special','+3 Special'], 'arcane-nexus':['Wizards may be level 3','Wizards may be level 4'], 'settlement':['+1 Rare','+3 Rare'], 'small-settlement':['+1 Rare','+3 Rare'],
+        'ancient-road':['+1 Allied / Mercenary','+3 Allied / Mercenary'], 'stable':['+1 Cavalry','+3 Cavalry'], 'wellspring':['1 unit recuperates as if it sat out','2 units recuperate as if they sat out'],
+        'large-settlement':['Recruiting non-characters costs 2 gold less','Recruiting non-characters costs 3 gold less'], 'diamond-reserve':['+D3 gold after each battle','+D6 gold after each battle'],
+        'ruins-of-myth':['No effect until explored','Roll a D6 each aftermath; on a 6 gain a magic item and the ruins are spent'], 'cursed-ruins':['+1 territory capacity','+1 territory capacity']
+      };
+      const TERRITORY_ICON = {
+        'old-keep':'h-keep', 'wizards-tower':'h-tower', 'arcane-nexus':'h-star', 'forgotten-mine':'h-pick', 'settlement':'h-house', 'small-settlement':'h-house',
+        'ancient-road':'h-road', 'stable':'h-horse', 'armoury':'h-anvil', 'wild-lands':'h-tree', 'titanic-menagerie':'h-paw', 'bazaar':'h-coin',
+        'diamond-reserve':'h-gem', 'wellspring':'h-drop', 'large-settlement':'h-houses', 'ruins-of-myth':'h-ruins', 'cursed-ruins':'h-ruins', 'necropolis':'h-banner', 'custom':'h-banner'
+      };
+      const MAX_TERRITORY_SLOTS = 12;
+      function domainTurn() {
+        const key = Number(data.aftermathCount) || 0;
+        if (!data.domainTurn || data.domainTurn.key !== key) data.domainTurn = { key, used:{}, exploration:null, explorations:0 };
+        data.domainTurn.used ||= {};
+        return data.domainTurn;
+      }
+      function territoryCapacity() { const { territoryCapacityBonus } = computedLimits(); return strongholdCaps().territories + territoryCapacityBonus; }
+      function startingTerritoriesLeft() { return campaignUnderway() ? 0 : Math.max(0,startInfo().territories - data.territories.length); }
+      function explorationsAllowed() { return 1 + (Number(domainTurn().bonusExplorations) || 0); }
+      function domainCheck(action, payload = {}) {
+        const turn = domainTurn(), used = turn.used, gold = goldBalance(), caps = strongholdCaps();
+        if (action === 'stronghold') {
+          const upgrade = STRONGHOLD_UPGRADES[data.campaign.strongholdLevel];
+          if (!upgrade) return 'Already a Mighty Stronghold';
+          if (used.stronghold) return 'Already upgraded this aftermath';
+          if (gold < upgrade[1]) return `Needs ${upgrade[1]} gold`;
+          return '';
+        }
+        if (action === 'barracks') {
+          const barracks = Number(data.campaign.barracks) || 0;
+          if (barracks >= caps.barracks) return 'Upgrade the stronghold for more barracks';
+          if (totalUnitLimit() >= 30) return 'Unit limit is already 30';
+          if (used.barracks) return 'One barracks per aftermath';
+          if (gold < 5) return 'Needs 5 gold';
+          return '';
+        }
+        if (action === 'explore') {
+          if (startingTerritoriesLeft()) return 'Choose starting territories first';
+          if (turn.exploration && !turn.exploration.claimed && !turn.exploration.declined) return 'Resolve the current exploration first';
+          if (turn.explorations >= explorationsAllowed()) return 'No exploration rolls left this aftermath';
+          if (gold < 10) return 'You need 10 gold to claim what you find';
+          return '';
+        }
+        if (action === 'territory-upgrade') {
+          const territory = data.territories.find(item => item.id === payload.id);
+          const upgrade = TERRITORY_UPGRADES[territory?.type];
+          if (!territory || !upgrade) return 'This territory has no upgrade';
+          if (territory.upgraded) return 'Already upgraded';
+          if (gold < upgrade[0]) return `Needs ${upgrade[0]} gold`;
+          return '';
+        }
+        if (action === 'unit-upgrade') {
+          const unit = data.units.find(item => item.id === payload.id);
+          if (!unit?.build) return 'Only catalogue units can be upgraded';
+          if (unit.upgradeUnlocked || used[`upgrade-${unit.id}`]) return 'Already upgraded this aftermath';
+          if (gold < conquestCosts(unit).upgrade) return `Needs ${conquestCosts(unit).upgrade} gold`;
+          return '';
+        }
+        if (action === 'recuperate') {
+          const unit = data.units.find(item => item.id === payload.id);
+          if (!unit || !(Number(unit.casualties) > 0)) return 'No casualties';
+          if (used[`recuperate-${unit.id}`]) return 'Already recuperated this aftermath';
+          if (gold < conquestCosts(unit).recuperate) return `Needs ${conquestCosts(unit).recuperate} gold`;
+          return '';
+        }
+        if (action === 'ruins') {
+          const territory = data.territories.find(item => item.id === payload.id);
+          if (!territory?.upgraded) return 'Explore the ruins (upgrade) first';
+          if (used[`ruins-${territory.id}`]) return 'Already searched this aftermath';
+          return '';
+        }
+        return '';
+      }
+      async function domainAction(action, payload = {}) {
+        const blocked = domainCheck(action,payload);
+        if (blocked) { toast(blocked); return false; }
+        const turn = domainTurn(), used = turn.used;
+        if (action === 'stronghold') {
+          const [next,cost] = STRONGHOLD_UPGRADES[data.campaign.strongholdLevel];
+          addLedger(`Upgrade to ${next}`,-cost); data.campaign.strongholdLevel = next; used.stronghold = true;
+          toast(`${next} raised`);
+        }
+        if (action === 'barracks') {
+          addLedger('Build barracks',-5); data.campaign.barracks = (Number(data.campaign.barracks) || 0) + 1; used.barracks = true;
+          toast(`Barracks built · unit limit ${totalUnitLimit()}`);
+        }
+        if (action === 'explore') {
+          const [dice] = await rollDice([{ label:'Exploration roll (D66)', count:2, sides:6, names:['Tens','Units'] }],{ title:'Exploration' });
+          const roll = dice[0] * 10 + dice[1];
+          turn.exploration = { dice, roll, type:TERRITORY_ROLLS.find(([max]) => roll <= max)[1], claimed:false };
+          turn.explorations = (Number(turn.explorations) || 0) + 1;
+        }
+        if (action === 'decline') { if (turn.exploration) turn.exploration.declined = true; }
+        if (action === 'claim' || action === 'starting-territory') {
+          const starting = action === 'starting-territory';
+          const exploration = turn.exploration;
+          if (!starting && !exploration) return false;
+          const type = starting ? payload.type : exploration.type === 'special' ? payload.type : exploration.type;
+          if (!type) { toast('Choose a territory'); return false; }
+          if (data.territories.filter(territory => territory.type === type).length >= 3) { toast('You can never hold more than three of the same territory'); return false; }
+          if (type === 'arcane-nexus' && !data.territories.some(territory => territory.type === 'wizards-tower')) { toast('An Arcane Nexus needs a Wizard’s Tower'); return false; }
+          if (!starting && goldBalance() < 10) { toast('Needs 10 gold'); return false; }
+          if (data.territories.length >= territoryCapacity()) {
+            if (!payload.replaceId) { toast('At capacity — choose a territory to give up'); return false; }
+            data.territories = data.territories.filter(territory => territory.id !== payload.replaceId);
+          }
+          if (!starting) { addLedger(`Claim ${territoryName(type)}`,-10); exploration.claimed = true; }
+          const claimed = { id:uid(), type, name:'', upgraded:false, notes:starting ? 'Starting territory' : `Explored ${today()}` };
+          data.territories.push(claimed);
+          domainSelection = `territory:${claimed.id}`;
+          toast(`${territoryName(type)} ${starting ? 'added' : 'claimed'}`);
+          const over = LIMITS.filter(([key]) => (unitCountBySlot()[key] || 0) > (computedLimits().limits[key] || 0)).map(([,label]) => label);
+          if (over.length) toast(`Over the limit for ${over.join(', ')} — retire units to fit`);
+        }
+        if (action === 'territory-upgrade') {
+          const territory = data.territories.find(item => item.id === payload.id);
+          const [cost,name] = TERRITORY_UPGRADES[territory.type];
+          addLedger(`Upgrade ${territoryName(territory.type)} to ${name}`,-cost); territory.upgraded = true;
+          toast(`${territory.name || territoryName(territory.type)} becomes a ${name}`);
+        }
+        if (action === 'abandon') {
+          const territory = data.territories.find(item => item.id === payload.id);
+          if (!territory) return false;
+          const ok = await confirmDialog({ title:'Abandon territory', danger:true, confirmLabel:'Abandon', message:`Give up <strong style="color:var(--text)">${escapeHtml(territory.name || territoryName(territory.type))}</strong>? Its bonuses are lost and any upgrade with it.` });
+          if (!ok) return false;
+          data.territories = data.territories.filter(item => item.id !== territory.id);
+        }
+        if (action === 'ruins') {
+          const territory = data.territories.find(item => item.id === payload.id);
+          used[`ruins-${territory.id}`] = true;
+          const roll = await rollOne('Ruins of Myth (6 finds a magic item)',6,'Ruins of Myth');
+          if (roll === 6) {
+            data.vault.push({ id:uid(), kind:'Magic Item', name:'Treasure of the Ruins (choose an item your faction can take)', assigned:'' });
+            data.territories = data.territories.filter(item => item.id !== territory.id);
+            toast('A 6! A magic item is added to the vault and the ruins are spent');
+          } else toast(`Rolled ${roll} — the ruins keep their secrets`);
+        }
+        if (action === 'outpost') {
+          const outposts = Number(data.campaign.outposts) || 0;
+          const caps = strongholdCaps();
+          data.campaign.outposts = payload.remove ? Math.max(0,outposts - 1) : Math.min(caps.outposts,outposts + 1);
+        }
+        if (action === 'unit-upgrade') {
+          const unit = data.units.find(item => item.id === payload.id);
+          const cost = conquestCosts(unit).upgrade;
+          addLedger(`Upgrade ${unit.name}`,-cost); unit.upgradeUnlocked = true; used[`upgrade-${unit.id}`] = true;
+          toast(`${unit.name} can be upgraded on the Army tab until the next battle`);
+        }
+        if (action === 'recuperate') {
+          const unit = data.units.find(item => item.id === payload.id);
+          const cost = conquestCosts(unit).recuperate;
+          const tookPart = !payload.wellspring && !payload.satOut;
+          const [dice] = await rollDice([{ label:`${unit.name} · Recuperate (${tookPart ? '4+' : '2+'} heals)`, count:Number(unit.casualties) || 0, sides:6 }],{ title:'Recuperation' });
+          const healed = dice.filter(value => value >= (tookPart ? 4 : 2)).length;
+          addLedger(`Recuperate ${unit.name}`,-cost);
+          unit.casualties = Math.max(0,(Number(unit.casualties) || 0) - healed);
+          used[`recuperate-${unit.id}`] = `${dice.join(' ')} → −${healed}`;
+          toast(`${unit.name}: ${healed} model${healed === 1 ? '' : 's'} recovered`);
+        }
+        if (action === 'retire') {
+          const unit = data.units.find(item => item.id === payload.id);
+          if (!unit) return false;
+          const ok = await confirmDialog({ title:'Retire unit', danger:true, confirmLabel:'Retire', message:`Retire <strong style="color:var(--text)">${escapeHtml(unit.name)}</strong>? Its magic items go to the vault${unit.general ? ', and a new general must be chosen' : ''}.` });
+          if (!ok) return false;
+          if (String(unit.magicItems || '').trim()) data.vault.push({ id:uid(), kind:'Magic Item', name:String(unit.magicItems).trim(), assigned:'' });
+          data.vault.forEach(item => { if (item.assigned === unit.id) item.assigned = ''; });
+          if (unit.general) { data.campaign.generalName = ''; toast('Your general has retired — choose a new one on the Army tab'); }
+          data.units = data.units.filter(item => item.id !== unit.id);
+          data.scoutingOrder = (data.scoutingOrder || []).filter(key => !String(key).startsWith(`hero-${unit.id}-`));
+        }
+        save(); renderAll();
+        if ($('#aftermathDialog')?.open && aftermathState?.page === 'manage') renderAftermathManage();
+        return true;
+      }
+
+      /* Domain hex map */
+      let domainSelection = 'stronghold';
+      const HEX_DIRECTIONS = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+      function hexRing(radius) {
+        if (!radius) return [[0,0]];
+        const cells = [];
+        let [q,r] = [HEX_DIRECTIONS[4][0] * radius, HEX_DIRECTIONS[4][1] * radius];
+        for (let side = 0; side < 6; side++) for (let step = 0; step < radius; step++) { cells.push([q,r]); q += HEX_DIRECTIONS[side][0]; r += HEX_DIRECTIONS[side][1]; }
+        return cells;
+      }
+      function domainHexes() {
+        const caps = strongholdCaps();
+        const barracks = Number(data.campaign.barracks) || 0, outposts = Number(data.campaign.outposts) || 0;
+        const capacity = territoryCapacity();
+        const ring1 = hexRing(1), ring2 = hexRing(2), ring3 = hexRing(3);
+        const hexes = [{ id:'stronghold', kind:'stronghold', cell:[0,0], state:'built' }];
+        const barracksCells = [...ring1, ...ring2.filter((_,index) => index % 2 === 0)];
+        const buildable = !domainCheck('barracks');
+        barracksCells.forEach((cell,index) => hexes.push({ id:`barracks:${index}`, kind:'barracks', cell, index,
+          state:index < barracks ? 'built' : index < caps.barracks ? (index === barracks && buildable ? 'available' : 'open') : 'locked' }));
+        [1,5,9].forEach((ringIndex,index) => hexes.push({ id:`outpost:${index}`, kind:'outpost', cell:ring2[ringIndex], index,
+          state:index < outposts ? 'built' : index < caps.outposts ? 'available' : 'locked' }));
+        [3,7,11].forEach(ringIndex => hexes.push({ id:`wild:${ringIndex}`, kind:'wild', cell:ring2[ringIndex], state:'wild' }));
+        const order = [0,3,6,9,12,15,1,4,7,10,13,16,2,5,8,11,14,17];
+        order.forEach((ringIndex,slot) => {
+          const territory = data.territories[slot];
+          const state = slot >= MAX_TERRITORY_SLOTS ? 'wild' : territory ? 'built' : slot < capacity ? 'available' : 'locked';
+          hexes.push({ id:territory ? `territory:${territory.id}` : state === 'wild' ? `wild:t${slot}` : `slot:${slot}`, kind:state === 'wild' ? 'wild' : 'territory', cell:ring3[ringIndex], state, territory, slot });
+        });
+        return hexes;
+      }
+      function hexPoints(cx, cy, size) {
+        return Array.from({ length:6 },(_,index) => { const angle = Math.PI / 180 * (60 * index - 30); return `${(cx + size * Math.cos(angle)).toFixed(1)},${(cy + size * Math.sin(angle)).toFixed(1)}`; }).join(' ');
+      }
+      function hexIcon(hex) {
+        if (hex.kind === 'stronghold') return 'h-castle';
+        if (hex.kind === 'barracks') return hex.state === 'built' ? 'h-barracks' : hex.state === 'locked' ? 'h-lock' : 'h-plus';
+        if (hex.kind === 'outpost') return hex.state === 'built' ? 'h-flag' : hex.state === 'locked' ? 'h-lock' : 'h-plus';
+        if (hex.kind === 'territory') return hex.territory ? (TERRITORY_ICON[hex.territory.type] || 'h-banner') : hex.state === 'locked' ? 'h-lock' : 'h-compass';
+        return 'h-tree-small';
+      }
+      function hexTitle(hex) {
+        if (hex.kind === 'stronghold') return data.campaign.strongholdName || data.campaign.strongholdLevel;
+        if (hex.kind === 'barracks') return hex.state === 'built' ? `Barracks ${hex.index + 1}` : hex.state === 'locked' ? 'Barracks · locked' : 'Barracks site';
+        if (hex.kind === 'outpost') return hex.state === 'built' ? `Outpost ${hex.index + 1}` : hex.state === 'locked' ? 'Outpost · locked' : 'Outpost site';
+        if (hex.kind === 'territory') return hex.territory ? (hex.territory.name || territoryName(hex.territory.type)) : hex.state === 'locked' ? 'Beyond your reach' : 'Unclaimed land';
+        return 'Wilderness';
+      }
+      function renderDomainMap() {
+        const root = $('#domainMap');
+        if (!root) return;
+        const size = 34, hexes = domainHexes();
+        const position = ([q,r]) => [size * Math.sqrt(3) * (q + r / 2), size * 1.5 * r];
+        const width = size * Math.sqrt(3) * 7 + 8, height = size * 1.5 * 6 + size * 2 + 8;
+        if (!hexes.some(hex => hex.id === domainSelection)) domainSelection = 'stronghold';
+        const tier = ['Stronghold','Imposing Stronghold','Mighty Stronghold'].indexOf(data.campaign.strongholdLevel);
+        root.innerHTML = `<svg class="domain-svg" viewBox="${-width / 2} ${-height / 2} ${width} ${height}" role="group" aria-label="Domain map">
+          ${hexes.map(hex => {
+            const [x,y] = position(hex.cell);
+            const SHORT = { 'old-keep':'Keep', 'wild-lands':'Wilds', 'titanic-menagerie':'Menagerie', 'forgotten-mine':'Mine', 'arcane-nexus':'Nexus', 'large-settlement':'Town', 'small-settlement':'Village', 'ancient-road':'Roads', 'wizards-tower':'Tower', 'diamond-reserve':'Diamonds', 'ruins-of-myth':'Ruins', 'cursed-ruins':'Cursed', 'necropolis':'Special' };
+            const short = hex.kind === 'territory' && hex.territory ? (hex.territory.upgraded && TERRITORY_UPGRADES[hex.territory.type] ? TERRITORY_UPGRADES[hex.territory.type][1].split(' ').pop() : SHORT[hex.territory.type] || territoryName(hex.territory.type).split(/[\s/]+/)[0]) : '';
+            return `<g class="hex hex-${hex.kind} hex-${hex.state}${hex.territory?.upgraded ? ' hex-upgraded' : ''}${hex.id === domainSelection ? ' hex-selected' : ''}" data-hex="${safe(hex.id)}" tabindex="${hex.kind === 'wild' ? -1 : 0}" role="button" aria-label="${safe(hexTitle(hex))}">
+              <title>${safe(hexTitle(hex))}</title><polygon points="${hexPoints(x,y,size - 2)}"/>
+              ${hex.kind === 'stronghold' ? `<polygon class="hex-tier" points="${hexPoints(x,y,size - 7)}" style="opacity:${0.25 + tier * 0.35}"/>` : ''}
+              <use href="#${hexIcon(hex)}" x="${(x - (hex.kind === 'stronghold' ? 15 : 11)).toFixed(1)}" y="${(y - (short ? 15 : (hex.kind === 'stronghold' ? 15 : 11))).toFixed(1)}" width="${hex.kind === 'stronghold' ? 30 : 22}" height="${hex.kind === 'stronghold' ? 30 : 22}"/>
+              ${short ? `<text x="${x.toFixed(1)}" y="${(y + 18).toFixed(1)}">${safe(short)}</text>` : ''}
+              ${hex.territory?.upgraded ? `<circle class="hex-pip" cx="${(x + 16).toFixed(1)}" cy="${(y - 16).toFixed(1)}" r="4"/>` : ''}
+            </g>`;
+          }).join('')}
+        </svg>`;
+        renderDomainInspector(hexes.find(hex => hex.id === domainSelection));
+        renderDomainTurn();
+      }
+      function domainButton(action, label, payload = {}, style = 'primary') {
+        const blocked = domainCheck(action,payload);
+        const attrs = Object.entries(payload).map(([key,value]) => `data-${key}="${safe(value)}"`).join(' ');
+        return `<button type="button" class="button small ${style}" data-domain-action="${action}" ${attrs} ${blocked ? `disabled title="${safe(blocked)}"` : ''}>${label}</button>${blocked ? `<span class="hint">${safe(blocked)}</span>` : ''}`;
+      }
+      function territoryOptions(filter = () => true) {
+        return TERRITORY_ROLLS.filter(([,type]) => type !== 'special' && filter(type)).map(([,type]) => `<option value="${type}">${safe(territoryName(type))}</option>`).join('');
+      }
+      function renderDomainInspector(hex) {
+        const root = $('#domainInspector');
+        if (!root || !hex) return;
+        const caps = strongholdCaps(), turn = domainTurn();
+        let body = '';
+        if (hex.kind === 'stronghold') {
+          const upgrade = STRONGHOLD_UPGRADES[data.campaign.strongholdLevel];
+          body = `<h3>${safe(data.campaign.strongholdName || data.campaign.strongholdLevel)}</h3><p>${safe(data.campaign.strongholdLevel)} — up to ${caps.territories} territories, ${caps.barracks} barracks and ${caps.outposts} outpost${caps.outposts === 1 ? '' : 's'}.</p>
+            ${upgrade ? `<p class="insp-next">Raising it to ${/^[AEIOU]/.test(upgrade[0]) ? 'an' : 'a'} <strong>${safe(upgrade[0])}</strong> costs ${upgrade[1]} gold and lifts those limits.</p><div class="insp-actions">${domainButton('stronghold',`Upgrade · ${upgrade[1]} gold`)}</div>` : '<p class="insp-next">Your seat of power can grow no further.</p>'}`;
+        } else if (hex.kind === 'barracks') {
+          body = hex.state === 'built'
+            ? `<h3>Barracks ${hex.index + 1}</h3><p>Quarters for two more units in your order of battle.</p>`
+            : hex.state === 'locked'
+              ? `<h3>Barracks site</h3><p>A ${safe(caps.barracks < 5 ? 'Imposing' : 'Mighty')} Stronghold has room for more barracks.</p>`
+              : `<h3>Barracks site</h3><p>A new barracks costs 5 gold and raises your unit limit by 2, to ${Math.min(30,totalUnitLimit() + 2)}. You can build one per aftermath.</p><div class="insp-actions">${domainButton('barracks','Build · 5 gold')}</div>`;
+        } else if (hex.kind === 'outpost') {
+          body = hex.state === 'built'
+            ? `<h3>Outpost ${hex.index + 1}</h3><p>Outposts are established by supplementary battlepacks; track yours here.</p><div class="insp-actions">${domainButton('outpost','Remove',{ remove:1 },'ghost')}</div>`
+            : hex.state === 'locked' ? '<h3>Outpost site</h3><p>Upgrade the stronghold to establish more outposts.</p>'
+              : `<h3>Outpost site</h3><p>Mark an outpost once a battlepack lets you establish one.</p><div class="insp-actions">${domainButton('outpost','Establish',{},'ghost')}</div>`;
+        } else if (hex.kind === 'territory' && hex.territory) {
+          const territory = hex.territory, upgrade = TERRITORY_UPGRADES[territory.type], text = TERRITORY_TEXT[territory.type] || [territory.notes || 'Custom effect','Custom effect'];
+          body = `<h3>${safe(territory.name || territoryName(territory.type))}${territory.upgraded && upgrade ? ` <span class="hero-chip good">${safe(upgrade[1])}</span>` : ''}</h3><p>${safe(text[territory.upgraded ? 1 : 0])}.</p>
+            ${upgrade && !territory.upgraded ? `<p class="insp-next">Upgrading to a ${safe(upgrade[1])} costs ${upgrade[0]} gold: ${safe(text[1].toLowerCase())}.</p>` : ''}
+            <div class="insp-actions">${upgrade && !territory.upgraded ? domainButton('territory-upgrade',`Upgrade · ${upgrade[0]} gold`,{ id:territory.id }) : ''}${territory.type === 'ruins-of-myth' && territory.upgraded ? domainButton('ruins','Search the ruins',{ id:territory.id }) : ''}${domainButton('abandon','Abandon',{ id:territory.id },'danger')}</div>`;
+        } else if (hex.kind === 'territory' && hex.state === 'available') {
+          const exploration = turn.exploration;
+          const full = data.territories.length >= territoryCapacity();
+          const replace = full ? `<select id="domainReplace"><option value="">Give up…</option>${data.territories.map(item => `<option value="${safe(item.id)}">${safe(item.name || territoryName(item.type))}</option>`).join('')}</select>` : '';
+          if (startingTerritoriesLeft()) {
+            body = `<h3>Starting territory</h3><p>Choose ${startingTerritoriesLeft()} more starting territor${startingTerritoriesLeft() === 1 ? 'y' : 'ies'} for your ${safe(data.campaign.startingSize)}.</p><div class="insp-actions"><select id="domainStartType">${territoryOptions(type => type !== 'arcane-nexus')}</select><button type="button" class="button small primary" data-domain-action="starting-territory">Add</button></div>`;
+          } else if (exploration && !exploration.claimed && !exploration.declined) {
+            body = `<h3>${exploration.type === 'special' ? 'Special territory' : safe(territoryName(exploration.type))}</h3><div class="pg-injury lucky"><div class="pg-dice">${exploration.dice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>Rolled ${exploration.roll}</strong><small>${exploration.type === 'special' ? 'Pick any territory from the 21–42 results.' : safe((TERRITORY_TEXT[exploration.type] || [''])[0])}</small></div></div>
+              <div class="insp-actions">${exploration.type === 'special' ? `<select id="domainSpecial">${territoryOptions(type => ['old-keep','armoury','wizards-tower','forgotten-mine','arcane-nexus','settlement','ancient-road'].includes(type))}</select>` : ''}${replace}<button type="button" class="button small primary" data-domain-action="claim" ${goldBalance() < 10 ? 'disabled' : ''}>Claim · 10 gold</button><button type="button" class="button small ghost" data-domain-action="decline">Leave it</button></div>`;
+          } else {
+            body = `<h3>Unclaimed land</h3><p>Send scouts out with an exploration roll (D66); whatever they find can be claimed for 10 gold.</p><div class="insp-actions">${domainButton('explore','<svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Explore')}</div>`;
+          }
+        } else if (hex.kind === 'territory') {
+          body = '<h3>Beyond your reach</h3><p>A greater stronghold could hold more territory.</p>';
+        } else body = '<h3>Wilderness</h3>';
+        root.innerHTML = body;
+      }
+      function renderDomainTurn() {
+        const root = $('#domainTurn');
+        if (!root) return;
+        const turn = domainTurn(), used = turn.used;
+        const chip = (label, done) => `<span class="hero-chip ${done ? '' : 'good'}">${safe(label)}${done ? ' · done' : ''}</span>`;
+        root.innerHTML = `${campaignUnderway() ? `<span class="turn-label">This aftermath</span>${chip('Stronghold',used.stronghold)}${chip('Barracks',used.barracks)}${chip(`Exploration ${Math.min(turn.explorations || 0,explorationsAllowed())}/${explorationsAllowed()}`,(turn.explorations || 0) >= explorationsAllowed())}` : `<span class="turn-label">Mustering</span>${startingTerritoriesLeft() ? chip(`${startingTerritoriesLeft()} starting territor${startingTerritoriesLeft() === 1 ? 'y' : 'ies'} to choose`,false) : chip('Starting territories chosen',true)}`}<span class="hero-chip warn">${goldBalance()} gold</span>`;
+      }
+      function renderMuster() {
+        const root = $('#musterPanel');
+        if (!root) return;
+        const limit = totalUnitLimit(), count = data.units.length, counts = unitCountBySlot(), { limits } = computedLimits();
+        const pct = Math.min(100,Math.round(count / Math.max(1,limit) * 100));
+        const turn = domainTurn();
+        const slots = LIMITS.filter(([key]) => (limits[key] || 0) > 0 || (counts[key] || 0) > 0).map(([key,label]) => `<span class="hero-chip${(counts[key] || 0) > (limits[key] || 0) ? ' injury' : ''}">${safe(label.replace(/ units$/,''))} ${counts[key] || 0}/${limits[key] || 0}</span>`).join('');
+        const rows = data.units.map(unit => {
+          const costs = conquestCosts(unit);
+          const recuperated = turn.used[`recuperate-${unit.id}`];
+          return `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}</strong><small>${unitPoints(unit)} pts${Number(unit.casualties) ? ` · ${Number(unit.casualties)} casualt${Number(unit.casualties) === 1 ? 'y' : 'ies'}` : ''}${unit.upgradeUnlocked ? ' · upgrade open' : ''}</small></span><span class="muster-actions">
+            ${unit.build && !unit.upgradeUnlocked ? `<button type="button" class="button small ghost" data-domain-action="unit-upgrade" data-id="${safe(unit.id)}" ${domainCheck('unit-upgrade',{ id:unit.id }) ? `disabled title="${safe(domainCheck('unit-upgrade',{ id:unit.id }))}"` : ''}>Upgrade · ${costs.upgrade}</button>` : unit.upgradeUnlocked ? `<button type="button" class="button small" data-muster-edit="${safe(unit.id)}">Edit</button>` : ''}
+            ${Number(unit.casualties) > 0 ? (recuperated ? `<span class="hero-chip">${safe(recuperated)}</span>` : `<button type="button" class="button small ghost" data-domain-action="recuperate" data-id="${safe(unit.id)}" ${domainCheck('recuperate',{ id:unit.id }) ? `disabled title="${safe(domainCheck('recuperate',{ id:unit.id }))}"` : ''}>Recuperate · ${costs.recuperate}</button>`) : ''}
+            <button type="button" class="button small danger" data-domain-action="retire" data-id="${safe(unit.id)}">Retire</button>
+          </span></div>`;
+        }).join('') || '<div class="empty">No units yet.</div>';
+        root.innerHTML = `<div class="muster-gauge"><div class="quest-progress-label"><span>Order of battle</span><strong>${count} / ${limit} units</strong></div><div class="quest-progress-track"><div class="quest-progress-fill" style="width:${pct}%"></div></div><p class="hint">${startInfo().units} from a ${safe(data.campaign.startingSize)} plus 2 per barracks (${Number(data.campaign.barracks) || 0} built), up to 30 · ${totalPoints().toLocaleString()} pts fielded.</p></div>
+          <div class="hero-chips">${slots}</div>
+          <div class="muster-hire"><button type="button" class="button primary small" data-muster-hire><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Hire a unit</button><span class="hint">${campaignUnderway() ? 'Costs 3–10 gold by points value' : 'Free until your first battle'}</span></div>
+          <div class="muster-list">${rows}</div>
+          <details class="disclosure muster-costs"><summary>Gold costs</summary><div class="disclosure-body"><table class="income-table"><thead><tr><th>Unit value</th><th>Hire</th><th>Recuperate</th><th>Upgrade</th></tr></thead><tbody>${CONQUEST_COST_TABLE.map(([max,add,rec,up],index) => `<tr><td>${index ? `${CONQUEST_COST_TABLE[index - 1][0] + 1}–` : '0–'}${Number.isFinite(max) ? max : '+'}</td><td>${add}</td><td>${rec}</td><td>${up}</td></tr>`).join('')}</tbody></table></div></details>`;
+      }
+      document.addEventListener('click', async event => {
+        const hex = event.target.closest('[data-hex]');
+        if (hex && !hex.classList.contains('hex-wild')) { domainSelection = hex.dataset.hex; renderDomainMap(); return; }
+        if (event.target.closest('[data-muster-hire]')) { setTab('army'); $('#builderUnit')?.focus(); toast(campaignUnderway() ? 'Pick a unit — its hiring cost is charged when you add it' : 'Pick a unit to add'); return; }
+        const edit = event.target.closest('[data-muster-edit]');
+        if (edit) { setTab('army'); requestAnimationFrame(() => $$('[data-open-unit-details]').find(button => button.dataset.unitId === edit.dataset.musterEdit)?.click()); return; }
+        const button = event.target.closest('[data-domain-action]');
+        if (!button || button.disabled) return;
+        const action = button.dataset.domainAction;
+        const payload = { id:button.dataset.id, remove:button.dataset.remove };
+        if (action === 'claim') { payload.type = $('#domainSpecial')?.value; payload.replaceId = $('#domainReplace')?.value; }
+        if (action === 'starting-territory') payload.type = $('#domainStartType')?.value;
+        await domainAction(action,payload);
+      });
+      document.addEventListener('keydown', event => {
+        const hex = event.target.closest?.('[data-hex]');
+        if (hex && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); hex.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
+      });
       /* Queue: run each side's aftermath in turn after a 1v1 challenge battle */
       let aftermathQueue = [], aftermathReturnRosterId = null;
       function switchToRoster(rosterId) {
@@ -5425,6 +5896,7 @@
       }
       function renderAll() {
         syncEnhancements();
+        if (typeof renderDomainMap === 'function') { renderDomainMap(); renderMuster(); }
         renderTerritories(); renderUnits(); renderBuilderPreview(); renderVault(); renderLedger(); renderBattles(); renderQuestHistory(); renderScoutingWarband(); renderChallengeCampaign(); updateSummaries(); renderBuilderValidation();
       }
       function setTab(name) {
@@ -6271,7 +6743,7 @@
         const box = event.target.closest('[data-am-wellspring]');
         if (!box || !aftermathState) return;
         const key = `wellspring-${box.dataset.amWellspring}`;
-        if (box.checked) aftermathState.actionsUsed[key] = true; else delete aftermathState.actionsUsed[key];
+        if (box.checked) domainTurn().used[key] = true; else delete domainTurn().used[key];
         renderAftermathManage();
       });
       $('#aftermathNext').addEventListener('click', () => {
@@ -6289,7 +6761,7 @@
         data = normalizeRosterData(JSON.parse(aftermathState.snapshot));
         if (roster) roster.data = data;
         populateFields(); save();
-        aftermathState.injuryRerollUsed = false; aftermathState.actionsUsed = {}; aftermathState.exploration = null;
+        aftermathState.injuryRerollUsed = false;
         renderAftermathBattle();
         if (!$('#aftermathDialog').open) $('#aftermathDialog').showModal();
       });
