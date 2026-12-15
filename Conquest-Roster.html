@@ -267,6 +267,23 @@
     }
     .unit-details-dialog { width: min(1100px, calc(100% - 1.5rem)); max-height: 92vh; }
     .battle-dialog { width: min(1120px, calc(100% - 1.5rem)); max-height: 92vh; }
+    .battle-dialog[data-mode="dual"] { width: min(1720px, calc(100% - 1rem)); }
+    .battle-dialog[data-mode="dual"] .battle-dialog-content { display: block; padding: .9rem; }
+    .battle-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+    .battle-side { display: grid; gap: .7rem; align-content: start; min-width: 0; }
+    .battle-side-head { position: sticky; top: -.9rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+    .battle-side-head h3 { margin: 0; font: 600 .95rem var(--display); letter-spacing: .06em; color: var(--text); }
+    .battle-side + .battle-side .battle-side-head { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+    .battle-side:first-child .battle-side-head { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .battle-duel-scenario { margin: 0 0 .8rem; color: var(--muted); font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+    .battle-duel-foot { position: sticky; bottom: -.9rem; display: flex; justify-content: flex-end; margin-top: .9rem; padding: .7rem 0; background: linear-gradient(transparent, var(--surface) 35%); }
+    @media (max-width: 900px) { .battle-duel { grid-template-columns: 1fr; } }
+    .aftermath-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
+    .aftermath-label { color: var(--muted); font: 600 .7rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+    .aftermath-step { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 500 .8rem var(--ui); }
+    .aftermath-step.done svg { color: var(--gold); }
+    .campaign-fight { margin: .6rem 0; }
+    .standalone-aftermath { margin-top: 1rem; }
     .scout-details-dialog { width: min(900px, calc(100% - 1.5rem)); max-height: 90vh; }
     .rules-dialog { width: min(620px, calc(100% - 1.5rem)); max-height: min(80vh, 700px); }
     dialog::backdrop { background: #050404c4; backdrop-filter: blur(4px); }
@@ -741,6 +758,8 @@
     .wizard-dispel.used strong { color: var(--muted); text-decoration: line-through; }
     .battle-log-bar { position: sticky; top: -1.2rem; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: -1.2rem -1.2rem 0; padding: .7rem 1.2rem; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-size: .8rem; }
     .battle-log-bar strong { color: var(--gold); font: 700 1rem var(--display); }
+    .battle-side .battle-log-bar { position: static; margin: 0; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .battle-side [data-mlog-action="aftermath"] { display: none; }
     .battle-log-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .45rem 0 .2rem; }
     .battle-counter { display: inline-flex; align-items: center; gap: .1rem; border: 1px solid var(--line-strong); border-radius: 99px; overflow: hidden; }
     .battle-counter span { padding: 0 .5rem 0 .7rem; color: var(--muted); font: 700 .6rem var(--ui); letter-spacing: .1em; text-transform: uppercase; }
@@ -1038,6 +1057,7 @@
         <h2>Challenge</h2>
         <div id="challengeRoot"></div>
         <div id="challengeHistoryRoot"></div>
+        <details class="disclosure standalone-aftermath no-print"><summary>A battle outside a challenge</summary><div class="disclosure-body"><p class="hint">Runs for the open roster.</p><div class="campaign-action-row"><button class="button small" id="aftermathButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Old World aftermath</button><button class="button small" id="postGameButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Mordheim post-game</button></div></div></details>
       </section>
 
       <div class="layout">
@@ -1111,7 +1131,6 @@
           <h2>Order of Battle</h2>
           <div class="head-actions">
             <button class="button no-print" id="battleModeButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button>
-            <button class="button primary no-print" id="aftermathButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Aftermath</button>
           </div>
         </div>
         <details class="category-breakdown">
@@ -1131,7 +1150,6 @@
           <div><h2>Warband</h2><p class="scout-summary" id="scoutingSummary">Loading…</p></div>
           <div class="head-actions">
             <button class="button no-print" id="mordheimBattleModeButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button>
-            <button class="button primary no-print" id="postGameButton" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>After battle</button>
           </div>
         </div>
         <div class="scout-mooks-controls no-print">
@@ -2445,13 +2463,16 @@
         const content = $('#battleModeContent');
         const scroll = content.scrollTop;
         const openRules = [...content.querySelectorAll('details[open]')].map(details => details.dataset.rulePath || details.querySelector('summary')?.textContent);
-        if (dialog.dataset.mode === 'mordheim') openMordheimBattleMode(); else openBattleMode();
+        if (dialog.dataset.mode === 'dual') openCampaignBattle(Number(dialog.dataset.stage)); else if (dialog.dataset.mode === 'mordheim') openMordheimBattleMode(); else openBattleMode();
         content.querySelectorAll('details').forEach(details => { const key = details.dataset.rulePath || details.querySelector('summary')?.textContent; if (openRules.includes(key)) details.open = true; });
         content.scrollTop = scroll;
       }
       document.addEventListener('click', event => {
         const button = event.target.closest('[data-lh-action]');
         if (!button) return;
+        withRoster(battleRosterFor(button), () => handleWizardBattleAction(button));
+      });
+      function handleWizardBattleAction(button) {
         const unit = data.units.find(item => item.id === button.dataset.id);
         const wizard = unit?.build?.lowHammerWizard;
         if (!wizard) return;
@@ -2470,15 +2491,17 @@
         if (action === 'fated') wizard.fatedDispelUsed = !wizard.fatedDispelUsed;
         if (action === 'reset') Object.assign(wizard,{ turn:1, castTurn:0, castSpell:'', scrollUsed:[], fatedDispelUsed:false });
         save(); refreshBattleMode();
-      });
+      }
       document.addEventListener('change', event => {
         const select = event.target.closest('[data-lh-scroll]');
         if (!select) return;
-        const wizard = data.units.find(item => item.id === select.dataset.id)?.build?.lowHammerWizard;
-        if (!wizard) return;
-        wizard.scrolls ||= [];
-        wizard.scrolls[Number(select.dataset.lhScroll)] = select.value;
-        save(); refreshBattleMode();
+        withRoster(battleRosterFor(select), () => {
+          const wizard = data.units.find(item => item.id === select.dataset.id)?.build?.lowHammerWizard;
+          if (!wizard) return;
+          wizard.scrolls ||= [];
+          wizard.scrolls[Number(select.dataset.lhScroll)] = select.value;
+          save(); refreshBattleMode();
+        });
       });
       function heroUnavailableReason(record) {
         const status = heroStatus(record);
@@ -2522,12 +2545,14 @@
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Old World';
         dialog.dataset.mode = 'oldworld';
-        if (!data.units.length) {
-          root.innerHTML = '<div class="empty">No units yet.</div>';
-        } else {
-          root.innerHTML = data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}</h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
+        root.innerHTML = oldWorldBattleMarkup();
+        if (!dialog.open) dialog.showModal();
+      }
+      function oldWorldBattleMarkup() {
+        if (!data.units.length) return '<div class="empty">No units yet.</div>';
+        {
+          return data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}</h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
         }
-        dialog.showModal();
       }
       async function openRuleDescription(name, path) {
         const dialog = $('#ruleDialog'), body = $('#ruleDialogBody');
@@ -3106,7 +3131,10 @@
           if (result) {
             const winnerText = result.winner === 'draw' ? 'Draw' : `${result.winner === 'a' ? safe(aName) : safe(bName)} wins`;
             details += `<p class="campaign-result">${safe(campaignResultSummary(campaign,index,result))}</p>`;
+            details += campaignAftermathMarkup(campaign,index);
           } else if (current) {
+            if (index > 0 && aftermathPending(campaign,index - 1)) details += '<p class="warn-box">Finish the last battle’s aftermath before this one is fought.</p>';
+            details += `<div class="campaign-action-row campaign-fight"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Fight battle</button><span class="hint">Both armies side by side</span></div>`;
             details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Result</label><select id="campaignWinner${index}" name="winner" required><option value="">Choose…</option><option value="a">${safe(aName)} wins</option><option value="b">${safe(bName)} wins</option><option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>`;
             details += campaignBranchPreview(campaign,index,type,matchup,aName,bName);
           }
@@ -3404,13 +3432,9 @@
         }
         ensureCampaignBattleLogs(campaign);
         saveChallengeBook(); save(); renderAll();
-        const sides = ['a','b'].map(side => ({
-          type,
-          rosterId:side === 'a' ? campaign.challengerId : campaign.challengedId,
-          outcome:winner === 'draw' ? 'Draw' : winner === side ? 'Victory' : 'Defeat',
-          opponent:challengeSideName(campaign,side === 'a' ? 'b' : 'a'),
-          challengeId:campaign.id, stageIndex:index, side
-        })).filter(item => rosterById(item.rosterId));
+        const sides = ['a','b'].map(side => aftermathItem(campaign,index,side)).filter(item => rosterById(item.rosterId));
+        result.aftermath = Object.fromEntries(sides.map(item => [item.side,'pending']));
+        saveChallengeBook(); renderChallengeCampaign();
         if (sides.length) startAftermathQueue(sides);
       }
       function undoChallengeResult(campaign) {
@@ -3457,6 +3481,13 @@
         }
         if (action === 'generate') { generateChallengeCampaign(current); return; }
         if (action === 'record-result') { recordChallengeResult(current,Number(actionElement?.dataset.stage)); return; }
+        if (action === 'fight') { const stage = Number(actionElement?.dataset.stage); prepareCampaignBattle(current,stage); openCampaignBattle(stage); return; }
+        if (action === 'aftermath') {
+          const stage = Number(actionElement?.dataset.stage), side = actionElement?.dataset.side;
+          const campaign = findChallenge(actionElement?.dataset.challenge) || current;
+          if (campaign.results[stage] && rosterById(side === 'a' ? campaign.challengerId : campaign.challengedId)) startAftermathQueue([aftermathItem(campaign,stage,side)]);
+          return;
+        }
         if (action === 'undo-result') { undoChallengeResult(current); return; }
         if (action === 'new') {
           if (current.status === 'complete' || current.status === 'declined') {
@@ -3476,7 +3507,7 @@
       function save() {
         try {
           const current = activeRoster();
-          if (current) current.data = data;
+          if (current && !rosterBook.rosters.some(roster => roster !== current && roster.data === data)) current.data = data;
           rosterBook.rosters.forEach(roster => { if (roster.data && !campaignUnderway(roster.data)) roster.data.campaignStart = armySnapshot(roster.data); });
           rosterBook.activeId = activeRosterId;
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ format:'Old World Conquest Rosters', version:2, activeId:activeRosterId, rosters:rosterBook.rosters }));
@@ -4127,7 +4158,7 @@
       function addLedger(description, delta) { data.ledger.push({ id:uid(), date:today(), description, delta }); }
       let aftermathState = null;
       function openConquestAftermath(context = {}) {
-        if (!data.units.length) { toast(`${activeRoster()?.name || 'This roster'} has no units`); context.onFinish?.(); return; }
+        if (!data.units.length) { toast(`${activeRoster()?.name || 'This roster'} has no units`); context.onFinish?.(true); return; }
         const points = Number(data.builder.pointsLimit) || startInfo().points;
         aftermathState = { context, page:'battle', snapshot:JSON.stringify(data), points, band:pointsBand(points), finished:false, injuryRerollUsed:false, actionsUsed:{} };
         renderAftermathBattle();
@@ -4888,6 +4919,100 @@
           if (!quiet || added) toast(added ? `Loaded ${added} test list${added === 1 ? '' : 's'}` : 'Test lists are already loaded');
         } catch (error) { if (!quiet) toast(`Couldn't load the test lists (${error.message})`); }
       }
+      /* Campaign battle: both armies' battle panels side by side */
+      function battleRosterFor(element) { return element?.closest?.('[data-battle-roster]')?.dataset.battleRoster || null; }
+      function withRoster(rosterId, fn) {
+        const roster = rosterId ? rosterById(rosterId) : null;
+        if (!roster) return fn();
+        const previous = data;
+        data = roster.data;
+        try { return fn(); } finally { data = previous; }
+      }
+      function campaignBattleKey(campaign,index) { return `${campaign.id}:${index}`; }
+      function prepareCampaignBattle(campaign,index) {
+        const key = campaignBattleKey(campaign,index), type = campaign.shape[index];
+        let changed = false;
+        [campaign.challengerId,campaign.challengedId].forEach(rosterId => withRoster(rosterId, () => {
+          data.units.forEach(unit => {
+            const wizard = unit.build?.lowHammerWizard;
+            if (wizard && wizard.battleKey !== key) { Object.assign(wizard,{ battleKey:key, turn:1, castTurn:0, castSpell:'', scrollUsed:[], fatedDispelUsed:false }); changed = true; }
+          });
+          if (type === 'M' && data.mordheimBattleLog?.battleKey !== key) { data.mordheimBattleLog = { battleKey:key, startedAt:new Date().toISOString(), entries:{} }; changed = true; }
+        }));
+        if (changed) save();
+      }
+      async function openCampaignBattle(index) {
+        const campaign = challengeBook.active;
+        if (!campaign || !Number.isInteger(index) || !campaign.shape?.[index]) return;
+        const type = campaign.shape[index];
+        if (type === 'M' && !scoutingCatalog) { try { await loadScoutingSources(); } catch (_) {} }
+        const dialog = $('#battleModeDialog'), root = $('#battleModeContent');
+        const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b');
+        const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null;
+        const owFound = type === 'O' ? campaignOldWorldScenarioAt(campaign,index) : null;
+        const scenario = type === 'M' ? roles?.matchup?.scenario : (owFound?.scenario?.title || owFound?.scenario?.name);
+        dialog.dataset.mode = 'dual';
+        dialog.dataset.stage = String(index);
+        $('#battleModeTitle').textContent = `${type === 'M' ? 'Mordheim' : 'Old World'} · ${aName} vs ${bName}`;
+        const scroll = [...root.querySelectorAll('.battle-side')].map(side => side.scrollTop);
+        const sides = [['a',campaign.challengerId,aName],['b',campaign.challengedId,bName]].map(([side,rosterId,name]) => {
+          const roster = rosterById(rosterId);
+          if (!roster) return `<section class="battle-side"><div class="empty">${safe(name)} is no longer in the roster list.</div></section>`;
+          const attacker = roles?.attacker || owFound?.attacker;
+          const role = attacker ? (attacker === side ? 'Attacker' : 'Defender') : '';
+          const markup = withRoster(rosterId, () => type === 'M' ? mordheimBattleMarkup() : oldWorldBattleMarkup())
+            .replace(/(id="|data-target-id="|href="#)(mordheim-battle-)/g,`$1${side}-$2`);
+          return `<section class="battle-side" data-battle-roster="${safe(rosterId)}"><header class="battle-side-head"><h3>${safe(name)}</h3>${role ? `<span class="badge">${role}</span>` : ''}</header>${markup}</section>`;
+        }).join('');
+        root.innerHTML = `${scenario ? `<p class="battle-duel-scenario">${safe(scenario)}</p>` : ''}<div class="battle-duel">${sides}</div><div class="battle-duel-foot"><button type="button" class="button primary" data-battle-finish><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Battle over · record the result</button></div>`;
+        root.querySelectorAll('.battle-side').forEach((side,i) => { side.scrollTop = scroll[i] || 0; });
+        if (!dialog.open) dialog.showModal();
+      }
+      function finishCampaignBattle() {
+        const dialog = $('#battleModeDialog');
+        const stage = dialog.dataset.stage;
+        dialog.close();
+        setTab('overview');
+        requestAnimationFrame(() => {
+          const form = $(`[data-campaign-result-form="${stage}"]`);
+          form?.scrollIntoView({ block:'center' });
+          form?.querySelector('[name="winner"]')?.focus();
+        });
+      }
+      document.addEventListener('click', event => { if (event.target.closest('[data-battle-finish]')) finishCampaignBattle(); });
+      $('#battleModeDialog').addEventListener('close', () => { $('#battleModeDialog').dataset.mode = ''; });
+      function findChallenge(challengeId) { return [challengeBook.active,...(challengeBook.history || [])].find(campaign => campaign?.id === challengeId) || null; }
+      function aftermathItem(campaign,index,side) {
+        const result = campaign.results[index];
+        return {
+          type:campaign.shape[index],
+          rosterId:side === 'a' ? campaign.challengerId : campaign.challengedId,
+          outcome:result.winner === 'draw' ? 'Draw' : result.winner === side ? 'Victory' : 'Defeat',
+          opponent:challengeSideName(campaign,side === 'a' ? 'b' : 'a'),
+          challengeId:campaign.id, stageIndex:index, side
+        };
+      }
+      function markAftermathDone(item) {
+        const result = findChallenge(item.challengeId)?.results?.[item.stageIndex];
+        if (!result?.aftermath) return;
+        result.aftermath[item.side] = 'done';
+        saveChallengeBook();
+      }
+      function campaignAftermathMarkup(campaign,index) {
+        const result = campaign.results[index];
+        if (!result?.aftermath) return '';
+        const steps = ['a','b'].filter(side => result.aftermath[side]).map(side => {
+          const name = challengeSideName(campaign,side);
+          return result.aftermath[side] === 'done'
+            ? `<span class="aftermath-step done"><svg width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg>${safe(name)}</span>`
+            : `<button type="button" class="button small" data-challenge-action="aftermath" data-stage="${index}" data-side="${side}"><svg width="13" height="13" aria-hidden="true"><use href="#i-dice"/></svg>${safe(name)} aftermath</button>`;
+        }).join('');
+        return `<div class="aftermath-steps"><span class="aftermath-label">${campaign.shape[index] === 'M' ? 'Post-game' : 'Aftermath'}</span>${steps}</div>`;
+      }
+      function aftermathPending(campaign,index) {
+        const aftermath = campaign?.results?.[index]?.aftermath;
+        return Boolean(aftermath) && ['a','b'].some(side => aftermath[side] === 'pending');
+      }
       /* Queue: run each side's aftermath in turn after a 1v1 challenge battle */
       let aftermathQueue = [], aftermathReturnRosterId = null;
       function switchToRoster(rosterId) {
@@ -4910,20 +5035,20 @@
         if (!item) {
           if (aftermathReturnRosterId) switchToRoster(aftermathReturnRosterId);
           aftermathReturnRosterId = null;
-          setTab('overview');
-          toast('Aftermath complete');
+          setTab('overview'); renderChallengeCampaign();
           return;
         }
         switchToRoster(item.rosterId);
-        const context = { ...item, onFinish:() => setTimeout(nextAftermath,150) };
-        if (item.type === 'M') { setTab('scouting'); openPostGame(context); }
-        else { setTab('army'); openConquestAftermath(context); }
+        setTab('overview');
+        const context = { ...item, onFinish:done => { if (done && item.challengeId) markAftermathDone(item); renderChallengeCampaign(); setTimeout(nextAftermath,150); } };
+        if (item.type === 'M') openPostGame(context);
+        else openConquestAftermath(context);
       }
       /* Post-game dialog */
       let postGameState = null;
       function openPostGame(context = {}) {
         const heroes = mordheimHeroEntries();
-        if (!heroes.length) { toast(`${activeRoster()?.name || 'Warband'}: no Mordheim heroes`); context.onFinish?.(); return; }
+        if (!heroes.length) { toast(`${activeRoster()?.name || 'Warband'}: no Mordheim heroes`); context.onFinish?.(true); return; }
         const presetResult = context.outcome || 'Defeat';
         const leaderKey = heroes.some(hero => hero.key === data.mordheimLeaderKey) ? data.mordheimLeaderKey : heroes[0].key;
         const battleLog = data.mordheimBattleLog?.entries || {};
@@ -5330,7 +5455,12 @@
         const button = event.target.closest('[data-mlog-action]');
         if (!button) return;
         const action = button.dataset.mlogAction;
-        if (action === 'aftermath') { $('#battleModeDialog').close(); setTab('scouting'); openPostGame({}); return; }
+        const battleRoster = battleRosterFor(button);
+        if (action === 'aftermath' && battleRoster) { finishCampaignBattle(); return; }
+        if (action === 'aftermath') { $('#battleModeDialog').close(); openPostGame({}); return; }
+        withRoster(battleRoster, () => handleMordheimLogAction(button,action));
+      });
+      function handleMordheimLogAction(button,action) {
         data.mordheimBattleLog ||= { startedAt:new Date().toISOString(), entries:{} };
         if (action === 'clear') data.mordheimBattleLog = null;
         else {
@@ -5340,16 +5470,20 @@
           if (action === 'ooa') entry.ooa = !entry.ooa;
         }
         save(); refreshBattleMode();
-      });
+      }
       function openMordheimBattleMode() {
         const dialog = $('#battleModeDialog');
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Mordheim';
         dialog.dataset.mode = 'mordheim';
+        root.innerHTML = mordheimBattleMarkup();
+        if (!dialog.open) dialog.showModal();
+      }
+      function mordheimBattleMarkup() {
         const log = data.mordheimBattleLog?.entries || {};
         const participants = scoutingBattleParticipants();
         if (!participants.length) {
-          root.innerHTML = '<div class="empty">Warband is empty.</div>';
+          return '<div class="empty">Warband is empty.</div>';
         } else {
           const rulesByKey = new Map();
           participants.forEach(participant => {
@@ -5372,9 +5506,8 @@
           const reference = `<section class="mordheim-rule-reference" id="mordheim-battle-rules"><h3>Rules reference</h3><p class="mordheim-battle-subtitle">Full text is collected here; use each link to return to the relevant unit card.</p>${ruleEntries || '<p>No long-text rules are associated with these models.</p>'}</section>`;
           const totals = Object.values(log).reduce((sum,entry) => ({ kills:sum.kills + (Number(entry.kills) || 0), down:sum.down + (entry.ooa ? 1 : 0) + (Number(entry.lost) || 0) }),{ kills:0, down:0 });
           const summary = `<div class="battle-log-bar"><span><strong>${totals.kills}</strong> enemies out of action</span><span><strong>${totals.down}</strong> of ours down</span><span class="am-grow"></span><button type="button" class="button small ghost" data-mlog-action="clear">Clear log</button><button type="button" class="button small primary" data-mlog-action="aftermath"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>End battle</button></div>`;
-          root.innerHTML = `${summary}${cards}${reference}`;
+          return `${summary}${cards}${reference}`;
         }
-        dialog.showModal();
       }
       function splitScoutingEquipmentNames(value) {
         const names = []; let current = '', depth = 0;
@@ -6817,7 +6950,7 @@
         const state = postGameState;
         if (!state || state.reopening) return;
         postGameState = null;
-        state.context?.onFinish?.();
+        state.context?.onFinish?.(Boolean(state.snapshot));
       });
       $('#aftermathButton').addEventListener('click', () => openConquestAftermath({}));
       $('#aftermathDialog').addEventListener('click', event => {
@@ -6877,7 +7010,7 @@
         const state = aftermathState;
         if (!state || state.closingForConfirm) return;
         aftermathState = null;
-        state.context?.onFinish?.();
+        state.context?.onFinish?.(Boolean(state.finished));
       });
       enhanceControls();
       new MutationObserver(() => { if (document.querySelector('input[type="number"][data-stepper]:not([data-enhanced]), select[data-segmented]:not([data-enhanced])')) enhanceControls(); }).observe(document.body, { childList:true, subtree:true });
