@@ -1,0 +1,1083 @@
+{
+  "format": "Old World Conquest Roster",
+  "version": 1,
+  "exportedAt": "2026-12-14T15:34:39.508Z",
+  "campaign": {
+    "armyName": "Reikland Regulars",
+    "faction": "Empire of Man",
+    "location": "",
+    "generalName": "",
+    "startingSize": "Vanguard",
+    "startingGold": 5,
+    "notes": "",
+    "strongholdName": "",
+    "strongholdLevel": "Stronghold",
+    "barracks": 0,
+    "outposts": 0,
+    "quest": "",
+    "questReward": "",
+    "questProgress": 0,
+    "questGoal": 3,
+    "questNotes": ""
+  },
+  "builder": {
+    "army": "empire-of-man",
+    "composition": "empire-of-man",
+    "compositionRule": "open-war",
+    "category": "core",
+    "foreignChoice": "",
+    "foreignArmy": "",
+    "foreignComposition": "",
+    "foreignMagicArmy": "",
+    "foreignUnitIds": [],
+    "foreignCategory": "characters",
+    "pointsLimit": 500,
+    "pending": null
+  },
+  "territories": [],
+  "units": [
+    {
+      "id": "mxnfkqgg-n6ogi1",
+      "name": "Empire Greatswords",
+      "role": "special",
+      "extra": [],
+      "models": 10,
+      "points": 140,
+      "renown": 0,
+      "casualties": 0,
+      "injury": "None",
+      "wizardLevel": 1,
+      "general": false,
+      "named": false,
+      "spells": "",
+      "magicItems": "",
+      "abilities": "",
+      "notes": "",
+      "build": {
+        "name_en": "Empire Greatswords",
+        "name_cn": "帝国大剑士",
+        "name_de": "Imperiale Bihandkämpfer",
+        "name_fr": "Joueurs d’Épées de l’Empire",
+        "name_es": "Grandes Espaderos del Imperio",
+        "id": "empire-greatswords",
+        "points": 11,
+        "armyComposition": {
+          "empire-of-man": {
+            "category": "special"
+          },
+          "city-state-of-nuln": {
+            "category": "special"
+          }
+        },
+        "minimum": 5,
+        "maximum": 0,
+        "command": [
+          {
+            "name_en": "Count's Champion (champion)",
+            "name_cn": "公爵冠军(冠军)",
+            "name_de": "Champion des Fürsten (Champion)",
+            "name_fr": "Champion du Comte (champion)",
+            "name_es": "Campeón del Conde (campeón)",
+            "points": 8,
+            "magic": {
+              "types": [
+                "arcane-item",
+                "enchanted-item",
+                "talisman",
+                "weapon",
+                "armor"
+              ],
+              "maxPoints": 50,
+              "selected": []
+            },
+            "active": true
+          },
+          {
+            "name_en": "Standard bearer",
+            "name_cn": "旗手",
+            "name_de": "Standartenträger",
+            "name_fr": "Porte-étendard",
+            "name_es": "Portaestandarte",
+            "points": 6,
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 50,
+              "selected": []
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+              "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+              "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+              "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+              "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+              "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+            },
+            "active": true
+          },
+          {
+            "name_en": "Musician",
+            "name_cn": "乐手",
+            "name_de": "Musiker",
+            "name_fr": "Musicien",
+            "name_es": "Músico",
+            "points": 6,
+            "active": true
+          }
+        ],
+        "equipment": [
+          {
+            "name_en": "Hand weapons, Great weapons",
+            "name_cn": "单手武器, 重型武器",
+            "name_de": "Handwaffen, Zweihandwaffen",
+            "name_fr": "Armes de base, Armes lourdes",
+            "name_es": "Armas de mano, Armas a dos manos",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Full plate armour",
+            "name_cn": "全身甲",
+            "name_de": "Plattenrüstung",
+            "name_fr": "Armure de plate complète",
+            "name_es": "Armadura completa",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          }
+        ],
+        "options": [
+          {
+            "name_en": "Drilled",
+            "name_cn": "受训",
+            "name_de": "Gut ausgebildet",
+            "name_fr": "Bien Entraînés",
+            "name_es": "Entrenado",
+            "points": 2,
+            "perModel": true,
+            "minimum": 0,
+            "maximum": 0,
+            "notes": {
+              "name_en": "0-1 per 1000 points",
+              "name_cn": "每1000分0-1",
+              "name_de": "0-1 pro 1000 Punkte",
+              "name_es": "0-1 por cada 1000 puntos",
+              "name_fr": "0-1 par tranche de 1000 points"
+            },
+            "active": false
+          },
+          {
+            "name_en": "Veteran",
+            "name_cn": "老兵",
+            "name_de": "Veteranen",
+            "name_fr": "Vétérans",
+            "name_es": "Veterano",
+            "points": 1,
+            "perModel": true,
+            "minimum": 0,
+            "maximum": 0,
+            "notes": {
+              "name_en": "0-1 per 1000 points",
+              "name_cn": "每1000分0-1",
+              "name_de": "0-1 pro 1000 Punkte",
+              "name_es": "0-1 por cada 1000 puntos",
+              "name_fr": "0-1 par tranche de 1000 points"
+            },
+            "active": true
+          }
+        ],
+        "mounts": [],
+        "items": [],
+        "lores": [],
+        "specialRules": {
+          "name_en": "Close Order, Regimental Unit, Stubborn, Furious Charge",
+          "name_cn": "紧密阵型, 主团单位, 坚毅, Furious Charge",
+          "name_de": "Geschlossene Ränge, Hauptregiment, Unnachgiebig, Furious Charge",
+          "name_fr": "Ordre Serré, Unité Régimentaire, Obstiné, Furious Charge",
+          "name_es": "Formación Cerrada, Unidad Regimental, Tozudo, Furious Charge"
+        },
+        "notes": {
+          "name_en": "",
+          "name_cn": "",
+          "name_de": "",
+          "name_fr": "",
+          "name_es": ""
+        },
+        "_sourceCategory": "special",
+        "type": "special",
+        "category": "special",
+        "sourceCategory": "special",
+        "composition": "empire-of-man",
+        "strength": 10,
+        "army": "empire-of-man",
+        "magicItemsArmy": "",
+        "generatedSpells": {},
+        "activeLore": "",
+        "expanded": true,
+        "spellsExpanded": true,
+        "detachments": []
+      }
+    },
+    {
+      "id": "mxnfl6lm-f08hwn",
+      "name": "State Troops",
+      "role": "other",
+      "extra": [],
+      "models": 15,
+      "points": 105,
+      "renown": 0,
+      "casualties": 0,
+      "injury": "None",
+      "wizardLevel": 1,
+      "general": false,
+      "named": false,
+      "spells": "",
+      "magicItems": "",
+      "abilities": "",
+      "notes": "",
+      "build": {
+        "name_en": "State Troops",
+        "name_cn": "省兵",
+        "name_de": "Staatstruppen",
+        "name_fr": "Troupes Régulières",
+        "name_es": "Tropas Estatales",
+        "id": "state-troops",
+        "points": 5,
+        "armyComposition": {
+          "empire-of-man": {
+            "category": "core"
+          },
+          "knightly-order-panther": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-white-wolf": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-blazing-sun": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-morr": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-fiery-heart": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          }
+        },
+        "minimum": 10,
+        "maximum": 0,
+        "minDetachmentSize": 5,
+        "command": [
+          {
+            "name_en": "Sergeant (champion)",
+            "name_cn": "军士(冠军)",
+            "name_de": "Feldwaibel (Champion)",
+            "name_fr": "Sergent (champion)",
+            "name_es": "Sargento (campeón)",
+            "points": 5,
+            "active": true
+          },
+          {
+            "name_en": "Standard bearer",
+            "name_cn": "旗手",
+            "name_de": "Standartenträger",
+            "name_fr": "Porte-étendard",
+            "name_es": "Portaestandarte",
+            "points": 5,
+            "active": true
+          },
+          {
+            "name_en": "Musician",
+            "name_cn": "乐手",
+            "name_de": "Musiker",
+            "name_fr": "Musicien",
+            "name_es": "Músico",
+            "points": 5,
+            "active": true
+          }
+        ],
+        "equipment": [
+          {
+            "name_en": "Hand weapons",
+            "name_cn": "单手武器",
+            "name_de": "Handwaffen",
+            "name_fr": "Armes de base",
+            "name_es": "Armas de mano",
+            "points": 0,
+            "perModel": true,
+            "active": false,
+            "equippedDefault": true
+          },
+          {
+            "name_en": "Halberds",
+            "name_cn": "长戟",
+            "name_de": "Hellebarden",
+            "name_fr": "Hallebardes",
+            "name_es": "Alabardas",
+            "points": 1,
+            "perModel": true,
+            "active": true
+          },
+          {
+            "name_en": "Thrusting spears",
+            "name_cn": "刺矛",
+            "name_de": "Stoßspeere",
+            "name_fr": "Lances d’infanterie",
+            "name_es": "Lanzas (infantería)",
+            "points": 1,
+            "perModel": true,
+            "active": false
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Light armour",
+            "name_cn": "轻甲",
+            "name_de": "Leichte Rüstung",
+            "name_fr": "Armure légère",
+            "name_es": "Armadura ligera",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          }
+        ],
+        "options": [
+          {
+            "name_en": "Shields",
+            "name_cn": "盾牌",
+            "name_de": "Schilde",
+            "name_fr": "Boucliers",
+            "name_es": "Escudos",
+            "points": 1,
+            "perModel": true,
+            "minimum": 0,
+            "maximum": 0,
+            "active": false
+          },
+          {
+            "name_en": "Detachment",
+            "name_cn": "分遣队",
+            "name_de": "Abteilung",
+            "name_fr": "Détachement",
+            "name_es": "Destacamento",
+            "points": 0,
+            "active": false
+          }
+        ],
+        "mounts": [],
+        "items": [],
+        "lores": [],
+        "specialRules": {
+          "name_en": "Close Order, Detachment, Regimental Unit, Horde",
+          "name_cn": "紧密阵型, 分遣队, 主团单位, 部群",
+          "name_de": "Geschlossene Ränge, Abteilung, Hauptregiment, Horde",
+          "name_fr": "Ordre Serré, Détachement, Unité Régimentaire, Horde",
+          "name_es": "Formación Cerrada, Destacamento, Unidad Regimental, Horda"
+        },
+        "notes": {
+          "name_en": "",
+          "name_cn": "",
+          "name_de": "",
+          "name_fr": "",
+          "name_es": ""
+        },
+        "_sourceCategory": "core",
+        "type": "core",
+        "category": "core",
+        "sourceCategory": "core",
+        "composition": "empire-of-man",
+        "strength": 15,
+        "army": "empire-of-man",
+        "magicItemsArmy": "",
+        "generatedSpells": {},
+        "activeLore": "",
+        "expanded": false,
+        "spellsExpanded": true,
+        "detachments": []
+      }
+    },
+    {
+      "id": "mxnflpr5-n017dj",
+      "name": "State Missile Troops",
+      "role": "other",
+      "extra": [],
+      "models": 10,
+      "points": 90,
+      "renown": 0,
+      "casualties": 0,
+      "injury": "None",
+      "wizardLevel": 1,
+      "general": false,
+      "named": false,
+      "spells": "",
+      "magicItems": "",
+      "abilities": "",
+      "notes": "",
+      "build": {
+        "name_en": "State Missile Troops",
+        "name_cn": "远程省兵",
+        "name_de": "Staatstruppen-Schützen",
+        "name_fr": "Troupes de Tir de l’Empire",
+        "name_es": "Tropas Estatales de Proyectiles",
+        "id": "state-missile-troops",
+        "points": 7,
+        "armyComposition": {
+          "empire-of-man": {
+            "category": "core"
+          },
+          "knightly-order-panther": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-white-wolf": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-blazing-sun": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-morr": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-fiery-heart": {
+            "category": "special",
+            "notes": {
+              "name_en": "0-1 unit of State Troops or State Missile Troops per 1000 points",
+              "name_cn": "每1000分0-1个单位的省兵或远程省兵",
+              "name_de": "0-1 Einheit Staatstruppen oder Staatstruppen-Schützen pro 1.000 Punkte",
+              "name_fr": "0-1 unité de Troupes Régulières ou Troupes de Tir de l’Empire par tranche de 1000 points",
+              "name_es": "0-1 unidades de Tropas Estatales o Tropas Estatales de Proyectiles por cada 1.000 puntos"
+            }
+          }
+        },
+        "minimum": 10,
+        "maximum": 0,
+        "minDetachmentSize": 5,
+        "command": [
+          {
+            "name_en": "Sergeant (champion)",
+            "name_cn": "军士(冠军)",
+            "name_de": "Feldwaibel (Champion)",
+            "name_fr": "Sergent (champion)",
+            "name_es": "Sargento (campeón)",
+            "points": 5,
+            "options": [
+              {
+                "name_en": "Crossbow/Handgun",
+                "name_cn": "十字弩/火枪",
+                "name_de": "Armbrust/Muskete",
+                "name_fr": "Arbalète/Arquebuse",
+                "name_es": "Ballesta/Arcabuz",
+                "points": 0,
+                "exclusive": true,
+                "active": false
+              },
+              {
+                "name_en": "Brace of pistols",
+                "name_cn": "成对手枪",
+                "name_de": "Pistolenpaar",
+                "name_fr": "Plusieurs pistolets",
+                "name_es": "Ristra de pistolas",
+                "points": 5,
+                "exclusive": true,
+                "active": false
+              },
+              {
+                "name_en": "Hochland long rifle",
+                "name_cn": "霍克领长铳",
+                "name_de": "Hochland Langbüchse",
+                "name_fr": "Long fusil de Hochland",
+                "name_es": "Rifle largo de Hochland",
+                "points": 8,
+                "exclusive": true,
+                "active": false
+              },
+              {
+                "name_en": "Repeater handgun",
+                "name_cn": "连发枪",
+                "name_de": "Repetier-Armbrust",
+                "name_fr": "Arquebuse à répétition",
+                "name_es": "Mosquete de repetición",
+                "points": 5,
+                "exclusive": true,
+                "active": true
+              }
+            ],
+            "active": true
+          },
+          {
+            "name_en": "Standard bearer",
+            "name_cn": "旗手",
+            "name_de": "Standartenträger",
+            "name_fr": "Porte-étendard",
+            "name_es": "Portaestandarte",
+            "points": 5,
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 25,
+              "selected": []
+            },
+            "notes": {
+              "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+              "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+              "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+              "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+              "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+              "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+            },
+            "active": true
+          },
+          {
+            "name_en": "Musician",
+            "name_cn": "乐手",
+            "name_de": "Musiker",
+            "name_fr": "Musicien",
+            "name_es": "Músico",
+            "points": 5,
+            "active": true
+          }
+        ],
+        "equipment": [
+          {
+            "name_en": "Hand weapons, Crossbows",
+            "name_cn": "单手武器, 十字弩",
+            "name_de": "Handwaffen, Armbrüste",
+            "name_fr": "Armes de base, Arbalètes",
+            "name_es": "Armas de mano, Ballestas",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          },
+          {
+            "name_en": "Hand weapons, Handguns",
+            "name_cn": "单手武器, 火枪",
+            "name_de": "Handwaffen, Musketen",
+            "name_fr": "Armes de base, Arquebuses",
+            "name_es": "Armas de mano, Arcabuces",
+            "points": 1,
+            "perModel": true,
+            "active": false
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Light armour",
+            "name_cn": "轻甲",
+            "name_de": "Leichte Rüstung",
+            "name_fr": "Armure légère",
+            "name_es": "Armadura ligera",
+            "points": 1,
+            "perModel": true,
+            "active": false
+          }
+        ],
+        "options": [
+          {
+            "name_en": "Drilled",
+            "name_cn": "受训",
+            "name_de": "Gut ausgebildet",
+            "name_fr": "Bien Entraînés",
+            "name_es": "Entrenado",
+            "points": 1,
+            "perModel": true,
+            "minimum": 0,
+            "maximum": 0,
+            "notes": {
+              "name_en": "0-1 per 1000 points",
+              "name_cn": "每1000分0-1",
+              "name_de": "0-1 pro 1000 Punkte",
+              "name_es": "0-1 por cada 1000 puntos",
+              "name_fr": "0-1 par tranche de 1000 points"
+            },
+            "active": false
+          },
+          {
+            "name_en": "Detachment",
+            "name_cn": "分遣队",
+            "name_de": "Abteilung",
+            "name_fr": "Détachement",
+            "name_es": "Destacamento",
+            "points": 0,
+            "active": false
+          }
+        ],
+        "mounts": [],
+        "items": [],
+        "lores": [],
+        "specialRules": {
+          "name_en": "Close Order, Detachment, Regimental Unit",
+          "name_cn": "紧密阵型, 分遣队, 主团单位",
+          "name_de": "Geschlossene Ränge, Abteilung, Hauptregiment",
+          "name_fr": "Ordre Serré, Détachement, Unité Régimentaire",
+          "name_es": "Formación Cerrada, Destacamento, Unidad Regimental"
+        },
+        "notes": {
+          "name_en": "",
+          "name_cn": "",
+          "name_de": "",
+          "name_fr": "",
+          "name_es": ""
+        },
+        "_sourceCategory": "core",
+        "type": "core",
+        "category": "core",
+        "sourceCategory": "core",
+        "composition": "empire-of-man",
+        "strength": 10,
+        "army": "empire-of-man",
+        "magicItemsArmy": "",
+        "generatedSpells": {},
+        "activeLore": "",
+        "expanded": false,
+        "spellsExpanded": true,
+        "detachments": []
+      }
+    },
+    {
+      "id": "mxnfmiza-3vyybw",
+      "name": "Master Mage",
+      "role": "wizard",
+      "extra": [],
+      "models": 1,
+      "points": 30,
+      "renown": 0,
+      "casualties": 0,
+      "injury": "None",
+      "wizardLevel": 0,
+      "general": false,
+      "named": false,
+      "spells": "Daemonology: Daemonic Vigour\nDaemonology: Daemonic Vessel\nDaemonology: Steed Of Shadows",
+      "magicItems": "",
+      "abilities": "",
+      "notes": "",
+      "build": {
+        "name_en": "Master Mage",
+        "name_cn": "魔法大师",
+        "name_de": "Kampfzauberer",
+        "name_fr": "Maître Mage",
+        "name_es": "Hechicero de Batalla",
+        "id": "master-mage",
+        "points": 30,
+        "armyComposition": {
+          "empire-of-man": {
+            "category": "characters"
+          },
+          "city-state-of-nuln": {
+            "category": "characters"
+          },
+          "knightly-order-blazing-sun": {
+            "category": "characters",
+            "notes": {
+              "name_en": "0-2 Master Mages as Character choices per 1000 points",
+              "name_cn": "每1000分0-2魔法大师可以作为角色选择",
+              "name_de": "0-2 Master Mages as Character choices pro 1.000 Punkte",
+              "name_fr": "0-2 Maîtres Mages peuvent être pris comme choix de Personnage par tranche de 1000 points",
+              "name_es": "0-2 Hechiceros de Batalla como elección de Personaje por cada 1.000 puntos"
+            }
+          },
+          "knightly-order-morr": {
+            "category": "characters"
+          }
+        },
+        "command": [
+          {
+            "name_en": "General",
+            "name_cn": "主将",
+            "name_de": "General",
+            "name_fr": "Général",
+            "name_es": "General",
+            "points": 0,
+            "active": false,
+            "options": []
+          }
+        ],
+        "equipment": [
+          {
+            "name_en": "Hand weapon",
+            "name_cn": "单手武器",
+            "name_de": "Handwaffe",
+            "name_fr": "Arme de base",
+            "name_es": "Arma de mano",
+            "points": 0,
+            "perModel": true,
+            "active": true,
+            "options": []
+          }
+        ],
+        "armor": [],
+        "options": [
+          {
+            "name_en": "Wizard",
+            "name_cn": "法师",
+            "name_de": "Wizard",
+            "name_fr": "Sorcier",
+            "name_es": "Hechicero",
+            "points": 0,
+            "active": true,
+            "alwaysActive": true,
+            "options": []
+          }
+        ],
+        "mounts": [
+          {
+            "name_en": "On foot",
+            "name_cn": "步行",
+            "name_de": "Zu Fuß",
+            "name_fr": "À Pied",
+            "name_es": "A pie",
+            "points": 0,
+            "active": true,
+            "options": []
+          },
+          {
+            "name_en": "Empire Warhorse",
+            "name_cn": "帝国战马",
+            "name_de": "Imperiales Schlachtross",
+            "name_fr": "Destrier de l’Empire",
+            "name_es": "Caballo de guerra",
+            "points": 12,
+            "active": false,
+            "options": []
+          }
+        ],
+        "items": [
+          {
+            "name_en": "Magic Items",
+            "name_cn": "魔法物品",
+            "name_de": "Magische Gegenstände",
+            "name_fr": "Objets Magiques",
+            "name_es": "Objetos Mágicos",
+            "types": [
+              "weapon",
+              "armor-mages",
+              "talisman",
+              "arcane-item",
+              "enchanted-item"
+            ],
+            "selected": [],
+            "maxPoints": 50
+          }
+        ],
+        "lores": [
+          "daemonology",
+          "dark-magic",
+          "elementalism",
+          "battle-magic",
+          "illusion",
+          "necromancy"
+        ],
+        "specialRules": {
+          "name_en": "Magical Attacks, Magic Resistance (-1)",
+          "name_cn": "魔法攻击, 魔法抗性(-1)",
+          "name_de": "Magische Attacken, Magieresistenz (-1)",
+          "name_fr": "Attaques Magiques, Résistance à la Magie (-1)",
+          "name_es": "Ataques Mágicos, Resistencia a la Magia (-1)"
+        },
+        "notes": {
+          "name_en": "",
+          "name_cn": "",
+          "name_de": "",
+          "name_fr": "",
+          "name_es": ""
+        },
+        "_sourceCategory": "characters",
+        "type": "characters",
+        "category": "characters",
+        "sourceCategory": "characters",
+        "composition": "empire-of-man",
+        "strength": 1,
+        "army": "empire-of-man",
+        "magicItemsArmy": "",
+        "generatedSpells": {},
+        "activeLore": "daemonology",
+        "expanded": false,
+        "spellsExpanded": true,
+        "detachments": [],
+        "lowHammerWizard": {
+          "proxyId": "warlock",
+          "profileId": "warlock",
+          "lore": "daemonology",
+          "knownSpells": [
+            "daemonic vigour",
+            "daemonic vessel",
+            "steed of shadows"
+          ],
+          "scrolls": [],
+          "turn": 1,
+          "castTurn": 0,
+          "castSpell": "",
+          "levelOnePoints": 60,
+          "costAdjusted": true
+        },
+        "spellCount": 3
+      }
+    },
+    {
+      "id": "mxnfn5jt-creq05",
+      "name": "Empire Knights",
+      "role": "other",
+      "extra": [],
+      "models": 5,
+      "points": 123,
+      "renown": 0,
+      "casualties": 0,
+      "injury": "None",
+      "wizardLevel": 1,
+      "general": false,
+      "named": false,
+      "spells": "",
+      "magicItems": "",
+      "abilities": "",
+      "notes": "",
+      "build": {
+        "name_en": "Empire Knights",
+        "name_cn": "帝国骑士",
+        "name_de": "Ritter des Imperiums",
+        "name_fr": "Chevaliers de l’Empire",
+        "name_es": "Caballeros del Imperio",
+        "id": "empire-knights",
+        "armyComposition": {
+          "empire-of-man": {
+            "category": "core"
+          },
+          "city-state-of-nuln": {
+            "category": "special"
+          }
+        },
+        "points": 20,
+        "minimum": 4,
+        "maximum": 0,
+        "command": [
+          {
+            "name_en": "Preceptor (champion)",
+            "name_cn": "导师(冠军)",
+            "name_de": "Rittmeister (Champion)",
+            "name_fr": "Précepteur (champion)",
+            "name_es": "Preceptor (campeón)",
+            "points": 6,
+            "magic": {
+              "types": [
+                "weapon",
+                "armor",
+                "talisman",
+                "enchanted-item"
+              ],
+              "maxPoints": 25,
+              "selected": []
+            },
+            "active": true
+          },
+          {
+            "name_en": "Standard bearer",
+            "name_cn": "旗手",
+            "name_de": "Standartenträger",
+            "name_fr": "Porte-étendard",
+            "name_es": "Portaestandarte",
+            "points": 6,
+            "magic": {
+              "types": [
+                "banner"
+              ],
+              "maxPoints": 25,
+              "selected": []
+            },
+            "active": true
+          },
+          {
+            "name_en": "Musician",
+            "name_cn": "乐手",
+            "name_de": "Musiker",
+            "name_fr": "Musicien",
+            "name_es": "Músico",
+            "points": 6,
+            "active": true
+          }
+        ],
+        "equipment": [
+          {
+            "name_en": "Hand weapons, Lances, Shields",
+            "name_cn": "单手武器, 长枪, 盾牌",
+            "name_de": "Handwaffen, Lanzen, Schilde",
+            "name_fr": "Armes de base, Lances de joute, Boucliers",
+            "name_es": "Armas de mano, Lanzas de caballería, Escudos",
+            "points": 1,
+            "perModel": true,
+            "active": true
+          },
+          {
+            "name_en": "Hand weapons, Great weapons, Shields",
+            "name_cn": "单手武器, 重型武器, 盾牌",
+            "name_de": "Handwaffen, Zweihandwaffen, Schilde",
+            "name_fr": "Armes de base, Armes lourdes, Boucliers",
+            "name_es": "Armas de mano, Armas a dos manos, Escudos",
+            "points": 1,
+            "perModel": true,
+            "active": false
+          },
+          {
+            "name_en": "Hand weapons, Great weapons",
+            "name_cn": "单手武器, 重型武器",
+            "name_de": "Handwaffen, Zweihandwaffen",
+            "name_fr": "Armes de base, Armes lourdes",
+            "name_es": "Armas de mano, Armas a dos manos",
+            "points": 0,
+            "perModel": true,
+            "active": false
+          }
+        ],
+        "armor": [
+          {
+            "name_en": "Heavy armour, Barding",
+            "name_cn": "重甲, 马铠",
+            "name_de": "Schwere Rüstung, Rossharnische",
+            "name_fr": "Armure lourde, Caparaçon",
+            "name_es": "Armadura pesada, Barda",
+            "points": 0,
+            "perModel": true,
+            "active": true
+          }
+        ],
+        "options": [
+          {
+            "name_en": "Drilled",
+            "name_cn": "受训",
+            "name_de": "Gut ausgebildet",
+            "name_fr": "Bien Entraînés",
+            "name_es": "Entrenado",
+            "points": 1,
+            "perModel": true,
+            "notes": {
+              "name_de": "0-1 Einheit pro 1000 Punkte",
+              "name_en": "0-1 unit per 1000 points",
+              "name_cn": "每1000分0-1 单位",
+              "name_fr": "0-1 unité par tranche de 1000 points",
+              "name_it": "0-1 unità ogni 1000p.ti",
+              "name_es": "O-1 unidades por cada 1.000 puntos"
+            },
+            "active": false
+          },
+          {
+            "name_en": "Stubborn",
+            "name_cn": "坚毅",
+            "name_de": "Unnachgiebig",
+            "name_fr": "Obstiné",
+            "name_es": "Tozudo",
+            "points": 2,
+            "perModel": true,
+            "notes": {
+              "name_de": "0-1 Einheit pro 1000 Punkte",
+              "name_en": "0-1 unit per 1000 points",
+              "name_cn": "每1000分0-1 单位",
+              "name_fr": "0-1 unité par tranche de 1000 points",
+              "name_it": "0-1 unità ogni 1000p.ti",
+              "name_es": "O-1 unidades por cada 1.000 puntos"
+            },
+            "active": false
+          }
+        ],
+        "mounts": [],
+        "items": [],
+        "lores": [],
+        "specialRules": {
+          "name_en": "Close Order, Counter Charge, First Charge, Swiftstride",
+          "name_cn": "紧密阵型, 反制冲锋, 先行冲锋, 快速行进",
+          "name_de": "Geschlossene Ränge, Gegenangriff, Erster Angriff, Schnelle Bewegung",
+          "name_fr": "Ordre Serré, Contre-charge, Première Charge, Rapide",
+          "name_es": "Formación Cerrada, Contracarga, Primera Carga, Zancada Veloz"
+        },
+        "notes": {
+          "name_en": "",
+          "name_cn": "",
+          "name_de": "",
+          "name_fr": "",
+          "name_es": ""
+        },
+        "_sourceCategory": "core",
+        "type": "core",
+        "category": "core",
+        "sourceCategory": "core",
+        "composition": "empire-of-man",
+        "strength": 5,
+        "army": "empire-of-man",
+        "magicItemsArmy": "",
+        "generatedSpells": {},
+        "activeLore": "",
+        "expanded": false,
+        "spellsExpanded": true,
+        "detachments": []
+      }
+    }
+  ],
+  "scoutingHenchmen": [],
+  "scoutingOrder": [],
+  "vault": [],
+  "ledger": [],
+  "battles": [],
+  "questHistory": []
+}

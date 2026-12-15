@@ -28,6 +28,7 @@ await copyFile(
 );
 await copyFile('old-world-builder/src/utils/rules.js', 'old-world-builder/src/utils/rules.js');
 await copyDirectory('Mord-World', 'Mord-World');
+await copyDirectory('test_lists', 'test_lists');
 await copyDirectory(
   'old-world-builder/public/games/the-old-world',
   'old-world-builder/public/games/the-old-world',

@@ -341,7 +341,7 @@
     .quest-progress-label { display: flex; justify-content: space-between; color: var(--muted); font: 600 .7rem var(--ui); letter-spacing: .06em; text-transform: uppercase; }
     .quest-progress-label strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .quest-progress.done .quest-progress-label strong { color: var(--gold); }
-    .danger-zone { display: flex; justify-content: flex-end; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .danger-zone { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
     /* ---------- Builder ---------- */
     .builder-card { margin-bottom: 1rem; }
@@ -979,6 +979,7 @@
             <hr class="subtle-rule">
             <div class="metrics" id="startMetrics"></div>
             <div class="danger-zone no-print">
+              <button class="button ghost small" id="loadTestListsButton" type="button">Load test lists</button>
               <button class="button danger small" id="deleteRosterButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete roster</button>
             </div>
           </section>
@@ -4783,6 +4784,33 @@
         const hex = event.target.closest?.('[data-hex]');
         if (hex && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); hex.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
       });
+      /* Test lists: ready-made roster exports in test_lists/, loaded once on first visit */
+      const TEST_LISTS_FLAG = 'low-hammer-test-lists-v1';
+      async function loadTestLists({ quiet = false } = {}) {
+        try {
+          const base = new URL('test_lists/',window.location.href);
+          const index = await fetch(new URL('index.json',base)).then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json(); });
+          const untouched = rosterBook.rosters.length === 1 && !rosterBook.rosters[0].data.units.length && !rosterBook.rosters[0].data.campaign.armyName;
+          let added = 0, firstId = null;
+          for (const file of index.lists || []) {
+            const parsed = await fetch(new URL(file,base)).then(response => response.ok ? response.json() : null).catch(() => null);
+            if (!parsed?.campaign || !Array.isArray(parsed.units)) continue;
+            const name = parsed.campaign.armyName || file.replace(/\.json$/,'');
+            if (rosterBook.rosters.some(roster => roster.name === name)) continue;
+            const { format, version, exportedAt, ...rosterData } = parsed;
+            const roster = { id:uid(), name, data:normalizeRosterData(rosterData) };
+            rosterBook.rosters.push(roster);
+            firstId ||= roster.id; added++;
+          }
+          if (untouched && added) {
+            rosterBook.rosters.shift();
+            activeRosterId = firstId; data = rosterById(firstId).data;
+          }
+          try { localStorage.setItem(TEST_LISTS_FLAG,'1'); } catch (_) {}
+          if (added) { populateFields(); save(); }
+          if (!quiet || added) toast(added ? `Loaded ${added} test list${added === 1 ? '' : 's'}` : 'Test lists are already loaded');
+        } catch (error) { if (!quiet) toast(`Couldn't load the test lists (${error.message})`); }
+      }
       /* Queue: run each side's aftermath in turn after a 1v1 challenge battle */
       let aftermathQueue = [], aftermathReturnRosterId = null;
       function switchToRoster(rosterId) {
@@ -6685,6 +6713,8 @@
         toast('New roster created');
       });
       $('#postGameButton').addEventListener('click', () => openPostGame({}));
+      $('#loadTestListsButton').addEventListener('click', () => loadTestLists());
+      try { if (!localStorage.getItem(TEST_LISTS_FLAG)) loadTestLists({ quiet:true }); } catch (_) {}
       document.addEventListener('click', event => { if (event.target.closest('[data-dice-mode-toggle]')) setDiceMode(diceMode === 'manual' ? 'auto' : 'manual'); });
       syncDiceToggles();
       $('#postGameConfirm').addEventListener('click', resolvePostGame);
