@@ -342,6 +342,8 @@
     .quest-progress-label strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .quest-progress.done .quest-progress-label strong { color: var(--gold); }
     .danger-zone { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .check-row { display: flex; align-items: center; gap: .55rem; margin-top: .9rem; color: var(--text); font: 500 .85rem var(--ui); text-transform: none; letter-spacing: normal; cursor: pointer; }
+    .check-row input { width: 1rem; height: 1rem; accent-color: var(--accent); }
 
     /* ---------- Builder ---------- */
     .builder-card { margin-bottom: 1rem; }
@@ -980,6 +982,7 @@
             <div class="metrics" id="startMetrics"></div>
             <div class="danger-zone no-print">
               <button class="button ghost small" id="loadTestListsButton" type="button">Load test lists</button>
+              <button class="button ghost small" id="resetCampaignButton" type="button">Reset campaign</button>
               <button class="button danger small" id="deleteRosterButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete roster</button>
             </div>
           </section>
@@ -2048,7 +2051,7 @@
         if (sourceCategory === 'characters') return rawUnitCanBeLowHammerWizard(raw) ? 'wizard' : 'character';
         return ({ special:'special', rare:'rare' })[category] || 'other';
       }
-      function campaignUnderway() { return (Number(data.aftermathCount) || 0) > 0 || (data.battles || []).some(entry => entry.challengeId || /Conquest|Aftermath/i.test(`${entry.plan} ${entry.notes}`)); }
+      function campaignUnderway(rosterData = data) { return (Number(rosterData.aftermathCount) || 0) > 0 || (rosterData.battles || []).some(entry => entry.challengeId || /Conquest|Aftermath/i.test(`${entry.plan} ${entry.notes}`)); }
       function unitBuildLocked(unit) { return Boolean(unit?.build) && campaignUnderway() && !unit.upgradeUnlocked; }
       function recruitCost(unit) {
         const base = conquestCosts(unit).add;
@@ -3451,6 +3454,7 @@
         try {
           const current = activeRoster();
           if (current) current.data = data;
+          rosterBook.rosters.forEach(roster => { if (roster.data && !campaignUnderway(roster.data)) roster.data.campaignStart = armySnapshot(roster.data); });
           rosterBook.activeId = activeRosterId;
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ format:'Old World Conquest Rosters', version:2, activeId:activeRosterId, rosters:rosterBook.rosters }));
           const status = $('#saveStatus');
@@ -4784,6 +4788,55 @@
         const hex = event.target.closest?.('[data-hex]');
         if (hex && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); hex.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
       });
+      /* Campaign reset: wipe progress and return each army to how it stood before its first campaign game */
+      const PROGRESS_KEYS = ['mordheimExperience','mordheimAdvances','mordheimInjuries','mordheimManualSkills','mordheimMissGames','mordheimNextAdvance','mordheimPendingAdvance','mordheimStatus','mordheimStatAdvances'];
+      function armySnapshot(rosterData) { return deepCopy({ units:rosterData.units, scoutingHenchmen:rosterData.scoutingHenchmen, scoutingOrder:rosterData.scoutingOrder }); }
+      function resetRosterProgress(rosterData) {
+        const start = rosterData.campaignStart;
+        const army = deepCopy(start || armySnapshot(rosterData));
+        const strip = record => { if (record) PROGRESS_KEYS.forEach(key => delete record[key]); };
+        (army.units || []).forEach(unit => {
+          unit.renown = 0; unit.casualties = 0; unit.injury = 'None';
+          delete unit.upgradeUnlocked;
+          (unit.build?.command || []).forEach(strip);
+          const wizard = unit.build?.lowHammerWizard;
+          if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'', fatedDispelUsed:false }); }
+        });
+        (army.scoutingHenchmen || []).forEach(strip);
+        const campaign = { ...rosterData.campaign, strongholdLevel:'Stronghold', barracks:0, outposts:0, quest:'', questReward:'', questProgress:0, questGoal:3, questNotes:'' };
+        const reset = normalizeRosterData({ campaign, builder:{ ...rosterData.builder, pending:null }, units:army.units || [], scoutingHenchmen:army.scoutingHenchmen || [], scoutingOrder:army.scoutingOrder || [], territories:[], vault:[], ledger:[], battles:[], questHistory:[] });
+        reset.campaignStart = armySnapshot(reset);
+        return { data:reset, restored:Boolean(start) };
+      }
+      function forgetChallenges(rosterIds) {
+        const involves = campaign => campaign && [campaign.challengerId,campaign.challengedId].some(id => rosterIds.includes(id));
+        if (involves(challengeBook.active)) challengeBook.active = null;
+        challengeBook.history = challengeBook.history.filter(campaign => !involves(campaign));
+        saveChallengeBook();
+      }
+      async function resetCampaign() {
+        const roster = activeRoster();
+        if (!roster) return;
+        const count = rosterBook.rosters.length;
+        const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
+          <div class="field"><label for="resetScope">Reset</label><select id="resetScope" name="scope" data-segmented><option value="one">${escapeHtml(roster.name)}</option>${count > 1 ? `<option value="all">All ${count} rosters</option>` : ''}</select></div>
+          <p>Wipes gold, battles, quests, territories, the stronghold, the vault, renown, casualties, injuries and all hero experience, advances and injuries, along with any 1v1 challenges involved. Each army goes back to the units it had before its first campaign game, so the fallen return and later hires are dismissed.</p>
+          <label class="check-row"><input type="checkbox" name="confirm" required> I understand this can't be undone</label>`;
+        const result = await openAppDialog({ title:'Reset campaign', body, confirmLabel:'Reset', danger:true, onOpen: dialog => enhanceControls(dialog) });
+        if (!result || !result.confirm) return;
+        const targets = result.scope === 'all' ? rosterBook.rosters : [roster];
+        let partial = 0;
+        targets.forEach(item => {
+          const { data:fresh, restored } = resetRosterProgress(item.id === activeRosterId ? data : item.data);
+          if (!restored) partial++;
+          item.data = fresh;
+          if (item.id === activeRosterId) data = fresh;
+        });
+        if (result.scope === 'all') { challengeBook = { active:null, history:[] }; saveChallengeBook(); }
+        else forgetChallenges([roster.id]);
+        save(); populateFields(); renderAll();
+        toast(`${result.scope === 'all' ? 'All campaigns' : roster.name} reset${partial ? ' · no starting snapshot, so units were kept as they are' : ''}`);
+      }
       /* Test lists: ready-made roster exports in test_lists/, loaded once on first visit */
       const TEST_LISTS_FLAG = 'low-hammer-test-lists-v1';
       async function loadTestLists({ quiet = false } = {}) {
@@ -6714,6 +6767,7 @@
       });
       $('#postGameButton').addEventListener('click', () => openPostGame({}));
       $('#loadTestListsButton').addEventListener('click', () => loadTestLists());
+      $('#resetCampaignButton').addEventListener('click', resetCampaign);
       try { if (!localStorage.getItem(TEST_LISTS_FLAG)) loadTestLists({ quiet:true }); } catch (_) {}
       document.addEventListener('click', event => { if (event.target.closest('[data-dice-mode-toggle]')) setDiceMode(diceMode === 'manual' ? 'auto' : 'manual'); });
       syncDiceToggles();
