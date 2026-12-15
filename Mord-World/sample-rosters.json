@@ -1,0 +1,529 @@
+{
+  "description": "Low-Hammer sample rosters drawn from the Core and Special picks of the public lists in test_rosters/.",
+  "samples": [
+    {
+      "army": "beastmen-brayherds",
+      "faction": "Beastmen Brayherds",
+      "event": "The Utah Cup 2026 - Warhammer The Old World",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "gor-herds",
+          "entry": "Gor Herd"
+        },
+        {
+          "category": "core",
+          "id": "ungor-herd",
+          "entry": "Ungor Herd"
+        },
+        {
+          "category": "core",
+          "id": "warhounds",
+          "entry": "Chaos Warhounds"
+        },
+        {
+          "category": "core",
+          "id": "razorgor-herds",
+          "entry": "Razorgor Herd"
+        },
+        {
+          "category": "special",
+          "id": "ghorgon",
+          "entry": "Ghorgon"
+        }
+      ]
+    },
+    {
+      "army": "chaos-dwarfs",
+      "faction": "Chaos Dwarfs",
+      "event": "War in the Heartlands Act 4",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "infernal-guard",
+          "entry": "Infernal Guard"
+        },
+        {
+          "category": "core",
+          "id": "hobgoblin-cutthroats",
+          "entry": "Hobgoblin Cutthroats"
+        },
+        {
+          "category": "core",
+          "id": "black-orc-mob",
+          "entry": "Black Orc Mob"
+        },
+        {
+          "category": "special",
+          "id": "iron-daemon",
+          "entry": "Iron Daemon"
+        },
+        {
+          "category": "special",
+          "id": "deathshrieker-rocket-launcher",
+          "entry": "Deathshrieker Rocket Launcher"
+        }
+      ]
+    },
+    {
+      "army": "daemons-of-chaos",
+      "faction": "Daemons of Chaos",
+      "event": "Durham GT: Middenheim Massacre",
+      "placing": "27th place",
+      "units": [
+        {
+          "category": "core",
+          "id": "flesh-hounds-of-khorne-core",
+          "entry": "Flesh Hounds of Khorne"
+        },
+        {
+          "category": "special",
+          "id": "bloodcrushers-of-khorne",
+          "entry": "Bloodcrushers of Khorne"
+        }
+      ]
+    },
+    {
+      "army": "dark-elves",
+      "faction": "Dark Elves",
+      "event": "2. Wiener Würfel Wappler Watschenfest",
+      "placing": "2nd place",
+      "units": [
+        {
+          "category": "core",
+          "id": "dark-riders",
+          "entry": "Dark Riders"
+        },
+        {
+          "category": "core",
+          "id": "witch-elves-core",
+          "entry": "Witch Elves"
+        },
+        {
+          "category": "special",
+          "id": "cold-one-chariots",
+          "entry": "Cold One Chariots"
+        },
+        {
+          "category": "special",
+          "id": "scourgerunner-chariots",
+          "entry": "Scourgerunner Chariots"
+        },
+        {
+          "category": "special",
+          "id": "kharibdyss-special",
+          "entry": "Kharibdyss"
+        }
+      ]
+    },
+    {
+      "army": "dwarfen-mountain-holds",
+      "faction": "Dwarfen Mountain Holds",
+      "event": "The Old World @ LGT",
+      "placing": "20th place",
+      "units": [
+        {
+          "category": "core",
+          "id": "rangers-core",
+          "entry": "Rangers"
+        },
+        {
+          "category": "core",
+          "id": "thunderers",
+          "entry": "Thunderers"
+        },
+        {
+          "category": "special",
+          "id": "cannon",
+          "entry": "Cannon"
+        }
+      ]
+    },
+    {
+      "army": "empire-of-man",
+      "faction": "Empire of Man",
+      "event": "Rock River Ruckus 2026",
+      "placing": "2nd place",
+      "units": [
+        {
+          "category": "core",
+          "id": "empire-knights",
+          "entry": "Empire Knights"
+        },
+        {
+          "category": "core",
+          "id": "free-company-militia",
+          "entry": "Free Company Militia"
+        },
+        {
+          "category": "core",
+          "id": "veteran-state-troops",
+          "entry": "Veteran State Troops"
+        },
+        {
+          "category": "special",
+          "id": "demigryph-knights",
+          "entry": "Demigryph Knights"
+        },
+        {
+          "category": "special",
+          "id": "great-cannon",
+          "entry": "Great Cannon"
+        },
+        {
+          "category": "special",
+          "id": "war-wagon",
+          "entry": "Empire War Wagons"
+        }
+      ]
+    },
+    {
+      "army": "grand-cathay",
+      "faction": "Grand Cathay",
+      "event": "Summer Smash 2026 - The Old World 2000pt GT",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "jade-warriors",
+          "entry": "Jade Warriors"
+        },
+        {
+          "category": "core",
+          "id": "peasant-levy",
+          "entry": "Peasant Levy"
+        },
+        {
+          "category": "special",
+          "id": "cathayan-grand-cannon",
+          "entry": "Cathayan Grand Cannon"
+        }
+      ]
+    },
+    {
+      "army": "high-elf-realms",
+      "faction": "High Elf Realms",
+      "event": "The Old World @ The Windsor GT",
+      "placing": "4th place",
+      "units": [
+        {
+          "category": "core",
+          "id": "lothern-sea-guard",
+          "entry": "Lothern Sea Guard"
+        },
+        {
+          "category": "core",
+          "id": "elven-archers",
+          "entry": "Elven Archers"
+        },
+        {
+          "category": "special",
+          "id": "lothern-skycutters",
+          "entry": "Lothern Skycutter"
+        }
+      ]
+    },
+    {
+      "army": "kingdom-of-bretonnia",
+      "faction": "Kingdom of Bretonnia",
+      "event": "Conflict Events Presents! Eternal Glory V - January (Square Based Comp)",
+      "placing": "2nd place",
+      "units": [
+        {
+          "category": "core",
+          "id": "men-at-arms",
+          "entry": "Men-At-Arms"
+        },
+        {
+          "category": "core",
+          "id": "mounted-knights-of-the-realm",
+          "entry": "Mounted Knights of the Realm"
+        },
+        {
+          "category": "special",
+          "id": "pegasus-knights",
+          "entry": "Pegasus Knights"
+        }
+      ]
+    },
+    {
+      "army": "lizardmen",
+      "faction": "Lizardmen",
+      "event": "Sunday Old World Singles by East Warrington Gaming",
+      "placing": "3rd place",
+      "units": [
+        {
+          "category": "core",
+          "id": "saurus-warrior",
+          "entry": "Saurus Warriors"
+        },
+        {
+          "category": "core",
+          "id": "skink-skirmishers",
+          "entry": "Skink Skirmishers"
+        },
+        {
+          "category": "special",
+          "id": "bastiladon",
+          "entry": "Bastiladon"
+        },
+        {
+          "category": "special",
+          "id": "cold-one-riders",
+          "entry": "Cold One Riders"
+        }
+      ]
+    },
+    {
+      "army": "ogre-kingdoms",
+      "faction": "Ogre Kingdoms",
+      "event": "IWC Presents: Nurgles Carnevil 2k Warhammer Old World Adepticon Primer",
+      "placing": "6th place",
+      "units": [
+        {
+          "category": "core",
+          "id": "gnoblar-fighters",
+          "entry": "Gnoblar Fighters"
+        },
+        {
+          "category": "core",
+          "id": "ironguts",
+          "entry": "Ironguts"
+        },
+        {
+          "category": "core",
+          "id": "ogre-bulls",
+          "entry": "Ogre Bulls"
+        },
+        {
+          "category": "core",
+          "id": "sabretusk-packs",
+          "entry": "Sabretusk Packs"
+        },
+        {
+          "category": "special",
+          "id": "ironblaster",
+          "entry": "Ironblaster"
+        },
+        {
+          "category": "special",
+          "id": "mournfang-cavalry",
+          "entry": "Mournfang Cavalry"
+        }
+      ]
+    },
+    {
+      "army": "orc-and-goblin-tribes",
+      "faction": "Orc & Goblin Tribes",
+      "event": "Bay Area Open 2026 - The Old World Champs",
+      "placing": "3rd place",
+      "units": [
+        {
+          "category": "core",
+          "id": "black-orc-mob-core",
+          "entry": "Black Orc Mobs"
+        },
+        {
+          "category": "core",
+          "id": "night-goblin-mob",
+          "entry": "Night Goblin Mobs"
+        },
+        {
+          "category": "core",
+          "id": "orc-mob",
+          "entry": "Orc Mobs"
+        },
+        {
+          "category": "special",
+          "id": "night-goblin-squig-hopper-mob",
+          "entry": "Night Goblin Squig Hopper Mobs"
+        }
+      ]
+    },
+    {
+      "army": "renegade-crowns",
+      "faction": "Renegade Crowns",
+      "event": "Old Grudges MAY26",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "veteran-sellswords",
+          "entry": "Veteran Sellswords"
+        },
+        {
+          "category": "core",
+          "id": "hireling-outriders",
+          "entry": "Hireling Outriders"
+        },
+        {
+          "category": "core",
+          "id": "empire-archers",
+          "entry": "Empire Archers"
+        },
+        {
+          "category": "core",
+          "id": "freeblade-knights",
+          "entry": "Freeblade Knights"
+        },
+        {
+          "category": "special",
+          "id": "border-princes-mortar",
+          "entry": "Border Princes Mortar"
+        }
+      ]
+    },
+    {
+      "army": "skaven",
+      "faction": "Skaven",
+      "event": "Mysza World 4",
+      "placing": "8th place",
+      "units": [
+        {
+          "category": "core",
+          "id": "clanrats",
+          "entry": "Clanrats"
+        },
+        {
+          "category": "core",
+          "id": "giant-rats",
+          "entry": "Giant Rats"
+        },
+        {
+          "category": "core",
+          "id": "night-runners",
+          "entry": "Night Runners"
+        },
+        {
+          "category": "special",
+          "id": "gutter-runners",
+          "entry": "Gutter Runners"
+        },
+        {
+          "category": "special",
+          "id": "warplock-jezzails",
+          "entry": "Warplock Jezzails"
+        }
+      ]
+    },
+    {
+      "army": "tomb-kings-of-khemri",
+      "faction": "Tomb Kings of Khemri",
+      "event": "FaceHammer GT 2026",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "skeleton-archers",
+          "entry": "Skeleton Archers"
+        },
+        {
+          "category": "core",
+          "id": "skeleton-skirmishers",
+          "entry": "Skeleton Skirmishers"
+        },
+        {
+          "category": "core",
+          "id": "skeleton-horse-archers",
+          "entry": "Skeleton Horse Archers"
+        },
+        {
+          "category": "core",
+          "id": "skeleton-chariots",
+          "entry": "Skeleton Chariots"
+        },
+        {
+          "category": "special",
+          "id": "carrion",
+          "entry": "Carrion"
+        }
+      ]
+    },
+    {
+      "army": "vampire-counts",
+      "faction": "Vampire Counts",
+      "event": "The Old World @ LGT",
+      "placing": "4th place",
+      "units": [
+        {
+          "category": "core",
+          "id": "grave-guard-core",
+          "entry": "Grave Guard"
+        },
+        {
+          "category": "core",
+          "id": "zombies",
+          "entry": "Zombies"
+        },
+        {
+          "category": "special",
+          "id": "fell-bats",
+          "entry": "Fell Bats"
+        }
+      ]
+    },
+    {
+      "army": "warriors-of-chaos",
+      "faction": "Warriors of Chaos",
+      "event": "Rock River Ruckus 2026",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "chaos-warriors",
+          "entry": "Chaos Warriors"
+        },
+        {
+          "category": "core",
+          "id": "marauder-horsemen",
+          "entry": "Marauder Horsemen"
+        },
+        {
+          "category": "core",
+          "id": "chaos-chariot",
+          "entry": "Chaos Chariots"
+        },
+        {
+          "category": "special",
+          "id": "chosen-chaos-knights",
+          "entry": "Chosen Chaos Knights"
+        }
+      ]
+    },
+    {
+      "army": "wood-elf-realms",
+      "faction": "Wood Elf Realms",
+      "event": "Crucible 2026",
+      "placing": "1st place",
+      "units": [
+        {
+          "category": "core",
+          "id": "glade-guard",
+          "entry": "Glade Guard"
+        },
+        {
+          "category": "core",
+          "id": "deepwood-scouts-core",
+          "entry": "Deepwood Scouts"
+        },
+        {
+          "category": "core",
+          "id": "glade-riders",
+          "entry": "Glade Riders"
+        },
+        {
+          "category": "special",
+          "id": "sisters-of-the-thorn",
+          "entry": "Sisters of the Thorn"
+        },
+        {
+          "category": "special",
+          "id": "wardancers",
+          "entry": "Wardancers"
+        }
+      ]
+    }
+  ]
+}

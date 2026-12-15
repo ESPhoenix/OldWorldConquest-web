@@ -341,7 +341,7 @@
     .quest-progress-label { display: flex; justify-content: space-between; color: var(--muted); font: 600 .7rem var(--ui); letter-spacing: .06em; text-transform: uppercase; }
     .quest-progress-label strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .quest-progress.done .quest-progress-label strong { color: var(--gold); }
-    .danger-zone { display: flex; justify-content: flex-end; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .danger-zone { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
     /* ---------- Builder ---------- */
     .builder-card { margin-bottom: 1rem; }
@@ -979,6 +979,7 @@
             <hr class="subtle-rule">
             <div class="metrics" id="startMetrics"></div>
             <div class="danger-zone no-print">
+              <button class="button ghost small" id="loadSamplesButton" type="button">Load sample rosters</button>
               <button class="button danger small" id="deleteRosterButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete roster</button>
             </div>
           </section>
@@ -3025,7 +3026,7 @@
         const activeState = campaign && ['pending','accepted','active','complete'].includes(campaign.status);
         const opponents = rosterBook.rosters.filter(roster => roster.id !== activeRosterId);
         const previous = campaign && !activeState ? `<div class="success-box"><strong>${safe(campaignRosterName(campaign.challengerId,campaign.challengerName))} vs ${safe(campaignRosterName(campaign.challengedId,campaign.challengedName))}</strong> · ${campaign.status === 'complete' ? 'finished' : 'declined'}</div>` : '';
-        const createForm = `<section class="record">${opponents.length ? `<div class="grid"><div class="field"><label for="challengeOpponent">Opponent</label><select id="challengeOpponent">${opponents.map(roster => `<option value="${safe(roster.id)}">${safe(roster.name)}</option>`).join('')}</select></div><div class="field"><label>Your roster</label><input value="${safe(challengeRosterName(activeRosterId))}" disabled></div></div><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="create">Create challenge</button></div>` : '<div class="empty">Create a second roster to issue a challenge.</div>'}</section>`;
+        const createForm = `<section class="record">${opponents.length ? `<div class="grid"><div class="field"><label for="challengeOpponent">Opponent</label><select id="challengeOpponent">${opponents.map(roster => `<option value="${safe(roster.id)}">${safe(roster.name)}</option>`).join('')}</select></div><div class="field"><label>Your roster</label><input value="${safe(challengeRosterName(activeRosterId))}" disabled></div></div><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="create">Create challenge</button></div>` : '<div class="empty">Create a second roster — or load the sample rosters — to issue a challenge.</div>'}</section>`;
         if (!activeState) { root.innerHTML = `${previous}${createForm}${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}`; return; }
         const aName = challengeRosterName(campaign.challengerId,campaign.challengerName);
         const bName = challengeRosterName(campaign.challengedId,campaign.challengedName);
@@ -4783,6 +4784,80 @@
         const hex = event.target.closest?.('[data-hex]');
         if (hex && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); hex.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
       });
+      /* Sample rosters: 500-point Low-Hammer forces drawn from the public lists in test_rosters/ */
+      const SAMPLES_FLAG = 'low-hammer-samples-v1';
+      async function buildSampleRoster(spec) {
+        if (!factionCatalogs.has(spec.army)) factionCatalogs.set(spec.army, await fetchSourceJSON(`public/games/the-old-world/${spec.army}.json`));
+        const catalog = factionCatalogs.get(spec.army);
+        const armyInfo = armyManifest?.armies?.find(army => army.id === spec.army);
+        const composition = (armyInfo?.armyComposition || [spec.army])[0] || spec.army;
+        const makeUnit = entry => {
+          const raw = catalogUnitsFrom(catalog,composition,entry.category).find(unit => unit.id === entry.id);
+          if (!raw) return null;
+          const build = cloneBuildData({ ...raw, _sourceComposition:composition, _sourceArmy:spec.army },entry.category);
+          build.expanded = false; build.spellsExpanded = false;
+          const champion = (build.command || []).find(command => /champion/i.test(command.name_en || ''));
+          if (champion) champion.active = true;
+          return { id:uid(), name:datasetUnitName(raw), role:roleForCategory(entry.category,raw), extra:[], models:build.strength, points:getBuiltUnitPoints(build), renown:0, casualties:0, injury:'None', wizardLevel:1, general:false, named:false, spells:'', magicItems:'', abilities:'', notes:'', build, _champion:Boolean(champion), _category:entry.category };
+        };
+        const pool = spec.units.map(makeUnit).filter(Boolean).filter(unit => unit.points <= 500).map(unit => ({ ...unit, _fixture:true }));
+        if (pool.filter(unit => unit._champion).length < 2) {
+          const extras = ['core','special'].flatMap(category => catalogUnitsFrom(catalog,composition,category).filter(raw => (raw.command || []).some(command => /champion/i.test(command.name_en || ''))).map(raw => makeUnit({ category, id:raw.id })))
+            .filter(unit => unit && unit.points <= 250 && !pool.some(existing => existing.name === unit.name)).sort((a,b) => a.points - b.points).slice(0,3);
+          pool.push(...extras);
+        }
+        const byValue = list => list.slice().sort((a,b) => Number(b._champion) - Number(a._champion) || Number(Boolean(b._fixture)) - Number(Boolean(a._fixture)) || a.points - b.points);
+        const cores = byValue(pool.filter(unit => unit._category === 'core')), specials = byValue(pool.filter(unit => unit._category === 'special'));
+        const picks = [];
+        const total = () => picks.reduce((sum,unit) => sum + unit.points,0);
+        const champions = () => picks.filter(unit => unit._champion).length;
+        const clone = template => ({ ...deepCopy(template), id:uid() });
+        let guard = 0;
+        const unitLimit = startInfo().units;
+        while (cores.length && picks.length < unitLimit - 1 && (picks.filter(unit => unit._category === 'core').length < 2 || champions() < 3) && guard++ < 8) {
+          const next = cores.find(unit => total() + unit.points <= 500);
+          if (!next) break;
+          picks.push(clone(next));
+          cores.push(cores.shift());
+        }
+        const special = specials.find(unit => total() + unit.points <= 500);
+        if (special) picks.push(clone(special));
+        guard = 0;
+        while (picks.length < startInfo().units && guard++ < 8) {
+          const next = cores.find(unit => total() + unit.points <= 500);
+          if (!next) break;
+          picks.push(clone(next));
+          cores.push(cores.shift());
+        }
+        const roster = blank();
+        roster.campaign.armyName = `${spec.faction} · sample`;
+        roster.campaign.faction = armyInfo?.name_en || spec.faction;
+        roster.campaign.notes = `Built from the Core and Special picks of a public list${spec.event ? ` (${spec.event}${spec.placing ? `, ${spec.placing}` : ''})` : ''}.`;
+        roster.builder.army = spec.army;
+        roster.builder.composition = composition;
+        roster.units = picks.map(({ _champion, _category, _fixture, ...unit }) => unit);
+        return normalizeRosterData(roster);
+      }
+      async function loadSampleRosters({ quiet = false } = {}) {
+        try {
+          await loadArmySources();
+          const response = await fetch(new URL('Mord-World/sample-rosters.json',window.location.href));
+          if (!response.ok) throw new Error(String(response.status));
+          const { samples = [] } = await response.json();
+          let added = 0;
+          for (const spec of samples) {
+            const name = `${spec.faction} · sample`;
+            if (rosterBook.rosters.some(roster => roster.name === name)) continue;
+            const rosterData = await buildSampleRoster(spec);
+            if (!rosterData.units.length) continue;
+            rosterBook.rosters.push({ id:uid(), name, data:rosterData });
+            added++;
+          }
+          try { localStorage.setItem(SAMPLES_FLAG,'1'); } catch (_) {}
+          save(); renderRosterManager(); renderChallengeCampaign();
+          if (!quiet || added) toast(added ? `${added} sample roster${added === 1 ? '' : 's'} added to the roster list` : 'Sample rosters are already loaded');
+        } catch (error) { if (!quiet) toast(`Couldn't load the sample rosters (${error.message})`); }
+      }
       /* Queue: run each side's aftermath in turn after a 1v1 challenge battle */
       let aftermathQueue = [], aftermathReturnRosterId = null;
       function switchToRoster(rosterId) {
@@ -6685,6 +6760,8 @@
         toast('New roster created');
       });
       $('#postGameButton').addEventListener('click', () => openPostGame({}));
+      $('#loadSamplesButton').addEventListener('click', () => loadSampleRosters());
+      try { if (!localStorage.getItem(SAMPLES_FLAG)) loadSampleRosters({ quiet:true }); } catch (_) {}
       document.addEventListener('click', event => { if (event.target.closest('[data-dice-mode-toggle]')) setDiceMode(diceMode === 'manual' ? 'auto' : 'manual'); });
       syncDiceToggles();
       $('#postGameConfirm').addEventListener('click', resolvePostGame);
