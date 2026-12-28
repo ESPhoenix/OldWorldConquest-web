@@ -34,6 +34,9 @@ For each army, go through mordheim rosters and find wizards that can be used to 
 Create option in Old world roster builder to add the lvl 0 wizard to the roster, and give appropriate mount options (cheapest only from old world equiv.)
 
 
+## Arm for Skirmish
+On the Army tab, Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.
+
 ## Campaign maps
 The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
 
