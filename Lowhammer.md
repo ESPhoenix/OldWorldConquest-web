@@ -33,3 +33,14 @@ Need to make a weaker version that can be used in the old world battles
 For each army, go through mordheim rosters and find wizards that can be used to represent the lvl 0 wizards. 
 Create option in Old world roster builder to add the lvl 0 wizard to the roster, and give appropriate mount options (cheapest only from old world equiv.)
 
+
+## Campaign maps
+Challenge campaigns are fought over a map, chosen when the quests are.
+
+- Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
+- **Old World battles decide who holds a region.** The winner takes it; a draw changes nothing. If one side already holds the region, it defends.
+- The region at stake must border land one side holds. An army with no land can strike anywhere, and a third player's regions are off limits.
+- **Mordheim battles are fought at a location inside the region at stake.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
+- Before the first challenge, each roster can claim a starting region on the Map tab.
+
+Edit `scripts/campaign-map-sources.mjs` and run `npm run maps` to change names and locations. To move borders, edit the markers in `scripts/trace-campaign-maps.py` and trace again.

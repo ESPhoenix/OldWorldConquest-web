@@ -1,0 +1,155 @@
+/*
+ * Names, flavour and locations for the Low-Hammer campaign maps. The shapes live in
+ * campaign-map-outlines.json, traced by trace-campaign-maps.py; region ids must match in both.
+ * Run `npm run maps` after editing.
+ *
+ * `article` marks names that read as "the …" in a sentence. Locations are written as "type|Name";
+ * the types are defined in LOCATION_TYPES. `seed` only varies where icons and scenery land.
+ */
+
+export const LOCATION_TYPES = {
+  city:     { label:'City',            icon:'h-houses',  battle:'A street brawl in',        scenarios:['street-fight','hidden-treasure','occupy','item-lost','wyrdstone-hunt','great-library','rescue','protect-the-prince','defend-the-find'] },
+  village:  { label:'Village',         icon:'h-house',   battle:'A raid on',                scenarios:['defend-the-village','occupy','finders-keepers','surprise-attack','protect-the-prince','hidden-treasure','defend-the-oasis','defend-the-find'] },
+  port:     { label:'Port',            icon:'h-anchor',  battle:'A dockside fight at',      scenarios:['river-watch','street-fight','hidden-treasure','finders-keepers','item-lost','occupy'] },
+  forest:   { label:'Woodland',        icon:'h-tree',    battle:'A skirmish in',            scenarios:['surprise-attack','encampment-raid','ogham-stones','breakthrough','finders-keepers','protect-the-prince','rescue','river-watch'] },
+  marsh:    { label:'Marsh',           icon:'h-reeds',   battle:'A running fight through',  scenarios:['gift-of-truthsayers','river-watch','ogham-stones','finders-keepers','surprise-attack','haunted-treasure'] },
+  pass:     { label:'Mountain pass',   icon:'h-peaks',   battle:'An ambush at',             scenarios:['through-black-fire-pass','breakthrough','surprise-attack','watchtower','encampment-raid','finders-keepers'] },
+  crossing: { label:'River crossing',  icon:'h-bridge',  battle:'A stand at',               scenarios:['river-watch','breakthrough','surprise-attack','watchtower','occupy'] },
+  mine:     { label:'Mine or hold',    icon:'h-pick',    battle:'A tunnel fight in',        scenarios:['the-gauntlet','defend-the-find','rescue','hidden-treasure','tomb-raid','item-lost'] },
+  tomb:     { label:'Tomb',            icon:'h-tomb',    battle:'A tomb raid at',           scenarios:['tomb-raid','defend-the-tomb','haunted-treasure','the-gauntlet','item-lost','ogham-stones'] },
+  ruins:    { label:'Ruins',           icon:'h-ruins',   battle:'A scavenging fight in',    scenarios:['haunted-treasure','wyrdstone-hunt','hidden-treasure','item-lost','the-gauntlet','defend-the-find','occupy','great-library'] },
+  tower:    { label:"Wizard's tower",  icon:'h-tower',   battle:'A raid on',                scenarios:['wizards-tower','great-library','item-lost','defend-the-find'] },
+  fort:     { label:'Fortress',        icon:'h-keep',    battle:'An assault on',            scenarios:['watchtower','breakthrough','rescue','defend-the-find','encampment-raid','protect-the-prince','occupy'] },
+  stones:   { label:'Sacred site',     icon:'h-stones',  battle:'A clash of rites at',      scenarios:['ogham-stones','gift-of-truthsayers','item-lost','lost-temple-slann'] },
+  temple:   { label:'Temple',          icon:'h-temple',  battle:'A desecration at',         scenarios:['lost-temple-slann','great-library','defend-the-find','tomb-raid','the-gauntlet','occupy','item-lost'] },
+  oasis:    { label:'Oasis',           icon:'h-drop',    battle:'A fight for the water at', scenarios:['defend-the-oasis','encampment-raid','surprise-attack','finders-keepers','gift-of-truthsayers'] },
+  camp:     { label:'Camp',            icon:'h-tent',    battle:'A night raid on',          scenarios:['encampment-raid','rescue','surprise-attack','protect-the-prince','defend-the-oasis','finders-keepers'] },
+};
+
+export const MAPS = [
+  {
+    id:'empire', name:'The Empire', game:'Total War: Warhammer', seed:11,
+    blurb:'Elector counts, beastmen and things from Sylvania fight over the provinces of Sigmar.',
+    regions:[
+      { id:'nordland', name:'Nordland', terrain:'forest', blurb:'Fog-bound shores and the gloomy Forest of Shadows.', locations:['port|Salzenmund Quays','forest|The Forest of Shadows','stones|The Laurelorn Waystones','village|Dietershafen','tower|The Beacon Tower of Neues Emskrank'] },
+      { id:'ostland', name:'Ostland & Ostermark', terrain:'forest', blurb:'The Empire’s eastern bulwark, where the cursed ruins of Mordheim still smoulder.', locations:['ruins|The Ruins of Mordheim','city|Wolfenburg','fort|Bechafen Keep','forest|The Deep Ostland Woods','tomb|The Barrows of the Bull'] },
+      { id:'middenland', name:'Middenland & the Wasteland', terrain:'forest', blurb:'Wolf-worshippers hold the Fauschlag, and merchants hold everything else from Marienburg.', locations:['forest|The Drakwald','city|Middenheim, the City of the White Wolf','fort|Carroburg Castle','temple|The Shrine of Ulric','port|The Marienburg Docks'] },
+      { id:'hochland', name:'Hochland', terrain:'forest', blurb:'Hunters’ country, thick with game and with things that hunt back.', locations:['village|Hergig','forest|The Hunting Runs','pass|The Middle Mountain Trail','tower|Brass Keep Observatory'] },
+      { id:'talabecland', name:'Talabecland', terrain:'forest', blurb:'The Great Forest crowds the banks of the Talabec.', locations:['city|Talabheim, the Eye of the Forest','forest|The Great Forest','crossing|The Talabec Ferry','stones|Taal’s Clearing'] },
+      { id:'reikland', name:'Reikland', terrain:'plain', blurb:'Heartland of the Empire, seat of the Emperor and home of the Colleges of Magic.', locations:['city|The Back Alleys of Altdorf','forest|The Reikwald','tower|The Bright College','pass|Helmgart and Axe Bite Pass','mine|The Ubersreik Mines'] },
+      { id:'stirland', name:'Stirland', terrain:'plain', blurb:'Rolling hills, ancient barrows and suspicious villagers.', locations:['village|Wurtbad','tomb|The Barrow Hills','crossing|The Stir Bridge','camp|The Halfling Muster in the Moot'] },
+      { id:'sylvania', name:'Sylvania', terrain:'blight', blurb:'A blighted land where the dead outnumber the living and obey the von Carsteins.', locations:['fort|Castle Drakenhof','marsh|Hel Fenn','tomb|The Crypts of Waldenhof','forest|The Hunger Wood'] },
+      { id:'averland', name:'Averland', terrain:'plain', blurb:'Horse-pastures and vineyards on the road to Black Fire Pass.', locations:['city|Averheim','pass|The Black Fire Road','village|The Long-Horn Pastures','ruins|The Burned Farms of Grenzstadt'] },
+      { id:'wissenland', name:'Wissenland', terrain:'hills', blurb:'Foundry smoke rises from Nuln over a poor and stony province.', locations:['city|The Foundry Quarter of Nuln','mine|The Wissen Iron Pits','crossing|Pfeildorf Bridge','ruins|The Solland Ruins'] },
+    ],
+  },
+  {
+    id:'bretonnia', name:'Bretonnia', game:'Total War: Warhammer', seed:23,
+    blurb:'Dukedoms, errant knights and the uncanny woods of Athel Loren.',
+    regions:[
+      { id:'couronne', name:'Couronne', terrain:'plain', blurb:'The royal seat, with L’Anguille’s great lighthouse guarding the northern coast.', locations:['city|Couronne','port|The Lighthouse of L’Anguille','stones|The Grail Shrine of the Lady','camp|The Tourney Fields'] },
+      { id:'lyonesse', name:'Lyonesse', terrain:'plain', blurb:'Storm-lashed castles and a long history of treachery.', locations:['port|Lyonesse Harbour','fort|Mousillon’s Border Keep','ruins|The Slums of Mousillon','marsh|The Grismerie Mire'] },
+      { id:'arden', name:'Forest of Arden', article:true, terrain:'forest', blurb:'Artois’ dark forest, ruled by beastmen in all but name.', locations:['forest|The Heart of Arden','village|Artois','stones|The Herdstone Glade','mine|The Old Silver Workings','tower|The Hedge-Wizard’s Tower'] },
+      { id:'gisoreux', name:'Gisoreux & Montfort', terrain:'hills', blurb:'Castles facing the Empire across the Grey Mountains.', locations:['fort|Castle Montfort','pass|The Gisoreux Gap','city|Gisoreux','tomb|The Cairns of the Grey Mountains'] },
+      { id:'bordeleaux', name:'Bordeleaux & Brionne', terrain:'plain', blurb:'Vineyards, merchant fleets and the first chapel of the Grail.', locations:['port|Bordeleaux Docks','village|The Vineyards of Brionne','fort|Castle Bordeleaux','tower|The Enchantress’s Folly'] },
+      { id:'bastonne', name:'Bastonne', terrain:'plain', blurb:'Birthplace of Gilles le Breton, and proud of it.', locations:['city|Bastonne','crossing|The Bridge at Grismerie','tomb|The Tomb of the Dragonslayer','village|Gilles’ Birthplace'] },
+      { id:'parravon', name:'Parravon', terrain:'hills', blurb:'Clifftop eyries where the pegasus knights roost.', locations:['fort|The Eyries of Parravon','pass|The Vale of Pegasus','mine|The Grey Mountain Delvings','village|The Cliffs of Shadow','stones|The Lady’s Standing Stones'] },
+      { id:'chalons', name:'Forest of Châlons', article:true, terrain:'forest', blurb:'A wood of ambushes, lost knights and greenskin war-trails.', locations:['forest|The Woods of Châlons','stones|The Ring of Lost Knights','camp|The Greenskin War-Camp','ruins|The Abandoned Abbey'] },
+      { id:'carcassonne', name:'Carcassonne', terrain:'plain', blurb:'Shepherd-soldiers watch the southern passes for orcs.', locations:['port|The Pilgrims’ Landing','fort|The Watchtowers of Carcassonne','pass|The Irrana Trail','village|The Shepherd Villages','stones|The Shrine of the Shepherdess'] },
+      { id:'athel-loren', name:'Athel Loren', terrain:'forest', blurb:'The forest watches. Few who enter uninvited ever leave.', locations:['stones|The Oak of Ages','forest|The Wildwood','temple|The King’s Glade','crossing|The Waystone Ford at Quenelles'] },
+    ],
+  },
+  {
+    id:'badlands', name:'The Badlands', game:'Total War: Warhammer', seed:37,
+    blurb:'Dwarf holds, renegade crowns and the greenskin tribes south of Black Fire Pass.',
+    regions:[
+      { id:'border-princes', name:'Border Princes', article:true, terrain:'plain', blurb:'Every hill has a castle, and every castle a self-crowned prince.', locations:['fort|The Castle of the Latest Prince','village|Matorea','ruins|Myrmidens','camp|The Mercenary Wintering Grounds'] },
+      { id:'black-fire-pass', name:'Black Fire Pass', terrain:'hills', blurb:'Where Sigmar broke the orcs, and where every invasion of the Empire still begins.', locations:['pass|Black Fire Pass','tomb|The Battlefield Cairns','fort|The Pass Fortress','mine|Karak Hirn’s Wind Tunnels'] },
+      { id:'silver-road', name:'The Silver Road', terrain:'mountain', blurb:'The everlasting realm: Karaz-a-Karak and its watch-halls.', locations:['mine|The Under-Halls of Karaz-a-Karak','pass|The Silver Road','crossing|Black Water Dam','temple|The Shrine of Grungni'] },
+      { id:'barak-varr', name:'Barak Varr', terrain:'plain', blurb:'The dwarf sea-gate at the head of the Black Gulf.', locations:['port|Barak Varr, Gate to the Gulf','crossing|The Blood River Mouth','camp|The Wreckers’ Camp','tower|The Dun Lighthouse'] },
+      { id:'blood-river', name:'Blood River Valley', terrain:'waste', blurb:'Red silt, older battlefields and Varenka’s restless dead.', locations:['crossing|The Blood River Fords','tomb|The Varenka Barrows','village|Dok Karaz','ruins|The Broken Watch-Post'] },
+      { id:'death-pass', name:'Death Pass', terrain:'mountain', blurb:'Karak Eight Peaks: contested by dwarfs, night goblins and skaven at once.', locations:['mine|The Depths of Karak Eight Peaks','pass|Death Pass','ruins|The Fallen Surface City','stones|The Night Goblin Idol'] },
+      { id:'the-badlands', name:'The Western Badlands', terrain:'waste', blurb:'Parched rock and roaming tribes. The biggest boss waters here.', locations:['camp|Ekrund War-Camp','oasis|The Stinking Waterhole','stones|The Rock of Gork (or Mork)','pass|The Dragonback Defile','ruins|The Half-Buried Dwarf Outpost'] },
+      { id:'karak-azul', name:'Karak Azul', terrain:'mountain', blurb:'The Iron Peak endures, encircled by the goblins of Black Crag.', locations:['mine|The Iron Peak Forges','fort|Black Crag','pass|The Thunder Mountain Track','temple|The Ancestor Vault'] },
+      { id:'marshes', name:'Marshes of Madness', article:true, terrain:'marsh', blurb:'Fever, will-o’-the-wisps and Morgheim’s silent streets.', locations:['marsh|The Marshes of Madness','ruins|Morgheim','tomb|The Drowned Necropolis','village|The Stilt Village'] },
+    ],
+  },
+  {
+    id:'kislev', name:'Kislev & the Northern Wastes', game:'Total War: Warhammer III', seed:41,
+    blurb:'The Ice Court stands between the Realm of Chaos and everything south of it.',
+    regions:[
+      { id:'northern-wastes', name:'The Northern Wastes', terrain:'chaos', blurb:'Mutated steppe beneath a sky that watches back.', locations:['stones|The Monolith of Skulls','camp|The Kurgan Horde-Camp','ruins|The Fallen Watch-Kremlin','temple|The Altar of the Four'] },
+      { id:'troll-country', name:'Troll Country', terrain:'snow', blurb:'Empty, freezing and extremely well named.', locations:['marsh|The Frozen Mire','stones|The Ogham Ring of the Old Folk','mine|The Troll Caves','village|The Last Stanitsa','fort|The Border Watch-Kremlin'] },
+      { id:'praag', name:'Praag', terrain:'snow', blurb:'The Cursed City, where the walls still scream from the Great War.', locations:['city|The Haunted Quarter of Praag','fort|The Mountain Gate','tomb|The Graves of the Great War','tower|The Opera House Spire','crossing|The Lynsk Bridge'] },
+      { id:'goromadny', name:'Goromadny Mountains', article:true, terrain:'mountain', blurb:'Ogre trails and lost mines at the edge of the Dark Lands.', locations:['pass|High Pass','mine|The Goromadny Gold Seams','camp|The Ogre Feasting Ground','ruins|Karak Vlag, the Lost Hold'] },
+      { id:'erengrad', name:'Erengrad', terrain:'snow', blurb:'Kislev’s only great port, fought over by Norscan raiders.', locations:['port|Erengrad Harbour','city|The Merchants’ Quarter','crossing|The Lynsk Ice Crossing','fort|The Norscan Beachhead'] },
+      { id:'kislev-city', name:'City of Kislev', article:true, terrain:'snow', blurb:'The Bokha Palace and the Tzarina’s ice witches.', locations:['city|The Gospodar Square','temple|The Great Orthodoxy Cathedral','crossing|The Urskoy Bridges','tower|The Frozen Tower'] },
+      { id:'eastern-oblast', name:'Eastern Oblast', article:true, terrain:'snow', blurb:'Ungol herders ride the open steppe.', locations:['village|Volksgrad','camp|The Ungol Horse-Camp','tomb|The Kurgans of the Khan-Queens','fort|Fort Jakova'] },
+      { id:'southern-oblast', name:'Southern Oblast', article:true, terrain:'forest', blurb:'Birch woods, bear-shrines and the road to the Empire.', locations:['forest|The Birchwood of Ursun','village|Zavastra','stones|Ursun’s Bear Shrine','crossing|The Ford on the Imperial Road'] },
+    ],
+  },
+  {
+    id:'ulthuan', name:'Ulthuan', game:'Total War: Warhammer II', seed:53,
+    blurb:'Ten elven kingdoms ring the Inner Sea, with the Great Vortex turning at its heart.',
+    regions:[
+      { id:'nagarythe', name:'Nagarythe', terrain:'blight', blurb:'The Shadowlands: grim warriors, older grudges and dark elf landings.', locations:['ruins|The Ruins of Anlec','fort|Dragon Spine Outpost','tomb|The Tomb of the Shadow King’s Line','marsh|The Moors of Nagarythe'] },
+      { id:'chrace', name:'Chrace', terrain:'forest', blurb:'Lion-haunted pines and the best axemen on the island.', locations:['forest|The White Lion Hunts','village|Tor Achare','pass|The Charandis Pass','port|The Elisia Landings'] },
+      { id:'cothique', name:'Cothique', terrain:'hills', blurb:'Mariners and sea-monsters on the wild north-east shore.', locations:['port|Tor Koruali','ruins|Mistnar','crossing|The Sea-Arch Causeway','temple|The Temple of Mathlann'] },
+      { id:'avelorn', name:'Avelorn', terrain:'forest', blurb:'The Everqueen’s enchanted forest.', locations:['forest|The Gaen Vale Woods','stones|The Shrine of Isha','camp|The Everqueen’s Pavilions','tower|The Silver Bower'] },
+      { id:'saphery', name:'Saphery', terrain:'plain', blurb:'Land of mages, where the White Tower keeps every spell worth knowing.', locations:['tower|The White Tower of Hoeth','temple|The Library Vaults','stones|The Waystones of Saphery','village|Port Elistor'] },
+      { id:'yvresse', name:'Yvresse', terrain:'hills', blurb:'Mist and wards still scarred by Grom’s invasion.', locations:['fort|Athel Tamarha','ruins|Tor Yvresse’s Broken Quarter','stones|The Warden’s Waystone','marsh|The Mists of Yvresse'] },
+      { id:'eataine', name:'Eataine', terrain:'plain', blurb:'Lothern’s sea gates and the Phoenix King’s throne.', locations:['port|The Emerald Gate of Lothern','city|The Foreign Quarter of Lothern','fort|The Glittering Lighthouse','temple|The Shrine of Asuryan'] },
+      { id:'caledor', name:'Caledor', terrain:'mountain', blurb:'Volcanic peaks where the last dragons sleep.', locations:['mine|Vaul’s Anvil','pass|The Dragonspine','tomb|The Tombs of the Dragon Lords','fort|Tor Sethai'] },
+      { id:'tiranoc', name:'Tiranoc', terrain:'plain', blurb:'Half-drowned by the Sundering; the chariot princes hold what remains.', locations:['ruins|The Drowned Palaces of Tor Anroc','pass|The Eagle Gate','port|Whitepeak Anchorage','camp|The Chariot Muster'] },
+      { id:'ellyrion', name:'Ellyrion', terrain:'plain', blurb:'Sweeping grassland and the finest horses alive.', locations:['village|Whitefire Tor','camp|The Reaver Camp','fort|The Griffon Gate','stones|The Horse-Lords’ Circle'] },
+    ],
+  },
+  {
+    id:'lustria', name:'Lustria', game:'Total War: Warhammer II', seed:67,
+    blurb:'Temple-cities, lost gold and a jungle that eats expeditions.',
+    regions:[
+      { id:'creeping-jungle', name:'The Creeping Jungle', terrain:'jungle', blurb:'The way south from the isthmus and Mazdamundi’s Hexoatl, through swamps that do not stay put.', locations:['temple|The Crocodile Shrine','marsh|The Aymara Swamps','pass|The Isthmus Trail','fort|The Dawn’s Light Outpost','port|The Smugglers’ Landing'] },
+      { id:'skeggi', name:'The Skeggi Coast', terrain:'jungle', blurb:'Norse settlers who came for gold and stayed for more of it.', locations:['port|Skeggi','village|The Longhouse Clearing','ruins|The Plundered Ziggurat','camp|The Treasure Hunters’ Camp'] },
+      { id:'vampire-coast', name:'The Vampire Coast', terrain:'blight', blurb:'Luthor Harkon’s zombie pirates rule the mangroves.', locations:['port|The Awakening','marsh|The Mangrove Coast','tomb|The Star Tower Crypts','ruins|The Wreck of the Heldenhammer'] },
+      { id:'green-mist', name:'Jungles of Green Mist', article:true, terrain:'jungle', blurb:'Xlanhuapec, the City of Mists, can only be found by those it wants.', locations:['temple|Xlanhuapec, City of Mists','forest|The Green Mist','stones|The Star Stones','village|The Skink Spawning Pools'] },
+      { id:'tlaxtlan', name:'Tlaxtlan', terrain:'jungle', blurb:'City of the moon, guarded by chameleon skinks.', locations:['temple|Tlaxtlan, City of the Moon','forest|The Chameleon Haunts','crossing|The River Qurveza','ruins|The Overgrown Observatory'] },
+      { id:'spine-of-sotek', name:'Spine of Sotek', article:true, terrain:'mountain', blurb:'Clan Pestilens still festers beneath the serpent’s backbone.', locations:['pass|The Serpent Stair','mine|The Plague Burrows','temple|The Shrine of Sotek','fort|The Kroxigor Bastion'] },
+      { id:'itza', name:'Itza', terrain:'jungle', blurb:'The first city, seat of Lord Kroak’s relic.', locations:['temple|Itza, the First City','tomb|Lord Kroak’s Reliquary','stones|The Geomantic Nexus','forest|The Cloud-Tree Canopy'] },
+      { id:'headhunters', name:'Headhunter’s Jungle', terrain:'jungle', blurb:'Everything here collects trophies, including the plants.', locations:['forest|The Headhunters’ Trails','ruins|Chupayotl, the Sunken City','village|The Amazon Stockade','port|Port Reaver Moorings'] },
+      { id:'turtle-isles', name:'The Turtle Isles', terrain:'jungle', blurb:'Reefs, shell-strewn beaches and saurian eyes in the treeline.', locations:['port|The Turtle Shallows','stones|The Shell Monoliths','fort|The Saurus Sea-Wall','village|The Skink Fishing Huts','ruins|The Drowned Causeway'] },
+      { id:'quetza', name:'The Southern Jungles', terrain:'marsh', blurb:'Quetza, the Defiled City, and the plague-swamps around it.', locations:['ruins|Quetza, the Defiled City','marsh|The Plague Swamps','stones|The Broken Waystone','camp|The Last Expedition'] },
+    ],
+  },
+  {
+    id:'nehekhara', name:'Lands of the Dead', article:true, game:'Total War: Warhammer II', seed:71,
+    blurb:'Tomb kings, corsairs and grave-robbers beneath a merciless sun.',
+    regions:[
+      { id:'araby', name:'Coast of Araby', article:true, terrain:'desert', blurb:'Al Haikk’s souks and the corsairs’ hidden harbours.', locations:['city|The Souks of Al Haikk','port|Copher Harbour','camp|The Nomad Caravanserai','oasis|The Oasis of a Thousand Camels'] },
+      { id:'great-desert', name:'Great Desert of Araby', article:true, terrain:'desert', blurb:'A sea of sand between Araby and the kingdoms of the dead.', locations:['oasis|The Last Well','camp|The Bandit Dunes','ruins|Bhagar, the Buried City','temple|The Sandstone Shrine','stones|The Singing Stones'] },
+      { id:'zandri', name:'Zandri', terrain:'desert', blurb:'The bone fleets of King Amenemhetum lie at anchor.', locations:['port|Zandri, City of the Waves','marsh|The Mortis Delta','tomb|The Tombs of the Sea Kings','pass|The Zandri Road'] },
+      { id:'khemri', name:'Khemri', terrain:'desert', blurb:'Settra’s capital. Settra does not serve; Settra rules.', locations:['tomb|The Great Pyramid of Settra','city|The Silent Streets of Khemri','temple|The Mortuary Temple','crossing|The Great Mortis Crossing'] },
+      { id:'numas', name:'Numas', terrain:'desert', blurb:'The scarab city, tended by living nomads who worship its dead.', locations:['temple|The Scarab Temple of Numas','oasis|The Green Wells','village|The Devotees’ Village','tomb|The Sunken Mastabas'] },
+      { id:'nagashizzar', name:'Nagashizzar', terrain:'blight', blurb:'The Cursed Pit of the Great Necromancer, and the poisoned Sour Sea.', locations:['mine|The Cursed Pit','fort|Nagashizzar','marsh|The Shores of the Sour Sea','ruins|The Warpstone Diggings'] },
+      { id:'lahmia', name:'Lahmia', terrain:'desert', blurb:'Birthplace of vampires, abandoned to dust and regrets.', locations:['ruins|Lahmia, the Cursed City','temple|The Temple of Blood','port|The Bay of Silver','tomb|Neferata’s Empty Crypt','camp|The Grave-Robbers’ Camp'] },
+      { id:'quatar', name:'Valley of Kings', article:true, terrain:'mountain', blurb:'Quatar, Mahrak and the colossi that guard the Charnel Valley.', locations:['pass|The Charnel Valley','temple|The Temple of Skulls','tomb|The Tombs of Mahrak','stones|The Colossus Gate'] },
+      { id:'lybaras', name:'Lybaras & Rasetra', terrain:'jungle', blurb:'Queen Khalida’s realm meets the southern jungle.', locations:['tower|The Observatory of Lybaras','fort|Rasetra','forest|The Southland Fringe','oasis|The Asp Goddess’s Spring'] },
+      { id:'ka-sabar', name:'Ka-Sabar', terrain:'desert', blurb:'The bronze city on the edge of the Great Desert.', locations:['mine|The Bronze Mines','oasis|The Springs of Eternal Life','ruins|The Half-Buried Colossi','camp|The Dervish Camp'] },
+    ],
+  },
+  {
+    id:'cathay', name:'Grand Cathay', game:'Total War: Warhammer III', seed:83,
+    blurb:'The Celestial Dragon’s children hold the Great Bastion against the north.',
+    regions:[
+      { id:'western-bastion', name:'Gunpowder Road', article:true, terrain:'hills', blurb:'The Snake Gate and the wind-scoured end of the wall.', locations:['fort|The Snake Gate','pass|The Bastion Road','camp|The Kurgan Siege Camp','tomb|The Sentinels’ Graves'] },
+      { id:'nan-gau', name:'Lands of Stone & Steel', article:true, terrain:'hills', blurb:'Nan-Gau, Miao Ying’s fortress-city and armoury of the Great Bastion.', locations:['fort|The Turtle Gate','fort|The Dragon Gate','city|The Nan-Gau Foundries','temple|The Storm Dragon’s Temple','mine|The Alchemists’ Saltpetre Pits','crossing|The Bastion Canal'] },
+      { id:'plains-of-xen', name:'Plains of Xen', article:true, terrain:'plain', blurb:'Open country between the Red Wastes and the harbour at Po Mei.', locations:['fort|The Red Wastes Watch','port|Po Mei','tower|The Sky-Lantern Tower','village|The Terraced Villages'] },
+      { id:'warpstone-desert', name:'The Warpstone Desert', terrain:'desert', blurb:'Zhao Ming’s domain: Shang-Yang and its toxic, glowing dunes.', locations:['ruins|The Warpstone Fields','city|The Alchemists’ Row of Shang-Yang','oasis|The Ivory Road Well','camp|The Caravan Halt'] },
+      { id:'riverlands', name:'Celestial Riverlands', article:true, terrain:'marsh', blurb:'A hundred channels feed one great lake, and every one has a toll-keeper.', locations:['crossing|The Toll Bridge','village|The Fishing Terraces','marsh|The Reed Maze','temple|The Lake Pagoda','tower|The Moonlit Tower'] },
+      { id:'nongchang', name:'Nongchang Basin', article:true, terrain:'plain', blurb:'The rice-bowl of the empire.', locations:['village|Nongchang','crossing|The Basin Dykes','marsh|The Flooded Paddies','stones|The Harvest Shrine','mine|The Clay Pits'] },
+      { id:'imperial-road', name:'The Imperial Road', terrain:'plain', blurb:'All roads lead to Wei-Jin and the Celestial Court.', locations:['city|The Outer Wards of Wei-Jin','tower|The Celestial Observatory','temple|The Hall of Ancestors','crossing|The Moon Bridge'] },
+      { id:'mount-li', name:'Mount Li', terrain:'hills', blurb:'Haichai’s merchants, Yin-Yin’s sailors and a good many pirates share this coast.', locations:['port|Haichai','marsh|The Serpent Estuary','ruins|The Sunken Junk Fleet','stones|The Sea Dragon’s Shrine'] },
+      { id:'moon-forests', name:'Forests of the Moon', article:true, terrain:'forest', blurb:'Silver woods where the Monkey King’s followers hide.', locations:['forest|The Moonlit Wood','temple|The Monastery of the Dragon-Blooded','mine|The Jade Quarries','stones|The Celestial Lake'] },
+      { id:'jade-delta', name:'Jade River Delta', article:true, terrain:'marsh', blurb:'Beichai and the river’s many mouths.', locations:['city|Beichai','forest|The Bamboo Groves','crossing|The Jade River Locks','tomb|The Terracotta Vaults'] },
+    ],
+  },
+];
