@@ -54,7 +54,7 @@
       "hook": "Woodsmen goad a warherd away from its sacred stone so they can strike at the sorcerers who tend it.",
       "attacker": "the woodsmen",
       "defender": "the warherd and its sorcerers",
-      "setup": "A forest with a Herdstone in the defender's half. The defender places at least one Wizard within 3\" of it and deploys the rest of the army in their zone; the attacker deploys afterwards.",
+      "setup": "A forest with a Herdstone (arcane monolith and monument of glory) in the defender's half. The defender places at least one Wizard within 3\" of it and deploys the rest of the army in their zone; the attacker deploys afterwards.",
       "goal": "Hold the Herdstone, and kill or save the Wizards",
       "objective": "The Herdstone's controller scores {150} VP. The defender scores {100} VP for each of their Wizards alive at the end, and the attacker {100} VP for each enemy Wizard slain.",
       "rules": [
@@ -146,7 +146,7 @@
       "goal": "Win the duels around the monument",
       "objective": "The defender scores {50} VP for each enemy character slain in a challenge; the attacker scores {50} VP for each of their characters alive and not fleeing at the end.",
       "rules": [
-        { "name": "Judgement of the Gods", "text": "Defending characters may re-roll on any table of gifts or rewards their army uses." },
+        { "name": "Judgement of the Gods", "text": "Defending characters may re-roll on the Gaze of the Gods table, or any table of rewards their army uses." },
         { "name": "Reinforcements", "text": "Attacking Ambushers must enter from the southern edge, and any that cannot fit wait a turn." }
       ],
       "length": "6 rounds, attacker first",
@@ -164,7 +164,7 @@
       "hook": "A vengeful hunter tracks a prophet into the deep woods, walks into a trap, and must make the kill and cut a way out.",
       "attacker": "the hunters",
       "defender": "the prophet's warhost",
-      "setup": "A forest battlefield with a Herdstone. The defender deploys the main force first and holds the ambushing force back; the attacker then deploys everything.",
+      "setup": "A forest battlefield with a Herdstone (arcane monolith and monument of glory). The defender deploys the main force first and holds the ambushing force back; the attacker then deploys everything.",
       "goal": "Kill the enemy general",
       "objective": "The defender scores {250} VP if the enemy general is slain. Once the enemy prophet (their general) is dead, the attacker scores {50} VP for each unit that fights its way off the table.",
       "split": { "side": "defender", "parts": [ { "label": "Main force", "share": 0.43 }, { "label": "Ambushing force", "share": 0.57 } ], "attackerShare": 0.71 },
@@ -287,7 +287,7 @@
       "rules": [
         { "name": "Reinforcements", "text": "From round two, roll one D6 for the whole rescue force as Ambushers. It enters from any table edge in the defender’s zone B, and units that don’t fit wait a turn." },
         { "name": "Attacking Reserves", "text": "Any attacking units in reserve enter from the edges of the attacker’s zone A, or zone B for Beastmen." },
-        { "name": "Staked Defences", "text": "The stakes are a low linear obstacle. Charges against them are disordered and Disrupted unless the unit can Fly, and cavalry or chariots that finish a charge touching them take a Peril test." }
+        { "name": "Staked Defences", "text": "The stakes are a low linear obstacle. Charges against them are disordered and leave the charger Disrupted unless the unit can Fly, and cavalry or chariots that finish a charge touching them take a Peril test." }
       ],
       "length": "6 rounds, attacker first",
       "fits": {
@@ -350,7 +350,7 @@
       "goal": "Win the duels around the monument",
       "objective": "The attacker scores {50} VP for each of their characters alive and not fleeing at the end. The defender scores {50} VP for each attacking character slain in a challenge.",
       "rules": [
-        { "name": "Judgement of the Gods", "text": "Defending characters may re-roll on any table of gifts or rewards their army uses." },
+        { "name": "Judgement of the Gods", "text": "Defending characters may re-roll on the Gaze of the Gods table, or any table of rewards their army uses." },
         { "name": "Triumph", "text": "Each time the attacking general slays an enemy character in combat, champions excluded, they may regain one lost Wound." }
       ],
       "length": "6 rounds, attacker first",
