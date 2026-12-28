@@ -11,7 +11,7 @@ Min 3 champions
 0-1 lvl 0 wizard (see below)
 
 ## Mapping to Mordheim
-Each champion of a unit becomes a mordheim hero (using existing mapping)
+Each champion of a unit becomes a mordheim hero (using existing mapping), whatever title the army list gives it. A lvl 0 wizard counts as a hero too
 Lvl 0 wizards are treated specially (see below)
 Need to add an "edit loadout" button to allow customisation of default loadout
 
@@ -37,7 +37,9 @@ Create option in Old world roster builder to add the lvl 0 wizard to the roster,
 ## Arm for Skirmish
 On the Army tab, Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.
 
-Each champion and each unit's rank and file starts as the closest Mordheim model. "Fights as" swaps it for any other hero or henchman, and the cost, characteristics, skills and equipment list follow. Henchmen already in the warband change with their unit.
+Each champion and each unit's rank and file starts as the closest Mordheim model. "Fights as" swaps it for any other hero or henchman of any published warband, with the unit's own race listed first, and the cost, characteristics, skills and equipment list follow. Henchmen already in the warband change with their unit.
+
+Units, heroes and henchmen can all be named here. The names carry over to the Army and Warband tabs and to battle mode.
 
 ## Campaign maps
 The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.

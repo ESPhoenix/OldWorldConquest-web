@@ -25,6 +25,36 @@ const MANUAL_PROXY_LOADOUTS = {
 const MANUAL_PROFILE_LOADOUTS = {
   'lizardmen-0-1-kroxigor': [['Halberd','melee','10 gc']]
 };
+// Models whose weapons rule names a list the parser can't match, or takes only part of one.
+const EQUIPMENT_SETS = {
+  'ostlander-mercenaries-0-5-ruffians': { list:'Ruffian equipment list', without:['ranged'] },
+  'gunnery-school-of-nuln-0-2-underclassmen': { list:'Gunnery School equipment lists' },
+  'skaven-of-clan-pestilens-plague-novices': { list:'Henchmen' },
+  'black-dwarfs-0-1-bull-centaur': { list:'Chaos Dwarf Equipment List', without:['ranged'] },
+  'lustrian-reavers-0-1-conqueror': { list:'Hero Equipment List' },
+  'lustrian-reavers-0-1-saurus-slayer': { list:'Hero Equipment List' },
+  'lustrian-reavers-0-1-reaver-beastmaster': { list:'Hero Equipment List' },
+  'lustrian-reavers-0-1-jungle-shadow': { list:'Hero Equipment List' },
+  'lustrian-reavers-0-1-trapmaster': { list:'Hero Equipment List' },
+  'mootlanders-0-3-halfling-thieves': { list:'Mootlander Equipment List' },
+  'mootlanders-warriors': { list:'Mootlander Equipment List' },
+  'mootlanders-scouts': { list:'Mootlander Equipment List' },
+  'tileans-0-7-marksmen': { list:'Marksman equipment list' },
+  'the-sons-of-hashut-0-3-blunderbuss-chaos-dwarfs': { list:'Blunderbusser equipment lists' },
+  'mootlanders-0-1-master-chef': { list:'Master Chef List' },
+  'the-restless-dead-1-liche': { list:'Restless Dead equipment lists', without:['melee','ranged','equipment'] },
+  'the-restless-dead-zombies': { list:'' },
+  'black-orcs-0-1-troll': { list:'' },
+  'the-undead-ghouls': { list:'' },
+  'the-undead-zombies': { list:'' },
+  'witch-hunters-0-5-flagellants': { list:'Flagellant equipment list' },
+  // Some rows are for heroes only, or for one city's mercenaries.
+  'sisters-of-sigmar-sigmarite-sister': { list:'Sisters of sigmar equipment lists', without:['equipment'] },
+  'sisters-of-sigmar-0-10-novices': { list:'Sisters of sigmar equipment lists', without:['equipment'] },
+  ...Object.fromEntries(['reikland','middenheim','marienburg','ostermark'].flatMap(city => ['1-mercenary-captain','0-2-champions','0-2-youngbloods','warriors','0-5-swordsmen']
+    .filter(model => city !== 'middenheim' || !/^[01]-/.test(model) || model === '0-5-swordsmen')
+    .map(model => [`${city}-mercenaries-${model}`,{ list:'Mercenary equipment lists', without:['equipment'] }])))
+};
 
 const normalise = value => String(value || '').toLowerCase()
   .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -79,7 +109,7 @@ function parseEquipmentSections(markdown, stats) {
   const lines = markdown.split(/\r?\n/);
   const sections = [];
   for (let index = 0; index < lines.length; index++) {
-    const heading = lines[index].match(/^(#{2,3})\s+(.+equipment\s+lists?\s*)$/i);
+    const heading = lines[index].match(/^(#{2,3})\s+(.+equipment\s+lists?\s*)$/i) || lines[index].match(/^(###)\s+(.+\slist|henchmen)\s*$/i);
     if (!heading) continue;
     const level = heading[1].length;
     let end = index + 1;
@@ -96,7 +126,7 @@ function parseEquipmentSections(markdown, stats) {
       const subheading = lines[row].match(/^(#{1,6})\s+(.+)/);
       if (subheading && subheading[1].length > level) {
         const title = subheading[2];
-        if (/equipment\s+lists?/i.test(title)) equipmentList = title;
+        if (/equipment\s+lists?|\slist\s*$|^henchmen\s*$/i.test(title)) equipmentList = title;
         category = /hand.to.hand|close.combat/i.test(title) ? 'melee'
           : /missile|shooting/i.test(title) ? 'ranged'
             : /armou?r/i.test(title) ? 'armour' : 'equipment';
@@ -111,9 +141,11 @@ function parseEquipmentSections(markdown, stats) {
     }
     const footer = lines.slice(index + 1,end).join(' ');
     const footnotes = {};
-    for (const match of footer.matchAll(/(\*{1,3})\s+\*?([^*<\n]+?only)\*?[.<\s]/gi)) footnotes[match[1]] = match[2].trim();
+    for (const match of footer.matchAll(/(\*{1,3})\s+\*?([^*<#\n]+?only)\.?\*?[.<\s]/gi)) footnotes[match[1]] = match[2].trim();
     items.forEach(item => { if (item.footnoteMark && footnotes[item.footnoteMark]) item.footnote = footnotes[item.footnoteMark]; });
-    if (items.length) sections.push({ name:heading[2].trim(), level, items });
+    // A list's own table comes first; tables under a heading for another list belong to that list.
+    const own = items.filter(item => item.equipmentList === heading[2].trim());
+    if (items.length) sections.push({ name:heading[2].trim(), level, items:own.length ? own : items });
   }
   return sections;
 }
@@ -254,6 +286,13 @@ export async function buildMordheimLoadoutCatalog(root, output) {
       try { markdown = await readFile(resolve(root, sourceFile), 'utf8'); } catch {}
     }
     const parsed = modelGearRecord({ model:profile.matchedModel, warband:profile.warband, sourceFile, sourceUrl:profile.sourceUrl || '', markdown, stats:itemStats });
+    if (EQUIPMENT_SETS[id]) {
+      const { list, without = [] } = EQUIPMENT_SETS[id];
+      const sets = parseEquipmentSections(markdown, itemStats).filter(set => set.name === list);
+      if (list && !sets.length) throw new Error(`${id}: no equipment list called “${list}” in ${sourceFile}`);
+      const items = new Map(sets.flatMap(set => set.items).filter(item => !without.includes(item.category)).map(item => [`${item.category}:${normalise(item.name)}`, { ...item, sourceFile }]));
+      Object.assign(parsed, { equipmentSets:sets.map(set => set.name), items:[...items.values()], note:'' });
+    }
     if (!parsed.items.length && MANUAL_PROFILE_LOADOUTS[id]) {
       parsed.items = MANUAL_PROFILE_LOADOUTS[id].map(([name,category,costLabel]) => {
         const item = itemFromRow([name,costLabel],category,itemStats);
