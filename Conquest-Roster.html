@@ -283,7 +283,6 @@
     .aftermath-step { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 500 .8rem var(--ui); }
     .aftermath-step.done svg { color: var(--gold); }
     .campaign-fight { margin: .6rem 0; }
-    .standalone-aftermath { margin-top: 1rem; }
     .scout-details-dialog { width: min(900px, calc(100% - 1.5rem)); max-height: 90vh; }
     .rules-dialog { width: min(620px, calc(100% - 1.5rem)); max-height: min(80vh, 700px); }
     dialog::backdrop { background: #050404c4; backdrop-filter: blur(4px); }
@@ -891,6 +890,39 @@
     .war-sites strong { display: block; color: var(--text); font-size: .84rem; }
     .war-sites small { display: block; color: var(--muted); font-size: .73rem; }
     .war-inspector .badge { margin-left: auto; }
+    .war-parley { min-height: 0; border-color: #ffcf6b66; }
+    .war-parley .field, .war-challenge .field { margin-top: .6rem; }
+    .war-challenge { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+    .war-homes { display: grid; gap: .3rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+    .war-homes li { display: flex; gap: .4rem; align-items: center; }
+    .war-homes [data-war-pick] { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .6rem; align-items: center; }
+    .war-homes [data-war-pick], .war-homes [data-war-focus] { flex: 1; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: none; color: var(--text); text-align: left; cursor: pointer; }
+    .war-homes [data-war-pick]:disabled { cursor: default; }
+    .war-homes [aria-pressed="true"] { border-color: #ffcf6b; background: var(--surface-3); }
+    .war-homes i { width: .75rem; height: .75rem; border-radius: 3px; background: var(--side); }
+    .war-parley > div + div { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .war-campaigns { margin-bottom: 1rem; }
+    .war-march { pointer-events: none; --ink: color-mix(in srgb, var(--side, #c9a45c) 60%, #fff); }
+    .war-march path { fill: none; stroke-linecap: round; }
+    .war-march .casing { stroke: #0d0a09; stroke-width: 8; opacity: .75; }
+    .war-march .line { stroke: var(--ink); stroke-width: 4; }
+    .war-march .head { fill: var(--ink); stroke: #0d0a09; stroke-width: 1.5; }
+    .war-march.live .line { stroke-dasharray: 12 8; animation: war-march 1s linear infinite; }
+    .war-march.turned .line { stroke-dasharray: 1 8; }
+    .war-march.faded { opacity: .5; }
+    @keyframes war-march { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { .war-march.live .line { animation: none; } }
+    .war-fought { color: #fff6e2; cursor: pointer; }
+    .war-fought circle { fill: color-mix(in srgb, var(--side, #6a6263) 75%, #000); stroke: #fff6e2; stroke-width: 1.2; }
+    .war-fought text { fill: #fff6e2; stroke: #0d0a09; stroke-width: 3px; paint-order: stroke; font: 700 11px var(--ui); }
+    .war-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 0; padding: 0; list-style: none; color: var(--muted); font: .76rem var(--ui); }
+    .war-legend li { display: inline-flex; gap: .4rem; align-items: center; }
+    .war-legend svg { height: .8rem; }
+    .war-legend .war-fought { height: 1.1rem; }
+    .war-past { margin-top: .8rem; color: var(--text-2); font-size: .8rem; }
+    .war-past summary { cursor: pointer; color: var(--text); font-weight: 600; }
+    .war-past ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+    .war-homes small { display: block; color: var(--muted); font-size: .73rem; }
     .campaign-front { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: .1rem 0 .6rem; color: var(--text-2); font-size: .82rem; }
     .campaign-front > svg { width: 1.15rem; height: 1.15rem; color: var(--gold); }
     .campaign-front select { width: auto; max-width: 100%; }
@@ -1102,10 +1134,8 @@
       </div>
 
       <section class="card">
-        <h2>Challenge</h2>
-        <div id="challengeRoot"></div>
-        <div id="challengeHistoryRoot"></div>
-        <details class="disclosure standalone-aftermath no-print"><summary>A battle outside a challenge</summary><div class="disclosure-body"><p class="hint">Runs for the open roster.</p><div class="campaign-action-row"><button class="button small" id="aftermathButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Old World aftermath</button><button class="button small" id="postGameButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Mordheim post-game</button></div></div></details>
+        <h2>Battle outside the war</h2>
+        <p class="hint">Runs for the open roster. Challenges and their campaigns are on the Map tab.</p><div class="campaign-action-row no-print"><button class="button small" id="aftermathButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Old World aftermath</button><button class="button small" id="postGameButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Mordheim post-game</button></div>
       </section>
 
       <div class="layout">
@@ -1227,12 +1257,22 @@
         <div class="war-standings" id="warStandings"></div>
         <div class="war-layout">
           <div class="war-map" id="warMap"></div>
-          <aside class="domain-inspector war-inspector" id="warInspector" aria-live="polite"></aside>
+          <aside class="stack war-aside">
+            <section class="domain-inspector war-parley" id="warParley" aria-live="polite" hidden></section>
+            <section class="domain-inspector war-inspector" id="warInspector" aria-live="polite"></section>
+          </aside>
         </div>
-        <p class="hint war-rules">Old World battles decide who holds a region. Mordheim battles are fought at a location inside it.</p>
-        <div class="campaign-action-row no-print"><button class="button ghost small" id="warMapClear" type="button">Clear this map</button></div>
+        <p class="hint war-rules">Select a region to challenge for it. Whoever wins the campaign holds the region.</p>
+        <ul class="war-legend" id="warLegend" hidden>
+          <li><svg viewBox="0 0 34 12" class="war-march live" aria-hidden="true"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></svg>On campaign</li>
+          <li><svg viewBox="0 0 34 12" class="war-march won" aria-hidden="true"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></svg>Won the region</li>
+          <li><svg viewBox="0 0 34 12" class="war-march turned" aria-hidden="true"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></svg>Turned back</li>
+          <li><svg viewBox="0 0 24 24" class="war-fought" aria-hidden="true"><circle cx="12" cy="12" r="11"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Past battle, in the winner’s colour</li>
+        </ul>
+        <div class="campaign-action-row no-print"><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button></div>
       </section>
-      <section class="card"><h2>Chronicle</h2><div id="warLog"></div></section>
+      <section class="card" id="challengeCard" hidden><h2>Campaign</h2><div id="challengeRoot"></div></section>
+      <section class="card"><h2>Chronicle</h2><div id="warLog"></div><div id="challengeHistoryRoot"></div></section>
     </section>
 
     <section class="panel" id="panel-domain" role="tabpanel" aria-labelledby="tab-domain" hidden>
@@ -1644,7 +1684,7 @@
       let activeRosterId = rosterBook.activeId;
       let data = rosterBook.rosters.find(roster => roster.id === activeRosterId).data;
       let challengeBook = loadChallengeBook();
-      let warBook = loadWarBook(), campaignMaps = null, campaignMapsError = '', warSelection = { regionId:null, siteId:null };
+      let warBook = loadWarBook(), campaignMaps = null, campaignMapsError = '', warSelection = { regionId:null, siteId:null }, warPick = null, warParties = {}, warJoining = false;
       let challengeMatrix = null, challengeMatrixPromise = null;
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
       let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, scoutingLoadError = '', scoutingLoadPromise = null;
@@ -2864,14 +2904,23 @@
       function loadChallengeBook() {
         try {
           const saved = JSON.parse(localStorage.getItem(CHALLENGE_STORAGE_KEY));
-          return { active:saved?.active || null, history:Array.isArray(saved?.history) ? saved.history : [] };
-        } catch (_) { return { active:null, history:[] }; }
+          const live = (Array.isArray(saved?.live) ? saved.live : [saved?.active]).map(settleRegion).filter(Boolean);
+          return { live, focusId:saved?.focusId || null, history:Array.isArray(saved?.history) ? saved.history : [] };
+        } catch (_) { return { live:[], focusId:null, history:[] }; }
+      }
+      /* A campaign is fought for one region. Older saves chose it later, or moved it after every Old World battle. */
+      function settleRegion(campaign) {
+        if (!campaign || campaign.regionId) return campaign;
+        if (['pending','accepted'].includes(campaign.status)) return null;
+        const fronts = Object.values(campaign.fronts || {});
+        if (campaign.mapId && fronts.length) campaign.regionId = fronts[fronts.length - 1];
+        return campaign;
       }
       function saveChallengeBook() {
         try { localStorage.setItem(CHALLENGE_STORAGE_KEY,JSON.stringify(challengeBook)); }
         catch (_) { $('#saveStatus').textContent = 'Could not save challenge locally'; }
       }
-      /* Campaign maps: Old World battles change who holds a region, Mordheim battles are fought at locations inside it */
+      /* Campaign maps: a challenge is for one region, and whoever wins its campaign holds it. Mordheim battles are fought at locations inside it. */
       const SIDE_COLOURS = ['#c2412f','#3f7fc4','#d3a129','#5b9a4b','#9a62c0','#d9742c','#2fa39a','#c65a8e'];
       const TERRAIN = {
         plain:['#6b6f42','h-hill'], forest:['#40593d','h-tree'], hills:['#75664a','h-hill'], mountain:['#68625d','h-peaks'], blight:['#544659','h-tree-small'], marsh:['#4b5f49','h-reeds'],
@@ -2898,7 +2947,7 @@
       function campaignMapFor(mapId) { return campaignMaps?.maps.find(map => map.id === mapId) || campaignMaps?.maps[0] || null; }
       function warState(mapId) {
         const state = warBook.states[mapId] ||= {};
-        state.owners ||= {}; state.sites ||= {}; state.log ||= [];
+        state.owners ||= {}; state.sites ||= {}; state.log ||= []; state.homes ||= {}; state.out ||= []; state.marches ||= [];
         return state;
       }
       function regionOwner(mapId, regionId) { const id = warState(mapId).owners[regionId]; return id && rosterById(id) ? id : null; }
@@ -2908,51 +2957,89 @@
       function campaignSite(campaign, siteId) { return siteId && campaignMaps ? campaignMapFor(campaign.mapId).regions.flatMap(region => region.locations).find(site => site.id === siteId) || null : null; }
       function sentenceStart(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
       function warRegionProse(mapId, regionId) { return campaignMapFor(mapId)?.regions.find(region => region.id === regionId)?.prose || 'the region'; }
-      /* Regions two rosters can fight over: anything next to land they hold, never a third player's. An army with no land can strike anywhere. */
-      function contestedRegions(mapId, campaign) {
-        const map = campaignMapFor(mapId);
-        if (!map) return [];
-        const sides = [campaign.challengerId,campaign.challengedId];
-        const holds = (rosterId,ids) => ids.some(id => regionOwner(mapId,id) === rosterId);
-        const landless = rosterId => !map.regions.some(region => regionOwner(mapId,region.id) === rosterId);
-        const open = map.regions.filter(region => {
-          const owner = regionOwner(mapId,region.id);
-          if (owner && !sides.includes(owner)) return false;
-          return sides.filter(rosterId => rosterId !== owner).some(rosterId => landless(rosterId) || holds(rosterId,region.neighbours));
-        });
-        return open.length ? open : map.regions.filter(region => { const owner = regionOwner(mapId,region.id); return !owner || sides.includes(owner); });
+      /* Starting regions: every army on the map needs its own before anyone can issue a challenge */
+      function warPlayers(mapId) { const { out } = warState(mapId); return rosterBook.rosters.filter(roster => !out.includes(roster.id)); }
+      function holdsLand(mapId, rosterId) { return campaignMapFor(mapId).regions.some(region => regionOwner(mapId,region.id) === rosterId); }
+      function isPlaced(mapId, rosterId) { return Boolean(warState(mapId).homes[rosterId]) || holdsLand(mapId,rosterId); }
+      function warBegun(mapId) { const state = warState(mapId); return Boolean(state.begun || state.log.length); }
+      function warReady(mapId) { const players = warPlayers(mapId); return warBegun(mapId) && players.length > 1 && players.every(roster => isPlaced(mapId,roster.id)); }
+      function choosingRoster(mapId) {
+        const players = warPlayers(mapId), open = players.filter(roster => !isPlaced(mapId,roster.id));
+        if (warBegun(mapId)) return open.find(roster => roster.id === warPick) || open[0] || null;
+        return players.find(roster => roster.id === warPick) || open[0] || null;
       }
-      /* A front lasts until its Old World battle is fought; Mordheim games before that battle (or after the last one) happen in the same region. */
-      function frontIndex(campaign, index) {
-        const battles = campaign.shape.filter(type => type === 'O').length;
-        return Math.max(0,Math.min(battles - 1,campaign.shape.slice(0,index).filter(type => type === 'O').length));
+      function chooseHome(mapId, regionId) {
+        const state = warState(mapId), roster = choosingRoster(mapId);
+        if (!roster || regionOwner(mapId,regionId)) return;
+        const previous = state.homes[roster.id];
+        if (previous && state.owners[previous] === roster.id) delete state.owners[previous];
+        state.homes[roster.id] = regionId; state.owners[regionId] = roster.id;
+        warPick = null; warJoining = false;
+        saveWarBook(); renderWarMap();
       }
-      function campaignFront(campaign, index) { return campaign.mapId && campaign.shape ? campaignRegion(campaign,campaign.fronts?.[frontIndex(campaign,index)]) : null; }
-      function frontLocked(campaign, index) { return campaign.results.some((_,played) => frontIndex(campaign,played) === frontIndex(campaign,index)); }
-      function ensureCampaignFront(campaign, index) {
-        if (!campaign.mapId || !campaignMaps || index >= campaign.shape.length) return false;
-        campaign.fronts ||= {};
-        const slot = frontIndex(campaign,index);
-        const options = contestedRegions(campaign.mapId,campaign);
-        if (campaign.fronts[slot] && (frontLocked(campaign,index) || options.some(region => region.id === campaign.fronts[slot]))) return false;
-        if (!options.length) return false;
-        const last = campaignRegion(campaign,campaign.fronts[slot - 1]);
-        const winner = campaign.results[index - 1]?.winner;
-        const loserId = winner === 'a' ? campaign.challengedId : winner === 'b' ? campaign.challengerId : null;
-        // The victor presses on: enemy land beside the last battlefield first, then any land beside it.
-        const beside = options.filter(region => last?.neighbours.includes(region.id));
-        const next = beside.find(region => loserId && regionOwner(campaign.mapId,region.id) === loserId) || beside[0] || options[0];
-        campaign.fronts[slot] = (loserId || !last || !options.includes(last) ? next : last).id;
-        return true;
+      function toggleSittingOut(mapId, rosterId) {
+        const state = warState(mapId);
+        if (state.out.includes(rosterId)) state.out = state.out.filter(id => id !== rosterId);
+        else {
+          state.out.push(rosterId);
+          if (state.owners[state.homes[rosterId]] === rosterId) delete state.owners[state.homes[rosterId]];
+          delete state.homes[rosterId];
+        }
+        warPick = null;
+        saveWarBook(); renderWarMap();
       }
-      function regionAttacker(campaign, index) {
-        const front = campaignFront(campaign,index);
+      /* Armies that can challenge for a region: they border it, or have lost all their land and can strike anywhere */
+      function challengersFor(map, region) {
+        const owner = regionOwner(map.id,region.id);
+        return warPlayers(map.id).filter(roster => roster.id !== owner && (!holdsLand(map.id,roster.id) || region.neighbours.some(id => regionOwner(map.id,id) === roster.id)));
+      }
+      /* Campaigns run side by side: each army fights one at a time, and each region hosts one at a time.
+         challengeBook.live also keeps finished campaigns until they are closed, so their last result can be undone. */
+      function isUnderway(campaign) { return ['pending','accepted','active'].includes(campaign.status); }
+      function focusedChallenge() { return challengeBook.live.find(campaign => campaign.id === challengeBook.focusId) || challengeBook.live[0] || null; }
+      function armyChallenge(rosterId) { return challengeBook.live.find(campaign => isUnderway(campaign) && [campaign.challengerId,campaign.challengedId].includes(rosterId)) || null; }
+      function regionChallenge(mapId, regionId) { return challengeBook.live.find(campaign => isUnderway(campaign) && campaign.mapId === mapId && campaign.regionId === regionId) || null; }
+      function closeChallenges(closes) {
+        challengeBook.history.push(...challengeBook.live.filter(campaign => campaign.status === 'complete' && closes(campaign)));
+        challengeBook.live = challengeBook.live.filter(campaign => !closes(campaign));
+      }
+      /* Marches: an army walks from where it stands to the region it fights over. The arrows stay on the map. */
+      function routeBetween(map, from, reached) {
+        const queue = [[from]], seen = new Set([from]);
+        while (queue.length) {
+          const path = queue.shift(), last = path[path.length - 1];
+          if (reached(last)) return path;
+          for (const next of map.regions.find(region => region.id === last).neighbours) if (!seen.has(next)) { seen.add(next); queue.push([...path,next]); }
+        }
+        return null;
+      }
+      function armyPosition(map, rosterId) {
+        const state = warState(map.id), last = state.marches.filter(march => march.rosterId === rosterId).pop();
+        const holds = id => Boolean(id) && regionOwner(map.id,id) === rosterId, home = state.homes[rosterId];
+        const known = [last?.route[last.route.length - 1],last?.route[0],home].filter(Boolean);
+        const standing = known.find(holds);
+        if (standing) return standing;
+        if (!known.length) return map.regions.find(region => holds(region.id))?.id || null;
+        return holdsLand(map.id,rosterId) ? routeBetween(map,known[0],holds).pop() : last?.route[0] || home;
+      }
+      function recordMarches(campaign) {
+        const map = campaignMapFor(campaign.mapId), state = warState(map.id);
+        for (const rosterId of [campaign.challengerId,campaign.challengedId]) {
+          const from = armyPosition(map,rosterId);
+          if (from && from !== campaign.regionId) state.marches.push({ campaignId:campaign.id, rosterId, route:routeBetween(map,from,id => id === campaign.regionId), date:today() });
+        }
+        saveWarBook();
+      }
+      function campaignMarches(campaign) { return warState(campaign.mapId).marches.filter(march => march.campaignId === campaign.id); }
+      function campaignFront(campaign) { return campaignRegion(campaign,campaign.regionId); }
+      function regionAttacker(campaign) {
+        const front = campaignFront(campaign);
         const owner = front && regionOwner(campaign.mapId,front.id);
         return owner === campaign.challengerId ? 'b' : owner === campaign.challengedId ? 'a' : null;
       }
       function sitesHosting(region, scenarioId) { return region.locations.filter(site => campaignMaps.locationTypes[site.type].scenarios.includes(scenarioId)); }
       function ensureCampaignSite(campaign, index) {
-        const front = campaignFront(campaign,index);
+        const front = campaignFront(campaign);
         if (!front) return false;
         campaign.sites ||= {};
         const hosting = sitesHosting(front,campaign.scenarioSelections?.[index]);
@@ -2965,97 +3052,117 @@
       }
       function warOptions(items, selected) { return items.map(item => `<option value="${safe(item.id)}"${item.id === selected ? ' selected' : ''}>${safe(item.label || item.name)}</option>`).join(''); }
       function holderLabel(mapId, regionId) { const owner = regionOwner(mapId,regionId); return owner ? challengeRosterName(owner) : 'unclaimed'; }
-      function frontOptions(mapId, campaign, selected) { return warOptions(contestedRegions(mapId,campaign).map(region => ({ id:region.id, label:`${region.name} · ${holderLabel(mapId,region.id)}` })),selected); }
-      function campaignFrontFields(campaign) {
-        if (!campaignMaps) return `<p class="hint">${safe(campaignMapsError || 'Loading the campaign maps…')}</p>`;
-        const map = campaignMapFor(campaign.mapId || warBook.mapId);
-        return `<div class="field"><label for="challengeMap">Map</label><select id="challengeMap">${warOptions(campaignMaps.maps,map.id)}</select></div><div class="field"><label for="challengeRegion">Region at stake</label><select id="challengeRegion">${frontOptions(map.id,campaign,campaign.fronts?.[0])}</select></div>`;
-      }
       function siteBattleText(site) { return `${campaignMaps.locationTypes[site.type].battle} ${midSentence(site.name)}`; }
       function campaignFrontMarkup(campaign, index, current) {
-        const type = campaign.shape[index], result = campaign.results[index], front = campaignFront(campaign,index);
+        const type = campaign.shape[index], result = campaign.results[index], front = campaignFront(campaign);
         if (!front) return '';
-        const show = `<button type="button" class="button small ghost" data-war-show="${safe(front.id)}" data-war-show-map="${safe(campaign.mapId)}">Show on map</button>`;
         const site = type === 'M' ? campaignSite(campaign,result?.site?.id || campaign.sites?.[index]) : null;
-        const icon = site ? campaignMaps.locationTypes[site.type].icon : 'h-banner';
-        const canMove = current && !frontLocked(campaign,index);
-        const region = canMove ? `<select aria-label="Region at stake" data-war-front="${index}">${frontOptions(campaign.mapId,campaign,front.id)}</select>` : '';
         if (site) {
           const hosting = sitesHosting(front,campaign.scenarioSelections?.[index]);
           const choice = current && hosting.length > 1 ? `<select aria-label="Location" data-war-site-choice="${index}">${warOptions(hosting,site.id)}</select>` : '';
-          return `<div class="campaign-front"><svg aria-hidden="true"><use href="#${icon}"/></svg><span><strong>${safe(siteBattleText(site))}</strong>, ${safe(front.name)}</span>${region}${choice}${show}</div>`;
+          return `<div class="campaign-front"><svg aria-hidden="true"><use href="#${campaignMaps.locationTypes[site.type].icon}"/></svg><span><strong>${safe(siteBattleText(site))}</strong>, ${safe(front.name)}</span>${choice}</div>`;
         }
-        const holder = result ? '' : ` · ${safe(holderLabel(campaign.mapId,front.id))}`;
-        return `<div class="campaign-front"><svg aria-hidden="true"><use href="#${icon}"/></svg><span>${result ? 'Fought over' : 'The battle for'} <strong>${safe(front.prose)}</strong>${holder}</span>${region}${show}</div>`;
+        return `<div class="campaign-front"><svg aria-hidden="true"><use href="#h-banner"/></svg><span>A battle for <strong>${safe(front.prose)}</strong></span></div>`;
       }
       function campaignTerritoryEpilogue(campaign, aName, bName) {
-        if (!campaignMaps) return '';
-        const fronts = [...new Set(Object.values(campaign.fronts || {}))].map(id => campaignRegion(campaign,id)).filter(Boolean);
-        return fronts.map(region => {
-          const last = campaign.results.filter(result => result.territory?.regionId === region.id).pop();
-          const holder = last?.territory.owner === campaign.challengerId ? aName : last?.territory.owner === campaign.challengedId ? bName : null;
-          return holder ? `${holder} holds ${region.prose}.` : `${sentenceStart(region.prose)} remains unclaimed.`;
-        }).join(' ');
+        const region = campaignFront(campaign);
+        if (!region) return '';
+        const owner = campaign.results[campaign.results.length - 1]?.territory?.owner;
+        const holder = owner === campaign.challengerId ? aName : owner === campaign.challengedId ? bName : null;
+        return holder ? `${holder} holds ${region.prose}.` : `${sentenceStart(region.prose)} remains unclaimed.`;
       }
       function applyWarResult(campaign, index, result) {
-        const front = campaignFront(campaign,index);
+        const front = campaignFront(campaign);
         if (!front) return;
         const state = warState(campaign.mapId), winnerId = result.winner === 'a' ? campaign.challengerId : result.winner === 'b' ? campaign.challengedId : null;
-        const logId = uid();
-        let text;
-        if (campaign.shape[index] === 'O') {
-          const previous = regionOwner(campaign.mapId,front.id), owner = winnerId || previous;
-          result.territory = { mapId:campaign.mapId, regionId:front.id, previous, owner, changed:owner !== previous, logId };
-          if (owner) state.owners[front.id] = owner;
-          text = !winnerId ? `The battle for ${front.prose} ends in stalemate.`
-            : previous === winnerId ? `${challengeRosterName(winnerId)} defends ${front.prose}.`
-              : `${challengeRosterName(winnerId)} takes ${front.prose}${previous ? ` from ${challengeRosterName(previous)}` : ''}.`;
-          result.messages.push(text);
-        } else {
-          const site = campaignSite(campaign,campaign.sites?.[index]);
-          if (!site) return;
-          result.site = { mapId:campaign.mapId, regionId:front.id, id:site.id, previous:state.sites[site.id] || null, logId };
+        const winner = winnerId && challengeRosterName(winnerId);
+        const log = (text,battle) => { const id = uid(); state.log.push({ id, date:result.date, type:campaign.shape[index], text, regionId:front.id, ...battle }); return id; };
+        const site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
+        if (site) {
+          result.site = { mapId:campaign.mapId, regionId:front.id, id:site.id, previous:state.sites[site.id] || null };
           if (winnerId) state.sites[site.id] = winnerId;
-          text = `${siteBattleText(site)}, ${front.name}: ${winnerId ? `${challengeRosterName(winnerId)} wins` : 'a draw'}.`;
+          result.site.logId = log(`${siteBattleText(site)}, ${front.name}: ${winner ? `${winner} wins` : 'a draw'}.`,{ battle:true, siteId:site.id, winnerId });
+        } else result.battleLogId = log(winner ? `${winner} wins a battle for ${front.prose}.` : `A battle for ${front.prose} ends in a draw.`,{ battle:true, winnerId });
+        // The last game settles the campaign, and the campaign settles the region.
+        if (index === campaign.shape.length - 1) {
+          const previous = regionOwner(campaign.mapId,front.id), owner = winnerId || previous, holder = previous && challengeRosterName(previous);
+          if (owner) state.owners[front.id] = owner;
+          const text = !winnerId ? `The campaign for ${front.prose} ends in stalemate, and ${holder ? `${holder} keeps it` : 'it stays unclaimed'}.`
+            : previous === winnerId ? `${winner} wins the campaign and keeps ${front.prose}.`
+              : `${winner} wins the campaign and takes ${front.prose}${holder ? ` from ${holder}` : ''}.`;
+          result.territory = { mapId:campaign.mapId, regionId:front.id, previous, owner, changed:owner !== previous, logId:log(text) };
+          result.messages.push(text);
+          for (const march of campaignMarches(campaign)) march.outcome = !winnerId ? 'draw' : march.rosterId === winnerId ? 'won' : 'lost';
         }
-        state.log.push({ id:logId, date:result.date, type:campaign.shape[index], text });
-        warSelection = { regionId:front.id, siteId:result.site?.id || null };
+        warSelection = { regionId:front.id, siteId:site?.id || null };
         saveWarBook();
       }
       function revertWarResult(campaign, result) {
-        const change = result.territory || result.site;
-        if (!change) return;
-        const state = warState(change.mapId), store = result.territory ? state.owners : state.sites, key = result.territory ? change.regionId : change.id;
-        if (change.previous) store[key] = change.previous; else delete store[key];
-        state.log = state.log.filter(entry => entry.id !== change.logId);
+        const { territory, site } = result, mapId = campaign.mapId;
+        if (!mapId) return;
+        const state = warState(mapId), restore = (store,key,previous) => { if (previous) store[key] = previous; else delete store[key]; };
+        if (territory) restore(state.owners,territory.regionId,territory.previous);
+        for (const march of campaignMarches(campaign)) delete march.outcome;
+        if (site) restore(state.sites,site.id,site.previous);
+        const logged = [territory?.logId,site?.logId,result.battleLogId];
+        state.log = state.log.filter(entry => !logged.includes(entry.id));
         saveWarBook();
       }
       function releaseTerritory(rosterIds) {
-        for (const state of Object.values(warBook.states)) for (const held of [state.owners,state.sites]) for (const [key,owner] of Object.entries(held || {})) if (rosterIds.includes(owner)) delete held[key];
+        for (const state of Object.values(warBook.states)) {
+          for (const held of [state.owners,state.sites]) for (const [key,owner] of Object.entries(held || {})) if (rosterIds.includes(owner)) delete held[key];
+          for (const id of rosterIds) delete state.homes?.[id];
+          state.marches = (state.marches || []).filter(march => !rosterIds.includes(march.rosterId) && (march.outcome || challengeBook.live.some(campaign => campaign.id === march.campaignId)));
+        }
         saveWarBook();
       }
-      function moveCampaignFront(campaign, index, regionId) {
-        campaign.fronts[frontIndex(campaign,index)] = regionId;
-        delete campaign.scenarioSelections?.[index]; delete campaign.owSelections?.[index]; delete campaign.sites?.[index];
-        warSelection = { regionId, siteId:null };
-        saveChallengeBook(); renderChallengeCampaign(); renderWarMap();
+      function nextSites(mapId) { return challengeBook.live.filter(campaign => campaign.status === 'active' && campaign.mapId === mapId && campaign.shape[campaign.results.length] === 'M').map(campaign => campaign.sites?.[campaign.results.length]).filter(Boolean); }
+      function marchMarkup(map, march, faded) {
+        const points = march.route.map(id => { const { x, y } = map.regions.find(region => region.id === id).label; return [x,y]; });
+        const toward = ([ax,ay],[bx,by],distance) => { const length = Math.hypot(bx - ax,by - ay) || 1; return [ax + (bx - ax) * distance / length,ay + (by - ay) * distance / length]; };
+        if (points.length === 2) { const [[ax,ay],[bx,by]] = points; points.splice(1,0,[(ax + bx) / 2 - (by - ay) * .16,(ay + by) / 2 + (bx - ax) * .16]); }
+        // Arrows start and stop at the edge of a region's name instead of running under it.
+        const clear = (id,at,to) => {
+          const { lines } = map.regions.find(region => region.id === id).label, owner = regionOwner(map.id,id);
+          const halfWidth = Math.max(...lines.map(line => line.length * 5.6),owner ? challengeRosterName(owner).length * 3.3 : 0) + 6, halfHeight = lines.length * 9.5 + (owner ? 11 : 5);
+          const dx = Math.abs(to[0] - at[0]), dy = Math.abs(to[1] - at[1]), length = Math.hypot(dx,dy) || 1;
+          return toward(at,to,Math.min(length * Math.min(halfWidth / (dx || .01),halfHeight / (dy || .01)),length * .7));
+        };
+        const last = points.length - 1, tip = clear(march.route[march.route.length - 1],points[last],points[last - 1]), neck = toward(tip,points[last - 1],15);
+        points[0] = clear(march.route[0],points[0],points[1]); points[last] = neck;
+        // Bends at each region on the way, straight between them.
+        let line = `M${points[0]}`;
+        for (let i = 1; i < last; i++) { const [x,y] = points[i], [nx,ny] = points[i + 1]; line += `Q${x},${y} ${i === last - 1 ? points[last] : [(x + nx) / 2,(y + ny) / 2]}`; }
+        const [ux,uy] = [(tip[0] - neck[0]) / 15,(tip[1] - neck[1]) / 15];
+        const head = `M${tip}L${neck[0] - uy * 9},${neck[1] + ux * 9}L${neck[0] + uy * 9},${neck[1] - ux * 9}Z`;
+        const state = !march.outcome ? 'live' : march.outcome === 'won' ? 'won' : 'turned';
+        return `<g class="war-march ${state}${faded ? ' faded' : ''}" style="--side:${sideColour(march.rosterId)}"><path class="casing" d="${line}"/><path class="line" d="${line}"/><path class="head" d="${head}"/></g>`;
       }
-      function activeFront(mapId) {
-        const campaign = challengeBook.active;
-        if (campaign?.status !== 'active' || campaign.mapId !== mapId) return {};
-        const index = campaign.results.length;
-        return { campaign, index, region:campaignFront(campaign,index), siteId:campaign.shape[index] === 'M' ? campaign.sites?.[index] : null };
+      function pastBattleMarkup(map, region) {
+        const battles = warState(map.id).log.filter(entry => entry.battle && entry.regionId === region.id), marks = new Map();
+        const clear = region.decor.filter(([x,y]) => region.locations.every(site => Math.hypot(site.x - x,site.y - y) > 28));
+        const fields = clear.length ? clear.slice(0,6) : [[region.label.x,region.label.y + 34]];
+        let fought = 0;
+        for (const entry of battles) {
+          const site = region.locations.find(item => item.id === entry.siteId);
+          const [x,y] = site ? [site.x + 13,site.y - 12] : fields[fought++ % fields.length];
+          const mark = marks.get(`${x},${y}`) || { x, y, texts:[], size:site ? 8 : 12 };
+          mark.texts.push(entry.text); mark.winnerId = entry.winnerId;
+          marks.set(`${x},${y}`,mark);
+        }
+        return [...marks.values()].map(({ x, y, texts, size, winnerId }) => `<g class="war-fought" data-war-region="${safe(region.id)}"${rosterById(winnerId) ? ` style="--side:${sideColour(winnerId)}"` : ''} role="img" aria-label="${safe(texts.join(' '))}"><title>${safe(texts.join('\n'))}</title><circle cx="${x}" cy="${y}" r="${size}"/><use href="#i-swords" x="${x - size * .65}" y="${y - size * .65}" width="${size * 1.3}" height="${size * 1.3}"/>${texts.length > 1 ? `<text x="${x + size}" y="${y - size * .5}">${texts.length}</text>` : ''}</g>`).join('');
       }
       function renderWarMap() {
         const root = $('#warMap');
         if (!root) return;
         if (!campaignMaps) { root.innerHTML = `<div class="empty">${safe(campaignMapsError || 'Loading the campaign maps…')}</div>`; return; }
-        const map = campaignMapFor(warBook.mapId), state = warState(map.id), front = activeFront(map.id);
+        const map = campaignMapFor(warBook.mapId), state = warState(map.id), next = nextSites(map.id);
+        const fronts = map.regions.filter(region => regionChallenge(map.id,region.id));
         $('#warMapSelect').innerHTML = warOptions(campaignMaps.maps,map.id);
         $('#warMapTitle').textContent = map.name;
         $('#warMapBlurb').textContent = map.blurb;
-        if (!map.regions.some(region => region.id === warSelection.regionId)) warSelection = { regionId:front.region?.id || map.regions[0].id, siteId:null };
-        const counts = rosterBook.rosters.map(roster => ({ roster, count:map.regions.filter(region => regionOwner(map.id,region.id) === roster.id).length }));
+        if (!map.regions.some(region => region.id === warSelection.regionId)) warSelection = { regionId:(fronts[0] || map.regions[0]).id, siteId:null };
+        const counts = warPlayers(map.id).map(roster => ({ roster, count:map.regions.filter(region => regionOwner(map.id,region.id) === roster.id).length }));
         const unclaimed = map.regions.length - counts.reduce((sum,entry) => sum + entry.count,0);
         const conqueror = counts.find(entry => entry.count === map.regions.length);
         $('#warStandings').innerHTML = `${counts.map(({ roster, count }) => `<span class="war-side" style="--side:${sideColour(roster.id)}"><i></i>${safe(roster.name)} · ${count}</span>`).join('')}<span class="war-side"><i></i>Unclaimed · ${unclaimed}</span>${conqueror ? `<span class="badge good">${safe(conqueror.roster.name)} has conquered ${safe(map.prose)}</span>` : ''}`;
@@ -3066,33 +3173,94 @@
             const owner = regionOwner(map.id,region.id), [fill,glyph] = TERRAIN[region.terrain];
             return `<g class="war-region" data-war-region="${safe(region.id)}" tabindex="0" role="button" aria-pressed="${region === selected}" aria-label="${safe(`${region.name}, ${holderLabel(map.id,region.id)}`)}"><path class="war-land" d="${region.path}" fill="${fill}"/>${owner ? `<path class="war-claim" style="--side:${sideColour(owner)}" d="${region.path}"/>` : ''}<g class="war-decor">${region.decor.map(([x,y]) => icon(glyph,x,y,20)).join('')}</g></g>`;
           }).join('')}
-          ${front.region ? `<path class="war-outline front" d="${front.region.path}"/>` : ''}<path class="war-outline selected" d="${selected.path}"/>
+          ${fronts.map(region => `<path class="war-outline front" d="${region.path}"/>`).join('')}<path class="war-outline selected" d="${selected.path}"/>
+          ${state.marches.filter(march => rosterById(march.rosterId)).map((march,index,all) => marchMarkup(map,march,Boolean(march.outcome) && all.slice(index + 1).some(later => later.rosterId === march.rosterId))).join('')}
           ${map.regions.map(region => {
             const { x, y, lines } = region.label, owner = regionOwner(map.id,region.id), top = y + 6 - (lines.length - 1) * 9.5 - (owner ? 5 : 0);
             return `${lines.map((line,index) => `<text class="war-name" x="${x}" y="${top + index * 19}">${safe(line)}</text>`).join('')}${owner ? `<text class="war-holder" x="${x}" y="${top + lines.length * 19 - 4}">${safe(challengeRosterName(owner))}</text>` : ''}`;
           }).join('')}
           ${map.regions.flatMap(region => region.locations.map(site => {
             const holder = rosterById(state.sites[site.id])?.id, type = campaignMaps.locationTypes[site.type];
-            return `<g class="war-site${site.id === front.siteId ? ' current' : ''}${site.id === warSelection.siteId ? ' selected' : ''}" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" tabindex="0" role="button" aria-label="${safe(`${site.name}, ${type.label.toLowerCase()} in ${region.name}`)}"${holder ? ` style="--side:${sideColour(holder)}"` : ''}><title>${safe(site.name)}</title><circle cx="${site.x}" cy="${site.y}" r="14"/>${icon(type.icon,site.x,site.y,18)}</g>`;
-          })).join('')}</svg>`;
-        renderWarInspector(map,selected,front);
+            return `<g class="war-site${next.includes(site.id) ? ' current' : ''}${site.id === warSelection.siteId ? ' selected' : ''}" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" tabindex="0" role="button" aria-label="${safe(`${site.name}, ${type.label.toLowerCase()} in ${region.name}`)}"${holder ? ` style="--side:${sideColour(holder)}"` : ''}><title>${safe(site.name)}</title><circle cx="${site.x}" cy="${site.y}" r="14"/>${icon(type.icon,site.x,site.y,18)}</g>`;
+          })).join('')}${map.regions.map(region => pastBattleMarkup(map,region)).join('')}</svg>`;
+        $('#warLegend').hidden = !state.marches.length && !state.log.some(entry => entry.battle);
+        renderWarParley(); renderWarInspector(map,selected,next);
+        const homes = $('#warMapHomes'), movable = !state.log.length;
+        homes.textContent = movable ? 'Change starting regions' : warJoining ? 'Done adding armies' : 'Bring in another army';
+        homes.hidden = (movable && fronts.length > 0) || !warReady(map.id) || (!movable && !state.out.length);
         $('#warLog').innerHTML = state.log.length ? `<ul class="limit-list">${state.log.slice().reverse().map(entry => `<li><span>${safe(entry.text)}</span><span class="hint">${safe(entry.date)}</span></li>`).join('')}</ul>` : '<div class="empty">No battles on this map yet.</div>';
       }
-      function renderWarInspector(map, region, front) {
+      function renderWarInspector(map, region, next) {
         const state = warState(map.id), owner = regionOwner(map.id,region.id), scenarios = scenarioTitles();
-        const atStake = front.region?.id === region.id;
-        const landless = !map.regions.some(item => regionOwner(map.id,item.id) === activeRosterId);
+        const atStake = Boolean(regionChallenge(map.id,region.id)), choosing = !warReady(map.id);
+        const battles = state.log.filter(entry => entry.battle && entry.regionId === region.id);
         const sites = region.locations.map(site => {
           const type = campaignMaps.locationTypes[site.type], holder = rosterById(state.sites[site.id]), open = site.id === warSelection.siteId;
           const detail = open ? `<small>${safe(type.battle)}… ${safe(type.scenarios.map(id => scenarios[id]).filter(Boolean).join(', '))}</small>` : '';
-          return `<li><button type="button" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" aria-expanded="${open}"><svg aria-hidden="true"><use href="#${type.icon}"/></svg><span><strong>${safe(site.name)}</strong><small>${safe(type.label)}${holder ? ` · last won by ${safe(holder.name)}` : ''}${site.id === front.siteId ? ' · next battle here' : ''}</small>${detail}</span></button></li>`;
+          return `<li><button type="button" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" aria-expanded="${open}"><svg aria-hidden="true"><use href="#${type.icon}"/></svg><span><strong>${safe(site.name)}</strong><small>${safe(type.label)}${holder ? ` · last won by ${safe(holder.name)}` : ''}${next.includes(site.id) ? ' · next battle here' : ''}</small>${detail}</span></button></li>`;
         }).join('');
         $('#warInspector').innerHTML = `<h3>${safe(region.name)}${atStake ? '<span class="badge warn">At stake</span>' : ''}</h3><p>${safe(region.blurb)}</p>
           <p><strong>${owner ? `Held by ${safe(challengeRosterName(owner))}` : 'Unclaimed'}</strong></p>
           <p class="insp-next">Borders ${safe(region.neighbours.map(id => map.regions.find(item => item.id === id).prose).join(', '))}.</p>
-          ${!owner && landless ? `<div class="insp-actions"><button type="button" class="button small primary" data-war-home="${safe(region.id)}">Start here as ${safe(challengeRosterName(activeRosterId))}</button></div>` : ''}
+          ${atStake ? '' : choosing ? homeButton(map,region) : challengeForm(map,region)}
           <ul class="war-sites">${sites}</ul>
-          <details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(rosterBook.rosters,owner)}</select></div></details>`;
+          ${battles.length ? `<details class="war-past" open><summary>Past battles · ${battles.length}</summary><ul>${battles.slice().reverse().map(entry => `<li>${safe(entry.text)}</li>`).join('')}</ul></details>` : ''}
+          ${choosing ? '' : `<details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(warPlayers(map.id),owner)}</select></div></details>`}`;
+      }
+      function homeButton(map, region) {
+        const roster = choosingRoster(map.id), owner = regionOwner(map.id,region.id);
+        if (owner) return owner === roster?.id ? '' : '<p class="hint">Every army needs a different starting region.</p>';
+        return roster ? `<div class="insp-actions"><button type="button" class="button primary" data-war-home="${safe(region.id)}">${safe(roster.name)} starts here</button></div>` : '';
+      }
+      function challengeForm(map, region) {
+        const owner = regionOwner(map.id,region.id), held = owner && armyChallenge(owner);
+        const engaged = campaign => `is already on campaign for ${safe(campaignFront(campaign)?.prose || 'another region')}`;
+        if (held) return `<p class="hint">${safe(challengeRosterName(owner))} ${engaged(held)}. Each army fights one campaign at a time.</p>`;
+        const bordering = challengersFor(map,region), challengers = bordering.filter(roster => !armyChallenge(roster.id));
+        if (!bordering.length) return '<p class="hint">No other army borders this region yet, so nobody can challenge for it.</p>';
+        if (!challengers.length) return `<p class="hint">${bordering.length > 1 ? 'Every army that borders this region is already on campaign.' : `${safe(bordering[0].name)} ${engaged(armyChallenge(bordering[0].id))}.`} Each army fights one campaign at a time.</p>`;
+        const pick = (list,...wanted) => wanted.map(id => list.find(roster => roster.id === id)).find(Boolean) || list[0];
+        const challenger = pick(challengers,warParties.challenger,activeRosterId);
+        const opponents = owner ? [rosterById(owner)] : warPlayers(map.id).filter(roster => roster.id !== challenger.id && !armyChallenge(roster.id));
+        if (!opponents.length) return '<p class="hint">Every possible opponent is already on campaign. Each army fights one campaign at a time.</p>';
+        const opponent = pick(opponents,warParties.opponent);
+        const field = (id,label,list,chosen) => list.length > 1 ? `<div class="field"><label for="${id}">${label}</label><select id="${id}">${warOptions(list,chosen.id)}</select></div>` : `<p>${label}: <strong>${safe(chosen.name)}</strong></p>`;
+        return `<div class="war-challenge">${field('warChallenger','Challenger',challengers,challenger)}${field('warOpponent',owner ? 'Defender' : 'Opponent',opponents,opponent)}<div class="insp-actions"><button type="button" class="button primary" data-challenge-action="create" data-challenger="${safe(challenger.id)}" data-opponent="${safe(opponent.id)}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Challenge ${safe(opponent.name)}</button></div></div>`;
+      }
+      /* The panel beside the map: starting regions, then each step of the current challenge */
+      function renderWarParley() {
+        const root = $('#warParley');
+        if (!root || !campaignMaps) return;
+        const map = campaignMapFor(warBook.mapId), focus = focusedChallenge();
+        const status = campaign => ({ pending:'Awaiting an answer', accepted:'Choosing quests', complete:'Finished' })[campaign.status] || `Battle ${campaign.results.length + 1} of ${campaign.shape.length}`;
+        const list = challengeBook.live.length > 1 ? `<h3>Campaigns</h3><ul class="war-homes war-campaigns">${challengeBook.live.map(campaign => `<li><button type="button" data-war-focus="${safe(campaign.id)}" aria-pressed="${campaign === focus}"><span>${safe(campaignFront(campaign)?.name || 'Contested land')}<small>${safe(`${challengeSideName(campaign,'a')} vs ${challengeSideName(campaign,'b')} · ${status(campaign)}`)}</small></span></button></li>`).join('')}</ul>` : '';
+        const markup = [warReady(map.id) && !warJoining ? '' : startingRegionsMarkup(map),focus ? list + parleyMarkup(focus) : ''].filter(Boolean).map(part => `<div>${part}</div>`).join('');
+        root.innerHTML = markup;
+        root.hidden = !markup;
+      }
+      function startingRegionsMarkup(map) {
+        const state = warState(map.id), choosing = choosingRoster(map.id), players = warPlayers(map.id), begun = warBegun(map.id);
+        const rows = rosterBook.rosters.map(roster => {
+          const out = state.out.includes(roster.id), placed = !out && isPlaced(map.id,roster.id), home = map.regions.find(region => region.id === state.homes[roster.id]);
+          const status = out ? 'Sitting out' : placed ? home?.name || 'Already on the map' : roster === choosing ? 'Choosing now' : 'Still to choose';
+          return `<li><button type="button" data-war-pick="${safe(roster.id)}" aria-pressed="${roster === choosing}" style="--side:${sideColour(roster.id)}"${out || (begun && placed) ? ' disabled' : ''}><i></i><span>${safe(roster.name)}<small>${safe(status)}</small></span></button>${begun && placed ? '' : `<button type="button" class="button ghost small" data-war-out="${safe(roster.id)}" aria-label="${safe(`${roster.name}: ${out ? 'join this map' : 'sit out'}`)}">${out ? 'Join' : 'Sit out'}</button>`}</li>`;
+        }).join('');
+        const prompt = players.length < 2 ? 'A war needs at least two armies. Add another roster with the + at the top.' : choosing && !isPlaced(map.id,choosing.id) ? `${choosing.name}, select a region on the map to start in.` : choosing ? `Select a new starting region for ${choosing.name}.` : 'Everyone has a starting region.';
+        const missing = players.length < 2 || players.some(roster => !isPlaced(map.id,roster.id));
+        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${begun ? '' : `<div class="insp-actions"><button type="button" class="button primary" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button></div>`}`;
+      }
+      function parleyMarkup(campaign) {
+        const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b'), region = campaignFront(campaign), land = region?.prose || 'the contested land';
+        const withdraw = '<button class="button ghost small" type="button" data-challenge-action="withdraw">Withdraw challenge</button>';
+        if (campaign.status === 'pending') return `<h3>Challenge for ${safe(land)}</h3><p><strong>${safe(aName)}</strong> challenges <strong>${safe(bName)}</strong>. ${safe(bName)}, do you accept?</p><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="accept">Accept</button><button class="button danger" type="button" data-challenge-action="decline">Decline</button>${withdraw}</div>`;
+        if (campaign.status === 'accepted') {
+          const quest = side => { const chosen = campaign[side === 'a' ? 'questA' : 'questB'], own = rosterById(side === 'a' ? campaign.challengerId : campaign.challengedId)?.data?.campaign?.quest; return chosen ?? (CHALLENGE_QUESTS.includes(own) ? own : ''); };
+          const questA = quest('a'), questB = quest('b');
+          return `<h3>Campaign for ${safe(land)}</h3><p>Choose one quest each.</p><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',questA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',questB)}</div><div class="field"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-challenge-field="firstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="insp-actions"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && questA && questB ? '' : 'disabled'}>Generate campaign</button>${withdraw}</div>`;
+        }
+        if (campaign.status === 'complete') return `<h3>Campaign over</h3><p>${safe(campaignTerritoryEpilogue(campaign,aName,bName) || `${campaign.finalWinner === 'draw' ? 'Neither side' : campaign.finalWinner === 'a' ? aName : bName} wins the campaign.`)}</p><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button></div>`;
+        const index = campaign.results.length, site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
+        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong>${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}<div class="insp-actions"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
       }
       function scenarioTitles() {
         const titles = {};
@@ -3102,25 +3270,43 @@
       function setRegionOwner(mapId, regionId, rosterId) {
         const state = warState(mapId);
         if (rosterId) state.owners[regionId] = rosterId; else delete state.owners[regionId];
-        const front = activeFront(mapId);
+        const campaign = regionChallenge(mapId,regionId), stage = campaign?.results?.length;
         // Who attacks depends on who holds the region, so redraw the next Old World battle if it was for this one.
-        if (front.region?.id === regionId && front.campaign.shape[front.index] === 'O') { delete front.campaign.owSelections?.[front.index]; saveChallengeBook(); }
+        if (campaign?.status === 'active' && campaign.shape[stage] === 'O') { delete campaign.owSelections?.[stage]; saveChallengeBook(); }
         saveWarBook(); renderWarMap(); renderChallengeCampaign();
       }
       document.addEventListener('click', async event => {
-        const show = event.target.closest('[data-war-show]');
-        if (show) { warBook.mapId = show.dataset.warShowMap; warSelection = { regionId:show.dataset.warShow, siteId:activeFront(show.dataset.warShowMap).siteId || null }; saveWarBook(); setTab('map'); renderWarMap(); return; }
+        const mapId = campaignMapFor(warBook.mapId)?.id;
         const home = event.target.closest('[data-war-home]');
-        if (home) { setRegionOwner(campaignMapFor(warBook.mapId).id,home.dataset.warHome,activeRosterId); return; }
+        if (home) { chooseHome(mapId,home.dataset.warHome); return; }
+        const pick = event.target.closest('[data-war-pick]');
+        if (pick) { warPick = pick.dataset.warPick; renderWarMap(); return; }
+        const focus = event.target.closest('[data-war-focus]');
+        if (focus) {
+          const campaign = findChallenge(focus.dataset.warFocus);
+          challengeBook.focusId = campaign.id;
+          if (campaign.mapId) { warBook.mapId = campaign.mapId; warSelection = { regionId:campaign.regionId, siteId:null }; saveWarBook(); }
+          saveChallengeBook(); renderChallengeCampaign(); renderWarMap();
+          $(`[data-war-focus="${campaign.id}"]`)?.focus({ preventScroll:true });
+          return;
+        }
+        const out = event.target.closest('[data-war-out]');
+        if (out) { toggleSittingOut(mapId,out.dataset.warOut); return; }
+        if (event.target.closest('#warBegin')) { warState(mapId).begun = true; saveWarBook(); renderWarMap(); return; }
+        if (event.target.closest('#warMapHomes')) { if (warState(mapId).log.length) warJoining = !warJoining; else warState(mapId).begun = false; warPick = null; saveWarBook(); renderWarMap(); return; }
         if (event.target.closest('#warMapClear')) {
           const map = campaignMapFor(warBook.mapId);
-          if (!map || !await confirmDialog({ title:'Clear this map', danger:true, confirmLabel:'Clear', message:`Every region of ${escapeHtml(map.prose)} becomes unclaimed and its chronicle is wiped. Rosters keep everything else.` })) return;
+          if (map && map.regions.some(region => regionChallenge(map.id,region.id))) { toast('Finish or withdraw the challenges on this map first.'); return; }
+          if (!map || !await confirmDialog({ title:'Clear this map', danger:true, confirmLabel:'Clear', message:`Every region of ${escapeHtml(map.prose)} becomes unclaimed, its chronicle is wiped and every army chooses a new starting region. Rosters keep everything else.` })) return;
+          closeChallenges(campaign => campaign.mapId === map.id); saveChallengeBook();
           delete warBook.states[map.id]; saveWarBook(); renderWarMap(); renderChallengeCampaign(); return;
         }
         const target = event.target.closest('[data-war-region]');
         if (!target) return;
         const siteId = target.dataset.warSite || null, fromMap = target.closest('#warMap');
         warSelection = { regionId:target.dataset.warRegion, siteId:siteId === warSelection.siteId ? null : siteId };
+        const contest = regionChallenge(mapId,warSelection.regionId);
+        if (contest && contest !== focusedChallenge()) { challengeBook.focusId = contest.id; saveChallengeBook(); renderChallengeCampaign(); }
         renderWarMap();
         const key = siteId ? `[data-war-site="${siteId}"]` : `[data-war-region="${warSelection.regionId}"]`;
         $(`${fromMap ? '#warMap' : '#warInspector'} ${key}`)?.focus({ preventScroll:true });
@@ -3130,12 +3316,11 @@
         if (target && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); target.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
       });
       document.addEventListener('change', event => {
-        const campaign = challengeBook.active, { id, dataset, value } = event.target;
-        if (id === 'warMapSelect') { warBook.mapId = value; warSelection = { regionId:null, siteId:null }; saveWarBook(); renderWarMap(); }
+        const campaign = focusedChallenge(), { id, dataset, value } = event.target;
+        if (id === 'warMapSelect') { warBook.mapId = value; warPick = null; warJoining = false; warSelection = { regionId:null, siteId:null }; saveWarBook(); renderWarMap(); }
         else if (id === 'warOwner') setRegionOwner(campaignMapFor(warBook.mapId).id,warSelection.regionId,value);
-        else if (id === 'challengeMap') { campaign.mapId = value; campaign.fronts = {}; saveChallengeBook(); renderChallengeCampaign(); }
-        else if (id === 'challengeRegion') { campaign.mapId = $('#challengeMap').value; campaign.fronts = { 0:value }; saveChallengeBook(); }
-        else if (dataset.warFront !== undefined) moveCampaignFront(campaign,Number(dataset.warFront),value);
+        else if (id === 'warChallenger') { warParties = { challenger:value, opponent:warParties.opponent }; renderWarMap(); $('#warChallenger')?.focus(); }
+        else if (id === 'warOpponent') { warParties = { challenger:$('#warChallenger')?.value || warParties.challenger, opponent:value }; renderWarMap(); $('#warOpponent')?.focus(); }
         else if (dataset.warSiteChoice !== undefined) { campaign.sites[Number(dataset.warSiteChoice)] = value; saveChallengeBook(); renderChallengeCampaign(); renderWarMap(); }
       });
       function rosterById(id) { return rosterBook.rosters.find(roster => roster.id === id); }
@@ -3243,7 +3428,7 @@
         campaign.scenarioDeck ||= {};
         campaign.scenarioDeck[key] ||= shuffledCampaignPool(cell.scenarios.map(scenario => scenario.id));
         const used = Object.entries(campaign.scenarioSelections).filter(([stage]) => Number(stage) !== index).map(([,id]) => id);
-        const deck = campaign.scenarioDeck[key], front = campaignFront(campaign,index);
+        const deck = campaign.scenarioDeck[key], front = campaignFront(campaign);
         const hosted = id => !front || sitesHosting(front,id).length > 0;
         const selected = deck.find(id => !used.includes(id) && hosted(id)) || deck.find(id => !used.includes(id)) || deck.find(hosted) || deck[0];
         campaign.scenarioSelections[index] = selected;
@@ -3272,7 +3457,7 @@
         if (!arcaneScenarios.length || (campaign.mapId && !campaignMaps)) return false;
         campaign.owSelections ||= {};
         if (campaign.owSelections[index] && arcaneScenarios.some(scenario => scenario.id === campaign.owSelections[index].id)) return false;
-        const forcedAttacker = regionAttacker(campaign,index);
+        const forcedAttacker = regionAttacker(campaign);
         const pool = arcanePoolFor(campaign,forcedAttacker);
         if (!pool.length) return false;
         const key = `${campaign.questA}|||${campaign.questB}${forcedAttacker ? `|||${forcedAttacker}` : ''}`;
@@ -3328,7 +3513,7 @@
           if (nextType === 'M') return '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>';
           return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
         }
-        const front = campaignFront(campaign,index);
+        const front = campaignFront(campaign);
         const stakes = front ? `<div class="campaign-branches">Whoever wins holds <b>${safe(front.prose)}</b>; a draw leaves it as it is.</div>` : '';
         if (nextType === 'M') {
           const before = campaignRolesAt(campaign,index);
@@ -3409,38 +3594,24 @@
         const root = $('#challengeRoot');
         if (!root) return;
         if (challengeMatrix) {
-          const logChanged = [...(challengeBook.history || []),challengeBook.active].filter(Boolean).map(ensureCampaignBattleLogs).some(Boolean);
+          const logChanged = [...challengeBook.history,...challengeBook.live].map(ensureCampaignBattleLogs).some(Boolean);
           if (logChanged) { saveChallengeBook(); save(); }
         }
         const historyRoot = $('#challengeHistoryRoot');
         if (historyRoot) historyRoot.innerHTML = renderChallengeHistoryMarkup();
-        const campaign = challengeBook.active;
-        const activeState = campaign && ['pending','accepted','active','complete'].includes(campaign.status);
-        const opponents = rosterBook.rosters.filter(roster => roster.id !== activeRosterId);
-        const previous = campaign && !activeState ? `<div class="success-box"><strong>${safe(challengeRosterName(campaign.challengerId,campaign.challengerName))} vs ${safe(challengeRosterName(campaign.challengedId,campaign.challengedName))}</strong> · ${campaign.status === 'complete' ? 'finished' : 'declined'}</div>` : '';
-        const createForm = `<section class="record">${opponents.length ? `<div class="grid"><div class="field"><label for="challengeOpponent">Opponent</label><select id="challengeOpponent">${opponents.map(roster => `<option value="${safe(roster.id)}">${safe(roster.name)}</option>`).join('')}</select></div><div class="field"><label>Your roster</label><input value="${safe(challengeRosterName(activeRosterId))}" disabled></div></div><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="create">Create challenge</button></div>` : '<div class="empty">Create a second roster to issue a challenge.</div>'}</section>`;
-        if (!activeState) { root.innerHTML = `${previous}${createForm}${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}`; return; }
-        const aName = challengeRosterName(campaign.challengerId,campaign.challengerName);
-        const bName = challengeRosterName(campaign.challengedId,campaign.challengedName);
-        if (campaign.status === 'pending') {
-          const isTarget = activeRosterId === campaign.challengedId;
-          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge pending</strong><span class="badge">${safe(aName)} → ${safe(bName)}</span></div><p class="hint">${isTarget ? `${safe(aName)} has challenged you.` : `Waiting for ${safe(bName)} — switch to their roster to answer.`}</p><div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="accept" ${isTarget ? '' : 'disabled'}>Accept challenge</button><button class="button danger" type="button" data-challenge-action="decline" ${isTarget ? '' : 'disabled'}>Decline</button></div></section>`;
-          return;
-        }
-        if (campaign.status === 'accepted') {
-          const rosterA = rosterById(campaign.challengerId), rosterB = rosterById(campaign.challengedId);
-          const defaultA = CHALLENGE_QUESTS.includes(rosterA?.data?.campaign?.quest) ? rosterA.data.campaign.quest : '';
-          const defaultB = CHALLENGE_QUESTS.includes(rosterB?.data?.campaign?.quest) ? rosterB.data.campaign.quest : '';
-          root.innerHTML = `<section class="record"><div class="record-head"><strong>Challenge accepted</strong><span class="badge good">Choose one quest each</span></div><div class="grid"><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',campaign.questA || defaultA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',campaign.questB || defaultB)}</div><div class="field full"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div>${campaignFrontFields(campaign)}</div>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && campaignMaps && (campaign.questA || defaultA) && (campaign.questB || defaultB) ? '' : 'disabled'}>Generate campaign</button></div></section>`;
-          return;
-        }
+        const campaign = focusedChallenge();
+        const underway = campaign && ['active','complete'].includes(campaign.status);
+        $('#challengeCard').hidden = !underway;
+        if (!underway) { root.innerHTML = ''; renderWarParley(); return; }
+        const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b');
         root.innerHTML = renderActiveChallenge(campaign,aName,bName);
+        renderWarParley();
       }
       function renderActiveChallenge(campaign,aName,bName) {
         const shape = campaign.shape || [];
         const stageIndex = campaign.results.length;
         const counts = { M:0, O:0 };
-        let scenarioSelectionChanged = campaign.status === 'active' && ensureCampaignFront(campaign,stageIndex);
+        let scenarioSelectionChanged = false;
         const stages = shape.map((type,index) => {
           counts[type]++;
           const result = campaign.results[index];
@@ -3488,14 +3659,14 @@
         if (scenarioSelectionChanged) saveChallengeBook();
         const completed = campaign.status === 'complete';
         const shapeLabel = shape.join(' · ').replaceAll('M','Mordheim').replaceAll('O','Old World');
-        const openingFront = campaignRegion(campaign,campaign.fronts?.[0]);
+        const openingFront = campaignFront(campaign);
         const location = openingFront ? openingFront.prose : campaign.location || 'the contested borderlands';
         const questAim = quest => ({ 'Search for the Artefact':'a lost artefact', 'Master of Magic':'arcane mastery', 'Defend Your Realm':'the safety of its realm', 'Scout Fertile Lands':'fertile new lands' })[quest] || 'its own ends';
         const premise = `${aName} has marched into ${location} in search of ${questAim(campaign.questA)}, and ${bName}, chasing ${questAim(campaign.questB)}, stands in its way.`;
         const epilogue = completed && campaign.mapId ? campaignTerritoryEpilogue(campaign,aName,bName) : completed ? campaign.finalWinner === 'draw'
           ? `Neither ${aName} nor ${bName} could claim ${location}.`
           : `${campaign.finalWinner === 'a' ? aName : bName} holds ${location}, though its rival lives to fight on.` : '';
-        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Start another challenge</button>' : ''}</div>`;
+        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Close campaign</button>' : ''}</div>`;
       }
       function initialCampaignProgress(rosterId,quest) {
         const roster = rosterById(rosterId);
@@ -3522,11 +3693,7 @@
         campaign.owSelections = {};
         campaign.owDeck = {};
         campaign.sites = {};
-        const mapId = campaignMapFor(campaign.mapId || warBook.mapId).id;
-        const regions = contestedRegions(mapId,campaign);
-        campaign.mapId = mapId;
-        campaign.fronts = { 0:regions.some(region => region.id === campaign.fronts?.[0]) ? campaign.fronts[0] : regions[0]?.id };
-        warBook.mapId = mapId; warSelection = { regionId:campaign.fronts[0], siteId:null };
+        warBook.mapId = campaign.mapId; warSelection = { regionId:campaign.regionId, siteId:null };
         saveWarBook();
         for (const attackerQuest of CHALLENGE_QUESTS) for (const defenderQuest of CHALLENGE_QUESTS) {
           const cell = challengeMatrix[attackerQuest][defenderQuest];
@@ -3539,6 +3706,7 @@
         campaign.completeB = campaign.questB !== 'Scout Fertile Lands' && campaign.progressB >= 3;
         campaign.status = 'active';
         campaign.finalWinner = null;
+        recordMarches(campaign);
         saveChallengeBook(); renderChallengeCampaign(); renderWarMap();
       }
       function campaignMark(campaign,side,won,draw,objective,scenario) {
@@ -3815,28 +3983,27 @@
         saveChallengeBook(); save(); renderAll();
       }
       function handleChallengeAction(action,actionElement) {
-        const current = challengeBook.active;
+        const current = focusedChallenge();
         if (action === 'create') {
-          const targetId = $('#challengeOpponent')?.value;
-          const challenger = activeRoster(), target = rosterById(targetId);
-          if (!challenger || !target || target.id === challenger.id) return;
-          if (current && ['pending','accepted','active'].includes(current.status)) { alert('Finish or decline the current challenge before starting another.'); return; }
-          if (current) challengeBook.history.push(current);
-          challengeBook.active = {
-            id:uid(), status:'pending', challengerId:challenger.id, challengerName:challenger.name,
+          const map = campaignMapFor(warBook.mapId), region = map?.regions.find(item => item.id === warSelection.regionId);
+          const challenger = rosterById(actionElement.dataset.challenger), target = rosterById(actionElement.dataset.opponent);
+          if (!region || !challenger || !target || target === challenger || !warReady(map.id)) return;
+          if (armyChallenge(challenger.id) || armyChallenge(target.id) || regionChallenge(map.id,region.id)) return;
+          closeChallenges(campaign => !isUnderway(campaign) && (campaign.regionId === region.id || [challenger.id,target.id].some(id => [campaign.challengerId,campaign.challengedId].includes(id))));
+          const campaign = {
+            id:uid(), status:'pending', mapId:map.id, regionId:region.id, challengerId:challenger.id, challengerName:challenger.name,
             challengedId:target.id, challengedName:target.name, createdAt:new Date().toISOString()
           };
-          saveChallengeBook(); renderChallengeCampaign(); return;
+          challengeBook.live.push(campaign); challengeBook.focusId = campaign.id;
+          warParties = {};
+          saveChallengeBook(); renderChallengeCampaign(); renderWarMap(); return;
         }
         if (!current) return;
-        if (action === 'accept') {
-          if (activeRosterId !== current.challengedId) { alert('Select the challenged roster before accepting.'); return; }
-          current.status = 'accepted';
-          saveChallengeBook(); renderChallengeCampaign(); return;
-        }
-        if (action === 'decline') {
-          if (activeRosterId !== current.challengedId) return;
-          current.status = 'declined'; saveChallengeBook(); renderChallengeCampaign(); return;
+        if (action === 'accept') { current.status = 'accepted'; saveChallengeBook(); renderChallengeCampaign(); return; }
+        if (action === 'decline' || action === 'withdraw') {
+          toast(action === 'decline' ? `${challengeSideName(current,'b')} declines the challenge` : 'Challenge withdrawn');
+          challengeBook.live = challengeBook.live.filter(campaign => campaign !== current);
+          saveChallengeBook(); renderChallengeCampaign(); renderWarMap(); return;
         }
         if (action === 'generate') { generateChallengeCampaign(current); return; }
         if (action === 'record-result') { recordChallengeResult(current,Number(actionElement?.dataset.stage)); return; }
@@ -3849,9 +4016,9 @@
         }
         if (action === 'undo-result') { undoChallengeResult(current); return; }
         if (action === 'new') {
-          if (current.status === 'complete' || current.status === 'declined') {
-            challengeBook.history.push(current); challengeBook.active = null;
-            saveChallengeBook(); renderChallengeCampaign();
+          if (!isUnderway(current)) {
+            closeChallenges(campaign => campaign === current);
+            saveChallengeBook(); renderChallengeCampaign(); renderWarMap();
           }
         }
       }
@@ -4748,7 +4915,7 @@
           return `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">${unitPoints(unit)} pts</span></span>${unit.upgradeUnlocked ? '<span class="hero-chip good">Upgrade open · edit on the Army tab</span>' : `<button class="button small ghost" type="button" data-am-action="upgrade" data-unit-id="${safe(unit.id)}" ${balance < cost ? 'disabled' : ''}>Upgrade · ${cost} gold</button>`}</div>`;
         }).join('');
         $('#aftermathBody').innerHTML = `${general}${removed}
-          <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && challengeBook.active?.id === aftermathState.context.challengeId ? campaignProgressMarkup(challengeBook.active,aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
+          <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && findChallenge(aftermathState.context.challengeId) ? campaignProgressMarkup(findChallenge(aftermathState.context.challengeId),aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
           <section class="am-section"><h3>Stronghold</h3><div class="am-row"><span class="am-grow">${safe(data.campaign.strongholdLevel)} <span class="hint">barracks ${barracks}/${caps.barracks}</span></span>${upgrade && !used.stronghold ? `<button class="button small" type="button" data-am-action="stronghold" ${balance < upgrade[1] ? 'disabled' : ''}>${safe(upgrade[0].split(' ')[0])} · ${upgrade[1]} gold</button>` : ''}${!used.barracks && barracks < caps.barracks && totalUnitLimit() < 30 ? `<button class="button small" type="button" data-am-action="barracks" ${balance < 5 ? 'disabled' : ''}>Barracks · 5 gold</button>` : ''}</div></section>
           <section class="am-section"><h3>Territories</h3>${explorationMarkup}${data.territories.map(territory => {
             const upgrade = TERRITORY_UPGRADES[territory.type];
@@ -5224,7 +5391,7 @@
       }
       function forgetChallenges(rosterIds) {
         const involves = campaign => campaign && [campaign.challengerId,campaign.challengedId].some(id => rosterIds.includes(id));
-        if (involves(challengeBook.active)) challengeBook.active = null;
+        challengeBook.live = challengeBook.live.filter(campaign => !involves(campaign));
         challengeBook.history = challengeBook.history.filter(campaign => !involves(campaign));
         saveChallengeBook();
         releaseTerritory(rosterIds);
@@ -5247,7 +5414,7 @@
           item.data = fresh;
           if (item.id === activeRosterId) data = fresh;
         });
-        if (result.scope === 'all') { challengeBook = { active:null, history:[] }; saveChallengeBook(); warBook.states = {}; saveWarBook(); }
+        if (result.scope === 'all') { challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook(); warBook.states = {}; saveWarBook(); }
         else forgetChallenges([roster.id]);
         save(); populateFields(); renderAll();
         toast(`${result.scope === 'all' ? 'All campaigns' : roster.name} reset${partial ? ' · no starting snapshot, so units were kept as they are' : ''}`);
@@ -5302,7 +5469,7 @@
         if (changed) save();
       }
       async function openCampaignBattle(index) {
-        const campaign = challengeBook.active;
+        const campaign = focusedChallenge();
         if (!campaign || !Number.isInteger(index) || !campaign.shape?.[index]) return;
         const type = campaign.shape[index];
         if (type === 'M' && !scoutingCatalog) { try { await loadScoutingSources(); } catch (_) {} }
@@ -5332,7 +5499,7 @@
         const dialog = $('#battleModeDialog');
         const stage = dialog.dataset.stage;
         dialog.close();
-        setTab('overview');
+        setTab('map');
         requestAnimationFrame(() => {
           const form = $(`[data-campaign-result-form="${stage}"]`);
           form?.scrollIntoView({ block:'center' });
@@ -5341,7 +5508,7 @@
       }
       document.addEventListener('click', event => { if (event.target.closest('[data-battle-finish]')) finishCampaignBattle(); });
       $('#battleModeDialog').addEventListener('close', () => { $('#battleModeDialog').dataset.mode = ''; });
-      function findChallenge(challengeId) { return [challengeBook.active,...(challengeBook.history || [])].find(campaign => campaign?.id === challengeId) || null; }
+      function findChallenge(challengeId) { return [...challengeBook.live,...challengeBook.history].find(campaign => campaign.id === challengeId) || null; }
       function aftermathItem(campaign,index,side) {
         const result = campaign.results[index];
         return {
@@ -5395,11 +5562,11 @@
         if (!item) {
           if (aftermathReturnRosterId) switchToRoster(aftermathReturnRosterId);
           aftermathReturnRosterId = null;
-          setTab('overview'); renderChallengeCampaign();
+          setTab('map'); renderChallengeCampaign();
           return;
         }
         switchToRoster(item.rosterId);
-        setTab('overview');
+        setTab('map');
         const context = { ...item, onFinish:done => { if (done && item.challengeId) markAftermathDone(item); renderChallengeCampaign(); setTimeout(nextAftermath,150); } };
         if (item.type === 'M') openPostGame(context);
         else openConquestAftermath(context);
@@ -7187,8 +7354,9 @@
       });
       document.addEventListener('change', event => {
         const field = event.target.closest('[data-challenge-field]');
-        if (!field || challengeBook.active?.status !== 'accepted') return;
-        challengeBook.active[field.dataset.challengeField] = field.value;
+        const campaign = focusedChallenge();
+        if (!field || campaign?.status !== 'accepted') return;
+        campaign[field.dataset.challengeField] = field.value;
         saveChallengeBook();
         const generateButton = $('[data-challenge-action="generate"]');
         if (generateButton) generateButton.disabled = !challengeMatrix || !$('#challengeQuestA')?.value || !$('#challengeQuestB')?.value;
