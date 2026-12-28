@@ -2838,14 +2838,14 @@
         const points = built.reduce((sum,unit) => sum + getBuiltUnitPoints(unit.build),0);
         const cap = 500;
         data.builder.pointsLimit = cap;
-        const activeChampionCount = built.reduce((count,unit) => count + (unit.build.command || []).filter(command => command.active && isChampion(command)).length,0);
-        summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${activeChampionCount + built.filter(unit => unit.build.lowHammerWizard).length}</strong><span>Heroes</span></div></div>`;
+        // A level-0 wizard counts as a champion.
+        const championCount = built.filter(unit => unit.build.lowHammerWizard).length + built.reduce((count,unit) => count + (unit.build.command || []).filter(command => command.active && isChampion(command)).length,0);
+        summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${championCount}</strong><span>Heroes</span></div></div>`;
         const coreUnits = built.filter(unit => unit.build.category === 'core');
         const specialUnits = built.filter(unit => unit.build.category === 'special');
         const rareUnits = built.filter(unit => unit.build.category === 'rare');
         const lowHammerWizards = built.filter(unit => unit.build.lowHammerWizard);
         const ordinaryCharacters = built.filter(unit => unit.build.category === 'characters' && !unit.build.lowHammerWizard);
-        const championCount = activeChampionCount;
         const lowHammerIssues = [];
         if (points > cap) lowHammerIssues.push(`Force is ${points - cap} points over the 500-point limit.`);
         if (coreUnits.length < 2) lowHammerIssues.push(`Low-Hammer requires at least 2 Core units (currently ${coreUnits.length}).`);
@@ -2853,7 +2853,7 @@
         if (rareUnits.length) lowHammerIssues.push('Rare units are not allowed in Low-Hammer.');
         if (ordinaryCharacters.length) lowHammerIssues.push('Ordinary Characters are not allowed; add a level-0 wizard using the dedicated wizard option.');
         if (lowHammerWizards.length > 1) lowHammerIssues.push(`Low-Hammer allows at most 1 level-0 wizard (currently ${lowHammerWizards.length}).`);
-        if (championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 active champions (currently ${championCount}).`);
+        if (championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 champions, counting a wizard (currently ${championCount}).`);
         for (const unit of lowHammerWizards) {
           const wizard = unit.build.lowHammerWizard;
           if (wizardLevelFor(unit.build) !== 0) lowHammerIssues.push(`${unit.name} must remain a level-0 wizard.`);
@@ -2865,7 +2865,7 @@
         const lowHammerRows = [
           ['Core',coreUnits.length,'At least 2'],['Special',specialUnits.length,'At most 1'],
           ['Rare',rareUnits.length,'None'],['Ordinary Characters',ordinaryCharacters.length,'None'],
-          ['Level-0 Wizards',lowHammerWizards.length,'At most 1'],['Champions',championCount,'At least 3']
+          ['Level-0 Wizards',lowHammerWizards.length,'At most 1'],['Champions and wizard',championCount,'At least 3']
         ];
         categoryRoot.innerHTML = `<table class="composition-table"><thead><tr><th>Low-Hammer limit</th><th>Selected</th><th>Requirement</th></tr></thead><tbody>${lowHammerRows.map(([name,count,requirement]) => `<tr class="${(name === 'Core' ? count < 2 : name === 'Special' || name === 'Level-0 Wizards' ? count > 1 : name === 'Rare' || name === 'Ordinary Characters' ? count > 0 : count < 3) ? 'over' : ''}"><td>${name}</td><td>${count}</td><td>${requirement}</td></tr>`).join('')}</tbody></table>`;
         root.innerHTML = `${lowHammerIssues.length ? `<div class="warn-box"><strong>Low-Hammer roster checks · ${lowHammerIssues.length}</strong><br>${lowHammerIssues.map(safe).join('<br>')}</div>` : ''}`;

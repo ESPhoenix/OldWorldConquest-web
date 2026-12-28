@@ -7,7 +7,7 @@ No Characters
 Min 2 core
 Max 1 special 
 No Rare (to begin with)
-Min 3 champions
+Min 3 champions (a lvl 0 wizard counts as one)
 0-1 lvl 0 wizard (see below)
 
 ## Mapping to Mordheim
