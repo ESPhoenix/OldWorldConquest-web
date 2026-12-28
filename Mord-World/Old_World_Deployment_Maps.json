@@ -1,0 +1,381 @@
+{
+  "description": "Deployment maps for the Old World scenarios, by scenario id, drawn by the app from the zones and distances in the books. Coordinates are inches from the top left of a 72 x 48 table unless 'table' says otherwise. 'who' is the attacker or defender, zone A or B, or open; 'dims' are measured lines [x1, y1, x2, y2] with an optional printed distance; 'goal' marks an objective; 'north' means the top edge is north. Terrain shapes are a guide.",
+  "maps": {
+    "open-battle": {
+      "zones": [
+        {"who":"A","rect":[0,0,72,12]},
+        {"who":"B","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ],
+      "dims": [[60,12,60,24],[60,24,60,36]],
+      "mid": true
+    },
+    "break-point": {
+      "zones": [
+        {"who":"A","rect":[9,0,54,15]},
+        {"who":"B","rect":[9,33,54,15]}
+      ],
+      "features": [
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ],
+      "dims": [[54,15,54,24],[54,24,54,33],[0,6,9,6],[63,42,72,42]],
+      "mid": true
+    },
+    "flank-attack": {
+      "zones": [
+        {"who":"A","rect":[0,0,18,12],"tag":"right flank"},
+        {"who":"A","rect":[18,0,36,12],"tag":"centre"},
+        {"who":"A","rect":[54,0,18,12],"tag":"left flank"},
+        {"who":"B","rect":[0,36,18,12],"tag":"left flank"},
+        {"who":"B","rect":[18,36,36,12],"tag":"centre"},
+        {"who":"B","rect":[54,36,18,12],"tag":"right flank"}
+      ],
+      "features": [
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ],
+      "dims": [[48,12,48,24],[48,24,48,36],[0,15,18,15],[54,33,72,33]],
+      "mid": true
+    },
+    "meeting-engagement": {
+      "zones": [
+        {"who":"A","pts":[[0,0],[61.2,0],[0,40.8]],"label":[16,10]},
+        {"who":"B","pts":[[72,48],[10.8,48],[72,7.2]],"label":[56,38]}
+      ],
+      "features": [
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ],
+      "dims": [[45,18,41.7,13,6],[45,18,48.3,23,6]],
+      "line": [[0,48],[72,0]]
+    },
+    "mountain-pass": {
+      "zones": [
+        {"who":"A","rect":[0,0,24,48]},
+        {"who":"B","rect":[48,0,24,48]}
+      ],
+      "features": [
+        {"t":"cliff","at":[36,0],"r":72},
+        {"t":"cliff","at":[36,48],"r":72},
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ],
+      "dims": [[24,36,36,36],[36,36,48,36]],
+      "line": [[36,0],[36,48]]
+    },
+    "command-and-control": {
+      "zones": [
+        {"who":"A","rect":[0,0,72,12]},
+        {"who":"B","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"tower","at":[36,24],"r":3,"name":"Special feature","goal":true}
+      ],
+      "dims": [[60,12,60,24],[60,24,60,36]],
+      "mid": true
+    },
+    "surprise-encounter": {
+      "zones": [
+        {"who":"open","rect":[0,0,24,24]},
+        {"who":"open","rect":[24,0,24,24]},
+        {"who":"open","rect":[48,0,24,24]},
+        {"who":"open","rect":[0,24,24,24]},
+        {"who":"open","rect":[24,24,24,24]},
+        {"who":"open","rect":[48,24,24,24]}
+      ],
+      "features": [
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ]
+    },
+    "the-dark-monolith": {
+      "zones": [
+        {"who":"A","rect":[0,0,72,12]},
+        {"who":"B","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"hill","at":[36,24],"r":14},
+        {"t":"stone","at":[36,24],"r":2.6,"name":"Monolith","goal":true}
+      ],
+      "dims": [[60,12,60,24],[60,24,60,36]],
+      "mid": true
+    },
+    "heroic-last-stand": {
+      "zones": [
+        {"who":"attacker","rect":[0,0,72,48],"hole":[19,7,34,34],"label":[9.5,24]},
+        {"who":"defender","rect":[27,15,18,18],"label":[36,19.5]}
+      ],
+      "features": [
+        {"t":"hill","at":[36,24],"r":16},
+        {"t":"stone","at":[36,25.5],"r":2.2,"name":"Monolith","goal":true}
+      ],
+      "dims": [[27,12.5,45,12.5],[47.5,15,47.5,33],[36,33,36,41]]
+    },
+    "storming-of-khazid-vosk": {
+      "zones": [
+        {"who":"attacker","rect":[9,0,54,12]},
+        {"who":"defender","rect":[0,36,72,12],"label":[12.5,43]}
+      ],
+      "features": [
+        {"t":"gate","at":[36,48],"r":12,"name":"Gatehouse","goal":true},
+        {"t":"pillar","at":[22.5,45],"r":1.4},
+        {"t":"pillar","at":[49.5,45],"r":1.4}
+      ],
+      "dims": [[0,6,9,6],[63,6,72,6],[55,0,55,12],[62,36,62,48]]
+    },
+    "battle-of-stirhugel-hills": {
+      "zones": [
+        {"who":"open","rect":[0,0,24,24]},
+        {"who":"open","rect":[24,0,24,24]},
+        {"who":"open","rect":[48,0,24,24]},
+        {"who":"open","rect":[0,24,24,24]},
+        {"who":"open","rect":[24,24,24,24]},
+        {"who":"open","rect":[48,24,24,24]}
+      ],
+      "features": [
+        {"t":"stone","at":[36,24],"r":3,"name":"Herdstone","goal":true}
+      ]
+    },
+    "battle-of-chalons": {
+      "zones": [
+        {"who":"defender","rect":[0,12,72,12]},
+        {"who":"attacker","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"stone","at":[36,6.5],"r":2.5,"name":"Herdstone","goal":true,"label":[46,6.5]}
+      ],
+      "dims": [[31,0,31,4],[62,12,62,24],[62,24,62,36],[62,36,62,48]]
+    },
+    "battle-of-matorea": {
+      "north": true,
+      "zones": [
+        {"who":"defender","rect":[0,0,72,12],"label":[56,6]},
+        {"who":"attacker","rect":[9,33,54,15]}
+      ],
+      "features": [
+        {"t":"hill","at":[35.5,9.5],"r":8,"name":"Hilltop","goal":true,"tall":1.2,"label":[35.5,9.5]},
+        {"t":"stakes","at":[35.5,17.5],"r":5}
+      ],
+      "dims": [[50,12,50,24],[50,24,50,33],[0,42,9,42],[63,42,72,42]],
+      "arrows": [
+        {"who":"defender","pts":[[0,25],[9,25]],"name":"Relief force","label":[16,25]}
+      ],
+      "mid": true
+    },
+    "ambush-at-winters-teeth-pass": {
+      "north": true,
+      "zones": [
+        {"who":"attacker","rect":[0,0,72,9],"tag":"A"},
+        {"who":"attacker","rect":[0,39,72,9],"tag":"B"},
+        {"who":"defender","rect":[12,18,48,12],"label":[45,27.8]}
+      ],
+      "features": [
+        {"t":"road","pts":[[0,24],[72,24]],"w":6},
+        {"t":"cart","at":[18,24],"r":1.9,"goal":true},
+        {"t":"cart","at":[36,24],"r":1.9,"name":"Goods carts","goal":true,"label":[27,20.2]},
+        {"t":"cart","at":[54,24],"r":1.9,"goal":true}
+      ],
+      "dims": [[24,9,24,18],[24,30,24,39],[0,29,12,29],[60,29,72,29]],
+      "arrows": [
+        {"who":"defender","pts":[[62,24],[71,24]],"name":"Escape","label":[66,21]}
+      ]
+    },
+    "clash-on-the-zandri-road": {
+      "north": true,
+      "zones": [
+        {"who":"defender","rect":[12,0,48,12]},
+        {"who":"attacker","pts":[[0,30],[36,42],[72,30],[72,48],[0,48]],"label":[17,43]}
+      ],
+      "features": [
+        {"t":"road","pts":[[5,0],[6,16],[4,32],[5,48]],"w":4,"name":"Road","label":[10,22]},
+        {"t":"general","at":[36,42],"r":2.2,"name":"Attacking general","goal":true,"label":[36,37]},
+        {"t":"general","at":[19,6],"r":1.8,"goal":true}
+      ],
+      "dims": [[0,4,12,4],[60,6,72,6],[53,0,53,12],[69,30,69,48],[40,42,40,48,6]]
+    },
+    "ruins-of-hollum": {
+      "north": true,
+      "zones": [
+        {"who":"defender","rect":[0,0,72,12],"label":[14,6]},
+        {"who":"attacker","rect":[6,30,60,12]}
+      ],
+      "features": [
+        {"t":"stone","at":[36,12],"r":3,"name":"Monument","goal":true}
+      ],
+      "dims": [[62,0,62,12],[60,30,60,42],[0,35,6,35],[66,35,72,35],[48,42,48,48]],
+      "arrows": [
+        {"who":"attacker","pts":[[20,48],[20,43]],"name":"Ambushers","label":[29,45.5]}
+      ]
+    },
+    "prophet-and-the-hunter": {
+      "zones": [
+        {"who":"defender","rect":[0,0,72,12],"label":[56,6]},
+        {"who":"attacker","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"stone","at":[35,6],"r":2.5,"name":"Herdstone","label":[25,6]},
+        {"t":"clash","at":[36,24],"r":2.6,"goal":true}
+      ],
+      "dims": [[7,0,7,12],[41,0,41,6],[65,36,65,48]],
+      "arrows": [
+        {"who":"defender","pts":[[0,22],[8,22]],"name":"Ambushers","label":[15,22]},
+        {"who":"defender","pts":[[72,22],[64,22]]}
+      ]
+    },
+    "clash-at-the-northern-crossroads": {
+      "zones": [
+        {"who":"attacker","pts":[[0,0],[72,0],[72,41],[66,41],[66,6],[6,6],[6,41],[0,41]],"label":[36,3.2]},
+        {"who":"defender","rect":[18,24,36,15]}
+      ],
+      "features": [
+        {"t":"clash","at":[36,15],"r":2.6,"goal":true}
+      ],
+      "dims": [[60,0,60,6],[45,6,45,24],[0,31,6,31],[6,31,18,31],[54,31,66,31],[66,31,72,31],[36,39,36,48]]
+    },
+    "battle-of-nan-li": {
+      "zones": [
+        {"who":"attacker","rect":[0,0,72,12]},
+        {"who":"defender","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"woods","at":[10,14],"r":3},
+        {"t":"house","at":[60,13],"r":2.8},
+        {"t":"marsh","at":[45,32],"r":3.5},
+        {"t":"ruin","at":[14,38],"r":2.8},
+        {"t":"marker","at":[18,24],"r":1.7,"goal":true,"n":1},
+        {"t":"marker","at":[36,24],"r":1.7,"goal":true,"n":2},
+        {"t":"marker","at":[54,24],"r":1.7,"goal":true,"n":3}
+      ],
+      "dims": [[7,12,7,24],[7,24,7,36],[20,24,34,24,18],[38,24,52,24,18]],
+      "mid": true
+    },
+    "flight-from-numas": {
+      "north": true,
+      "zones": [
+        {"who":"attacker","rect":[9,0,54,6],"tag":"1"},
+        {"who":"attacker","rect":[66,9,6,30],"tag":"2"},
+        {"who":"attacker","rect":[9,42,54,6],"tag":"3"},
+        {"who":"attacker","rect":[0,9,6,30],"tag":"4"},
+        {"who":"defender","rect":[24,24,24,12]}
+      ],
+      "features": [
+        {"t":"tomb","at":[36,14.5],"r":4,"name":"Tomb","label":[43.5,14.5]}
+      ],
+      "dims": [[27,6,27,24],[6,30,24,30],[48,26,66,26],[54,36,54,42],[24,38.5,48,38.5],[50,24,50,36]],
+      "arrows": [
+        {"who":"defender","pts":[[56,16],[56,6.5]],"name":"Escape","label":[56,18.2],"goal":true}
+      ]
+    },
+    "battle-of-crystal-mere": {
+      "zones": [
+        {"who":"attacker","pts":[[0,0],[72,0],[72,18],[48,18],[48,12],[24,12],[24,18],[0,18]],"label":[58,8]},
+        {"who":"defender","pts":[[0,36],[24,36],[24,30],[48,30],[48,36],[72,36],[72,48],[0,48]],"label":[60,42]}
+      ],
+      "features": [
+        {"t":"water","at":[36,48],"r":12},
+        {"t":"general","at":[36,44],"r":2,"name":"General in the water","goal":true,"label":[36,33]}
+      ],
+      "dims": [[16,0,16,18],[30,0,30,12],[24,15.5,48,15.5],[0,23,24,23],[7,36,7,48],[22,30,22,48]],
+      "arrows": [
+        {"who":"attacker","pts":[[0,27],[8,27]],"name":"Ambushers","label":[15,27]},
+        {"who":"attacker","pts":[[72,27],[64,27]]}
+      ]
+    },
+    "battle-of-fort-nordenschloss": {
+      "zones": [
+        {"who":"attacker","rect":[0,0,36,24],"tag":"A"},
+        {"who":"defender","rect":[36,0,36,24],"tag":"A","label":[50,14]},
+        {"who":"defender","rect":[0,24,36,24],"tag":"B: rescue force"},
+        {"who":"attacker","rect":[36,24,36,24],"tag":"B: reserves"}
+      ],
+      "features": [
+        {"t":"stakes","at":[58,6],"r":4.5,"turn":90},
+        {"t":"stakes","at":[65,14.5],"r":4.5},
+        {"t":"tower","at":[66,6],"r":3.4,"name":"Fort","goal":true,"label":[52,5]}
+      ],
+      "arrows": [
+        {"who":"defender","pts":[[0,42],[7,42]]},
+        {"who":"defender","pts":[[18,48],[18,42]]}
+      ]
+    },
+    "a-timely-arrival": {
+      "zones": [
+        {"who":"attacker","rect":[0,0,72,12]},
+        {"who":"defender","rect":[24,24,24,9],"tag":"A: garrison"},
+        {"who":"defender","rect":[0,36,72,12],"tag":"B: relief force","label":[45,42]}
+      ],
+      "features": [
+        {"t":"stream","pts":[[0,14],[9,20],[17,32],[21,40],[28,48]],"w":2.4},
+        {"t":"marsh","at":[8,13],"r":3.5,"name":"Bog","label":[15,14.5]},
+        {"t":"hill","at":[61,13],"r":7,"name":"Dunes","tall":0.7},
+        {"t":"house","at":[50.5,33.5],"r":2.2},
+        {"t":"general","at":[36,17.5],"r":1.7,"goal":true}
+      ],
+      "dims": [[5,12,5,36],[44,12,44,24],[24,22.5,48,22.5],[56,24,56,33]]
+    },
+    "assault-on-leonen": {
+      "zones": [
+        {"who":"defender","pts":[[0,0],[72,0],[0,24]],"label":[20,6]},
+        {"who":"attacker","pts":[[0,48],[72,24],[72,48]],"label":[48,42]}
+      ],
+      "features": [
+        {"t":"stream","pts":[[0,10.5],[10,9.5],[21,17],[30,31],[38,48]],"w":2.4,"name":"Stream","label":[31.5,24]},
+        {"t":"road","pts":[[61,0],[61,48]],"w":5,"name":"Road","label":[61,20]},
+        {"t":"marsh","at":[8,22],"r":3.5},
+        {"t":"hill","at":[49.5,13],"r":5.5,"name":"Hill","tall":1.2},
+        {"t":"ruin","at":[14,14],"r":2.6,"name":"Town","goal":true},
+        {"t":"house","at":[26,39],"r":2.4}
+      ],
+      "dims": [[4,24,4,48],[68,0,68,24]]
+    },
+    "reclamation-of-hollum": {
+      "zones": [
+        {"who":"defender","rect":[0,0,72,12],"label":[20,5]},
+        {"who":"attacker","rect":[0,36,72,12]}
+      ],
+      "features": [
+        {"t":"road","pts":[[60,0],[60,48]],"w":5,"name":"Road","label":[60,20]},
+        {"t":"ruin","at":[11,12],"r":2.7,"name":"Ruins"},
+        {"t":"ruin","at":[67,11],"r":2.5},
+        {"t":"house","at":[67,25],"r":2.2},
+        {"t":"woods","at":[12,34],"r":4,"name":"Woods","label":[21,33]},
+        {"t":"stone","at":[36,12],"r":3,"name":"Monument","goal":true}
+      ],
+      "dims": [[50,12,50,36]]
+    },
+    "war-in-the-shadowlands": {
+      "table": [44,30],
+      "zones": [
+        {"who":"A","rect":[0,0,35,7.5]},
+        {"who":"B","rect":[9,22.5,35,7.5],"label":[20,26.2]}
+      ],
+      "features": [
+        {"t":"marker","at":[35,7.5],"r":1.1,"goal":true,"n":1},
+        {"t":"marker","at":[9,22.5],"r":1.1,"goal":true,"n":2},
+        {"t":"clash","at":[22,15],"r":1.6,"goal":true}
+      ],
+      "dims": [[29,0,29,7.5],[29,7.5,29,22.5],[35,3,44,3],[0,27,9,27],[29,22.5,29,30]]
+    },
+    "looting-and-pillaging": {
+      "table": [44,30],
+      "zones": [
+        {"who":"attacker","rect":[0,0,44,7.5]},
+        {"who":"defender","rect":[0,22.5,44,7.5],"label":[32,26]}
+      ],
+      "features": [
+        {"t":"cart","at":[22,26.2],"r":1.9,"name":"Baggage train","goal":true,"label":[12,26.2]}
+      ],
+      "dims": [[3,0,3,7.5],[3,7.5,3,22.5],[3,22.5,3,30]]
+    },
+    "hallowed-ground": {
+      "table": [44,30],
+      "zones": [
+        {"who":"A","pts":[[0,0],[44,0],[0,12]],"label":[12,3.8]},
+        {"who":"B","pts":[[44,30],[0,30],[44,18]],"label":[32,26.2]}
+      ],
+      "features": [
+        {"t":"landmark","at":[22,15],"r":2,"name":"Landmark","goal":true}
+      ],
+      "quarters": true,
+      "dims": [[2,0,2,12],[2,12,2,30],[42,0,42,18],[42,18,42,30]]
+    }
+  }
+}

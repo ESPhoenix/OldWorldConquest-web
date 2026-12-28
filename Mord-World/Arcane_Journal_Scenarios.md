@@ -2,7 +2,9 @@
 
 Paraphrased summaries of the historical-recreation scenarios in the Arcane Journal PDFs. Rules and flavour are condensed in my own words; consult the originals for exact wording. All use the standard Old World Victory Points system, plus the bonuses listed. Page numbers are PDF page numbers.
 
-Not covered: six journals are image-only PDFs with no text layer (see the end of this file), and *The War of Settra's Fury* contains Battle March objectives rather than a named scenario.
+More scenarios, from journals this file doesn't cover, are in `Old_World_Arcane_Scenarios.json`.
+
+Not covered here: six journals are image-only PDFs with no text layer (see the end of this file), and *The War of Settra's Fury* contains Battle March objectives rather than a named scenario.
 
 # Dwarfen Mountain Holds
 

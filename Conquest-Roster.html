@@ -318,8 +318,54 @@
     .battle-brief-side h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--text); }
     .battle-brief-setup { margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--line); }
     .battle-brief .scenario-rules { color: var(--text); font-size: .87rem; }
+    .battle-brief-plan { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.1rem; margin-top: .8rem; align-items: start; }
+    .battle-brief-plan .battle-brief-win { margin-top: 0; }
+    .battle-brief-plan .battle-brief-sides { grid-template-columns: minmax(0, 1fr); }
+    .battle-brief .vp-help { margin: .3rem 0; color: var(--text-2); font-size: .87rem; }
+    .vp-help summary { cursor: pointer; }
+    .battle-brief .vp-help p { font-size: .87rem; }
+    .practice-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+    .practice-pick select { flex: 0 1 18rem; min-width: 0; width: auto; }
+    .deployment-map { margin: 0; min-width: 0; }
+    .deployment-map figcaption { margin-bottom: .45rem; color: var(--text); font: 1rem/1.4 var(--ui); }
+    .deployment-map svg { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 4px; }
+    .scenario-card .deployment-map { max-width: 40rem; margin: .7rem 0; }
+    .deployment-map text { fill: #f1e9da; stroke: #211d1b; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; font: 500 21px var(--ui); }
+    .deployment-map .dm-label { font-size: 23px; font-weight: 700; }
+    .deployment-map .dm-goal-label { fill: #ffe9ad; font-weight: 700; }
+    .deployment-map .dm-note { fill: #d5cbbb; }
+    .deployment-map .dm-inches { fill: #cfc4b2; font-size: 20px; }
+    .deployment-map .is-upright { text-anchor: start; }
+    .deployment-map .is-flipped { text-anchor: end; }
+    .deployment-map .dm-count { fill: #211d1b; stroke: none; font-weight: 700; font-size: 23px; }
+    .dm-ground { fill: #211d1b; }
+    .dm-zone { stroke-width: 2.5; stroke-dasharray: 9 6; }
+    .dm-a { --zone: #d8483a; } .dm-b { --zone: #c9a45c; } .dm-neutral, .dm-open { --zone: #9a9184; }
+    .dm-zone, .dm-swatch { fill: color-mix(in srgb, var(--zone) 30%, transparent); stroke: var(--zone); }
+    .dm-zone.dm-open { fill: #9a918414; }
+    .dm-swatch { display: inline-block; flex: none; width: .8rem; height: .8rem; border: 1px solid var(--zone); background: color-mix(in srgb, var(--zone) 45%, transparent); }
+    .dm-guide { fill: none; stroke: #6a6158; stroke-width: 1.5; stroke-dasharray: 3 6; }
+    .dm-dim { fill: none; stroke: #cfc4b2; stroke-width: 1.6; marker-start: url(#dmDim); marker-end: url(#dmDim); }
+    .dm-arrow { fill: none; stroke: #f3e6c4; stroke-width: 5; marker-end: url(#dmArrow); }
+    .dm-terrain { fill: #8f816c40; stroke: #a69781; stroke-width: 2; }
+    .dm-wood { fill: #5f7a4b80; stroke: #7f9b69; stroke-width: 1.5; }
+    .dm-line { fill: none; stroke: #a69781; stroke-width: 2; }
+    .dm-road { fill: none; stroke: #8f7a5966; } .dm-stream { fill: none; stroke: #4d7f9999; }
+    .dm-water { fill: #4d7f9973; stroke: #79a9c2; stroke-width: 2; }
+    .dm-area { fill: #ffe9ad26; stroke: #ffe9ad; stroke-width: 2.5; }
+    .dm-cliff { stroke: #8f816c; stroke-width: 26; stroke-dasharray: 7 4; }
+    .dm-solid { fill: #cfc4b2; stroke: #211d1b; stroke-width: 1.5; }
+    .dm-goal .dm-solid, .dm-marker { fill: #ffe08a; }
+    .dm-marker { stroke: #211d1b; stroke-width: 2; }
+    .dm-goal .dm-terrain { stroke: #ffe08a; }
+    .dm-ring { fill: #211d1bd9; stroke: #ffe08a; stroke-width: 2.5; }
+    .dm-swords { fill: none; stroke: #ffe08a; stroke-width: 4; stroke-linecap: round; }
+    .dm-key { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin: .5rem 0 0; padding: 0; list-style: none; color: var(--text-2); font: .85rem/1.4 var(--ui); }
+    .dm-key li { display: flex; align-items: center; gap: .4rem; overflow-wrap: anywhere; }
+    .deployment-map .campaign-note { margin: .25rem 0 0; }
+    @media (max-width: 600px) { .deployment-map text, .deployment-map .dm-inches { font-size: 25px; } .deployment-map .dm-label { font-size: 27px; } }
     .battle-duel-foot { position: sticky; bottom: -.9rem; z-index: 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: .9rem; padding: .7rem 0; background: linear-gradient(transparent, var(--surface) 35%); }
-    @media (max-width: 900px) { .battle-duel, .battle-brief-sides { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 900px) { .battle-duel, .battle-brief-sides, .battle-brief-plan { grid-template-columns: minmax(0, 1fr); } }
     .aftermath-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
     .aftermath-label { color: var(--muted); font: 600 .7rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
     .aftermath-step { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 500 .8rem var(--ui); }
@@ -2746,7 +2792,7 @@
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Old World';
         dialog.dataset.mode = 'oldworld'; dialog.dataset.game = 'O';
-        root.innerHTML = armyBriefMarkup('O') + oldWorldBattleMarkup();
+        root.innerHTML = (armyBriefMarkup('O') || practiceBriefMarkup()) + oldWorldBattleMarkup();
         if (!dialog.open) dialog.showModal();
       }
       function oldWorldBattleMarkup() {
@@ -3567,80 +3613,226 @@
         campaign.scenarioSelections[index] = selected;
         return true;
       }
-      /* Old World scenarios (Arcane Journals): themed pools per quest pairing */
-      let arcaneScenarios = [];
-      fetch(new URL('Mord-World/Old_World_Arcane_Scenarios.json',window.location.href)).then(response => response.ok ? response.json() : null).then(json => {
-        arcaneScenarios = json?.scenarios || [];
-        if (arcaneScenarios.length && typeof renderChallengeCampaign === 'function') renderChallengeCampaign();
+      /* Old World scenarios: the main rulebook's battles, and Arcane Journal battles that suit each quest pairing */
+      let oldWorldScenarios = [], deploymentMaps = {};
+      Promise.all(['Old_World_Arcane_Scenarios','Old_World_Rulebook_Scenarios','Old_World_Deployment_Maps'].map(file => fetch(new URL(`Mord-World/${file}.json`,window.location.href)).then(response => response.ok ? response.json() : null))).then(([arcane,rulebook,maps]) => {
+        oldWorldScenarios = [...(rulebook?.scenarios || []).map(scenario => ({ ...scenario, rulebook:true })),...(arcane?.scenarios || [])];
+        deploymentMaps = maps?.maps || {};
+        if (oldWorldScenarios.length && typeof renderChallengeCampaign === 'function') renderChallengeCampaign();
       }).catch(() => {});
       function arcanePoolFor(campaign, forcedAttacker = null) {
-        return arcaneScenarios.map(scenario => {
+        const points = campaignPointsLimit(campaign);
+        return oldWorldScenarios.filter(scenario => !scenario.rulebook && points <= (scenario.maxPoints || Infinity)).map(scenario => {
           const fit = (role,quest) => Number(scenario.fits?.[role]?.[quest] || 0);
           const aAttacks = fit('attacker',campaign.questA) + fit('defender',campaign.questB);
           const bAttacks = fit('attacker',campaign.questB) + fit('defender',campaign.questA);
           if (forcedAttacker) return { id:scenario.id, score:forcedAttacker === 'a' ? aAttacks : bAttacks, attacker:forcedAttacker };
           return { id:scenario.id, score:Math.max(aAttacks,bAttacks), attacker:aAttacks > bAttacks ? 'a' : bAttacks > aAttacks ? 'b' : null };
-        }).sort((x,y) => y.score - x.score).slice(0,3);
+        }).sort((x,y) => y.score - x.score).slice(0,8);
+      }
+      // One battle in four is a plain Open Battle, one in four another rulebook scenario, and half come from the Arcane Journals.
+      function drawOldWorldScenario(arcaneIds, used = []) {
+        const rulebook = oldWorldScenarios.filter(scenario => scenario.rulebook);
+        const pools = { plain:rulebook.filter(scenario => scenario.plain), rulebook:rulebook.filter(scenario => !scenario.plain), arcane:oldWorldScenarios.filter(scenario => arcaneIds.includes(scenario.id)) };
+        const roll = Math.random(), first = roll < .25 ? 'plain' : roll < .5 ? 'rulebook' : 'arcane';
+        const order = [first,...['arcane','rulebook','plain'].filter(kind => kind !== first)];
+        const fresh = order.map(kind => pools[kind].filter(scenario => !used.includes(scenario.id))).find(pool => pool.length);
+        const pool = fresh || order.map(kind => pools[kind]).find(entries => entries.length) || [];
+        return shuffledCampaignPool(pool)[0]?.id;
       }
       function campaignPointsLimit(campaign) {
         const limits = [campaign.challengerId,campaign.challengedId].map(id => Number(rosterById(id)?.data?.builder?.pointsLimit) || 0).filter(Boolean);
         return limits.length ? Math.min(...limits) : 500;
       }
       function ensureCampaignOldWorldScenario(campaign,index) {
-        if (!arcaneScenarios.length || (campaign.mapId && !campaignMaps)) return false;
+        if (!oldWorldScenarios.length || (campaign.mapId && !campaignMaps)) return false;
         campaign.owSelections ||= {};
-        if (campaign.owSelections[index] && arcaneScenarios.some(scenario => scenario.id === campaign.owSelections[index].id)) return false;
+        if (campaign.owSelections[index] && oldWorldScenarios.some(scenario => scenario.id === campaign.owSelections[index].id)) return false;
         const forcedAttacker = regionAttacker(campaign);
         const pool = arcanePoolFor(campaign,forcedAttacker);
-        if (!pool.length) return false;
-        const key = `${campaign.questA}|||${campaign.questB}${forcedAttacker ? `|||${forcedAttacker}` : ''}`;
-        campaign.owDeck ||= {};
-        campaign.owDeck[key] ||= shuffledCampaignPool(pool.map(entry => entry.id));
         const used = Object.entries(campaign.owSelections).filter(([stage]) => Number(stage) !== index).map(([,selection]) => selection.id);
-        const id = campaign.owDeck[key].find(candidate => !used.includes(candidate)) || campaign.owDeck[key][0];
+        const id = drawOldWorldScenario(pool.map(entry => entry.id),used);
+        if (!id) return false;
         const previousWinner = campaign.results[index - 1]?.winner;
-        const attacker = pool.find(entry => entry.id === id)?.attacker || (previousWinner === 'a' ? 'b' : previousWinner === 'b' ? 'a' : 'a');
+        const attacker = forcedAttacker || pool.find(entry => entry.id === id)?.attacker || (previousWinner === 'a' ? 'b' : previousWinner === 'b' ? 'a' : 'a');
         campaign.owSelections[index] = { id, attacker };
         return true;
       }
       function campaignOldWorldScenarioAt(campaign,index) {
         const selection = campaign.owSelections?.[index];
-        const scenario = selection && arcaneScenarios.find(entry => entry.id === selection.id);
+        const scenario = selection && oldWorldScenarios.find(entry => entry.id === selection.id);
         return scenario ? { scenario, attacker:selection.attacker } : null;
       }
       function scaledVp(value, scale) { return Math.max(5,Math.round(Number(value) * scale / 5) * 5); }
+      const ZONE_DEPLOYMENT = 'Roll off: the winner picks zone A or B and who deploys first, then take turns placing one unit at a time. Roll off for the first turn; whoever finished deploying first adds 1.';
+      const VICTORY_POINTS = 'Beat the enemy by 100 or more Victory Points to win; anything closer is a draw. Units destroyed or fled off the table are worth their full cost. Units fleeing at the end, or down to a quarter of their Unit Strength, are worth half. Slaying or routing the enemy general is worth 100, their Battle Standard Bearer 50, and each captured standard 50.';
       function oldWorldScenarioFacts(campaign,index) {
         const found = campaignOldWorldScenarioAt(campaign,index);
-        if (!found) return null;
-        const { scenario, attacker } = found;
-        const attackerName = challengeSideName(campaign,attacker), defenderName = challengeSideName(campaign,attacker === 'a' ? 'b' : 'a');
-        const points = campaignPointsLimit(campaign);
-        const scale = points / (Number(scenario.writtenFor) || points);
-        const objective = safe(scenario.objective).replace(/\{(\d+)\}/g,(_,value) => `<b>${scaledVp(value,scale)}</b>`);
+        return found && scenarioFacts(found.scenario,found.attacker,{ a:challengeSideName(campaign,'a'), b:challengeSideName(campaign,'b') },campaignPointsLimit(campaign));
+      }
+      function scenarioFacts(scenario,attacker,names,points) {
+        const attackerName = names[attacker], defenderName = names[attacker === 'a' ? 'b' : 'a'];
+        const table = deploymentTable(scenario,points);
+        const scale = points / (Number(scenario.writtenFor || scenario.vpFor) || points);
+        const text = value => safe(value || '').replace(/\[(\d+)\]/g,(_,inches) => `${table.length(Number(inches))}″`).replace(/\{(\d+)\}/g,(_,value) => `<b>${scaledVp(value,scale)}</b>`);
+        const objective = text(scenario.objective);
         const round5 = value => Math.round(value / 5) * 5;
         const forces = scenario.split ? (() => {
           const splitter = scenario.split.side === 'defender' ? defenderName : attackerName, other = scenario.split.side === 'defender' ? attackerName : defenderName;
           const parts = scenario.split.parts.map(part => `${round5(points * part.share)} pts ${part.label.toLowerCase()}`);
           const otherPoints = round5(points * (scenario.split.attackerShare ?? 1));
-          return `<p><b>Forces:</b> ${safe(splitter)} fields a ${safe(parts.join(' and a '))}${otherPoints !== points ? `, while ${safe(other)} fields ${otherPoints} pts` : ''}.</p>`;
+          const uneven = otherPoints !== points || scenario.split.parts.length === 1;
+          return `<p><b>Forces:</b> ${safe(splitter)} fields a ${safe(parts.join(' and a '))}${uneven ? `, while ${safe(other)} fields ${otherPoints} pts` : ''}.</p>`;
         })() : '';
-        const rules = scenario.rules?.length ? `<ul class="scenario-rules">${scenario.rules.map(rule => `<li><b>${safe(rule.name)}.</b> ${safe(rule.text)}</li>`).join('')}</ul>` : '';
-        const scaled = Math.abs(scale - 1) > 0.01 ? ` · written for ${Number(scenario.writtenFor).toLocaleString()} pts, bonuses scaled to ${points}` : '';
-        return { scenario, attacker, attackerName, defenderName, objective, forces, rules, source:`${safe(scenario.source)}${scaled}` };
+        const rules = scenario.rules?.length ? `<ul class="scenario-rules">${scenario.rules.map(rule => `<li><b>${safe(rule.name)}.</b> ${text(rule.text)}</li>`).join('')}</ul>` : '';
+        const scaled = Math.abs(scale - 1) > 0.01 && /\{\d/.test(scenario.objective || '') ? ` · ${scenario.writtenFor ? `written for ${Number(scenario.writtenFor).toLocaleString()} pts, ` : ''}bonuses scaled to ${points}` : '';
+        const usesPoints = !scenario.win || scenario.win.includes('Victory Points');
+        return { scenario, attacker, attackerName, defenderName, forces, rules,
+          win:scenario.win ? `${text(scenario.win)}${objective ? ` ${objective}` : ''}` : `Standard Victory Points, plus the following. ${objective}`,
+          points:usesPoints ? `<details class="vp-help"><summary>How Victory Points work</summary><p>${VICTORY_POINTS}</p></details>` : '',
+          setup:`${text(scenario.setup)}${scenario.deploy ? `</p><p><b>Deployment:</b> ${text(scenario.deploy === 'zones' ? ZONE_DEPLOYMENT : scenario.deploy)}` : ''}`,
+          map:deploymentMapMarkup(scenario,attacker,names,points),
+          source:`${safe(scenario.source)}${scaled}` };
+      }
+      // Games of 1,000 points or fewer use a 44″ × 30″ table, and distances shrink with it, as they do in Battle March.
+      function deploymentTable(scenario,points) {
+        const native = deploymentMaps[scenario.id]?.table || [72,48], size = points <= 1000 ? [44,30] : [72,48];
+        const sx = size[0] / native[0], sy = size[1] / native[1], shrunk = sx < 1;
+        // One rounded ratio for every printed distance gives 12″ → 7.5″, 18″ → 11″ and 24″ → 15″, matching Battle March's own maps.
+        return { size, sx, sy, shrunk, length:value => Math.round(value * (shrunk ? .62 : 1) * 2) / 2 };
+      }
+      const MAP_LABEL_SIZE = 23;
+      function deploymentMapMarkup(scenario,attacker,names,points) {
+        const map = deploymentMaps[scenario.id];
+        if (!map) return '';
+        const table = deploymentTable(scenario,points), [width,height] = table.size, unit = 720 / width, H = height * unit;
+        const px = value => Math.round(value * 10) / 10;
+        const X = value => px(value * table.sx * unit), Y = value => px(value * table.sy * unit), R = value => value * table.sx * unit;
+        const other = attacker === 'a' ? 'b' : 'a', sideOf = who => who === 'attacker' ? attacker : who === 'defender' ? other : '';
+        const tone = who => sideOf(who) ? `dm-${sideOf(who)}` : who === 'open' ? 'dm-open' : 'dm-neutral';
+        const label = (x,y,value,className = '',rotate = 0) => `<text class="${className}" x="${px(x)}" y="${px(y)}"${rotate ? ` transform="rotate(${rotate} ${px(x)} ${px(y)})"` : ''}>${safe(value)}</text>`;
+        const path = points_ => points_.map(([x,y],i) => `${i ? 'L' : 'M'}${X(x)} ${Y(y)}`).join('');
+        const smooth = points_ => points_.reduce((d,[x,y],i) => {
+          if (!i) return `M${X(x)} ${Y(y)}`;
+          const [ax,ay] = points_[Math.max(0,i - 2)], [bx,by] = points_[i - 1], [cx,cy] = points_[Math.min(points_.length - 1,i + 1)];
+          return `${d}C${X(bx + (x - ax) / 6)} ${Y(by + (y - ay) / 6)} ${X(x - (cx - bx) / 6)} ${Y(y - (cy - by) / 6)} ${X(x)} ${Y(y)}`;
+        },'');
+        const shorten = (value,room) => { const fits = Math.max(4,Math.floor(room / (MAP_LABEL_SIZE * .56))); return value.length > fits ? `${value.slice(0,fits - 1).trimEnd()}…` : value; };
+        const zones = map.zones.map(zone => {
+          const corners = zone.pts || (([x,y,w,h]) => [[x,y],[x + w,y],[x + w,y + h],[x,y + h]])(zone.rect);
+          const hole = zone.hole ? (([x,y,w,h]) => `${path([[x,y],[x + w,y],[x + w,y + h],[x,y + h]])}Z`)(zone.hole) : '';
+          return `<path class="dm-zone ${tone(zone.who)}" fill-rule="evenodd" d="${path(corners)}Z${hole}"/>`;
+        }).join('');
+        const zoneLabels = map.zones.filter(zone => zone.who !== 'open').map(zone => {
+          const [x,y] = zone.label || (([zx,zy,w,h]) => [zx + w / 2,zy + h / 2])(zone.rect);
+          const role = zone.who.length > 1 ? zone.who.charAt(0).toUpperCase() + zone.who.slice(1) : `Zone ${zone.who}`;
+          const title = zone.tag ? `${role}${zone.who.length > 1 ? ' ' : ': '}${zone.tag}` : role;
+          const thin = zone.rect && zone.rect[2] < 9, room = zone.label && !zone.hole ? 190 : zone.rect ? R(zone.hole ? 17 : thin ? zone.rect[3] : zone.rect[2]) - 16 : R(26), shallow = zone.rect && Y(zone.rect[3]) < 78 && !thin;
+          if (zone.rect && !thin && title.length * 12.5 > room) return title.split(': ').map((line,i) => label(X(x),Y(y) + i * 26 - 4,line,'dm-label')).join('');
+          const name = sideOf(zone.who) && !shallow ? shorten(names[sideOf(zone.who)],room) : '';
+          if (thin) return label(X(x),Y(y),title,'dm-label',-90);
+          return label(X(x),Y(y) + (name ? -4 : 8),title,'dm-label') + (name ? label(X(x),Y(y) + 22,name,'dm-name') : '');
+        }).join('');
+        const DRAW = {
+          stone:r => `<path class="dm-solid" d="M${px(-r * .55)} ${px(r * .75)}L${px(-r * .4)} ${px(-r * .5)}L0 ${px(-r)}L${px(r * .45)} ${px(-r * .4)}L${px(r * .55)} ${px(r * .75)}Z"/>`,
+          tower:r => `<path class="dm-solid" d="M${px(-r * .7)} ${px(r * .8)}V${px(-r * .8)}h${px(r * .35)}v${px(r * .3)}h${px(r * .2)}v${px(-r * .3)}h${px(r * .3)}v${px(r * .3)}h${px(r * .2)}v${px(-r * .3)}h${px(r * .35)}V${px(r * .8)}Z"/>`,
+          cart:r => `<rect class="dm-solid" x="${px(-r)}" y="${px(-r * .65)}" width="${px(r * 2)}" height="${px(r)}" rx="3"/><circle class="dm-solid" cx="${px(-r * .5)}" cy="${px(r * .5)}" r="${px(r * .35)}"/><circle class="dm-solid" cx="${px(r * .5)}" cy="${px(r * .5)}" r="${px(r * .35)}"/>`,
+          landmark:r => `<path class="dm-solid" d="M0 ${px(-r)}L${px(r * .3)} ${px(-r * .3)}L${px(r)} 0L${px(r * .3)} ${px(r * .3)}L0 ${px(r)}L${px(-r * .3)} ${px(r * .3)}L${px(-r)} 0L${px(-r * .3)} ${px(-r * .3)}Z"/>`,
+          general:r => `<path class="dm-solid" d="M${px(-r * .8)} ${px(r * .6)}L${px(-r)} ${px(-r * .5)}L${px(-r * .4)} 0L0 ${px(-r * .8)}L${px(r * .4)} 0L${px(r)} ${px(-r * .5)}L${px(r * .8)} ${px(r * .6)}Z"/>`,
+          clash:r => `<path class="dm-swords" d="M${px(-r)} ${px(-r)}L${px(r)} ${px(r)}M${px(r)} ${px(-r)}L${px(-r)} ${px(r)}M${px(-r)} ${px(r * .4)}L${px(-r * .4)} ${px(r)}M${px(r)} ${px(r * .4)}L${px(r * .4)} ${px(r)}"/>`,
+          tomb:r => `<rect class="dm-terrain" x="${px(-r)}" y="${px(-r * .75)}" width="${px(r * 2)}" height="${px(r * 1.5)}"/><path class="dm-line" d="M${px(-r)} ${px(-r * .75)}L${px(r)} ${px(r * .75)}M${px(r)} ${px(-r * .75)}L${px(-r)} ${px(r * .75)}"/>`,
+          pillar:r => `<circle class="dm-terrain" r="${px(r)}"/>`,
+          gate:r => `<path class="dm-area" d="M${px(-r)} 0A${px(r)} ${px(r)} 0 0 1 ${px(r)} 0Z"/>`,
+          water:r => `<path class="dm-water" d="M${px(-r)} 0A${px(r)} ${px(r)} 0 0 1 ${px(r)} 0Z"/>`,
+          hill:(r,item) => [1,.68].map(k => `<ellipse class="dm-terrain" rx="${px(r * k)}" ry="${px(r * k * (item.tall || .5))}"/>`).join(''),
+          woods:r => [[-.5,.2],[.4,.45],[.1,-.45],[.75,-.3],[-.6,-.55]].map(([x,y]) => `<circle class="dm-wood" cx="${px(x * r)}" cy="${px(y * r)}" r="${px(r * .48)}"/>`).join(''),
+          marsh:r => [[-.7,-.4],[.1,-.6],[.7,-.1],[-.3,.1],[.3,.5],[-.7,.6]].map(([x,y]) => `<path class="dm-line" d="M${px(x * r - 8)} ${px(y * r - 7)}l5 8m3 -11v11m8 -8l-5 8"/>`).join(''),
+          house:r => `<rect class="dm-terrain" x="${px(-r)}" y="${px(-r * .75)}" width="${px(r * 2)}" height="${px(r * 1.5)}"/><path class="dm-line" d="M${px(-r)} 0H${px(r)}"/>`,
+          ruin:r => `<path class="dm-terrain" d="M${px(-r)} ${px(-r * .75)}H${px(r)}V${px(-r * .1)}L${px(r * .4)} ${px(r * .1)}L${px(r * .5)} ${px(r * .75)}H${px(-r)}Z"/>`,
+          stakes:(r,item) => `<g${item.turn ? ` transform="rotate(${item.turn})"` : ''}><path class="dm-line" d="M${px(-r)} 0H${px(r)}"/><path class="dm-line" d="${[-.9,-.6,-.3,0,.3,.6,.9].map(k => `M${px(k * r - 4)} -8l8 16`).join('')}"/></g>`,
+          cliff:r => `<path class="dm-cliff" d="M${px(-r / 2)} 0H${px(r / 2)}"/>`
+        };
+        const POINTS = ['stone','tower','cart','landmark','general','clash'];
+        const features = map.features.map(item => {
+          if (item.pts) return `<path class="dm-${item.t}" style="stroke-width:${px(R(item.w))}px" d="${smooth(item.pts)}"/>`;
+          const x = X(item.at[0]), y = Y(item.at[1]), r = R(item.r), ring = item.goal && POINTS.includes(item.t);
+          if (item.t === 'marker') return `<circle class="dm-marker" cx="${x}" cy="${y}" r="19"/>${label(x,y + 8,item.n,'dm-count')}`;
+          return `<g class="${item.goal ? 'dm-goal' : ''}" transform="translate(${x} ${y})">${ring ? `<circle class="dm-ring" r="${px(Math.max(r * 1.35,20))}"/>` : ''}${DRAW[item.t](r,item)}</g>`;
+        }).join('');
+        const featureLabels = map.features.filter(item => item.name).map(item => {
+          if (item.label) return label(X(item.label[0]),Y(item.label[1]) + 7,item.name,item.goal ? 'dm-goal-label' : 'dm-note');
+          const x = X(item.at[0]), y = Y(item.at[1]), r = R(item.r), inside = ['gate','water'].includes(item.t);
+          return label(x,inside ? y - r * .42 : ['hill'].includes(item.t) ? y + 7 : y + Math.max(r * (POINTS.includes(item.t) ? 1.35 : .8),20) + 22,item.name,item.goal ? 'dm-goal-label' : 'dm-note');
+        }).join('');
+        const dims = (map.dims || []).map(([x1,y1,x2,y2,printed]) => {
+          const ax = X(x1), ay = Y(y1), bx = X(x2), by = Y(y2), length = table.length(printed || Math.hypot(x2 - x1,y2 - y1));
+          const upright = ax === bx, flip = upright && ax > 660;
+          return `<path class="dm-dim" d="M${ax} ${ay}L${bx} ${by}"/><text class="dm-inches${flip ? ' is-flipped' : upright ? ' is-upright' : ''}" x="${px((ax + bx) / 2 + (flip ? -9 : upright ? 9 : ay === by ? 0 : 12))}" y="${px((ay + by) / 2 + (ay === by ? -8 : 7))}">${length}″</text>`;
+        }).join('');
+        const arrows = (map.arrows || []).map(arrow => `<path class="dm-arrow ${tone(arrow.who)}" d="${path(arrow.pts)}"/>${arrow.name ? label(X(arrow.label[0]),Y(arrow.label[1]) + 7,arrow.name,arrow.goal ? 'dm-goal-label' : 'dm-note') : ''}`).join('');
+        const guides = [map.mid ? [[0,24],[72,24]] : null,map.line || null,...(map.quarters ? [[[22,0],[22,30]],[[0,15],[44,15]]] : [])].filter(Boolean).map(points_ => `<path class="dm-guide" d="${path(points_)}"/>`).join('');
+        const key = scenario.neutral
+          ? (map.zones.some(zone => zone.who === 'A') ? '<li>Roll off for zones A and B</li>' : '<li>Six equal zones</li>')
+          : [['attacker','Attacker'],['defender','Defender']].map(([who,role]) => `<li><i class="dm-swatch ${tone(who)}"></i>${role}: ${safe(names[sideOf(who)])}</li>`).join('') + (map.zones.some(zone => zone.who === 'open') ? '<li>Six equal zones, open to either side</li>' : '');
+        const goal = scenario.goal || 'Destroy the enemy army';
+        return `<figure class="deployment-map">
+          <figcaption><b>Objective:</b> ${safe(goal)}</figcaption>
+          <svg viewBox="0 0 720 ${px(H)}" role="img" aria-label="${safe(`Deployment map for ${scenario.name} on a ${width} by ${height} inch table. Objective: ${goal}.`)}">
+            <defs><marker id="dmDim" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#cfc4b2"/></marker><marker id="dmArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f3e6c4"/></marker></defs>
+            <rect class="dm-ground" width="720" height="${px(H)}"/>${zones}${guides}${features}${dims}${arrows}${zoneLabels}${featureLabels}
+          </svg>
+          <ul class="dm-key">${key}</ul>
+          <p class="campaign-note">${width}″ × ${height}″ table${table.shrunk ? ', with the printed distances shrunk to fit' : ''}.${map.north ? ' North is at the top.' : ''}</p>
+        </figure>`;
       }
       function oldWorldScenarioMarkup(campaign,index,played) {
         const facts = oldWorldScenarioFacts(campaign,index);
         if (!facts) return '';
-        const { scenario, attackerName, defenderName, objective, forces, rules, source } = facts;
-        if (played) return `<p class="campaign-note"><strong>${safe(scenario.name)}</strong>, with ${safe(attackerName)} attacking.</p>`;
+        const { scenario, attackerName, defenderName, forces, rules, source } = facts;
+        if (played) return `<p class="campaign-note"><strong>${safe(scenario.name)}</strong>${scenario.neutral ? '' : `, with ${safe(attackerName)} attacking`}.</p>`;
         return `<div class="scenario-card">
-          <p><strong>${safe(scenario.name)}</strong>: ${safe(scenario.hook)} <strong>${safe(attackerName)}</strong> attacks as ${safe(scenario.attacker)}, and <strong>${safe(defenderName)}</strong> defends as ${safe(scenario.defender)}.</p>
-          <p><b>Setup:</b> ${safe(scenario.setup)}</p>
+          <p><strong>${safe(scenario.name)}</strong>: ${safe(scenario.hook)}${scenario.neutral ? '' : ` <strong>${safe(attackerName)}</strong> attacks as ${safe(scenario.attacker)}, and <strong>${safe(defenderName)}</strong> defends as ${safe(scenario.defender)}.`}</p>
+          ${facts.map}
+          <p><b>How to win:</b> ${facts.win}</p>
+          <p><b>Setup:</b> ${facts.setup}</p>
           ${forces}
-          <p><b>Objective:</b> Standard Victory Points, plus the following. ${objective}</p>
           ${rules}
           <p class="campaign-note">${safe(scenario.length)} · ${source}</p>
         </div>`;
+      }
+      // Old World battle mode outside a campaign: any scenario, starting with a plain battle.
+      let practiceScenario = 'open-battle';
+      function practiceBriefMarkup() {
+        const scenario = oldWorldScenarios.find(entry => entry.id === practiceScenario) || oldWorldScenarios[0];
+        if (!scenario) return '';
+        const facts = scenarioFacts(scenario,'a',{ a:data.name || 'Your army', b:'Your opponent' },Number(data.builder?.pointsLimit) || 500);
+        const options = (title,list) => `<optgroup label="${title}">${list.map(entry => `<option value="${entry.id}"${entry.id === scenario.id ? ' selected' : ''}>${safe(entry.name)}</option>`).join('')}</optgroup>`;
+        return `<section class="battle-brief" id="practiceBrief" aria-label="Scenario and objectives">
+          <div class="practice-pick"><label for="practiceScenario">Scenario</label><select id="practiceScenario">${options('Main rulebook',oldWorldScenarios.filter(entry => entry.rulebook))}${options('Arcane Journals',oldWorldScenarios.filter(entry => !entry.rulebook))}</select><button type="button" class="button small" data-practice-draw><svg width="13" height="13" aria-hidden="true"><use href="#i-dice"/></svg>Draw one</button></div>
+          <h3>${safe(scenario.name)}</h3>
+          <p>${safe(scenario.hook)}</p>
+          ${battlePlanMarkup(facts,'')}
+        </section>`;
+      }
+      function setPracticeScenario(id) {
+        practiceScenario = id;
+        const brief = $('#practiceBrief');
+        if (brief) brief.outerHTML = practiceBriefMarkup();
+      }
+      document.addEventListener('change', event => { if (event.target.id === 'practiceScenario') { setPracticeScenario(event.target.value); $('#practiceScenario')?.focus(); } });
+      document.addEventListener('click', event => {
+        if (!event.target.closest('[data-practice-draw]')) return;
+        const points = Number(data.builder?.pointsLimit) || 500;
+        setPracticeScenario(drawOldWorldScenario(oldWorldScenarios.filter(entry => !entry.rulebook && points <= (entry.maxPoints || Infinity)).map(entry => entry.id),[practiceScenario]));
+        $('[data-practice-draw]')?.focus();
+      });
+      // Map, how to win, sides and setup of an Old World battle.
+      function battlePlanMarkup(facts,sides) {
+        return `<div class="battle-brief-plan">${facts.map}<div>
+            <div class="battle-brief-win"><h4>How to win</h4><p>${facts.win}</p>${facts.points}<p><b>Length:</b> ${safe(facts.scenario.length)}</p></div>
+            ${sides}
+          </div></div>
+          <div class="battle-brief-setup"><p><b>Setup:</b> ${facts.setup}</p>${facts.forces}${facts.rules ? `<p><b>Scenario rules</b></p>${facts.rules}` : ''}<p class="campaign-note">${facts.source}</p></div>`;
       }
       // The scenario, roles and objectives of one campaign battle, shown at the top of battle mode.
       function battleBriefMarkup(campaign,index) {
@@ -3650,22 +3842,21 @@
         const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null, facts = type === 'O' ? oldWorldScenarioFacts(campaign,index) : null;
         if (!facts && !roles?.matchup) return '';
         const attacker = facts?.attacker || roles.attacker, name = facts?.scenario.name || roles.matchup.scenario;
-        const win = facts ? `Standard Victory Points, plus the following. ${facts.objective}` : safe(SCENARIO_OBJECTIVES[name] || 'Use the selected scenario’s published victory condition.');
+        const win = facts ? facts.win : safe(SCENARIO_OBJECTIVES[name] || 'Use the selected scenario’s published victory condition.');
         const hook = facts?.scenario.hook || roles.matchup.hook;
         const sides = [attacker,attacker === 'a' ? 'b' : 'a'].map((side,i) => {
           const role = i ? 'defender' : 'attacker', quest = side === 'a' ? campaign.questA : campaign.questB;
           const aim = facts ? { focus:oldWorldQuestRule(quest).detail } : mordheimQuestObjective(quest,role,name);
-          return `<div class="battle-brief-side"><h4><span>${safe(challengeSideName(campaign,side))}</span> <span class="badge">${i ? 'Defender' : 'Attacker'}</span></h4>${facts ? `<p>Fights as ${safe(facts.scenario[role])}.</p>` : ''}<p><b>Quest: ${safe(quest)}.</b> ${safe(aim.focus)}${aim.credit ? ` ${safe(aim.credit)}` : ''}</p></div>`;
+          return `<div class="battle-brief-side"><h4><span>${safe(challengeSideName(campaign,side))}</span> ${facts?.scenario.neutral ? '' : `<span class="badge">${i ? 'Defender' : 'Attacker'}</span>`}</h4>${facts && !facts.scenario.neutral ? `<p>Fights as ${safe(facts.scenario[role])}.</p>` : ''}<p><b>Quest: ${safe(quest)}.</b> ${safe(aim.focus)}${aim.credit ? ` ${safe(aim.credit)}` : ''}</p></div>`;
         }).join('');
         const boon = type === 'O' && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon;
         return `<section class="battle-brief" aria-label="Scenario and objectives">
           <h3>${safe(name)}</h3>
           ${campaign.mapId ? campaignFrontMarkup(campaign,index,false) : ''}
           <p>${safe(hook.charAt(0).toUpperCase() + hook.slice(1))}</p>
-          <div class="battle-brief-win"><h4>How to win</h4><p>${win}</p>${facts ? `<p><b>Length:</b> ${safe(facts.scenario.length)}</p>` : ''}</div>
-          <div class="battle-brief-sides">${sides}</div>
+          ${facts ? battlePlanMarkup(facts,`<div class="battle-brief-sides">${sides}</div>`) : `<div class="battle-brief-win"><h4>How to win</h4><p>${win}</p></div>
+          <div class="battle-brief-sides">${sides}</div>`}
           ${boon ? `<div class="success-box"><strong>${safe(challengeSideName(campaign,campaign.results[index - 1].winner))} holds the ${safe(boon.name || boon.title)}:</strong> ${safe(boon.effect)}</div>` : ''}
-          ${facts ? `<div class="battle-brief-setup"><p><b>Setup:</b> ${safe(facts.scenario.setup)}</p>${facts.forces}${facts.rules ? `<p><b>Scenario rules</b></p>${facts.rules}` : ''}<p class="campaign-note">${facts.source}</p></div>` : ''}
         </section>`;
       }
       // Battle mode for a single army leads with its campaign's next battle, when that battle is this game.
@@ -3678,9 +3869,7 @@
         if (type === 'M') {
           if (nextType === 'O') {
             const theme = SCENARIO_BOONS[matchup?.scenario]?.name || 'scenario-themed boon';
-            const pool = arcanePoolFor(campaign).map(entry => arcaneScenarios.find(scenario => scenario.id === entry.id)?.name).filter(Boolean);
-            const poolText = pool.length ? ` (${pool.length > 1 ? `${pool.slice(0,-1).join(', ')} or ${pool[pool.length - 1]}` : pool[0]})` : '';
-            return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle${safe(poolText)}; in a draw, meeting the objective still earns a mark.</div>`;
+            return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle; in a draw, meeting the objective still earns a mark. That battle’s scenario is drawn from the rulebook and the Arcane Journals.</div>`;
           }
           if (nextType === 'M') return '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>';
           return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
@@ -3863,7 +4052,6 @@
         campaign.scenarioSelections = {};
         campaign.scenarioDeck = {};
         campaign.owSelections = {};
-        campaign.owDeck = {};
         campaign.sites = {};
         warBook.mapId = campaign.mapId; warSelection = { regionId:campaign.regionId, siteId:null };
         saveWarBook();
@@ -5709,7 +5897,7 @@
         const sides = [['a',campaign.challengerId,aName],['b',campaign.challengedId,bName]].map(([side,rosterId,name]) => {
           const roster = rosterById(rosterId);
           if (!roster) return `<section class="battle-side"><div class="empty">${safe(name)} is no longer in the roster list.</div></section>`;
-          const attacker = roles?.attacker || owFound?.attacker;
+          const attacker = roles?.attacker || (owFound?.scenario.neutral ? '' : owFound?.attacker);
           const role = attacker ? (attacker === side ? 'Attacker' : 'Defender') : '';
           const markup = withRoster(rosterId, () => type === 'M' ? mordheimBattleMarkup() : oldWorldBattleMarkup())
             .replace(/(id="|data-target-id="|href="#)(mordheim-battle-)/g,`$1${side}-$2`);
