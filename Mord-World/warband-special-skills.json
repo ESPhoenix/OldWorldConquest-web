@@ -1,0 +1,952 @@
+{
+  "description": "Warband-specific skills for the advance picker: a short summary of what each one does, written for this app. warbands names the lists each skill belongs to. listsByProfile overrides which lists a profile uses (the default is its warband’s own list); wizards gives the skill types and lists of each wizard proxy. Anything missing here is treated as having no published skill table. opens lists what a skill lets its owner choose from afterwards.",
+  "skills": {
+    "shaggy-hide": {
+      "name": "Shaggy Hide",
+      "category": "Special",
+      "effect": "Thick fur gives a 6+ armour save that stacks with worn armour.",
+      "warbands": [
+        "beastmen-raiders"
+      ]
+    },
+    "mutant": {
+      "name": "Mutant",
+      "category": "Special",
+      "effect": "May buy one mutation.",
+      "warbands": [
+        "beastmen-raiders",
+        "marauders-of-chaos"
+      ]
+    },
+    "fearless": {
+      "name": "Fearless",
+      "category": "Special",
+      "effect": "Never tests for Fear or for being All Alone.",
+      "warbands": [
+        "beastmen-raiders"
+      ]
+    },
+    "horned-one": {
+      "name": "Horned One",
+      "category": "Special",
+      "effect": "Makes one extra attack at its own Strength in a turn it charges.",
+      "warbands": [
+        "beastmen-raiders"
+      ]
+    },
+    "bellowing-roar": {
+      "name": "Bellowing Roar",
+      "category": "Special",
+      "effect": "Chief only. Failed Rout tests can be re-rolled.",
+      "warbands": [
+        "beastmen-raiders"
+      ]
+    },
+    "manhater": {
+      "name": "Manhater",
+      "category": "Special",
+      "effect": "Hates every human warband.",
+      "warbands": [
+        "beastmen-raiders"
+      ]
+    },
+    "master-of-blades": {
+      "name": "Master of Blades",
+      "category": "Special",
+      "effect": "Parries on a tie as well as a win. With two parrying weapons, can parry two attacks.",
+      "warbands": [
+        "dwarf-treasure-hunters"
+      ]
+    },
+    "extra-tough": {
+      "name": "Extra Tough",
+      "category": "Special",
+      "effect": "When rolling on the Serious Injury table, may re-roll once and must keep the second result.",
+      "warbands": [
+        "dwarf-treasure-hunters",
+        "dwarf-rangers",
+        "sons-of-hashut"
+      ]
+    },
+    "resource-hunter": {
+      "name": "Resource Hunter",
+      "category": "Special",
+      "effect": "Changes one Exploration die by 1, up or down.",
+      "warbands": [
+        "dwarf-treasure-hunters",
+        "dwarf-rangers"
+      ]
+    },
+    "true-grit": {
+      "name": "True Grit",
+      "category": "Special",
+      "effect": "Injury rolls count as 1–3 knocked down, 4–5 stunned, 6 out of action.",
+      "warbands": [
+        "dwarf-treasure-hunters",
+        "dwarf-rangers",
+        "sons-of-hashut"
+      ]
+    },
+    "thick-skull": {
+      "name": "Thick Skull",
+      "category": "Special",
+      "effect": "A stunned result becomes knocked down on a 3+, or on a 2+ with a helmet.",
+      "warbands": [
+        "dwarf-treasure-hunters",
+        "dwarf-rangers",
+        "sons-of-hashut"
+      ]
+    },
+    "dwarf-combat-master": {
+      "name": "Combat Master (Dwarf)",
+      "category": "Special",
+      "effect": "Parries on a tie as well as a win. With two parrying weapons, can parry two attacks.",
+      "warbands": [
+        "dwarf-rangers"
+      ]
+    },
+    "ferocious-charge": {
+      "name": "Ferocious Charge",
+      "category": "Special",
+      "effect": "Troll Slayers only. Doubles Attacks on the turn it charges, at −1 to hit.",
+      "warbands": [
+        "dwarf-treasure-hunters-slayer",
+        "dwarf-rangers-slayer"
+      ]
+    },
+    "monster-slayer": {
+      "name": "Monster Slayer",
+      "category": "Special",
+      "effect": "Troll Slayers only. Always wounds on a 4+ whatever the target’s Toughness, or better if its Strength allows.",
+      "warbands": [
+        "dwarf-treasure-hunters-slayer",
+        "dwarf-rangers-slayer"
+      ]
+    },
+    "berserker": {
+      "name": "Berserker",
+      "category": "Special",
+      "effect": "Troll Slayers only. +1 to hit on the turn it charges.",
+      "warbands": [
+        "dwarf-treasure-hunters-slayer",
+        "dwarf-rangers-slayer"
+      ]
+    },
+    "ard-ead": {
+      "name": "’Ard ’Ead",
+      "category": "Special",
+      "effect": "A stunned result becomes knocked down on a 3+, or on a 2+ with a helmet.",
+      "warbands": [
+        "orc-mob",
+        "black-orcs"
+      ]
+    },
+    "waaagh": {
+      "name": "Waaagh!",
+      "category": "Special",
+      "effect": "Adds D3\" to its charge range.",
+      "warbands": [
+        "orc-mob",
+        "black-orcs"
+      ]
+    },
+    "ere-we-go": {
+      "name": "’Ere We Go!",
+      "category": "Special",
+      "effect": "Ignores Fear tests when charging.",
+      "warbands": [
+        "orc-mob",
+        "black-orcs"
+      ]
+    },
+    "da-cunnin-plan": {
+      "name": "Da Cunnin’ Plan",
+      "category": "Special",
+      "effect": "Boss only. Failed Rout tests can be re-rolled while the Boss is still fighting.",
+      "warbands": [
+        "orc-mob",
+        "black-orcs"
+      ]
+    },
+    "well-ard": {
+      "name": "Well ’Ard",
+      "category": "Special",
+      "effect": "Adds 1 to every armour save.",
+      "warbands": [
+        "orc-mob"
+      ]
+    },
+    "eadbasher": {
+      "name": "’Eadbasher",
+      "category": "Special",
+      "effect": "Knocked down results it causes in hand-to-hand combat become stunned.",
+      "warbands": [
+        "orc-mob",
+        "black-orcs"
+      ]
+    },
+    "proven-warrior": {
+      "name": "Proven Warrior",
+      "category": "Special",
+      "effect": "Young’un with Black Orc blood and 25 experience only. Becomes a full Black Orc, with that model’s rules, equipment and skill lists.",
+      "warbands": [
+        "black-orcs"
+      ]
+    },
+    "bull-rush": {
+      "name": "Bull Rush",
+      "category": "Special",
+      "effect": "On the charge, swaps all its attacks for one at +1 to hit. If it hits, the target is knocked down with no roll to wound.",
+      "warbands": [
+        "ostlander"
+      ]
+    },
+    "foul-odour": {
+      "name": "Foul Odour",
+      "category": "Special",
+      "effect": "Living enemies are −1 to hit it in hand-to-hand combat. It can’t carry open flames, and fire attacks hit it at +1 Strength.",
+      "warbands": [
+        "ostlander"
+      ]
+    },
+    "taunt": {
+      "name": "Taunt",
+      "category": "Special",
+      "effect": "Instead of shooting or casting, picks a visible enemy as if shooting. If that enemy fails a Leadership test, it must spend its next move trying to reach the taunter.",
+      "warbands": [
+        "ostlander"
+      ]
+    },
+    "animal-friendship": {
+      "name": "Animal Friendship",
+      "category": "Special",
+      "effect": "Ordinary animals never attack it, and up to two of its wardogs don’t count towards the warband’s size.",
+      "warbands": [
+        "ostlander"
+      ]
+    },
+    "blood-oath": {
+      "name": "Blood Oath",
+      "category": "Special",
+      "effect": "Leader only. Re-roll one failed Rout test per game.",
+      "warbands": [
+        "ostlander"
+      ]
+    },
+    "virtue-of-purity": {
+      "name": "Virtue of Purity",
+      "category": "Special",
+      "effect": "Any spell cast at the knight is dispelled on a 4+.",
+      "warbands": [
+        "bretonnian"
+      ]
+    },
+    "virtue-of-valour": {
+      "name": "Virtue of Valour",
+      "category": "Special",
+      "effect": "Re-rolls missed hand-to-hand attacks against an enemy with higher Strength.",
+      "warbands": [
+        "bretonnian"
+      ]
+    },
+    "virtue-of-discipline": {
+      "name": "Virtue of Discipline",
+      "category": "Special",
+      "effect": "Once per game, re-roll a failed Rout test while the knight is on their feet.",
+      "warbands": [
+        "bretonnian"
+      ]
+    },
+    "virtue-of-noble-disdain": {
+      "name": "Virtue of Noble Disdain",
+      "category": "Special",
+      "effect": "Hates every enemy carrying a missile weapon.",
+      "warbands": [
+        "bretonnian"
+      ]
+    },
+    "virtue-of-impetuous": {
+      "name": "Virtue of Impetuous",
+      "category": "Special",
+      "effect": "Adds D3\" to each charge.",
+      "warbands": [
+        "bretonnian"
+      ]
+    },
+    "fury-of-khaine": {
+      "name": "Fury of Khaine",
+      "category": "Special",
+      "effect": "After taking all its opponents out of action, follows up 4\". Reaching a new enemy starts a fight next turn that counts as a charge. Own turn only.",
+      "warbands": [
+        "dark-elves"
+      ]
+    },
+    "powerful-build": {
+      "name": "Powerful Build",
+      "category": "Special",
+      "effect": "Opens up the Strength skill list from now on. Not for spellcasters, and no more than two models per warband.",
+      "warbands": [
+        "dark-elves",
+        "shadow-warriors"
+      ],
+      "opens": {
+        "categories": [
+          "Strength"
+        ]
+      }
+    },
+    "fey-quickness": {
+      "name": "Fey Quickness",
+      "category": "Special",
+      "effect": "Avoids melee and missile hits on a 6. With Step Aside or Dodge, that type is avoided on a 4+.",
+      "warbands": [
+        "dark-elves"
+      ]
+    },
+    "infiltration": {
+      "name": "Infiltration",
+      "category": "Special",
+      "effect": "Sets up after the enemy, more than 12\" from any of them and out of sight.",
+      "warbands": [
+        "dark-elves",
+        "shadow-warriors",
+        "lizardmen-skink",
+        "night-goblins"
+      ]
+    },
+    "master-of-poisons": {
+      "name": "Master of Poisons",
+      "category": "Special",
+      "effect": "Instead of looking for rare items, brews D3−1 doses of Dark Venom for the next battle. They can’t be sold or traded.",
+      "warbands": [
+        "dark-elves"
+      ]
+    },
+    "banditry": {
+      "name": "Banditry",
+      "category": "Special",
+      "effect": "Instead of looking for rare items, roll a D6. On 2–6 the warband gains D6+1 gold; on a 1, roll on the Serious Injury table.",
+      "warbands": [
+        "hochland-bandits"
+      ]
+    },
+    "hide-in-shadows": {
+      "name": "Hide in Shadows",
+      "category": "Special",
+      "effect": "Enemies halve their Initiative when trying to spot it while hidden.",
+      "warbands": [
+        "hochland-bandits",
+        "shadow-warriors"
+      ]
+    },
+    "jump-back": {
+      "name": "Jump Back",
+      "category": "Special",
+      "effect": "At the start of its move, passes an Initiative test to step 1\" out of combat and then act as normal. On a failure it strikes last.",
+      "warbands": [
+        "hochland-bandits"
+      ]
+    },
+    "sniper": {
+      "name": "Sniper",
+      "category": "Special",
+      "effect": "May shoot or cast while hidden and stay hidden. Bandits can’t do this with blackpowder; for Shadow Warriors, a surviving target may try to spot the shooter.",
+      "warbands": [
+        "hochland-bandits",
+        "shadow-warriors"
+      ]
+    },
+    "throw-voice": {
+      "name": "Throw Voice",
+      "category": "Special",
+      "effect": "When an enemy tries to spot it while hidden, stays hidden on a 4+.",
+      "warbands": [
+        "hochland-bandits"
+      ]
+    },
+    "great-hunter": {
+      "name": "Great Hunter",
+      "category": "Special",
+      "effect": "A further −1 to hit it when it is in cover, for −2 in all.",
+      "warbands": [
+        "lizardmen-skink"
+      ]
+    },
+    "bellowing-battle-roar": {
+      "name": "Bellowing Battle Roar",
+      "category": "Special",
+      "effect": "Enemies touching it are −1 to hit in the first round of combat.",
+      "warbands": [
+        "lizardmen-saurus"
+      ]
+    },
+    "toughened-hide": {
+      "name": "Toughened Hide",
+      "category": "Special",
+      "effect": "Only goes out of action on an injury roll of 6.",
+      "warbands": [
+        "lizardmen-saurus"
+      ]
+    },
+    "barbarian-courage": {
+      "name": "Barbarian Courage",
+      "category": "Special",
+      "effect": "Never tests for being All Alone, and may re-roll failed Fear tests.",
+      "warbands": [
+        "norse"
+      ]
+    },
+    "norse-battle-tongue": {
+      "name": "Battle Tongue (Norse)",
+      "category": "Special",
+      "effect": "Leader only. Friends within 12\" can use its Leadership, instead of 6\".",
+      "warbands": [
+        "norse"
+      ]
+    },
+    "berserk-charge": {
+      "name": "Berserk Charge",
+      "category": "Special",
+      "effect": "Re-rolls missed attacks on the charge with an axe or double-handed weapon.",
+      "warbands": [
+        "norse"
+      ]
+    },
+    "crushing-blow": {
+      "name": "Crushing Blow",
+      "category": "Special",
+      "effect": "Its attacks can’t be parried.",
+      "warbands": [
+        "norse"
+      ]
+    },
+    "shield-master": {
+      "name": "Shield Master",
+      "category": "Special",
+      "effect": "May parry with a shield as well as taking its 6+ save.",
+      "warbands": [
+        "norse"
+      ]
+    },
+    "see-in-shadows": {
+      "name": "See in Shadows",
+      "category": "Special",
+      "effect": "Can charge enemies it can’t see at any distance it can reach, instead of only within 4\".",
+      "warbands": [
+        "shadow-warriors"
+      ]
+    },
+    "master-of-runes": {
+      "name": "Master of Runes",
+      "category": "Special",
+      "effect": "Shadow Weaver only. +1 to dispel with Elven Runestones, and one friend may re-roll one failed armour save or parry each battle.",
+      "warbands": [
+        "shadow-warriors"
+      ]
+    },
+    "black-hunger": {
+      "name": "Black Hunger",
+      "category": "Special",
+      "effect": "Use at the start of a turn: +1 Attack and +D3\" movement that turn, then takes D3 Strength 3 hits with no armour save.",
+      "warbands": [
+        "skaven-pestilens"
+      ]
+    },
+    "censer-bearer": {
+      "name": "Censer Bearer",
+      "category": "Special",
+      "effect": "Needs Black Hunger. Gains Frenzy, but may only fight with a censer.",
+      "warbands": [
+        "skaven-pestilens"
+      ]
+    },
+    "rotten-body": {
+      "name": "Rotten Body",
+      "category": "Special",
+      "effect": "Immune to poison and disease. If its own censer takes it out of action, it recovers without an injury roll.",
+      "warbands": [
+        "skaven-pestilens"
+      ]
+    },
+    "contagious": {
+      "name": "Contagious",
+      "category": "Special",
+      "effect": "Needs Rotten Body. An enemy who takes it out of action in combat must roll its Toughness or less on a D6, or suffer a wound. A 6 always wounds, and Undead and Possessed are immune.",
+      "warbands": [
+        "skaven-pestilens"
+      ]
+    },
+    "ignore-pain": {
+      "name": "Ignore Pain",
+      "category": "Special",
+      "effect": "Needs Resilient. Stunned results count as knocked down.",
+      "warbands": [
+        "skaven-pestilens"
+      ]
+    },
+    "drive-chariot": {
+      "name": "Drive Chariot",
+      "category": "Academic",
+      "effect": "Can drive a chariot properly. Without this, a driver can’t charge with one.",
+      "warbands": [
+        "tomb-guardians"
+      ]
+    },
+    "energy-focus": {
+      "name": "Energy Focus",
+      "category": "Special",
+      "effect": "When unarmed, gives up any number of Attacks for +1 Strength each.",
+      "warbands": [
+        "battle-monks-of-cathay"
+      ]
+    },
+    "lightning-speed": {
+      "name": "Lightning Speed",
+      "category": "Special",
+      "effect": "Triples Movement when running or charging, and may run with enemies within 8\".",
+      "warbands": [
+        "battle-monks-of-cathay"
+      ]
+    },
+    "leap-of-faith": {
+      "name": "Leap of Faith",
+      "category": "Special",
+      "effect": "Can’t be intercepted when charging. Leaves combat without a test, and may charge again in the same turn.",
+      "warbands": [
+        "battle-monks-of-cathay"
+      ]
+    },
+    "human-shield": {
+      "name": "Human Shield",
+      "category": "Special",
+      "effect": "When fighting two or more enemies, may give up its attacks and test Initiative after the first has struck. On a pass, the second enemy hits the first instead.",
+      "warbands": [
+        "battle-monks-of-cathay"
+      ]
+    },
+    "warmonger": {
+      "name": "Warmonger",
+      "category": "Special",
+      "effect": "Emissary only. Before a battle, pass a Leadership test to gain D3+1 Raging Peasants with Hatred for that game, even above the size limit.",
+      "warbands": [
+        "battle-monks-of-cathay"
+      ]
+    },
+    "renowned-virtue": {
+      "name": "Renowned Virtue",
+      "category": "Special",
+      "effect": "Learns one Virtue from the Bretonnian knights’ list. Once only.",
+      "warbands": [
+        "bretonnian-chapel-guard"
+      ],
+      "opens": {
+        "warbands": [
+          "bretonnian"
+        ]
+      }
+    },
+    "questing-vow": {
+      "name": "Questing Vow",
+      "category": "Special",
+      "effect": "Questing Knight only. Re-rolls failed Leadership tests, including Rout tests, while facing a Fear-causing enemy.",
+      "warbands": [
+        "bretonnian-chapel-guard"
+      ]
+    },
+    "shield-bash": {
+      "name": "Shield Bash",
+      "category": "Special",
+      "effect": "One extra attack each turn with a shield, at −1 Strength, treated as a club.",
+      "warbands": [
+        "bretonnian-chapel-guard"
+      ]
+    },
+    "bulging-muscles": {
+      "name": "Bulging Muscles",
+      "category": "Special",
+      "effect": "Keeps the Strength bonus of flails and morning stars after the first round.",
+      "warbands": [
+        "bretonnian-chapel-guard"
+      ]
+    },
+    "untiring": {
+      "name": "Untiring",
+      "category": "Special",
+      "effect": "No movement penalty for armour on foot, and only magic can reduce its armour save below 5+.",
+      "warbands": [
+        "bretonnian-chapel-guard"
+      ]
+    },
+    "noblesse-obliges": {
+      "name": "Noblesse Obliges",
+      "category": "Special",
+      "effect": "Immune to Fear, and gets an extra attack at its own Strength against knocked down enemies.",
+      "warbands": [
+        "cursed-cavalcade"
+      ]
+    },
+    "torturer": {
+      "name": "Torturer",
+      "category": "Special",
+      "effect": "Each unsaved wound it causes in combat lowers the target’s Strength by 1 for the battle, to a minimum of 1. Undead are immune.",
+      "warbands": [
+        "cursed-cavalcade"
+      ]
+    },
+    "duelist": {
+      "name": "Duelist",
+      "category": "Special",
+      "effect": "At the end of combat, a lone opponent that isn’t large must pass a Strength test or be pushed 2\". If it is pushed into another model, both take a Strength 2 hit.",
+      "warbands": [
+        "cursed-cavalcade"
+      ]
+    },
+    "master-of-arms": {
+      "name": "Master of Arms",
+      "category": "Special",
+      "effect": "May use one Difficult to Use weapon together with a hand weapon.",
+      "warbands": [
+        "maneaters"
+      ]
+    },
+    "crude-belch": {
+      "name": "Crude Belch",
+      "category": "Special",
+      "effect": "Once per new opponent, enemies fighting it must pass a Leadership test or be −1 to hit that turn.",
+      "warbands": [
+        "maneaters"
+      ]
+    },
+    "maneater": {
+      "name": "Maneater",
+      "category": "Special",
+      "effect": "Learns one Shooting or Academic skill straight away. Once only, and not for the Guide.",
+      "warbands": [
+        "maneaters"
+      ],
+      "opens": {
+        "categories": [
+          "Shooting",
+          "Academic"
+        ]
+      }
+    },
+    "bull-charge": {
+      "name": "Bull Charge",
+      "category": "Special",
+      "effect": "On the charge, swaps all its attacks for one at +1 to hit. If it hits, the target is knocked down.",
+      "warbands": [
+        "maneaters"
+      ]
+    },
+    "dog-of-war": {
+      "name": "Dog of War",
+      "category": "Special",
+      "effect": "Leader only. The warband can hire Hired Swords open to Mercenaries. They leave if the leader dies.",
+      "warbands": [
+        "maneaters"
+      ]
+    },
+    "ogre-bellowing-roar": {
+      "name": "Bellowing Roar (Ogre)",
+      "category": "Special",
+      "effect": "Leader only. Re-roll the first failed Rout test.",
+      "warbands": [
+        "maneaters"
+      ]
+    },
+    "chosen-of-chaos": {
+      "name": "Chosen of Chaos",
+      "category": "Special",
+      "effect": "Becomes a Chaos Warrior, with that model’s maximum characteristics and the Hero equipment list.",
+      "warbands": [
+        "marauders-of-chaos"
+      ]
+    },
+    "tattooed-body": {
+      "name": "Tattooed Body",
+      "category": "Special",
+      "effect": "Leader only. The Eye of the Gods answers on a 10+ instead of a 12+ (11+ for Norse leaders).",
+      "warbands": [
+        "marauders-of-chaos"
+      ]
+    },
+    "sweeping-blow": {
+      "name": "Sweeping Blow",
+      "category": "Special",
+      "effect": "Needs Strongman. After taking an enemy out of action with a double-handed weapon, attacks another enemy it is touching.",
+      "warbands": [
+        "marauders-of-chaos"
+      ]
+    },
+    "heart-of-the-warrior": {
+      "name": "Heart of the Warrior",
+      "category": "Special",
+      "effect": "Leader only. Re-rolls failed Rout tests, and is immune to Fear and All Alone tests.",
+      "warbands": [
+        "marauders-of-chaos"
+      ]
+    },
+    "bribery": {
+      "name": "Bribery",
+      "category": "Special",
+      "effect": "Before a Rout test, pay 5 gold per non-Hero still fighting to ignore one model already out of action. Can be repeated.",
+      "warbands": [
+        "merchant-caravans"
+      ]
+    },
+    "dubious-income": {
+      "name": "Dubious Income",
+      "category": "Special",
+      "effect": "After a battle it survived, test Leadership. Pass to gain 1 gold per experience point it has; fail and lose up to that much.",
+      "warbands": [
+        "merchant-caravans"
+      ]
+    },
+    "wholesale": {
+      "name": "Wholesale",
+      "category": "Special",
+      "effect": "Looks for D3+1 rare items after each battle instead of one.",
+      "warbands": [
+        "merchant-caravans"
+      ]
+    },
+    "deal-breaker": {
+      "name": "Deal Breaker",
+      "category": "Special",
+      "effect": "+1 to the roll when selling items through Trade.",
+      "warbands": [
+        "merchant-caravans"
+      ]
+    },
+    "connected": {
+      "name": "Connected",
+      "category": "Special",
+      "effect": "May search the black market for rare scrolls and artefacts instead of the usual rare items.",
+      "warbands": [
+        "merchant-caravans"
+      ]
+    },
+    "ded-shooty": {
+      "name": "Ded Shooty",
+      "category": "Special",
+      "effect": "Adds 6\" to the range of its missile weapons, except nets.",
+      "warbands": [
+        "night-goblins"
+      ]
+    },
+    "sneaky-git": {
+      "name": "Sneaky Git",
+      "category": "Special",
+      "effect": "Big Boss only. Moves D3 warband members after everyone has set up.",
+      "warbands": [
+        "night-goblins"
+      ]
+    },
+    "netter": {
+      "name": "Netter",
+      "category": "Special",
+      "effect": "Throws a net as it charges. If the target is caught it counts as knocked down and is hit automatically; if not, the charge fails.",
+      "warbands": [
+        "night-goblins"
+      ]
+    },
+    "corpse-bomb": {
+      "name": "Corpse Bomb",
+      "category": "Special",
+      "effect": "Secretly pick one Zombie before the battle. When it charges or is charged it explodes, and models within D6\" take D3 Strength 4 hits.",
+      "warbands": [
+        "restless-dead"
+      ]
+    },
+    "deathspeaker": {
+      "name": "Deathspeaker",
+      "category": "Special",
+      "effect": "Starts each battle with D3 free Zombies above the size limit. They last for that battle only.",
+      "warbands": [
+        "restless-dead"
+      ]
+    },
+    "wraith-touch": {
+      "name": "Wraith Touch",
+      "category": "Special",
+      "effect": "Swaps its attacks for one unarmed attack that wounds automatically if it hits. A Liche also heals a wound. No effect on Undead or Possessed.",
+      "warbands": [
+        "restless-dead"
+      ]
+    },
+    "forbidden-rite": {
+      "name": "Forbidden Rite",
+      "category": "Special",
+      "effect": "If it didn’t look for rare items after the last game, starts the battle with D3+1 points to add to its casting rolls.",
+      "warbands": [
+        "restless-dead"
+      ]
+    },
+    "summoner": {
+      "name": "Summoner",
+      "category": "Special",
+      "effect": "Raises the warband’s maximum size by 1.",
+      "warbands": [
+        "restless-dead"
+      ]
+    },
+    "unlimited-hatred": {
+      "name": "Unlimited Hatred",
+      "category": "Special",
+      "effect": "Hates every enemy.",
+      "warbands": [
+        "sons-of-hashut"
+      ]
+    }
+  },
+  "listsByProfile": {
+    "dwarf-treasure-hunters-0-2-dwarf-troll-slayers": [
+      "dwarf-treasure-hunters",
+      "dwarf-treasure-hunters-slayer"
+    ],
+    "lizardmen-0-2-skink-great-crests": [
+      "lizardmen-skink"
+    ],
+    "lizardmen-skink-braves": [
+      "lizardmen-skink"
+    ],
+    "lizardmen-0-1-saurus-totem-warrior": [
+      "lizardmen-saurus"
+    ],
+    "lizardmen-0-4-saurus-braves": [
+      "lizardmen-saurus"
+    ],
+    "lizardmen-0-1-kroxigor": [
+      "lizardmen-saurus"
+    ],
+    "bretonnians-0-3-squires": [],
+    "merchant-caravans-0-2-knights-vanguard": []
+  },
+  "wizards": {
+    "warlock": {
+      "categories": [
+        "Academic"
+      ],
+      "warbands": []
+    },
+    "orc-shaman": {
+      "categories": [
+        "Strength"
+      ],
+      "warbands": [
+        "orc-mob"
+      ]
+    },
+    "forest-goblin-shaman": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": []
+    },
+    "night-goblin-shaman": {
+      "categories": [
+        "Shooting",
+        "Academic",
+        "Speed"
+      ],
+      "warbands": []
+    },
+    "seer": {
+      "categories": [
+        "Combat",
+        "Academic"
+      ],
+      "warbands": [
+        "marauders-of-chaos"
+      ]
+    },
+    "damsel": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": []
+    },
+    "beastmen-shaman": {
+      "categories": [
+        "Combat",
+        "Speed"
+      ],
+      "warbands": [
+        "beastmen-raiders"
+      ]
+    },
+    "shadow-weaver": {
+      "categories": [
+        "Combat",
+        "Academic",
+        "Speed"
+      ],
+      "warbands": [
+        "shadow-warriors"
+      ]
+    },
+    "liche-priest": {
+      "categories": [
+        "Academic"
+      ],
+      "warbands": [
+        "tomb-guardians"
+      ]
+    },
+    "dark-elf-sorceress": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": [
+        "dark-elves"
+      ]
+    },
+    "pestilens-sorcerer": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": [
+        "skaven-pestilens"
+      ]
+    },
+    "necromancer": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": [
+        "restless-dead"
+      ]
+    },
+    "skink-priest": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": [
+        "lizardmen-skink"
+      ]
+    },
+    "apprentice-sorcerer": {
+      "categories": [
+        "Combat",
+        "Academic"
+      ],
+      "warbands": [
+        "sons-of-hashut"
+      ]
+    },
+    "magician": {
+      "categories": [
+        "Academic",
+        "Speed"
+      ],
+      "warbands": []
+    }
+  }
+}

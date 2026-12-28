@@ -31,6 +31,7 @@
       --violet-soft: #a98bc01f;
       --warning: #d98b4f;
       --warning-soft: #d98b4f1c;
+      --danger: #b3362b;
       --radius: 10px;
       --radius-sm: 6px;
       --shadow: 0 18px 50px #0009;
@@ -38,6 +39,9 @@
       --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-family: var(--ui);
     }
+    /* Mordheim is green and the Old World is red wherever one of the two games is being played. */
+    [data-game="M"] { --accent: #43793f; --accent-hover: #518f4c; --accent-soft: #43793f33; --game: #86c57e; }
+    [data-game="O"] { --accent: #b3362b; --accent-hover: #c94436; --accent-soft: #b3362b26; --game: #ec7565; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -76,7 +80,7 @@
       transition: color .15s, background .15s;
     }
     .tab:hover { color: var(--text); }
-    .tab[aria-selected="true"] { color: #fff; background: var(--accent); box-shadow: 0 2px 10px #b3362b55; }
+    .tab[aria-selected="true"] { color: #fff; background: var(--accent); box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 33%, transparent); }
     .tab kbd { display: none; }
     .appbar .spacer { flex: 1; }
     .roster-switch { display: flex; align-items: center; gap: .3rem; }
@@ -116,7 +120,7 @@
     .button.ghost { color: var(--text-2); background: transparent; border-color: var(--line-strong); }
     .button.ghost:hover { color: var(--text); background: var(--surface-2); }
     .button.danger { color: #e88a7f; background: transparent; border-color: #5a2a26; }
-    .button.danger:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .button.danger:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
     .button.small { padding: .32rem .6rem; font-size: .72rem; }
 
     /* ---------- Layout ---------- */
@@ -269,6 +273,16 @@
     .battle-dialog { width: min(1120px, calc(100% - 1.5rem)); max-height: 92vh; }
     .battle-dialog[data-mode="dual"] { width: min(1720px, calc(100% - 1rem)); }
     .battle-dialog[data-mode="dual"] .battle-dialog-content { display: block; padding: .9rem; }
+    .mook-muster > h3 { margin: 0 0 .3rem; color: var(--text); font: 600 1.05rem var(--display); }
+    .mook-muster > p { margin: 0 0 .8rem; color: var(--text-2); font-size: .86rem; }
+    .mook-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-bottom: .7rem; }
+    .mook-controls .field { width: 12rem; margin: 0; }
+    .mook-muster > .mook-verdict { color: var(--game); font-weight: 600; }
+    .mook-list { margin: .5rem 0 0; padding: 0; list-style: none; }
+    .mook-list li { display: flex; justify-content: space-between; gap: .8rem; padding: .35rem 0; border-top: 1px solid var(--line); color: var(--text); font-size: .85rem; }
+    .mook-list small { color: var(--muted); }
+    .mook-list .is-absent span { color: var(--muted); text-decoration: line-through; }
+    .choice-text .lazy-rule { margin: .35rem 0 0 .4rem; }
     .battle-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
     .battle-side { display: grid; gap: .7rem; align-content: start; min-width: 0; }
     .battle-side-head { position: sticky; top: -.9rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
@@ -276,7 +290,7 @@
     .battle-side + .battle-side .battle-side-head { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
     .battle-side:first-child .battle-side-head { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .battle-duel-scenario { margin: 0 0 .8rem; color: var(--muted); font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
-    .battle-duel-foot { position: sticky; bottom: -.9rem; display: flex; justify-content: flex-end; margin-top: .9rem; padding: .7rem 0; background: linear-gradient(transparent, var(--surface) 35%); }
+    .battle-duel-foot { position: sticky; bottom: -.9rem; display: flex; justify-content: flex-end; gap: .5rem; margin-top: .9rem; padding: .7rem 0; background: linear-gradient(transparent, var(--surface) 35%); }
     @media (max-width: 900px) { .battle-duel { grid-template-columns: 1fr; } }
     .aftermath-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
     .aftermath-label { color: var(--muted); font: 600 .7rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
@@ -306,7 +320,7 @@
     .app-dialog-body p { margin: 0 0 .8rem; }
     .app-dialog-body .grid { gap: .75rem; }
     .app-dialog-actions { display: flex; justify-content: flex-end; gap: .5rem; padding: .9rem 1.2rem; border-top: 1px solid var(--line); background: var(--surface-2); }
-    .danger-icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: .8rem; border-radius: 50%; color: #f0a08f; background: var(--accent-soft); }
+    .danger-icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: .8rem; border-radius: 50%; color: #f0a08f; background: #b3362b26; }
     .danger-icon svg { width: 1.25rem; height: 1.25rem; }
 
     /* Toasts */
@@ -383,7 +397,7 @@
     .composition-table th, .composition-table td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); text-align: right; color: var(--text-2); }
     .composition-table th { color: var(--muted); font: 600 .64rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
     .composition-table th:first-child, .composition-table td:first-child { text-align: left; }
-    .composition-table tr.over td { color: #f0a08f; background: var(--accent-soft); }
+    .composition-table tr.over td { color: #f0a08f; background: #b3362b26; }
     .category-breakdown { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
     .category-breakdown summary { padding: .65rem .85rem; cursor: pointer; color: var(--text-2); font: 600 .78rem var(--ui); }
     .category-breakdown-content { padding: 0 .85rem .85rem; }
@@ -513,6 +527,28 @@
     .scout-xp-prompt { margin-top: .65rem; padding: .8rem; border: 1px solid #c9a45c55; border-radius: var(--radius-sm); color: var(--text); background: var(--gold-soft); }
     .scout-xp-prompt h5 { margin: 0 0 .3rem; color: var(--gold); font: 700 .8rem var(--ui); }
     .scout-xp-prompt p { margin: .25rem 0; color: var(--text-2); font: .76rem/1.45 var(--ui); }
+    dialog[data-game] { border-top: 3px solid var(--accent); }
+    dialog[data-game] > :is(.battle-dialog-head, .app-dialog-head) h2 { color: var(--game); }
+    .skill-picker { margin: .65rem 0; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--field); }
+    .skill-picker summary { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .55rem .7rem; color: var(--text); font: 500 .85rem var(--ui); cursor: pointer; list-style: none; }
+    .skill-picker summary::-webkit-details-marker { display: none; }
+    .skill-picker summary::after { content: ""; flex: none; width: .45rem; height: .45rem; margin-top: -.2rem; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .skill-picker[open] summary::after { margin-top: .2rem; transform: rotate(-135deg); }
+    .skill-menu { padding: .7rem; border-top: 1px solid var(--line); }
+    .skill-grid, .skill-spells > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .7rem; align-items: start; }
+    .skill-grid > section { display: grid; gap: .35rem; }
+    .skill-grid + .skill-spells { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+    .skill-spells > div { gap: .35rem; }
+    .skill-menu h6 { margin: 0 0 .15rem; padding-bottom: .3rem; border-bottom: 2px solid var(--accent); color: var(--text); font: 700 .7rem var(--ui); letter-spacing: .1em; text-transform: uppercase; }
+    .skill-spells h6 { margin-bottom: .5rem; }
+    .skill-option { display: grid; gap: .15rem; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; }
+    .skill-option:hover, .skill-option:focus-visible { border-color: var(--gold); background: var(--surface-3); }
+    .skill-option[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
+    .skill-option strong { font: 600 .8rem var(--ui); }
+    .skill-option small { color: var(--text-2); font: .72rem/1.4 var(--ui); }
+    .choice-text, .am-does { flex-basis: 100%; margin: .35rem 0 0; color: var(--text-2); font: .78rem/1.45 var(--ui); }
+    .choice-text:empty { display: none; }
+    .am-choice { flex-basis: 100%; }
     .scout-advance-choice-label { display: grid; gap: .3rem; max-width: 28rem; margin: .65rem 0; }
     .scout-skill-detail { margin: .35rem 0; padding: .5rem .6rem; border-left: 2px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2); color: var(--text-2); font: .74rem/1.5 var(--ui); }
     .scout-skill-detail strong { color: var(--text); }
@@ -549,8 +585,6 @@
     .scout-skill-row span { display: grid; gap: .18rem; }
     .scout-skill-row strong { color: var(--text); }
     .scout-skill-row small { color: var(--muted); font-size: .68rem; }
-    .scout-skill-add { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
-    .scout-skill-add select { flex: 1 1 220px; min-width: 0; padding: .45rem 2rem .45rem .6rem; }
     .scout-equipment-intro { margin: 0 0 .55rem; color: var(--muted); font: .74rem/1.4 var(--ui); }
     .scout-equipment-choice { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .35rem 0; color: var(--text-2); font: .74rem var(--ui); }
     .scout-equipment-choice select { width: auto; min-width: 220px; padding: .38rem 2rem .38rem .55rem; }
@@ -564,12 +598,15 @@
     /* ---------- Campaign / challenge ---------- */
     .campaign-shape { display: flex; flex-wrap: wrap; gap: .35rem; margin: .65rem 0; }
     .campaign-shape span { padding: .3rem .65rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text-2); background: var(--surface-2); font: 600 .74rem var(--ui); }
+    .campaign-shape span[data-game] { color: var(--game); border-color: var(--accent); background: var(--accent-soft); }
+    .segmented[data-segment-for="challengeFirstGame"] button[data-value="M"][aria-pressed="true"] { background: #43793f; }
     .campaign-battles { display: grid; gap: .7rem; }
     .campaign-battle { position: relative; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
     .campaign-battle::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; border-radius: var(--radius-sm) 0 0 var(--radius-sm); background: var(--line-strong); }
-    .campaign-battle.current { border-color: #b3362b66; box-shadow: 0 0 0 1px #b3362b33, 0 8px 30px #b3362b1a; }
-    .campaign-battle.current::before { background: var(--accent); }
-    .campaign-battle.done::before { background: var(--green); }
+    .campaign-battle[data-game]::before { background: var(--accent); }
+    .campaign-battle h3 > span:first-child, .game-name { color: var(--game); }
+    .campaign-battle[data-game] .badge { color: var(--game); border-color: color-mix(in srgb, var(--game) 40%, transparent); background: var(--accent-soft); }
+    .campaign-battle.current { border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 8px 30px color-mix(in srgb, var(--accent) 14%, transparent); }
     .campaign-battle.done { opacity: .85; }
     .campaign-battle h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin: 0 0 .4rem; color: var(--text); font: 600 .9rem var(--display); letter-spacing: .04em; text-transform: none; }
     .campaign-battle p { margin: .3rem 0; font: .82rem/1.5 var(--ui); }
@@ -609,9 +646,9 @@
     .hero-chips:empty { display: none; }
     .hero-chip { display: inline-flex; align-items: center; gap: .25rem; padding: .14rem .5rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text-2); background: var(--surface-2); font: 600 .66rem/1.4 var(--ui); white-space: nowrap; }
     .hero-chip b { color: #f0a08f; font-weight: 700; }
-    .hero-chip.injury { border-color: #b3362b55; color: #f0a08f; background: var(--accent-soft); }
+    .hero-chip.injury { border-color: #b3362b55; color: #f0a08f; background: #b3362b26; }
     .hero-chip.warn { border-color: #d98b4f55; color: var(--warning); background: var(--warning-soft); }
-    .hero-chip.danger { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .hero-chip.danger { border-color: var(--danger); color: #fff; background: var(--danger); }
     .hero-chip.good { border-color: #c9a45c66; color: var(--gold); background: var(--gold-soft); }
     .unit-champion-name { flex-wrap: wrap; }
     .hero-condition-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .6rem; color: var(--text-2); font: .8rem var(--ui); }
@@ -646,7 +683,7 @@
     .pg-xp small { color: var(--muted); font: 600 .72rem var(--ui); }
     .pg-injury { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; padding: .5rem .6rem; border-left: 2px solid #b3362b99; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--field); }
     .pg-injury.lucky { border-left-color: var(--green); }
-    .pg-injury.fatal { border-left-color: var(--accent); background: var(--accent-soft); }
+    .pg-injury.fatal { border-left-color: var(--danger); background: #b3362b26; }
     .pg-injury > div:not(.pg-dice) { display: grid; gap: .1rem; }
     .pg-injury strong { color: var(--text); font-size: .82rem; }
     .pg-injury small { color: var(--text-2); font-size: .74rem; }
@@ -686,7 +723,7 @@
     .am-reroll { margin-left: auto; }
     .am-dice-row { flex-wrap: wrap; max-width: 12rem; }
     .am-die { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 4px; color: #1a1616; background: #efe6d4; font: 700 .76rem var(--ui); animation: diceIn .4s cubic-bezier(.2,.9,.3,1.3) both; }
-    .am-die.bad { color: #fff; background: var(--accent); }
+    .am-die.bad { color: #fff; background: var(--danger); }
     .am-renown { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--line); }
     .am-renown > div:first-child { display: grid; gap: .1rem; }
     .am-renown strong { color: var(--text); font-size: .84rem; }
@@ -750,7 +787,8 @@
     .wizard-scroll.used { opacity: .65; }
     .wizard-rule { margin: .5rem 0; color: var(--muted); font-size: .74rem; }
     .wizard-rule strong { color: var(--violet); }
-    .wizard-dispels { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: .5rem; }
+    .wizard-dispels { margin-bottom: .5rem; }
+    .fated-dispel { border-color: #a98bc055; }
     .wizard-dispel { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
     .wizard-dispel strong { color: var(--text); font-size: .8rem; }
     .wizard-dispel span { flex: 1; color: var(--muted); font-size: .72rem; }
@@ -766,11 +804,11 @@
     .battle-counter button:hover { color: #fff; background: var(--surface-3); }
     .battle-counter strong { min-width: 1.4rem; color: var(--text); text-align: center; font: 700 .95rem var(--display); }
     .battle-ooa { padding: .35rem .85rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text-2); background: transparent; font: 600 .74rem var(--ui); }
-    .battle-ooa.on { color: #fff; border-color: var(--accent); background: var(--accent); }
+    .battle-ooa.on { color: #fff; border-color: var(--danger); background: var(--danger); }
     .scout-card-source { margin: .1rem 0 0; color: var(--muted); font: .72rem/1.4 var(--ui); }
     .gear-mapping > summary { cursor: pointer; color: var(--muted); font: 700 .66rem var(--ui); letter-spacing: .12em; text-transform: uppercase; }
     .gear-mapping[open] > summary { margin-bottom: .5rem; }
-    @media (max-width: 560px) { .wizard-dispels { grid-template-columns: 1fr; } .appbar .dice-toggle span { display: none; } }
+    @media (max-width: 560px) { .appbar .dice-toggle span { display: none; } }
 
     .spell-facts { color: var(--muted); font-size: .68rem; }
     .lazy-rule[open] .spell-facts { color: var(--text-2); }
@@ -904,16 +942,19 @@
     .war-campaigns { margin-bottom: 1rem; }
     .war-march { pointer-events: none; --ink: color-mix(in srgb, var(--side, #c9a45c) 60%, #fff); }
     .war-march path { fill: none; stroke-linecap: round; }
-    .war-march .casing { stroke: #0d0a09; stroke-width: 8; opacity: .75; }
-    .war-march .line { stroke: var(--ink); stroke-width: 4; }
+    .war-march .casing { stroke: #0d0a09; stroke-width: 7; opacity: .75; }
+    .war-march .line { stroke: var(--ink); stroke-width: 3.5; }
     .war-march .head { fill: var(--ink); stroke: #0d0a09; stroke-width: 1.5; }
-    .war-march.live .line { stroke-dasharray: 12 8; animation: war-march 1s linear infinite; }
+    .war-leg.live .line { stroke-dasharray: 12 8; animation: war-march 1s linear infinite; }
+    .war-leg[data-game] .head { fill: var(--game); stroke: #fff6e2; }
     .war-march.turned .line { stroke-dasharray: 1 8; }
     .war-march.faded { opacity: .5; }
     @keyframes war-march { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { .war-march.live .line { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .war-leg.live .line { animation: none; } }
     .war-fought { color: #fff6e2; cursor: pointer; }
-    .war-fought circle { fill: color-mix(in srgb, var(--side, #6a6263) 75%, #000); stroke: #fff6e2; stroke-width: 1.2; }
+    .war-fought circle { fill: color-mix(in srgb, var(--side, #6a6263) 75%, #000); stroke: var(--game, #fff6e2); stroke-width: 2.5; }
+    .war-next { pointer-events: none; color: #fff; }
+    .war-next circle { fill: var(--accent); stroke: #ffcf6b; stroke-width: 3; }
     .war-fought text { fill: #fff6e2; stroke: #0d0a09; stroke-width: 3px; paint-order: stroke; font: 700 11px var(--ui); }
     .war-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 0; padding: 0; list-style: none; color: var(--muted); font: .76rem var(--ui); }
     .war-legend li { display: inline-flex; gap: .4rem; align-items: center; }
@@ -1041,7 +1082,7 @@
     <nav class="tabs" aria-label="Roster sections" role="tablist">
       <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" title="Campaign (1)">Campaign</button>
       <button class="tab" id="tab-army" role="tab" aria-selected="false" aria-controls="panel-army" data-tab="army" title="Army (2)">Army</button>
-      <button class="tab scouting-tab" id="tab-scouting" role="tab" aria-selected="false" aria-controls="panel-scouting" data-tab="scouting" title="Warband (3)">Warband</button>
+      <button class="tab scouting-tab" data-game="M" id="tab-scouting" role="tab" aria-selected="false" aria-controls="panel-scouting" data-tab="scouting" title="Warband (3)">Warband</button>
       <button class="tab" id="tab-domain" role="tab" aria-selected="false" aria-controls="panel-domain" data-tab="domain" title="Domain (4)">Domain</button>
       <button class="tab" id="tab-map" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map" title="Map (5)">Map</button>
     </nav>
@@ -1222,7 +1263,7 @@
       <p class="builder-attribution">Army data from <a href="https://github.com/nthiebes/old-world-builder" target="_blank" rel="noreferrer">Old World Builder</a> by Nico Thiebes · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
     </section>
 
-    <section class="panel scouting-panel" id="panel-scouting" role="tabpanel" aria-labelledby="tab-scouting" hidden>
+    <section class="panel scouting-panel" data-game="M" id="panel-scouting" role="tabpanel" aria-labelledby="tab-scouting" hidden>
       <section class="card">
         <div class="section-head">
           <div><h2>Warband</h2><p class="scout-summary" id="scoutingSummary">Loading…</p></div>
@@ -1232,7 +1273,7 @@
         </div>
         <div class="scout-mooks-controls no-print">
           <div class="field"><label for="scoutingTargetCost">Target cost (gc)</label><input id="scoutingTargetCost" type="number" min="1" step="10" value="500" data-stepper></div>
-          <button class="button primary" id="roundUpMooks" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Roll henchmen</button>
+          <button class="button primary" id="roundUpMooks" type="button"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Round up some mooks</button>
           <button class="button ghost" id="clearMooks" type="button">Clear</button>
           <button type="button" class="dice-toggle" data-dice-mode-toggle aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg><span data-dice-mode-label>Auto dice</span></button>
           <div class="scout-dice-roll" id="scoutingDiceRoll" role="group" aria-label="No dice rolled yet"></div>
@@ -1264,10 +1305,11 @@
         </div>
         <p class="hint war-rules">Select a region to challenge for it. Whoever wins the campaign holds the region.</p>
         <ul class="war-legend" id="warLegend" hidden>
-          <li><svg viewBox="0 0 34 12" class="war-march live" aria-hidden="true"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></svg>On campaign</li>
-          <li><svg viewBox="0 0 34 12" class="war-march won" aria-hidden="true"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></svg>Won the region</li>
-          <li><svg viewBox="0 0 34 12" class="war-march turned" aria-hidden="true"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></svg>Turned back</li>
-          <li><svg viewBox="0 0 24 24" class="war-fought" aria-hidden="true"><circle cx="12" cy="12" r="11"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Past battle, in the winner’s colour</li>
+          <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg live"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marching to the next battle</li>
+          <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marched, or won the region</li>
+          <li><svg viewBox="0 0 34 12" class="war-march turned" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Lost the campaign</li>
+          <li><svg viewBox="0 0 24 24" class="war-fought" data-game="M" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Mordheim skirmish</li>
+          <li><svg viewBox="0 0 24 24" class="war-fought" data-game="O" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Old World battle</li>
         </ul>
         <div class="campaign-action-row no-print"><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button></div>
       </section>
@@ -1350,7 +1392,7 @@
     <div class="battle-dialog-head"><h2 id="battleModeTitle">Battle mode</h2><button class="dialog-close" type="button" data-close-battle-mode aria-label="Close">×</button></div>
     <div class="battle-dialog-content" id="battleModeContent"></div>
   </dialog>
-  <dialog class="scout-details-dialog" id="scoutingDetailsDialog" aria-labelledby="scoutingDetailsTitle">
+  <dialog class="scout-details-dialog" data-game="M" id="scoutingDetailsDialog" aria-labelledby="scoutingDetailsTitle">
     <div class="scout-details-head"><h2 id="scoutingDetailsTitle">Details</h2><button class="dialog-close" type="button" data-close-scouting-details aria-label="Close">×</button></div>
     <div class="scout-details-content" id="scoutingDetailsContent"></div>
   </dialog>
@@ -1365,7 +1407,7 @@
       <div class="app-dialog-actions"><button class="button ghost" type="button" data-app-dialog-cancel>Cancel</button><button class="button primary" type="submit" value="ok" id="appDialogConfirm">OK</button></div>
     </form>
   </dialog>
-  <dialog class="app-dialog post-game-dialog" id="postGameDialog" aria-labelledby="postGameTitle">
+  <dialog class="app-dialog post-game-dialog" data-game="M" id="postGameDialog" aria-labelledby="postGameTitle">
     <div class="app-dialog-head"><h2 id="postGameTitle">After battle</h2><div class="dialog-head-tools"><button type="button" class="dice-toggle" data-dice-mode-toggle aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg><span data-dice-mode-label>Auto dice</span></button><button class="dialog-close" type="button" data-close-post-game aria-label="Close">×</button></div></div>
     <div class="app-dialog-body" id="postGameBody"></div>
     <div class="app-dialog-actions">
@@ -1375,7 +1417,7 @@
       <button class="button primary" type="button" id="postGameDone" data-close-post-game hidden>Done</button>
     </div>
   </dialog>
-  <dialog class="app-dialog post-game-dialog" id="aftermathDialog" aria-labelledby="aftermathTitle">
+  <dialog class="app-dialog post-game-dialog" data-game="O" id="aftermathDialog" aria-labelledby="aftermathTitle">
     <div class="app-dialog-head"><h2 id="aftermathTitle">Aftermath</h2><div class="dialog-head-tools"><button type="button" class="dice-toggle" data-dice-mode-toggle aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg><span data-dice-mode-label>Auto dice</span></button><span class="hero-chip good" id="aftermathGold"></span><button class="dialog-close" type="button" data-close-aftermath aria-label="Close">×</button></div></div>
     <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Gold · Injuries · Renown</span><span data-aftermath-page="manage">Quest · Stronghold · Territories · Units</span></nav>
     <div class="app-dialog-body" id="aftermathBody"></div>
@@ -1480,7 +1522,7 @@
         document.getElementById('appDialogBody').innerHTML = body;
         confirmButton.textContent = confirmLabel;
         confirmButton.className = `button ${danger ? 'danger' : 'primary'}`;
-        if (danger) { confirmButton.style.background = 'var(--accent)'; confirmButton.style.color = '#fff'; confirmButton.style.borderColor = 'var(--accent)'; }
+        if (danger) { confirmButton.style.background = 'var(--danger)'; confirmButton.style.color = '#fff'; confirmButton.style.borderColor = 'var(--danger)'; }
         else confirmButton.removeAttribute('style');
         dialog.classList.toggle('wide', wide);
         return new Promise(resolve => {
@@ -1687,7 +1729,7 @@
       let warBook = loadWarBook(), campaignMaps = null, campaignMapsError = '', warSelection = { regionId:null, siteId:null }, warPick = null, warParties = {}, warJoining = false;
       let challengeMatrix = null, challengeMatrixPromise = null;
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
-      let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, scoutingLoadError = '', scoutingLoadPromise = null;
+      let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, warbandSkills = null, scoutingLoadError = '', scoutingLoadPromise = null;
       let lowHammerWizardMappings = null;
       let oldWorldSpells = null;
       fetch(new URL('Mord-World/old-world-spells.json',window.location.href)).then(response => response.ok ? response.json() : null).then(json => { oldWorldSpells = json?.spells || null; if (oldWorldSpells) { renderBuilderPreview?.(); if (typeof refreshBattleMode === 'function') refreshBattleMode(); } }).catch(() => {});
@@ -1727,14 +1769,15 @@
         if (scoutingLoadPromise) return scoutingLoadPromise;
         scoutingLoadPromise = (async () => {
           try {
-            const [statsResponse,assignmentsResponse,equipmentResponse,skillsResponse,skillAccessResponse,wizardMappingsResponse,loadoutCatalogResponse] = await Promise.all([
+            const [statsResponse,assignmentsResponse,equipmentResponse,skillsResponse,skillAccessResponse,wizardMappingsResponse,loadoutCatalogResponse,warbandSkillsResponse] = await Promise.all([
               fetch(new URL('Mord-World/champion-mordheim-stats.json',window.location.href)),
               fetch(new URL('Mord-World/champion-mordheim-assignments.json',window.location.href)),
               fetch(new URL('Mord-World/old-world-mordheim-equivalents.json',window.location.href)),
               fetch(new URL('Mord-World/skill-condition-mapping.json',window.location.href)),
               fetch(new URL('Mord-World/hero-skill-access.json',window.location.href)),
               fetch(new URL('Mord-World/lowhammer-wizard-mappings.json',window.location.href)),
-              fetch(new URL('Mord-World/mordheim-loadout-catalog.json',window.location.href))
+              fetch(new URL('Mord-World/mordheim-loadout-catalog.json',window.location.href)),
+              fetch(new URL('Mord-World/warband-special-skills.json',window.location.href))
             ]);
             if (!statsResponse.ok) throw new Error(`Could not load Mord-World/champion-mordheim-stats.json (${statsResponse.status}).`);
             if (!assignmentsResponse.ok) throw new Error(`Could not load Mord-World/champion-mordheim-assignments.json (${assignmentsResponse.status}).`);
@@ -1743,7 +1786,9 @@
             if (!skillAccessResponse.ok) throw new Error(`Could not load Mord-World/hero-skill-access.json (${skillAccessResponse.status}).`);
             if (!wizardMappingsResponse.ok) throw new Error(`Could not load Mord-World/lowhammer-wizard-mappings.json (${wizardMappingsResponse.status}).`);
             if (!loadoutCatalogResponse.ok) throw new Error(`Could not load Mord-World/mordheim-loadout-catalog.json (${loadoutCatalogResponse.status}).`);
-            [scoutingCatalog,scoutingAssignments,scoutingEquipmentMap,scoutingSkillMap,scoutingSkillAccess,lowHammerWizardMappings,mordheimLoadoutCatalog] = await Promise.all([statsResponse.json(),assignmentsResponse.json(),equipmentResponse.json(),skillsResponse.json(),skillAccessResponse.json(),wizardMappingsResponse.json(),loadoutCatalogResponse.json()]);
+            if (!warbandSkillsResponse.ok) throw new Error(`Could not load Mord-World/warband-special-skills.json (${warbandSkillsResponse.status}).`);
+            [scoutingCatalog,scoutingAssignments,scoutingEquipmentMap,scoutingSkillMap,scoutingSkillAccess,lowHammerWizardMappings,mordheimLoadoutCatalog,warbandSkills] = await Promise.all([statsResponse.json(),assignmentsResponse.json(),equipmentResponse.json(),skillsResponse.json(),skillAccessResponse.json(),wizardMappingsResponse.json(),loadoutCatalogResponse.json(),warbandSkillsResponse.json()]);
+            Object.assign(scoutingSkillMap.skills,warbandSkills.skills);
             scoutingLoadError = '';
           } catch (error) {
             scoutingLoadError = error.message;
@@ -2120,8 +2165,10 @@
         return { available, base, selected:[...new Set([...special,...chosenBase])], activeLore, multiBase };
       }
       function spellLabel(spellId) { return String(spellId).split(/[- ]+/).map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' '); }
+      /* A wizard knows the 3 spells it started with and any it has learnt from advances. */
+      function wizardSpells(wizard) { return [...new Set([...(wizard?.knownSpells || []),...(wizard?.mordheimSpells || [])])]; }
       function spellSelectionText(build) {
-        if (build.lowHammerWizard) return (build.lowHammerWizard.knownSpells || []).map(spell => `${displayName(build.lowHammerWizard.lore)}: ${spellLabel(spell)}`).join('\n');
+        if (build.lowHammerWizard) return wizardSpells(build.lowHammerWizard).map(spell => `${displayName(build.lowHammerWizard.lore)}: ${spellLabel(spell)}`).join('\n');
         return Object.entries(build.generatedSpells || {}).flatMap(([lore,spells]) => (spells || []).map(spell => `${displayName(lore)}: ${spellLabel(spell)}`)).join('\n');
       }
       function loreSpellEntries(build,lore) {
@@ -2166,6 +2213,7 @@
         const lore = lores.includes(wizard.lore) ? wizard.lore : (lores[0] || '');
         const entries = lore ? loreSpellEntries(unit.build,lore) : {};
         const known = Array.isArray(wizard.knownSpells) ? wizard.knownSpells : [];
+        const learnt = (wizard.mordheimSpells || []).filter(spell => !known.includes(spell));
         const scrolls = Array.isArray(wizard.scrolls) ? wizard.scrolls : [];
         const legacyProfile = scoutingCatalog?.profiles?.[wizard.profileId];
         const stats = proxy?.stats || legacyProfile?.stats;
@@ -2177,7 +2225,7 @@
           ${proxy?.note ? `<p class="hint">${safe(proxy.note)}</p>` : ''}
           ${stats ? `<div class="scout-table-wrap"><table class="profile-table"><thead><tr><th>Mordheim model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(proxy?.model || legacyProfile?.matchedModel || 'Wizard')}</td>${statKeys.map(key => `<td>${safe(stats[key] || '—')}</td>`).join('')}</tr></tbody></table></div>` : '<p class="hint">No wizard proxy has been mapped for this faction.</p>'}
           <div class="field" style="margin:.65rem 0"><label>Spell lore</label><select data-lowhammer-wizard-lore data-id="${safe(unit.id)}"><option value="">Choose an available lore…</option>${lores.map(id => `<option value="${safe(id)}" ${id === lore ? 'selected' : ''}>${safe(displayName(id))}</option>`).join('')}</select></div>
-          ${lore ? `<strong class="build-options-title">Known spells · choose exactly 3</strong><div class="build-options">${Object.entries(entries).map(([id,details]) => `<label><input type="checkbox" data-lowhammer-known-spell data-id="${safe(unit.id)}" data-spell="${safe(id)}" ${known.includes(id) ? 'checked' : ''} ${!known.includes(id) && known.length >= 3 ? 'disabled' : ''}><span>${safe(spellFacts(id)?.name || spellLabel(id))}${details.index === 'signature' ? ' · Signature' : ''}${spellFactsLine(id) ? `<span class="build-option-note">${safe(spellFactsLine(id))}</span>` : ''}</span></label>`).join('')}</div>` : ''}
+          ${lore ? `<strong class="build-options-title">Known spells · choose exactly 3</strong><div class="build-options">${Object.entries(entries).map(([id,details]) => `<label><input type="checkbox" data-lowhammer-known-spell data-id="${safe(unit.id)}" data-spell="${safe(id)}" ${known.includes(id) || learnt.includes(id) ? 'checked' : ''} ${learnt.includes(id) || (!known.includes(id) && known.length >= 3) ? 'disabled' : ''}><span>${safe(spellFacts(id)?.name || spellLabel(id))}${details.index === 'signature' ? ' · Signature' : ''}${learnt.includes(id) ? ' · Learnt' : ''}${spellFactsLine(id) ? `<span class="build-option-note">${safe(spellFactsLine(id))}</span>` : ''}</span></label>`).join('')}</div>` : ''}
           <p class="hint" style="margin-top:.6rem">Scrolls, casting and dispels are tracked in Battle mode.</p>
         </details>`;
       }
@@ -2538,10 +2586,19 @@
           if (!text) delete details.dataset.loaded;
         });
       }, true);
+      /* One per army per game, so it sits above the unit cards. */
+      function fatedDispelMarkup() {
+        const used = Boolean(data.fatedDispelUsed);
+        return `<div class="wizard-dispel fated-dispel${used ? ' used' : ''}"><strong>Fated dispel</strong><span>Free · unlimited range · 1 per game</span><button type="button" class="button small ${used ? 'ghost' : 'primary'}" data-fated-dispel>${used ? 'Used · undo' : 'Use'}</button></div>`;
+      }
+      document.addEventListener('click', event => {
+        const button = event.target.closest('[data-fated-dispel]');
+        if (button) withRoster(battleRosterFor(button), () => { data.fatedDispelUsed = !data.fatedDispelUsed; save(); refreshBattleMode(); });
+      });
       function lowHammerWizardBattleMarkup(unit) {
         const wizard = unit?.build?.lowHammerWizard;
         if (!wizard) return '';
-        const known = Array.isArray(wizard.knownSpells) ? wizard.knownSpells : [];
+        const known = wizardSpells(wizard);
         const scrolls = [0,1,2].map(index => wizard.scrolls?.[index] || '');
         const used = [0,1,2].map(index => Boolean(wizard.scrollUsed?.[index]));
         const turn = Math.max(1,Number(wizard.turn) || 1);
@@ -2559,7 +2616,6 @@
           <p class="wizard-rule">${castThisTurn ? `Cast this turn: <strong>${safe(spellLabel(wizard.castSpell))}</strong> · ` : ''}Bound spell · power level 0 · one scroll per turn</p>
           <div class="wizard-dispels">
             <div class="wizard-dispel"><strong>Dispel</strong><span>12″ · +0</span></div>
-            <div class="wizard-dispel${wizard.fatedDispelUsed ? ' used' : ''}"><strong>Fated dispel</strong><span>Free · unlimited range · 1 per game</span><button type="button" class="button small ${wizard.fatedDispelUsed ? 'ghost' : 'primary'}" data-lh-action="fated" data-id="${id}">${wizard.fatedDispelUsed ? 'Used · undo' : 'Use'}</button></div>
           </div>
           <button type="button" class="button small ghost" data-lh-action="reset" data-id="${id}">New game</button>
         </section>`;
@@ -2595,8 +2651,7 @@
           wizard.castSpell = wizard.scrolls[index];
           toast(`${spellLabel(wizard.castSpell)} cast`);
         }
-        if (action === 'fated') wizard.fatedDispelUsed = !wizard.fatedDispelUsed;
-        if (action === 'reset') Object.assign(wizard,{ turn:1, castTurn:0, castSpell:'', scrollUsed:[], fatedDispelUsed:false });
+        if (action === 'reset') { Object.assign(wizard,{ turn:1, castTurn:0, castSpell:'', scrollUsed:[] }); data.fatedDispelUsed = false; }
         save(); refreshBattleMode();
       }
       document.addEventListener('change', event => {
@@ -2651,14 +2706,14 @@
         const dialog = $('#battleModeDialog');
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Old World';
-        dialog.dataset.mode = 'oldworld';
+        dialog.dataset.mode = 'oldworld'; dialog.dataset.game = 'O';
         root.innerHTML = oldWorldBattleMarkup();
         if (!dialog.open) dialog.showModal();
       }
       function oldWorldBattleMarkup() {
         if (!data.units.length) return '<div class="empty">No units yet.</div>';
         {
-          return data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}</h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
+          return fatedDispelMarkup() + data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}</h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
         }
       }
       async function openRuleDescription(name, path) {
@@ -2766,7 +2821,7 @@
           if (!lowHammerWizardProxyFor(wizard,unit.build.army || data.builder.army) && (!wizard.profileId || !scoutingCatalog?.profiles?.[wizard.profileId])) lowHammerIssues.push(`${unit.name} needs a Mordheim wizard proxy selected before the roster is complete.`);
           if ((wizard.knownSpells || []).length !== 3) lowHammerIssues.push(`${unit.name} must know exactly 3 spells from its selected lore.`);
           if ((wizard.scrolls || []).filter(Boolean).length > 3) lowHammerIssues.push(`${unit.name} may prepare no more than 3 bound-spell scrolls.`);
-          if ((wizard.scrolls || []).filter(Boolean).some(spell => !(wizard.knownSpells || []).includes(spell))) lowHammerIssues.push(`${unit.name} can only prepare scrolls for its known spells.`);
+          if ((wizard.scrolls || []).filter(Boolean).some(spell => !wizardSpells(wizard).includes(spell))) lowHammerIssues.push(`${unit.name} can only prepare scrolls for its known spells.`);
         }
         const lowHammerRows = [
           ['Core',coreUnits.length,'At least 2'],['Special',specialUnits.length,'At most 1'],
@@ -3003,7 +3058,8 @@
         challengeBook.history.push(...challengeBook.live.filter(campaign => campaign.status === 'complete' && closes(campaign)));
         challengeBook.live = challengeBook.live.filter(campaign => !closes(campaign));
       }
-      /* Marches: an army walks from where it stands to the region it fights over. The arrows stay on the map. */
+      /* Marches: an army walks from where it stands to its first battle, then from each battle to the next. The arrows stay on the map.
+         A march stores the regions crossed on the way there; the battles come from the war log, so undoing a result removes its arrow. */
       function routeBetween(map, from, reached) {
         const queue = [[from]], seen = new Set([from]);
         while (queue.length) {
@@ -3026,11 +3082,39 @@
         const map = campaignMapFor(campaign.mapId), state = warState(map.id);
         for (const rosterId of [campaign.challengerId,campaign.challengedId]) {
           const from = armyPosition(map,rosterId);
-          if (from && from !== campaign.regionId) state.marches.push({ campaignId:campaign.id, rosterId, route:routeBetween(map,from,id => id === campaign.regionId), date:today() });
+          if (from) state.marches.push({ campaignId:campaign.id, rosterId, route:routeBetween(map,from,id => id === campaign.regionId), date:today() });
         }
         saveWarBook();
       }
       function campaignMarches(campaign) { return warState(campaign.mapId).marches.filter(march => march.campaignId === campaign.id); }
+      function campaignBattles(mapId, campaignId) {
+        const logged = new Set((findChallenge(campaignId)?.results || []).map(result => result.site?.logId || result.battleLogId));
+        return warState(mapId).log.filter(entry => entry.battle && (entry.campaignId === campaignId || logged.has(entry.id)));
+      }
+      /* Where each battle in a region was fought: skirmishes at their location, Old World battles on open ground in turn. */
+      function regionBattlefields(map, region) {
+        const clear = region.decor.filter(([x,y]) => region.locations.every(site => Math.hypot(site.x - x,site.y - y) > 28));
+        const fields = clear.length ? clear.slice(0,6) : [[region.label.x,region.label.y + 34]], spots = new Map();
+        let fought = 0;
+        for (const entry of warState(map.id).log) if (entry.battle && entry.regionId === region.id) {
+          const site = region.locations.find(item => item.id === entry.siteId);
+          spots.set(entry.id,site ? [site.x,site.y] : fields[fought++ % fields.length]);
+        }
+        return { spots, next:fields[fought % fields.length] };
+      }
+      function marchStops(map, march) {
+        const region = map.regions.find(item => item.id === march.route[march.route.length - 1]), { spots, next } = regionBattlefields(map,region);
+        const stops = campaignBattles(map.id,march.campaignId).map(entry => ({ at:spots.get(entry.id), game:entry.type }));
+        const campaign = findChallenge(march.campaignId), type = campaign?.status === 'active' ? campaign.shape[campaign.results.length] : null;
+        const site = type === 'M' && region.locations.find(item => item.id === campaign.sites?.[campaign.results.length]);
+        if (type === 'O' || site) stops.push({ at:site ? [site.x,site.y] : next, game:type, next:true });
+        return stops.filter(stop => stop.at);
+      }
+      /* An army sets out from its last battlefield if it still stands in that region, or from the middle of the region. */
+      function marchCamp(map, march) {
+        const marches = warState(map.id).marches, last = marches.slice(0,marches.indexOf(march)).reverse().find(earlier => earlier.rosterId === march.rosterId && earlier.route[earlier.route.length - 1] === march.route[0]);
+        return last ? marchStops(map,last).pop()?.at : null;
+      }
       function campaignFront(campaign) { return campaignRegion(campaign,campaign.regionId); }
       function regionAttacker(campaign) {
         const front = campaignFront(campaign);
@@ -3076,7 +3160,7 @@
         if (!front) return;
         const state = warState(campaign.mapId), winnerId = result.winner === 'a' ? campaign.challengerId : result.winner === 'b' ? campaign.challengedId : null;
         const winner = winnerId && challengeRosterName(winnerId);
-        const log = (text,battle) => { const id = uid(); state.log.push({ id, date:result.date, type:campaign.shape[index], text, regionId:front.id, ...battle }); return id; };
+        const log = (text,battle) => { const id = uid(); state.log.push({ id, date:result.date, type:campaign.shape[index], text, regionId:front.id, campaignId:campaign.id, ...battle }); return id; };
         const site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
         if (site) {
           result.site = { mapId:campaign.mapId, regionId:front.id, id:site.id, previous:state.sites[site.id] || null };
@@ -3118,39 +3202,49 @@
       }
       function nextSites(mapId) { return challengeBook.live.filter(campaign => campaign.status === 'active' && campaign.mapId === mapId && campaign.shape[campaign.results.length] === 'M').map(campaign => campaign.sites?.[campaign.results.length]).filter(Boolean); }
       function marchMarkup(map, march, faded) {
-        const points = march.route.map(id => { const { x, y } = map.regions.find(region => region.id === id).label; return [x,y]; });
+        const middle = id => { const { x, y } = map.regions.find(region => region.id === id).label; return [x,y]; };
         const toward = ([ax,ay],[bx,by],distance) => { const length = Math.hypot(bx - ax,by - ay) || 1; return [ax + (bx - ax) * distance / length,ay + (by - ay) * distance / length]; };
-        if (points.length === 2) { const [[ax,ay],[bx,by]] = points; points.splice(1,0,[(ax + bx) / 2 - (by - ay) * .16,(ay + by) / 2 + (bx - ax) * .16]); }
-        // Arrows start and stop at the edge of a region's name instead of running under it.
-        const clear = (id,at,to) => {
+        // Arrows start and stop at the edge of a region's name or a battle's mark instead of running under it.
+        const clearName = (id,at,to) => {
           const { lines } = map.regions.find(region => region.id === id).label, owner = regionOwner(map.id,id);
           const halfWidth = Math.max(...lines.map(line => line.length * 5.6),owner ? challengeRosterName(owner).length * 3.3 : 0) + 6, halfHeight = lines.length * 9.5 + (owner ? 11 : 5);
           const dx = Math.abs(to[0] - at[0]), dy = Math.abs(to[1] - at[1]), length = Math.hypot(dx,dy) || 1;
           return toward(at,to,Math.min(length * Math.min(halfWidth / (dx || .01),halfHeight / (dy || .01)),length * .7));
         };
-        const last = points.length - 1, tip = clear(march.route[march.route.length - 1],points[last],points[last - 1]), neck = toward(tip,points[last - 1],15);
-        points[0] = clear(march.route[0],points[0],points[1]); points[last] = neck;
-        // Bends at each region on the way, straight between them.
-        let line = `M${points[0]}`;
-        for (let i = 1; i < last; i++) { const [x,y] = points[i], [nx,ny] = points[i + 1]; line += `Q${x},${y} ${i === last - 1 ? points[last] : [(x + nx) / 2,(y + ny) / 2]}`; }
-        const [ux,uy] = [(tip[0] - neck[0]) / 15,(tip[1] - neck[1]) / 15];
-        const head = `M${tip}L${neck[0] - uy * 9},${neck[1] + ux * 9}L${neck[0] + uy * 9},${neck[1] - ux * 9}Z`;
-        const state = !march.outcome ? 'live' : march.outcome === 'won' ? 'won' : 'turned';
-        return `<g class="war-march ${state}${faded ? ' faded' : ''}" style="--side:${sideColour(march.rosterId)}"><path class="casing" d="${line}"/><path class="line" d="${line}"/><path class="head" d="${head}"/></g>`;
+        const clear = (stop,to) => stop.name ? clearName(stop.name,stop.at,to) : toward(stop.at,to,Math.min(18,Math.hypot(to[0] - stop.at[0],to[1] - stop.at[1]) * .4));
+        // The two armies bow to opposite sides, so they stay apart when they walk between the same battles.
+        const side = findChallenge(march.campaignId)?.challengedId === march.rosterId ? -1 : 1;
+        const arrow = (from,to,via) => {
+          const [ax,ay] = from.at, [bx,by] = to.at, length = Math.hypot(bx - ax,by - ay), bow = side * Math.max(12,length * .16) / (length || 1);
+          const points = [from.at,...(via.length ? via : [[(ax + bx) / 2 - (by - ay) * bow,(ay + by) / 2 + (bx - ax) * bow]]),to.at], last = points.length - 1;
+          const size = length < 70 ? 9 : 14, tip = clear(to,points[last - 1]), neck = toward(tip,points[last - 1],size);
+          points[0] = clear(from,points[1]); points[last] = neck;
+          // Bends at each region on the way, straight between them.
+          let line = `M${points[0]}`;
+          for (let i = 1; i < last; i++) { const [x,y] = points[i], [nx,ny] = points[i + 1]; line += `Q${x},${y} ${i === last - 1 ? points[last] : [(x + nx) / 2,(y + ny) / 2]}`; }
+          const [ux,uy] = [(tip[0] - neck[0]) * .6,(tip[1] - neck[1]) * .6];
+          return `<g class="war-leg${to.next ? ' live' : ''}"${to.game ? ` data-game="${to.game}"` : ''}><path class="casing" d="${line}"/><path class="line" d="${line}"/><path class="head" d="M${tip}L${neck[0] - uy},${neck[1] + ux}L${neck[0] + uy},${neck[1] - ux}Z"/></g>`;
+        };
+        const start = march.route[0], end = march.route[march.route.length - 1], camp = marchCamp(map,march), stops = marchStops(map,march);
+        if (!stops.length && start !== end) stops.push({ at:middle(end), name:end, next:!march.outcome });
+        let from = camp ? { at:camp } : { at:middle(start), name:start }, via = march.route.slice(1,-1).map(middle), legs = '';
+        for (const stop of stops) {
+          if (stop.at.join() !== from.at.join()) legs += arrow(from,stop,via);
+          from = stop; via = [];
+        }
+        return `<g class="war-march${march.outcome && march.outcome !== 'won' ? ' turned' : ''}${faded ? ' faded' : ''}" style="--side:${sideColour(march.rosterId)}">${legs}</g>`;
       }
       function pastBattleMarkup(map, region) {
-        const battles = warState(map.id).log.filter(entry => entry.battle && entry.regionId === region.id), marks = new Map();
-        const clear = region.decor.filter(([x,y]) => region.locations.every(site => Math.hypot(site.x - x,site.y - y) > 28));
-        const fields = clear.length ? clear.slice(0,6) : [[region.label.x,region.label.y + 34]];
-        let fought = 0;
-        for (const entry of battles) {
-          const site = region.locations.find(item => item.id === entry.siteId);
-          const [x,y] = site ? [site.x + 13,site.y - 12] : fields[fought++ % fields.length];
-          const mark = marks.get(`${x},${y}`) || { x, y, texts:[], size:site ? 8 : 12 };
+        const { spots, next } = regionBattlefields(map,region), marks = new Map();
+        for (const entry of warState(map.id).log) if (spots.has(entry.id)) {
+          const [x,y] = spots.get(entry.id), mark = marks.get(`${x},${y}`) || { x, y, texts:[], size:12, game:entry.type };
+          if (entry.siteId) Object.assign(mark,{ x:x + 13, y:y - 12, size:8 });
           mark.texts.push(entry.text); mark.winnerId = entry.winnerId;
           marks.set(`${x},${y}`,mark);
         }
-        return [...marks.values()].map(({ x, y, texts, size, winnerId }) => `<g class="war-fought" data-war-region="${safe(region.id)}"${rosterById(winnerId) ? ` style="--side:${sideColour(winnerId)}"` : ''} role="img" aria-label="${safe(texts.join(' '))}"><title>${safe(texts.join('\n'))}</title><circle cx="${x}" cy="${y}" r="${size}"/><use href="#i-swords" x="${x - size * .65}" y="${y - size * .65}" width="${size * 1.3}" height="${size * 1.3}"/>${texts.length > 1 ? `<text x="${x + size}" y="${y - size * .5}">${texts.length}</text>` : ''}</g>`).join('');
+        const campaign = regionChallenge(map.id,region.id);
+        const coming = campaign?.status === 'active' && campaign.shape[campaign.results.length] === 'O' && !marks.has(next.join()) ? `<g class="war-next" data-game="O"><title>Next battle</title><circle cx="${next[0]}" cy="${next[1]}" r="13"/><use href="#h-banner" x="${next[0] - 8}" y="${next[1] - 8}" width="16" height="16"/></g>` : '';
+        return coming + [...marks.values()].map(({ x, y, texts, size, winnerId, game }) => `<g class="war-fought" data-game="${game}" data-war-region="${safe(region.id)}"${rosterById(winnerId) ? ` style="--side:${sideColour(winnerId)}"` : ''} role="img" aria-label="${safe(texts.join(' '))}"><title>${safe(texts.join('\n'))}</title><circle cx="${x}" cy="${y}" r="${size}"/><use href="#i-swords" x="${x - size * .65}" y="${y - size * .65}" width="${size * 1.3}" height="${size * 1.3}"/>${texts.length > 1 ? `<text x="${x + size}" y="${y - size * .5}">${texts.length}</text>` : ''}</g>`).join('');
       }
       function renderWarMap() {
         const root = $('#warMap');
@@ -3181,7 +3275,7 @@
           }).join('')}
           ${map.regions.flatMap(region => region.locations.map(site => {
             const holder = rosterById(state.sites[site.id])?.id, type = campaignMaps.locationTypes[site.type];
-            return `<g class="war-site${next.includes(site.id) ? ' current' : ''}${site.id === warSelection.siteId ? ' selected' : ''}" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" tabindex="0" role="button" aria-label="${safe(`${site.name}, ${type.label.toLowerCase()} in ${region.name}`)}"${holder ? ` style="--side:${sideColour(holder)}"` : ''}><title>${safe(site.name)}</title><circle cx="${site.x}" cy="${site.y}" r="14"/>${icon(type.icon,site.x,site.y,18)}</g>`;
+            return `<g data-game="M" class="war-site${next.includes(site.id) ? ' current' : ''}${site.id === warSelection.siteId ? ' selected' : ''}" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" tabindex="0" role="button" aria-label="${safe(`${site.name}, ${type.label.toLowerCase()} in ${region.name}`)}"${holder ? ` style="--side:${sideColour(holder)}"` : ''}><title>${safe(site.name)}</title><circle cx="${site.x}" cy="${site.y}" r="14"/>${icon(type.icon,site.x,site.y,18)}</g>`;
           })).join('')}${map.regions.map(region => pastBattleMarkup(map,region)).join('')}</svg>`;
         $('#warLegend').hidden = !state.marches.length && !state.log.some(entry => entry.battle);
         renderWarParley(); renderWarInspector(map,selected,next);
@@ -3260,7 +3354,7 @@
         }
         if (campaign.status === 'complete') return `<h3>Campaign over</h3><p>${safe(campaignTerritoryEpilogue(campaign,aName,bName) || `${campaign.finalWinner === 'draw' ? 'Neither side' : campaign.finalWinner === 'a' ? aName : bName} wins the campaign.`)}</p><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button></div>`;
         const index = campaign.results.length, site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
-        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong>${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}<div class="insp-actions"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
+        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong class="game-name" data-game="${campaign.shape[index]}">${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}<div class="insp-actions" data-game="${campaign.shape[index]}"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
       }
       function scenarioTitles() {
         const titles = {};
@@ -3654,7 +3748,7 @@
             details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Result</label><select id="campaignWinner${index}" name="winner" required><option value="">Choose…</option><option value="a">${safe(aName)} wins</option><option value="b">${safe(bName)} wins</option><option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>`;
             details += campaignBranchPreview(campaign,index,type,matchup,aName,bName);
           }
-          return `<article class="campaign-battle ${result ? 'done' : current ? 'current' : ''}"><h3><span>${index + 1}. ${safe(title)}</span><span class="badge ${result ? 'good' : current ? 'warn' : ''}">${result ? 'Played' : current ? 'Next' : 'Upcoming'}</span></h3>${details}</article>`;
+          return `<article data-game="${type}" class="campaign-battle ${result ? 'done' : current ? 'current' : ''}"><h3><span>${index + 1}. ${safe(title)}</span><span class="badge ${result ? 'good' : current ? 'warn' : ''}">${result ? 'Played' : current ? 'Next' : 'Upcoming'}</span></h3>${details}</article>`;
         }).join('');
         if (scenarioSelectionChanged) saveChallengeBook();
         const completed = campaign.status === 'complete';
@@ -3666,7 +3760,7 @@
         const epilogue = completed && campaign.mapId ? campaignTerritoryEpilogue(campaign,aName,bName) : completed ? campaign.finalWinner === 'draw'
           ? `Neither ${aName} nor ${bName} could claim ${location}.`
           : `${campaign.finalWinner === 'a' ? aName : bName} holds ${location}, though its rival lives to fight on.` : '';
-        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span>${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Close campaign</button>' : ''}</div>`;
+        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span data-game="${type}">${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Close campaign</button>' : ''}</div>`;
       }
       function initialCampaignProgress(rosterId,quest) {
         const roster = rosterById(rosterId);
@@ -3878,10 +3972,10 @@
           const shape = (campaign.shape || []).map(type => type === 'M' ? 'Mordheim' : 'Old World').join(' → ');
           const games = campaign.shape.map((type,index) => {
             const result = campaign.results[index];
-            if (!result) return `<article class="campaign-battle"><h3>${index + 1}. ${type === 'M' ? 'Mordheim' : 'Old World'}</h3><p>Not played.</p></article>`;
+            if (!result) return `<article class="campaign-battle" data-game="${type}"><h3>${index + 1}. ${type === 'M' ? 'Mordheim' : 'Old World'}</h3><p>Not played.</p></article>`;
             const name = type === 'M' ? (campaignRecordedScenarioAt(campaign,index,result)?.scenario || 'Mordheim scenario') : 'Old World';
             const winner = result.winner === 'draw' ? 'Draw' : `${result.winner === 'a' ? safe(aName) : safe(bName)} wins`;
-            return `<article class="campaign-battle done"><h3><span>${index + 1}. ${safe(name)}</span><span class="badge good">${winner}</span></h3>${result.messages?.length ? `<p>${result.messages.map(safe).join('<br>')}</p>` : ''}${result.boon ? `<p><strong>${safe(result.boon.title)}</strong> · ${safe(result.boon.effect)}</p>` : ''}</article>`;
+            return `<article class="campaign-battle done" data-game="${type}"><h3><span>${index + 1}. ${safe(name)}</span><span class="badge good">${winner}</span></h3>${result.messages?.length ? `<p>${result.messages.map(safe).join('<br>')}</p>` : ''}${result.boon ? `<p><strong>${safe(result.boon.title)}</strong> · ${safe(result.boon.effect)}</p>` : ''}</article>`;
           }).join('');
           return `<section class="record"><div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge">${campaign.status === 'complete' ? 'Complete' : safe(campaign.status)}</span></div><p class="campaign-note">${safe(shape)}${campaign.location ? ` · ${safe(campaign.location)}` : ''}<br>${safe(campaign.questA)} vs ${safe(campaign.questB)}</p><div class="campaign-battles">${games}</div></section>`;
         }).join('');
@@ -4044,8 +4138,11 @@
       }
       function startInfo() { return SIZES[data.campaign.startingSize] || SIZES.Vanguard; }
       function goldBalance() { return Number(data.campaign.startingGold || 0) + data.ledger.reduce((sum, row) => sum + Number(row.delta || 0), 0); }
-      function strongholdCaps() {
-        const level = data.campaign.strongholdLevel;
+      function strongholdGain(level) {
+        const now = strongholdCaps(), next = strongholdCaps(level);
+        return `up to ${next.territories} territories (now ${now.territories}), ${next.barracks} barracks (now ${now.barracks}) and ${next.outposts} outposts (now ${now.outposts}).`;
+      }
+      function strongholdCaps(level = data.campaign.strongholdLevel) {
         return level === 'Mighty Stronghold' ? { territories: 9, barracks: 12, outposts: 3 } : level === 'Imposing Stronghold' ? { territories: 6, barracks: 5, outposts: 2 } : { territories: 3, barracks: 3, outposts: 1 };
       }
       function territoryEffect(t) {
@@ -4353,6 +4450,7 @@
         if (!/^\d+(?:\.\d+)?$/.test(source)) return source || '—';
         return String(Number(source) + (Number(bonus) || 0));
       }
+      function skillName(skillId) { return scoutingSkillEntry(skillId)?.name || displayName(skillId); }
       function scoutingSkillEntry(skillId) { return scoutingSkillMap?.skills?.[skillId] || null; }
       function scoutingSkillApplication(skillId) {
         const skill = scoutingSkillEntry(skillId);
@@ -4387,24 +4485,18 @@
         });
         return bonuses;
       }
-      function scoutingAvailableAdvanceSkills(unit, command) {
-        const match = scoutingProfileFor(unit?.build,command);
-        const profileId = match?.mapping?.profileId;
-        const availableIds = scoutingSkillAccess?.units?.[profileId]?.availableSkills || [];
-        const acquired = scoutingSelectedSkills(command);
-        return Object.entries(scoutingSkillMap?.skills || {}).filter(([skillId]) => availableIds.includes(skillId) && !acquired.includes(skillId));
-      }
+      function scoutingAvailableAdvanceSkills(unit, command) { return heroSkillOptions('hero',unit?.id,(unit?.build?.command || []).indexOf(command)); }
       function scoutingSkillRuleDetailsMarkup(skillId) {
         const skill = scoutingSkillEntry(skillId);
         if (!skill) return '';
         const application = scoutingSkillApplication(skillId);
-        const ruleUrl = `https://mordheimer.net/docs/campaigns/skills#${safe(skillId)}`;
-        return `<div class="scout-skill-detail"><strong>${safe(displayName(skillId))} · ${safe(skill.category || 'Skill')}</strong><p>${safe(skill.effect || 'No skill description is available.')}</p>${skill.note ? `<p><b>Rules note:</b> ${safe(skill.note)}</p>` : ''}${skill.suggestion ? `<p><b>Optional Old World adaptation:</b> ${safe(skill.suggestion)}</p>` : ''}${application?.ruleNames?.length ? `<p><b>Related Old World rules:</b> ${safe(application.ruleNames.join(', '))}</p>` : ''}<a href="${ruleUrl}" target="_blank" rel="noreferrer">Full Mordheimer skill rules ↗</a></div>`;
+        const ruleUrl = skill.warbands ? '' : `https://mordheimer.net/docs/campaigns/skills#${safe(skillId)}`;
+        return `<div class="scout-skill-detail"><strong>${safe(skillName(skillId))} · ${safe(skill.category || 'Skill')}</strong><p>${safe(skill.effect || 'No skill description is available.')}</p>${skill.note ? `<p><b>Rules note:</b> ${safe(skill.note)}</p>` : ''}${skill.suggestion ? `<p><b>Optional Old World adaptation:</b> ${safe(skill.suggestion)}</p>` : ''}${application?.ruleNames?.length ? `<p><b>Related Old World rules:</b> ${safe(application.ruleNames.join(', '))}</p>` : ''}${ruleUrl ? `<a href="${ruleUrl}" target="_blank" rel="noreferrer">Full Mordheimer skill rules ↗</a>` : ''}</div>`;
       }
       function scoutingAdvanceHistoryMarkup(record) {
         const advances = Array.isArray(record?.mordheimAdvances) ? record.mordheimAdvances : [];
         if (!advances.length) return '';
-        return `<section class="scout-advance-history"><h4>Recorded advances</h4>${advances.map(advance => `<article class="scout-advance-entry"><strong>${safe(advance.label || advance.result || 'Advance')}</strong><small>${advance.first && advance.second ? `2D6 ${advance.first}+${advance.second}=${advance.total} · ` : ''}${safe(advance.date || '')}</small>${advance.skillId ? scoutingSkillRuleDetailsMarkup(advance.skillId) : ''}</article>`).join('')}</section>`;
+        return `<section class="scout-advance-history"><h4>Recorded advances</h4>${advances.map(advance => `<article class="scout-advance-entry"><strong>${safe(advance.label || advance.result || 'Advance')}</strong><small>${advance.first && advance.second ? `2D6 ${advance.first}+${advance.second}=${advance.total} · ` : ''}${safe(advance.date || '')}</small>${advance.spellId ? spellChipMarkup(advance.spellId) : advance.skillId ? scoutingSkillRuleDetailsMarkup(advance.skillId) : ''}</article>`).join('')}</section>`;
       }
       function heroMappedRules(record) {
         return [
@@ -4420,7 +4512,7 @@
           const skillRules = scoutingSelectedSkills(wizard).flatMap(skillId => {
             const application = scoutingSkillApplication(skillId);
             if (!application) return [];
-            return [{ name:`Mordheim skill: ${displayName(skillId)}`, description:application.statName ? `+1 ${application.statName}.` : (application.ruleNames.join(', ') || 'Recorded skill.') }];
+            return [{ name:`Mordheim skill: ${skillName(skillId)}`, description:application.statName ? `+1 ${application.statName}.` : (application.ruleNames.join(', ') || application.skill.effect) }];
           });
           return [...skillRules,...heroMappedRules(wizard)];
         }
@@ -4430,11 +4522,11 @@
           return [...heroMappedRules(command), ...scoutingSelectedSkills(command).flatMap(skillId => {
             const application = scoutingSkillApplication(skillId);
             if (!application) return [];
-            const skillName = displayName(skillId);
+            const label = skillName(skillId);
             const effects = [];
-            if (application.statName) effects.push({ name:`Mordheim skill: ${skillName}`, description:`+1 ${application.statName}${application.statKey ? ' applied to this Old World champion.' : ' recorded as a campaign benefit.'}` });
-            application.ruleNames.forEach(ruleName => effects.push({ name:ruleName, description:`Granted by Mordheim skill: ${skillName}.` }));
-            if (!effects.length) effects.push({ name:`Mordheim skill: ${skillName}`, description:'Selected skill recorded for this champion.' });
+            if (application.statName) effects.push({ name:`Mordheim skill: ${label}`, description:`+1 ${application.statName}${application.statKey ? ' applied to this Old World champion.' : ' recorded as a campaign benefit.'}` });
+            application.ruleNames.forEach(ruleName => effects.push({ name:ruleName, description:`Granted by Mordheim skill: ${label}.` }));
+            if (!effects.length) effects.push({ name:`Mordheim skill: ${label}`, description:application.skill.effect });
             return effects;
           })];
         });
@@ -4445,15 +4537,13 @@
         const options = scoutingAvailableAdvanceSkills(unit,command);
         const selectedMarkup = selected.length ? selected.map(skillId => {
           const skill = scoutingSkillEntry(skillId);
-          return `<div class="scout-skill-row"><span><strong>${safe(displayName(skillId))}</strong><small>${safe(skill?.category || 'Skill')} · ${safe(skill?.match || 'unmapped')} Old World match</small>${scoutingSkillRuleDetailsMarkup(skillId)}</span><button class="button danger small no-print" type="button" aria-label="Remove ${safe(displayName(skillId))}" data-action="remove-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" data-skill-id="${safe(skillId)}">Remove</button></div>`;
+          return `<div class="scout-skill-row"><span><strong>${safe(skillName(skillId))}</strong><small>${safe(skill?.category || 'Skill')} · ${safe(skill?.match || 'unmapped')} Old World match</small>${scoutingSkillRuleDetailsMarkup(skillId)}</span><button class="button danger small no-print" type="button" aria-label="Remove ${safe(skillName(skillId))}" data-action="remove-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" data-skill-id="${safe(skillId)}">Remove</button></div>`;
         }).join('') : '';
-        const optionMarkup = options.map(([skillId,skill]) => `<option value="${safe(skillId)}">${safe(displayName(skillId))} · ${safe(skill.category || 'Skill')}</option>`).join('');
-        const profileId = scoutingProfileFor(unit?.build,command)?.mapping?.profileId;
-        const access = scoutingSkillAccess?.units?.[profileId];
-        const accessNote = access?.categories?.length
-          ? `Skill lists: ${access.categories.join(', ')}.`
-          : 'No standard skill lists for this model; warband-specific skills are recorded by hand.';
-        return `<section class="scout-skill-editor"><h4>Mordheim skills</h4><p class="scout-intro">${safe(accessNote)}</p>${selectedMarkup}<div class="scout-skill-add"><label class="visually-hidden" for="scout-skill-${safe(unit.id)}-${commandIndex}">Choose a Mordheim skill</label><select id="scout-skill-${safe(unit.id)}-${commandIndex}" data-scouting-skill-select ${options.length ? '' : 'disabled'}><option value="">${options.length ? 'Choose a skill…' : 'No additional standard skills available'}</option>${optionMarkup}</select><button class="button small primary no-print" type="button" data-action="add-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" ${options.length ? '' : 'disabled'}>Add skill</button></div></section>`;
+        const access = heroSkillAccess('hero',unit.id,commandIndex);
+        const accessNote = access.published
+          ? `Skill lists: ${[...access.categories,...(options.some(([,skill]) => skill.category === 'Special') ? ['Special'] : [])].join(', ')}.`
+          : 'This model has no published skill table, so it can choose from every list.';
+        return `<section class="scout-skill-editor"><h4>Mordheim skills</h4><p class="scout-intro">${safe(accessNote)}</p>${selectedMarkup}<div class="scout-skill-add">${options.length ? skillPickerMarkup(options,[],'data-scouting-skill-select') : '<p class="hint">No more skills to choose.</p>'}<button class="button small primary no-print" type="button" data-action="add-scouting-skill" data-id="${safe(unit.id)}" data-command-index="${commandIndex}" data-skill-confirm disabled>Add skill</button></div></section>`;
       }
       /* ---------- Mordheim heroes: advancement thresholds, serious injuries, post-game ---------- */
       const HERO_ADVANCE_THRESHOLDS = [2,4,6,8,11,14,17,20,24,28,32,36,41,46,51,57,63,69,76,83,90];
@@ -4624,11 +4714,45 @@
         }
         return scoutingProfileFor(unit?.build,unit?.build?.command?.[Number(commandIndex)])?.mapping?.profileId || '';
       }
+      /* The skill types and warband lists a hero may choose from. A model with no published skill table may choose from all of them. */
+      function heroSkillAccess(kind, id, commandIndex) {
+        const unit = data.units.find(item => item.id === id), profileId = heroSkillProfileId(kind,id,commandIndex);
+        const all = SKILL_CATEGORIES.filter(category => category !== 'Special');
+        let access;
+        if (kind === 'wizard') {
+          const wizard = unit?.build?.lowHammerWizard;
+          access = warbandSkills?.wizards?.[lowHammerWizardProxyFor(wizard,unit?.build?.army || data.builder.army)?.id];
+          access = access ? { ...access, published:true } : { categories:all, warbands:[], published:false };
+        } else {
+          const table = scoutingSkillAccess?.units?.[profileId], published = Boolean(table?.categories?.length);
+          const own = String(table?.sourceFile || '').match(/([^/]+)\.md$/)?.[1];
+          access = { categories:published ? table.categories : all, warbands:warbandSkills?.listsByProfile?.[profileId] || (own ? [own] : []), published };
+        }
+        const opened = scoutingSelectedSkills(scoutingExperienceRecord(kind,id,commandIndex)).map(skillId => scoutingSkillEntry(skillId).opens).filter(Boolean);
+        return {
+          published:access.published,
+          categories:[...access.categories,...opened.flatMap(item => item.categories || [])],
+          warbands:[...access.warbands,...opened.flatMap(item => item.warbands || [])]
+        };
+      }
       function heroSkillOptions(kind, id, commandIndex) {
-        const record = scoutingExperienceRecord(kind,id,commandIndex);
-        const availableIds = scoutingSkillAccess?.units?.[heroSkillProfileId(kind,id,commandIndex)]?.availableSkills || [];
-        const acquired = scoutingSelectedSkills(record);
-        return Object.entries(scoutingSkillMap?.skills || {}).filter(([skillId]) => availableIds.includes(skillId) && !acquired.includes(skillId));
+        const access = heroSkillAccess(kind,id,commandIndex), acquired = scoutingSelectedSkills(scoutingExperienceRecord(kind,id,commandIndex));
+        return Object.entries(scoutingSkillMap?.skills || {}).filter(([skillId,skill]) => !acquired.includes(skillId) && (skill.warbands ? skill.warbands.some(list => access.warbands.includes(list)) : access.categories.includes(skill.category)));
+      }
+      /* A wizard may learn another spell from its lore instead of a skill. */
+      function newSpellOptions(kind, id) {
+        const build = kind === 'wizard' ? data.units.find(item => item.id === id)?.build : null, wizard = build?.lowHammerWizard;
+        const lore = wizard && (wizard.lore || loreIdsForUnit(build)[0]);
+        return lore ? Object.keys(loreSpellEntries(build,lore)).filter(spell => !wizardSpells(wizard).includes(spell)) : [];
+      }
+      /* A drop-down list of skills, set out in a grid by type, with any new spells underneath. */
+      const SKILL_CATEGORIES = ['Combat','Shooting','Academic','Strength','Speed','Special'];
+      function skillPickerMarkup(skills, spells, attribute) {
+        const option = (value,name,text) => `<button type="button" class="skill-option" data-skill-pick="${safe(value)}"><strong>${safe(name)}</strong><small>${safe(text)}</small></button>`;
+        const groups = SKILL_CATEGORIES.map(category => [category,skills.filter(([,skill]) => skill.category === category)]).filter(([,items]) => items.length);
+        const grid = groups.length ? `<div class="skill-grid">${groups.map(([category,items]) => `<section><h6>${safe(category)}</h6>${items.map(([skillId,skill]) => option(skillId,skillName(skillId),skill.effect)).join('')}</section>`).join('')}</div>` : '';
+        const spellList = spells.length ? `<section class="skill-spells"><h6>Spells</h6><div>${spells.map(spell => option(`spell:${spell}`,spellFacts(spell)?.name || spellLabel(spell),spellFactsLine(spell))).join('')}</div></section>` : '';
+        return `<details class="skill-picker"><summary><span data-skill-picked>${spells.length ? 'Choose a skill or spell…' : 'Choose a skill…'}</span></summary><div class="skill-menu">${grid}${spellList}</div></details><input type="hidden" ${attribute}><div data-skill-details aria-live="polite"></div>`;
       }
       function killMordheimHero(entry, cause) {
         data.mordheimFallen ||= [];
@@ -4809,11 +4933,11 @@
           const choices = VETERAN_ABILITIES.filter(([name]) => !known.includes(name));
           const rankUp = tierAfter > tierBefore && !(entry.destroyed);
           const vaultItems = data.vault.filter(item => !item.assigned && item.name && item.kind !== 'Spell');
-          const vaultOptions = vaultItems.length ? `<optgroup label="Magic item from the vault">${vaultItems.map(item => `<option value="vault:${safe(item.id)}">${safe(item.name)} · ${safe(item.kind)}</option>`).join('')}</optgroup>` : '';
+          const vaultOptions = vaultItems.length ? `<optgroup label="Magic item from the vault">${vaultItems.map(item => `<option value="vault:${safe(item.id)}" data-does="${safe(`This unit takes the ${item.kind.toLowerCase()} ${item.name} from the vault.`)}" data-rule="${safe(item.name)}">${safe(item.name)} · ${safe(item.kind)}</option>`).join('')}</optgroup>` : '';
           const picks = rankUp ? Array.from({ length:tierAfter - tierBefore },(_,index) => character
-            ? (vaultItems.length ? `<select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Equip a vault item (optional)…</option>${vaultOptions}</select>` : '')
-            : `<select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Veteran ability…</option><optgroup label="Veteran abilities">${choices.map(([name,text]) => `<option value="${safe(name)}" title="${safe(text)}">${safe(name)}</option>`).join('')}</optgroup>${vaultOptions}</select>`).join('') : '';
-          return `<div class="am-renown"><div><strong>${safe(entry.name)}</strong><small>${entry.renown.map(item => `${safe(item.label)} +${item.value}`).join(' · ')}${entry.forgedDice ? ` · Forged +${entry.forgedDice[0] + entry.forgedDice[1]}` : ''}</small></div><span class="pg-xp">+${total} <small>→ ${before + total}</small></span>${rankUp ? `<div class="am-rankup"><span class="hero-chip good">${safe(rankFor({ ...unit, renown:before + total }).split(' · ')[0])}</span>${character ? `<span class="hint">+1 magic item slot</span>${picks}` : picks}</div>` : ''}</div>`;
+            ? (vaultItems.length ? `<div class="am-choice" data-choice><select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Equip a vault item (optional)…</option>${vaultOptions}</select>${choiceTextMarkup()}</div>` : '')
+            : `<div class="am-choice" data-choice><select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Veteran ability…</option><optgroup label="Veteran abilities">${choices.map(([name,text]) => `<option value="${safe(name)}" data-does="${safe(text)}">${safe(name)}</option>`).join('')}</optgroup>${vaultOptions}</select>${choiceTextMarkup()}</div>`).join('') : '';
+          return `<div class="am-renown"><div><strong>${safe(entry.name)}</strong><small>${entry.renown.map(item => `${safe(item.label)} +${item.value}`).join(' · ')}${entry.forgedDice ? ` · Forged +${entry.forgedDice[0] + entry.forgedDice[1]}` : ''}</small></div><span class="pg-xp">+${total} <small>→ ${before + total}</small></span>${rankUp ? `<div class="am-rankup"><span class="hero-chip good">${safe(rankFor({ ...unit, renown:before + total }).split(' · ')[0])}</span>${character ? `<span class="hint">+1 magic item slot: it can carry one more magic item from the vault.</span>${picks}` : picks}</div>` : ''}</div>`;
         }).join('') || '<p class="hint">No renown gained.</p>';
         $('#aftermathBody').innerHTML = `<section class="am-section"><h3>Gold <span class="pg-xp">+${goldTotal}</span></h3><div class="am-lines">${gold.map(item => `<span>${safe(item.label)}<b>+${item.value}</b></span>`).join('')}</div></section>
           <section class="am-section"><h3>Injuries &amp; casualties</h3>${injuries}</section>
@@ -4895,13 +5019,13 @@
         const barracks = Number(data.campaign.barracks) || 0;
         const goal = Number(data.campaign.questGoal) || 0, progress = Number(data.campaign.questProgress) || 0;
         const characters = data.units.filter(unit => (unit.role === 'character' || unit.role === 'wizard') && !unit.named && !unit.build?.lowHammerWizard);
-        const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint · +5 renown</button></div>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
+        const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint · +5 renown</button></div><p class="am-does">They lead the army from now on and gain 5 renown towards their next rank.</p>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
         const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div></section>` : '';
         const exploration = domainTurn().exploration && !domainTurn().exploration.declined ? domainTurn().exploration : null;
         const explorationMarkup = exploration
-          ? `<div class="pg-injury lucky"><div class="pg-dice">${exploration.dice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${exploration.roll} · ${exploration.type === 'special' ? 'Special territory' : safe(territoryName(exploration.type))}</strong><small>${exploration.claimed ? 'Claimed' : exploration.type === 'special' ? 'Pick any result from 21–42.' : '10 gold to claim.'}</small></div></div>
-             ${exploration.claimed ? '' : `<div class="am-row">${exploration.type === 'special' ? `<select id="amSpecialTerritory">${TERRITORY_ROLLS.filter(([max]) => max >= 22 && max <= 42).map(([,type]) => `<option value="${type}">${safe(territoryName(type))}</option>`).join('')}</select>` : ''}${data.territories.length >= capacity ? `<select id="amReplaceTerritory"><option value="">Replace…</option>${data.territories.map(territory => `<option value="${safe(territory.id)}">${safe(territory.name || territoryName(territory.type))}</option>`).join('')}</select>` : ''}<button class="button small primary" type="button" data-am-action="claim" ${balance < 10 ? 'disabled' : ''}>Claim · 10 gold</button></div>`}`
-          : `<div class="am-row">${domainButton('explore','<svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Exploration roll',{},'')}<span class="hint">${data.territories.length}/${capacity} territories</span></div>`;
+          ? `<div class="pg-injury lucky"><div class="pg-dice">${exploration.dice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${exploration.roll} · ${exploration.type === 'special' ? 'Special territory' : safe(territoryName(exploration.type))}</strong><small>${exploration.claimed ? 'Claimed' : exploration.type === 'special' ? 'Pick any result from 21–42.' : `${safe(TERRITORY_TEXT[exploration.type][0])}. 10 gold to claim.`}</small></div></div>
+             ${exploration.claimed ? '' : `<div class="am-row" data-choice>${exploration.type === 'special' ? `<select id="amSpecialTerritory">${TERRITORY_ROLLS.filter(([max]) => max >= 22 && max <= 42).map(([,type]) => `<option value="${type}" data-does="${safe(TERRITORY_TEXT[type][0])}.">${safe(territoryName(type))}</option>`).join('')}</select>${choiceTextMarkup(`${TERRITORY_TEXT['old-keep'][0]}.`)}` : ''}${data.territories.length >= capacity ? `<select id="amReplaceTerritory"><option value="">Replace…</option>${data.territories.map(territory => `<option value="${safe(territory.id)}">${safe(territory.name || territoryName(territory.type))}</option>`).join('')}</select>` : ''}<button class="button small primary" type="button" data-am-action="claim" ${balance < 10 ? 'disabled' : ''}>Claim · 10 gold</button></div>`}`
+          : `<div class="am-row">${domainButton('explore','<svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Exploration roll',{},'')}<span class="hint">${data.territories.length}/${capacity} territories</span></div><p class="am-does">Finds a territory you can claim for 10 gold.</p>`;
         const wellspringPicks = data.territories.filter(territory => territory.type === 'wellspring').reduce((sum,territory) => sum + (territory.upgraded ? 2 : 1),0);
         const wellspringUsed = Object.keys(used).filter(key => key.startsWith('wellspring-')).length;
         const recuperate = data.units.filter(unit => Number(unit.casualties) > 0).map(unit => {
@@ -4916,15 +5040,15 @@
         }).join('');
         $('#aftermathBody').innerHTML = `${general}${removed}
           <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && findChallenge(aftermathState.context.challengeId) ? campaignProgressMarkup(findChallenge(aftermathState.context.challengeId),aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
-          <section class="am-section"><h3>Stronghold</h3><div class="am-row"><span class="am-grow">${safe(data.campaign.strongholdLevel)} <span class="hint">barracks ${barracks}/${caps.barracks}</span></span>${upgrade && !used.stronghold ? `<button class="button small" type="button" data-am-action="stronghold" ${balance < upgrade[1] ? 'disabled' : ''}>${safe(upgrade[0].split(' ')[0])} · ${upgrade[1]} gold</button>` : ''}${!used.barracks && barracks < caps.barracks && totalUnitLimit() < 30 ? `<button class="button small" type="button" data-am-action="barracks" ${balance < 5 ? 'disabled' : ''}>Barracks · 5 gold</button>` : ''}</div></section>
+          <section class="am-section"><h3>Stronghold</h3><div class="am-row"><span class="am-grow">${safe(data.campaign.strongholdLevel)} <span class="hint">barracks ${barracks}/${caps.barracks}</span></span>${upgrade && !used.stronghold ? `<button class="button small" type="button" data-am-action="stronghold" ${balance < upgrade[1] ? 'disabled' : ''}>${safe(upgrade[0].split(' ')[0])} · ${upgrade[1]} gold</button>` : ''}${!used.barracks && barracks < caps.barracks && totalUnitLimit() < 30 ? `<button class="button small" type="button" data-am-action="barracks" ${balance < 5 ? 'disabled' : ''}>Barracks · 5 gold</button>` : ''}</div>${upgrade && !used.stronghold ? `<p class="am-does"><b>${safe(upgrade[0])}:</b> ${safe(strongholdGain(upgrade[0]))}</p>` : ''}${!used.barracks && barracks < caps.barracks && totalUnitLimit() < 30 ? `<p class="am-does"><b>Barracks:</b> room for 2 more units, up to ${Math.min(30,totalUnitLimit() + 2)}.</p>` : ''}</section>
           <section class="am-section"><h3>Territories</h3>${explorationMarkup}${data.territories.map(territory => {
             const upgrade = TERRITORY_UPGRADES[territory.type];
             const ruins = territory.type === 'ruins-of-myth' && territory.upgraded;
             if (!(upgrade && !territory.upgraded) && !ruins) return '';
-            return `<div class="am-row"><span class="am-grow">${safe(territory.name || territoryName(territory.type))}</span>${upgrade && !territory.upgraded ? domainButton('territory-upgrade',`${safe(upgrade[1])} · ${upgrade[0]} gold`,{ id:territory.id },'ghost') : ''}${ruins ? domainButton('ruins','Search the ruins',{ id:territory.id },'ghost') : ''}</div>`;
+            return `<div class="am-row"><span class="am-grow">${safe(territory.name || territoryName(territory.type))}</span>${upgrade && !territory.upgraded ? domainButton('territory-upgrade',`${safe(upgrade[1])} · ${upgrade[0]} gold`,{ id:territory.id },'ghost') : ''}${ruins ? domainButton('ruins','Search the ruins',{ id:territory.id },'ghost') : ''}</div><p class="am-does">${safe(ruins ? `${TERRITORY_TEXT[territory.type][1]}.` : `Now: ${TERRITORY_TEXT[territory.type][0]}. Upgraded: ${TERRITORY_TEXT[territory.type][1]}.`)}</p>`;
           }).join('')}</section>
-          <section class="am-section"><h3>Recuperate</h3>${recuperate || '<p class="hint">No casualties to recover.</p>'}</section>
-          <section class="am-section"><h3>Upgrade units</h3>${upgrades || '<p class="hint">No units.</p>'}</section>
+          <section class="am-section"><h3>Recuperate</h3>${recuperate ? '<p class="am-does">Roll a D6 for each casualty. A 4+ brings it back, or a 2+ if the unit sat the battle out.</p>' : ''}${recuperate || '<p class="hint">No casualties to recover.</p>'}</section>
+          <section class="am-section"><h3>Upgrade units</h3>${upgrades ? '<p class="am-does">Opens the unit on the Army tab until the next battle, so you can add models, weapons, armour or options.</p>' : ''}${upgrades || '<p class="hint">No units.</p>'}</section>
           <section class="am-section"><h3>Recruit</h3><p class="hint">Add units on the Army tab; the recruiting cost is charged in gold when you add them.</p></section>`;
         $('#aftermathBack').hidden = true;
         $('#aftermathNext').textContent = 'Finish';
@@ -5020,12 +5144,12 @@
         'diamond-reserve':[15,'Diamond Mine'], 'ruins-of-myth':[15,'Explored']
       };
       const TERRITORY_TEXT = {
-        'titanic-menagerie':['+1 War Beast / Behemoth','+3 War Beast / Behemoth'], 'bazaar':['+1 magic item','+3 magic items'], 'wild-lands':['+1 Monstrous','+3 Monstrous'],
-        'old-keep':['+1 Character','+3 Characters'], 'armoury':['+1 War Machine / Chariot','+3 War Machine / Chariot'], 'wizards-tower':['Wizards may be level 2','Wizards may be level 2'],
-        'forgotten-mine':['+1 Special','+3 Special'], 'arcane-nexus':['Wizards may be level 3','Wizards may be level 4'], 'settlement':['+1 Rare','+3 Rare'], 'small-settlement':['+1 Rare','+3 Rare'],
-        'ancient-road':['+1 Allied / Mercenary','+3 Allied / Mercenary'], 'stable':['+1 Cavalry','+3 Cavalry'], 'wellspring':['1 unit recuperates as if it sat out','2 units recuperate as if they sat out'],
+        'titanic-menagerie':['Room for 1 more War Beast / Behemoth unit in your army','Room for 3 more War Beast / Behemoth units in your army'], 'bazaar':['Your army can carry 1 more magic item','Your army can carry 3 more magic items'], 'wild-lands':['Room for 1 more Monstrous unit in your army','Room for 3 more Monstrous units in your army'],
+        'old-keep':['Room for 1 more Character in your army','Room for 3 more Characters in your army'], 'armoury':['Room for 1 more War Machine / Chariot unit in your army','Room for 3 more War Machine / Chariot units in your army'], 'wizards-tower':['Wizards may be level 2','Wizards may be level 2'],
+        'forgotten-mine':['Room for 1 more Special unit in your army','Room for 3 more Special units in your army'], 'arcane-nexus':['Wizards may be level 3','Wizards may be level 4'], 'settlement':['Room for 1 more Rare unit in your army','Room for 3 more Rare units in your army'], 'small-settlement':['Room for 1 more Rare unit in your army','Room for 3 more Rare units in your army'],
+        'ancient-road':['Room for 1 more Allied / Mercenary unit in your army','Room for 3 more Allied / Mercenary units in your army'], 'stable':['Room for 1 more Cavalry unit in your army','Room for 3 more Cavalry units in your army'], 'wellspring':['1 unit recuperates as if it sat out','2 units recuperate as if they sat out'],
         'large-settlement':['Recruiting non-characters costs 2 gold less','Recruiting non-characters costs 3 gold less'], 'diamond-reserve':['+D3 gold after each battle','+D6 gold after each battle'],
-        'ruins-of-myth':['No effect until explored','Roll a D6 each aftermath; on a 6 gain a magic item and the ruins are spent'], 'cursed-ruins':['+1 territory capacity','+1 territory capacity']
+        'ruins-of-myth':['No effect until explored','Roll a D6 each aftermath; on a 6 gain a magic item and the ruins are spent'], 'cursed-ruins':['Room for 1 more territory','Room for 1 more territory']
       };
       const TERRITORY_ICON = {
         'old-keep':'h-keep', 'wizards-tower':'h-tower', 'arcane-nexus':'h-star', 'forgotten-mine':'h-pick', 'settlement':'h-house', 'small-settlement':'h-house',
@@ -5277,7 +5401,7 @@
         return `<button type="button" class="button small ${style}" data-domain-action="${action}" ${attrs} ${blocked ? `disabled title="${safe(blocked)}"` : ''}>${label}</button>${blocked ? `<span class="hint">${safe(blocked)}</span>` : ''}`;
       }
       function territoryOptions(filter = () => true) {
-        return TERRITORY_ROLLS.filter(([,type]) => type !== 'special' && filter(type)).map(([,type]) => `<option value="${type}">${safe(territoryName(type))}</option>`).join('');
+        return TERRITORY_ROLLS.filter(([,type]) => type !== 'special' && filter(type)).map(([,type]) => `<option value="${type}" data-does="${safe(TERRITORY_TEXT[type][0])}.">${safe(territoryName(type))}</option>`).join('');
       }
       function renderDomainInspector(hex) {
         const root = $('#domainInspector');
@@ -5287,7 +5411,7 @@
         if (hex.kind === 'stronghold') {
           const upgrade = STRONGHOLD_UPGRADES[data.campaign.strongholdLevel];
           body = `<h3>${safe(data.campaign.strongholdName || data.campaign.strongholdLevel)}</h3><p>${safe(data.campaign.strongholdLevel)} — up to ${caps.territories} territories, ${caps.barracks} barracks and ${caps.outposts} outpost${caps.outposts === 1 ? '' : 's'}.</p>
-            ${upgrade ? `<p class="insp-next">Raising it to ${/^[AEIOU]/.test(upgrade[0]) ? 'an' : 'a'} <strong>${safe(upgrade[0])}</strong> costs ${upgrade[1]} gold and lifts those limits.</p><div class="insp-actions">${domainButton('stronghold',`Upgrade · ${upgrade[1]} gold`)}</div>` : '<p class="insp-next">Your seat of power can grow no further.</p>'}`;
+            ${upgrade ? `<p class="insp-next">Raising it to ${/^[AEIOU]/.test(upgrade[0]) ? 'an' : 'a'} <strong>${safe(upgrade[0])}</strong> costs ${upgrade[1]} gold: ${safe(strongholdGain(upgrade[0]))}</p><div class="insp-actions">${domainButton('stronghold',`Upgrade · ${upgrade[1]} gold`)}</div>` : '<p class="insp-next">Your seat of power can grow no further.</p>'}`;
         } else if (hex.kind === 'barracks') {
           body = hex.state === 'built'
             ? `<h3>Barracks ${hex.index + 1}</h3><p>Quarters for two more units in your order of battle.</p>`
@@ -5309,10 +5433,10 @@
           const full = data.territories.length >= territoryCapacity();
           const replace = full ? `<select id="domainReplace"><option value="">Give up…</option>${data.territories.map(item => `<option value="${safe(item.id)}">${safe(item.name || territoryName(item.type))}</option>`).join('')}</select>` : '';
           if (startingTerritoriesLeft()) {
-            body = `<h3>Starting territory</h3><p>Choose ${startingTerritoriesLeft()} more starting territor${startingTerritoriesLeft() === 1 ? 'y' : 'ies'} for your ${safe(data.campaign.startingSize)}.</p><div class="insp-actions"><select id="domainStartType">${territoryOptions(type => type !== 'arcane-nexus')}</select><button type="button" class="button small primary" data-domain-action="starting-territory">Add</button></div>`;
+            body = `<h3>Starting territory</h3><p>Choose ${startingTerritoriesLeft()} more starting territor${startingTerritoriesLeft() === 1 ? 'y' : 'ies'} for your ${safe(data.campaign.startingSize)}.</p><div class="insp-actions" data-choice><select id="domainStartType">${territoryOptions(type => type !== 'arcane-nexus')}</select>${choiceTextMarkup(`${TERRITORY_TEXT[TERRITORY_ROLLS[0][1]][0]}.`)}<button type="button" class="button small primary" data-domain-action="starting-territory">Add</button></div>`;
           } else if (exploration && !exploration.claimed && !exploration.declined) {
             body = `<h3>${exploration.type === 'special' ? 'Special territory' : safe(territoryName(exploration.type))}</h3><div class="pg-injury lucky"><div class="pg-dice">${exploration.dice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>Rolled ${exploration.roll}</strong><small>${exploration.type === 'special' ? 'Pick any territory from the 21–42 results.' : safe((TERRITORY_TEXT[exploration.type] || [''])[0])}</small></div></div>
-              <div class="insp-actions">${exploration.type === 'special' ? `<select id="domainSpecial">${territoryOptions(type => ['old-keep','armoury','wizards-tower','forgotten-mine','arcane-nexus','settlement','ancient-road'].includes(type))}</select>` : ''}${replace}<button type="button" class="button small primary" data-domain-action="claim" ${goldBalance() < 10 ? 'disabled' : ''}>Claim · 10 gold</button><button type="button" class="button small ghost" data-domain-action="decline">Leave it</button></div>`;
+              <div class="insp-actions" data-choice>${exploration.type === 'special' ? `<select id="domainSpecial">${territoryOptions(type => ['old-keep','armoury','wizards-tower','forgotten-mine','arcane-nexus','settlement','ancient-road'].includes(type))}</select>${choiceTextMarkup(`${TERRITORY_TEXT['old-keep'][0]}.`)}` : ''}${replace}<button type="button" class="button small primary" data-domain-action="claim" ${goldBalance() < 10 ? 'disabled' : ''}>Claim · 10 gold</button><button type="button" class="button small ghost" data-domain-action="decline">Leave it</button></div>`;
           } else {
             body = `<h3>Unclaimed land</h3><p>Send scouts out with an exploration roll (D66); whatever they find can be claimed for 10 gold.</p><div class="insp-actions">${domainButton('explore','<svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Explore')}</div>`;
           }
@@ -5347,7 +5471,7 @@
         root.innerHTML = `<div class="muster-gauge"><div class="quest-progress-label"><span>Order of battle</span><strong>${count} / ${limit} units</strong></div><div class="quest-progress-track"><div class="quest-progress-fill" style="width:${pct}%"></div></div><p class="hint">${startInfo().units} from a ${safe(data.campaign.startingSize)} plus 2 per barracks (${Number(data.campaign.barracks) || 0} built), up to 30 · ${totalPoints().toLocaleString()} pts fielded.</p></div>
           <div class="hero-chips">${slots}</div>
           <div class="muster-hire">${campaignUnderway() ? `<button type="button" class="button primary small" data-muster-hire><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Hire a unit</button><span class="hint">Costs 3–10 gold by points value</span>` : `<button type="button" class="button small" data-goto-army>Build starting army</button><span class="hint">Hiring opens after your first battle</span>`}</div>
-          <div class="muster-list">${rows}</div>
+          ${data.units.length ? '<p class="am-does"><b>Upgrade</b> opens a unit on the Army tab until the next battle, so you can add models, weapons, armour or options. <b>Recuperate</b> rolls a D6 for each casualty and brings it back on a 4+, or a 2+ if the unit sat the battle out.</p>' : ''}<div class="muster-list">${rows}</div>
           <details class="disclosure muster-costs"><summary>Gold costs</summary><div class="disclosure-body"><table class="income-table"><thead><tr><th>Unit value</th><th>Hire</th><th>Recuperate</th><th>Upgrade</th></tr></thead><tbody>${CONQUEST_COST_TABLE.map(([max,add,rec,up],index) => `<tr><td>${index ? `${CONQUEST_COST_TABLE[index - 1][0] + 1}–` : '0–'}${Number.isFinite(max) ? max : '+'}</td><td>${add}</td><td>${rec}</td><td>${up}</td></tr>`).join('')}</tbody></table></div></details>`;
       }
       document.addEventListener('click', async event => {
@@ -5370,7 +5494,7 @@
         if (hex && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); hex.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
       });
       /* Campaign reset: wipe progress and return each army to how it stood before its first campaign game */
-      const PROGRESS_KEYS = ['mordheimExperience','mordheimAdvances','mordheimInjuries','mordheimManualSkills','mordheimMissGames','mordheimNextAdvance','mordheimPendingAdvance','mordheimStatus','mordheimStatAdvances'];
+      const PROGRESS_KEYS = ['mordheimExperience','mordheimAdvances','mordheimInjuries','mordheimManualSkills','mordheimSpells','mordheimMissGames','mordheimNextAdvance','mordheimPendingAdvance','mordheimStatus','mordheimStatAdvances'];
       function armySnapshot(rosterData) { return deepCopy({ units:rosterData.units, scoutingHenchmen:rosterData.scoutingHenchmen, scoutingOrder:rosterData.scoutingOrder }); }
       function resetRosterProgress(rosterData) {
         const start = rosterData.campaignStart;
@@ -5381,7 +5505,7 @@
           delete unit.upgradeUnlocked;
           (unit.build?.command || []).forEach(strip);
           const wizard = unit.build?.lowHammerWizard;
-          if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'', fatedDispelUsed:false }); }
+          if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
         });
         (army.scoutingHenchmen || []).forEach(strip);
         const campaign = { ...rosterData.campaign, strongholdLevel:'Stronghold', barracks:0, outposts:0, quest:'', questReward:'', questProgress:0, questGoal:3, questNotes:'' };
@@ -5462,8 +5586,9 @@
         [campaign.challengerId,campaign.challengedId].forEach(rosterId => withRoster(rosterId, () => {
           data.units.forEach(unit => {
             const wizard = unit.build?.lowHammerWizard;
-            if (wizard && wizard.battleKey !== key) { Object.assign(wizard,{ battleKey:key, turn:1, castTurn:0, castSpell:'', scrollUsed:[], fatedDispelUsed:false }); changed = true; }
+            if (wizard && wizard.battleKey !== key) { Object.assign(wizard,{ battleKey:key, turn:1, castTurn:0, castSpell:'', scrollUsed:[] }); changed = true; }
           });
+          if (data.fatedDispelKey !== key) { data.fatedDispelKey = key; data.fatedDispelUsed = false; changed = true; }
           if (type === 'M' && data.mordheimBattleLog?.battleKey !== key) { data.mordheimBattleLog = { battleKey:key, startedAt:new Date().toISOString(), entries:{} }; changed = true; }
         }));
         if (changed) save();
@@ -5478,9 +5603,14 @@
         const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null;
         const owFound = type === 'O' ? campaignOldWorldScenarioAt(campaign,index) : null;
         const scenario = type === 'M' ? roles?.matchup?.scenario : (owFound?.scenario?.title || owFound?.scenario?.name);
-        dialog.dataset.mode = 'dual';
+        dialog.dataset.mode = 'dual'; dialog.dataset.game = type;
         dialog.dataset.stage = String(index);
         $('#battleModeTitle').textContent = `${type === 'M' ? 'Mordheim' : 'Old World'} · ${aName} vs ${bName}`;
+        if (type === 'M' && scoutingCatalog && !campaign.results[index] && !campaign.mustered?.[index]) {
+          root.innerHTML = `${scenario ? `<p class="battle-duel-scenario">${safe(scenario)}</p>` : ''}${mookMusterMarkup(campaign,index)}`;
+          if (!dialog.open) dialog.showModal();
+          return;
+        }
         const scroll = [...root.querySelectorAll('.battle-side')].map(side => side.scrollTop);
         const sides = [['a',campaign.challengerId,aName],['b',campaign.challengedId,bName]].map(([side,rosterId,name]) => {
           const roster = rosterById(rosterId);
@@ -5491,7 +5621,7 @@
             .replace(/(id="|data-target-id="|href="#)(mordheim-battle-)/g,`$1${side}-$2`);
           return `<section class="battle-side" data-battle-roster="${safe(rosterId)}"><header class="battle-side-head"><h3>${safe(name)}</h3>${role ? `<span class="badge">${role}</span>` : ''}</header>${markup}</section>`;
         }).join('');
-        root.innerHTML = `${scenario ? `<p class="battle-duel-scenario">${safe(scenario)}</p>` : ''}<div class="battle-duel">${sides}</div><div class="battle-duel-foot"><button type="button" class="button primary" data-battle-finish><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Battle over · record the result</button></div>`;
+        root.innerHTML = `${scenario ? `<p class="battle-duel-scenario">${safe(scenario)}</p>` : ''}<div class="battle-duel">${sides}</div><div class="battle-duel-foot">${type === 'M' && !campaign.results[index] ? `<button type="button" class="button ghost" data-muster="back" data-stage="${index}">Change forces</button>` : ''}<button type="button" class="button primary" data-battle-finish><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Battle over · record the result</button></div>`;
         root.querySelectorAll('.battle-side').forEach((side,i) => { side.scrollTop = scroll[i] || 0; });
         if (!dialog.open) dialog.showModal();
       }
@@ -5534,7 +5664,7 @@
             ? `<span class="aftermath-step done"><svg width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg>${safe(name)}</span>`
             : `<button type="button" class="button small" data-challenge-action="aftermath" data-stage="${index}" data-side="${side}"><svg width="13" height="13" aria-hidden="true"><use href="#i-dice"/></svg>${safe(name)} aftermath</button>`;
         }).join('');
-        return `<div class="aftermath-steps"><span class="aftermath-label">${campaign.shape[index] === 'M' ? 'Post-game' : 'Aftermath'}</span>${steps}</div>`;
+        return `<div class="aftermath-steps" data-game="${campaign.shape[index]}"><span class="aftermath-label">${campaign.shape[index] === 'M' ? 'Post-game' : 'Aftermath'}</span>${steps}</div>`;
       }
       function aftermathPending(campaign,index) {
         const aftermath = campaign?.results?.[index]?.aftermath;
@@ -5731,22 +5861,31 @@
         const next = savedNext > 0 ? savedNext : isHenchmanRecord(record) ? (Math.floor(experience / 2) + 1) * 2 : heroNextThreshold(experience);
         return { experience, next, ready:experience >= next };
       }
+      const STAT_TEXT = {
+        'Weapon Skill':'Hits more often in hand-to-hand combat and is harder to hit back.', 'Ballistic Skill':'Hits more often with missile weapons.',
+        Strength:'Wounds more easily in hand-to-hand combat and punches through armour better.', Attack:'Makes one more attack in each round of combat.',
+        Initiative:'Strikes sooner, spots hidden enemies further away and climbs more safely.', Leadership:'Passes Rout and other Leadership tests more often.',
+        Wound:'Survives one more wound before rolling for injury.', Toughness:'Is harder to wound.'
+      };
+      function choiceTextMarkup(text = '') { return `<p class="choice-text" data-choice-text aria-live="polite">${safe(text)}</p>`; }
       function scoutingAdvancePromptMarkup(record, kind, id, commandIndex = '') {
         const { ready } = scoutingExperience(record);
         const target = `data-xp-kind="${kind}" data-xp-id="${safe(id)}" data-xp-command-index="${commandIndex}"`;
         const pending = record?.mordheimPendingAdvance;
         let pendingControls = '';
-        if (pending?.type === 'skill' && isHeroKind(kind)) {
-          const options = heroSkillOptions(kind,id,commandIndex);
-          pendingControls = options.length
-            ? `<label class="scout-advance-choice-label">New skill<select data-advance-skill-select><option value="">Choose a skill…</option>${options.map(([skillId,skill]) => `<option value="${safe(skillId)}">${safe(displayName(skillId))} · ${safe(skill.category || 'Skill')}</option>`).join('')}</select></label><div data-advance-skill-details></div>`
-            : `<label class="scout-advance-choice-label">${kind === 'wizard' ? 'New skill or spell' : 'New skill'}<input type="text" maxlength="80" placeholder="${kind === 'wizard' ? 'e.g. a new spell' : 'Skill name'}" data-advance-skill-manual></label>`;
+        const picksSkill = pending?.type === 'skill' && isHeroKind(kind);
+        const skills = picksSkill ? heroSkillOptions(kind,id,commandIndex) : [], spells = picksSkill ? newSpellOptions(kind,id) : [];
+        if (skills.length || spells.length) {
+          pendingControls = skillPickerMarkup(skills,spells,'data-advance-skill-select');
+          if (!heroSkillAccess(kind,id,commandIndex).published) pendingControls = `<p>This model has no published skill table, so it can choose from every list.</p>${pendingControls}`;
         } else if (pending?.type === 'stat-choice') {
-          pendingControls = `<label class="scout-advance-choice-label">Choose characteristic<select data-advance-stat-select><option value="">Choose a characteristic…</option>${pending.choices.map(choice => `<option value="${safe(choice)}">+1 ${safe(choice)}</option>`).join('')}</select></label>`;
+          pendingControls = `<label class="scout-advance-choice-label">Choose characteristic<select data-advance-stat-select><option value="">Choose a characteristic…</option>${pending.choices.map(choice => `<option value="${safe(choice)}" data-does="${safe(STAT_TEXT[choice])}">+1 ${safe(choice)}</option>`).join('')}</select></label>${choiceTextMarkup()}`;
+        } else if (pending?.type === 'stat') {
+          const stat = Object.keys(STAT_TEXT).find(name => pending.result.includes(`+1 ${name}`));
+          if (stat) pendingControls = `<p>${safe(STAT_TEXT[stat])}</p>`;
         }
-        const noSkillOptions = false;
-        const needsChoice = pending?.type === 'stat-choice' || (pending?.type === 'skill' && isHeroKind(kind) && heroSkillOptions(kind,id,commandIndex).length > 0);
-        const prompt = ready ? `<div class="scout-xp-prompt" role="status" aria-live="polite"><h5>${pending ? `Rolled ${pending.first} + ${pending.second} = ${pending.total}` : 'Advance ready'}</h5>${pending ? `<p>${safe(pending.result)}</p>${pendingControls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="complete-scouting-advance" data-advance-record-button ${target} ${needsChoice || noSkillOptions ? 'disabled' : ''}>Record advance</button></div>` : `<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="roll-scouting-advance" ${target}>Roll 2D6</button></div>`}</div>` : '';
+        const needsChoice = pending?.type === 'stat-choice' || skills.length > 0 || spells.length > 0;
+        const prompt = ready ? `<div class="scout-xp-prompt" role="status" aria-live="polite"><h5>${pending ? `Rolled ${pending.first} + ${pending.second} = ${pending.total}` : 'Advance ready'}</h5>${pending ? `<p>${safe(pending.result)}</p>${pendingControls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="complete-scouting-advance" data-skill-confirm data-advance-record-button ${target} ${needsChoice ? 'disabled' : ''}>Record advance</button></div>` : `<div class="scout-xp-actions"><button class="button small primary" type="button" data-action="roll-scouting-advance" ${target}>Roll 2D6</button></div>`}</div>` : '';
         return prompt;
       }
       function scoutingExperienceMarkup(record, kind, id, commandIndex = '') {
@@ -5804,20 +5943,22 @@
         const pending = record.mordheimPendingAdvance;
         const prompt = sourceAction?.closest('.scout-xp-prompt');
         let label = pending.result;
-        let skillId = '';
+        let skillId = '', spellId = '';
         if (pending.type === 'skill' && isHeroKind(kind)) {
-          const options = heroSkillOptions(kind,id,commandIndex);
-          if (options.length) {
-            skillId = prompt?.querySelector('[data-advance-skill-select]')?.value || '';
-            if (!skillId || !options.some(([candidate]) => candidate === skillId)) return;
-            record.mordheimSkills = scoutingSelectedSkills(record);
-            if (!record.mordheimSkills.includes(skillId)) record.mordheimSkills.push(skillId);
-            label = `New Skill: ${displayName(skillId)}`;
-          } else {
-            const manual = prompt?.querySelector('[data-advance-skill-manual]')?.value.trim() || '';
-            label = manual ? `New ${kind === 'wizard' ? 'skill/spell' : 'skill'}: ${manual}` : 'New skill (see warband rules)';
-            if (manual) { record.mordheimManualSkills ||= []; record.mordheimManualSkills.push(manual); }
-          }
+          const skills = heroSkillOptions(kind,id,commandIndex), spells = newSpellOptions(kind,id);
+          const choice = prompt?.querySelector('[data-advance-skill-select]')?.value || '';
+          if (choice.startsWith('spell:')) {
+            spellId = choice.slice(6);
+            if (!spells.includes(spellId)) return;
+            record.mordheimSpells = [...(record.mordheimSpells || []),spellId];
+            data.units.forEach(unit => { if (unit.build?.lowHammerWizard === record) unit.spells = spellSelectionText(unit.build); });
+            label = `New spell: ${spellFacts(spellId)?.name || spellLabel(spellId)}`;
+          } else if (skills.length || spells.length) {
+            skillId = choice;
+            if (!skills.some(([candidate]) => candidate === skillId)) return;
+            record.mordheimSkills = [...scoutingSelectedSkills(record),skillId];
+            label = `New skill: ${skillName(skillId)}`;
+          } else label = 'New skill: none left to learn';
         } else if (pending.type === 'stat' || pending.type === 'stat-choice') {
           const statName = pending.type === 'stat-choice'
             ? prompt?.querySelector('[data-advance-stat-select]')?.value
@@ -5830,7 +5971,7 @@
           label = `+1 ${statName}`;
         }
         record.mordheimAdvances ||= [];
-        record.mordheimAdvances.push({ first:pending.first, second:pending.second, total:pending.total, atExperience:pending.atExperience, date:today(), type:pending.type, skillId, label, result:pending.result });
+        record.mordheimAdvances.push({ first:pending.first, second:pending.second, total:pending.total, atExperience:pending.atExperience, date:today(), type:pending.type, skillId, spellId, label, result:pending.result });
         record.mordheimNextAdvance = isHeroKind(kind) ? heroNextThreshold(pending.atExperience) : scoutingExperience(record).next + 2;
         delete record.mordheimPendingAdvance;
         save();
@@ -5889,11 +6030,12 @@
         return scoutingSelectedSkills(command).flatMap(skillId => {
           const application = scoutingSkillApplication(skillId);
           if (!application) return [];
-          const skillName = displayName(skillId);
+          const label = skillName(skillId);
           const description = [application.skill.effect,application.skill.suggestion,application.skill.note].filter(Boolean).join(' ');
           const rules = [];
-          if (application.statName) rules.push({ name:`+1 ${application.statName} · ${skillName}`, description, section:'Hero skill' });
+          if (application.statName) rules.push({ name:`+1 ${application.statName} · ${label}`, description, section:'Hero skill' });
           application.ruleNames.forEach(name => rules.push({ name, description, section:'Hero skill' }));
+          if (!rules.length) rules.push({ name:label, description, section:'Hero skill' });
           return rules;
         });
       }
@@ -6002,7 +6144,7 @@
         const dialog = $('#battleModeDialog');
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Mordheim';
-        dialog.dataset.mode = 'mordheim';
+        dialog.dataset.mode = 'mordheim'; dialog.dataset.game = 'M';
         root.innerHTML = mordheimBattleMarkup();
         if (!dialog.open) dialog.showModal();
       }
@@ -6033,7 +6175,7 @@
           const reference = `<section class="mordheim-rule-reference" id="mordheim-battle-rules"><h3>Rules reference</h3><p class="mordheim-battle-subtitle">Full text is collected here; use each link to return to the relevant unit card.</p>${ruleEntries || '<p>No long-text rules are associated with these models.</p>'}</section>`;
           const totals = Object.values(log).reduce((sum,entry) => ({ kills:sum.kills + (Number(entry.kills) || 0), down:sum.down + (entry.ooa ? 1 : 0) + (Number(entry.lost) || 0) }),{ kills:0, down:0 });
           const summary = `<div class="battle-log-bar"><span><strong>${totals.kills}</strong> enemies out of action</span><span><strong>${totals.down}</strong> of ours down</span><span class="am-grow"></span><button type="button" class="button small ghost" data-mlog-action="clear">Clear log</button><button type="button" class="button small primary" data-mlog-action="aftermath"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>End battle</button></div>`;
-          return `${summary}${cards}${reference}`;
+          return `${summary}${participants.some(participant => participant.wizardUnit) ? fatedDispelMarkup() : ''}${cards}${reference}`;
         }
       }
       function splitScoutingEquipmentNames(value) {
@@ -6350,14 +6492,15 @@
         });
       }
       function scoutingCostMidpoint(cost) { return (Number(cost.min || 0) + Number(cost.max || 0)) / 2; }
-      function scoutingCurrentWarbandCost() {
-        const heroCost = data.units.flatMap(unit => (unit.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '')).map(command => ({unit,command})))
+      function scoutingCurrentWarbandCost(fitOnly = false) {
+        const fights = record => !fitOnly || !heroUnavailableReason(record);
+        const heroCost = data.units.flatMap(unit => (unit.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '') && fights(command)).map(command => ({unit,command})))
           .reduce((sum,{unit,command}) => {
             const match = scoutingProfileFor(unit.build,command);
             const cost = scoutingHeroCost(match?.mapping?.profileId,unit.build,unit);
             return sum + (cost.combined.count ? scoutingCostMidpoint(cost.combined) : 0);
           },0);
-        const wizardUnit = data.units.find(unit => unit.build?.lowHammerWizard);
+        const wizardUnit = data.units.find(unit => unit.build?.lowHammerWizard && fights(unit.build.lowHammerWizard));
         const wizard = wizardUnit?.build?.lowHammerWizard;
         const proxy = wizard && lowHammerWizardProxyFor(wizard,wizardUnit.build.army || data.builder.army);
         const wizardCost = wizardUnit ? scoutingHeroCost(wizard.profileId,wizardUnit.build,wizardUnit,proxy?.hireCost) : null;
@@ -6452,14 +6595,14 @@
             const candidates = scoutingHenchmanCandidates().slice(0,20);
             if (!candidates.length) { stopReason = 'No mapped henchmen found.'; break; }
             const remaining = target - currentCost;
-            if (!candidates.some(candidate => scoutingHenchmanPerModelCost(candidate,scoutingHenchmanEquipment(candidate,'cheapest')) <= remaining)) {
+            if (!mooksAffordable(candidates,remaining)) {
               stopReason = 'No affordable group fits the remaining budget.';
               break;
             }
             const typeSides = scoutingTypeDieSides(candidates.length);
             let typeRoll = 0, sizeRoll = 0;
             do {
-              [[typeRoll],[sizeRoll]] = await rollDice([{ label:`Henchman type (D${typeSides}; re-roll above ${candidates.length})`, count:1, sides:typeSides },{ label:'Group size (D3)', count:1, sides:3 }],{ title:'Roll henchmen' });
+              [[typeRoll],[sizeRoll]] = await rollDice([{ label:`Henchman type (D${typeSides}; re-roll above ${candidates.length})`, count:1, sides:typeSides },{ label:'Group size (D3)', count:1, sides:3 }],{ title:'Round up some mooks' });
             } while (typeRoll > candidates.length);
             $('#mookTypeRoll').value = String(typeRoll);
             $('#mookSizeD3').value = String(sizeRoll);
@@ -6508,32 +6651,83 @@
           setScoutingDiceResult(dicePair,'At target');
           return {error:'Target already reached.',currentCost,hasAffordable:false,display:'At target'};
         }
+        const result = addMookGroup(candidates,typeRoll,sizeD3,currentCost,target);
+        if (!quiet) status.textContent = '';
+        setScoutingDiceResult(dicePair,result.display);
+        if (result.added) save();
+        if (result.added && !quiet) renderScoutingWarband();
+        return result;
+      }
+      function mooksAffordable(candidates, remaining) { return candidates.some(option => scoutingHenchmanPerModelCost(option,scoutingHenchmanEquipment(option,'cheapest')) <= remaining); }
+      /* Adds the rolled henchman group, cut down to the warband limit and to what still fits under the target. */
+      function addMookGroup(candidates, typeRoll, sizeD3, currentCost, target, extra = {}) {
         const candidate = candidates[typeRoll - 1];
         const equipment = scoutingHenchmanEquipment(candidate,'random');
         const perModel = scoutingHenchmanPerModelCost(candidate,equipment);
         const perModelMin = candidate.hireCost.min + equipment.reduce((sum,item) => sum + Number(item.costMin || 0),0);
         const perModelMax = candidate.hireCost.max + equipment.reduce((sum,item) => sum + Number(item.costMax || 0),0);
         const remaining = target - currentCost;
-        const hasAffordable = candidates.some(option => scoutingHenchmanPerModelCost(option,scoutingHenchmanEquipment(option,'cheapest')) <= remaining);
-        const affordableSize = perModel ? Math.floor(remaining / perModel) : 0;
-        const size = Math.min(sizeD3,candidate.maxSize,affordableSize);
-        if (!size) {
-          if (!quiet) status.textContent = '';
-          setScoutingDiceResult(dicePair,'No fit');
-          return {added:false,currentCost,hasAffordable,display:'No fit'};
-        }
-        const costMin = size * perModelMin, costMax = size * perModelMax;
-        const group = { id:uid(), sourceName:candidate.sourceName, sourceFaction:candidate.unit.build.army || data.builder.army, equivalent:candidate.mapping.equivalent, profileId:candidate.mapping.profileId, size, maxSize:candidate.maxSize, equipment, unpricedEquipmentCount:candidate.unpricedEquipmentCount, costMin, costMax, mappingNote:candidate.mapping.mappingNote || '' };
+        const size = Math.min(sizeD3,candidate.maxSize,perModel ? Math.floor(remaining / perModel) : 0);
+        if (!size) return { added:false, currentCost, hasAffordable:mooksAffordable(candidates,remaining), display:'No fit' };
+        const group = { id:uid(), sourceName:candidate.sourceName, sourceFaction:candidate.unit.build.army || data.builder.army, equivalent:candidate.mapping.equivalent, profileId:candidate.mapping.profileId, size, maxSize:candidate.maxSize, equipment, unpricedEquipmentCount:candidate.unpricedEquipmentCount, costMin:size * perModelMin, costMax:size * perModelMax, mappingNote:candidate.mapping.mappingNote || '', ...extra };
         data.scoutingHenchmen ||= [];
         data.scoutingHenchmen.push(group);
         const estimate = currentCost + size * perModel;
-        const display = `${size}× ${candidate.mapping.equivalent}`;
-        if (!quiet) status.textContent = '';
-        setScoutingDiceResult(dicePair,display);
-        save();
-        if (!quiet) renderScoutingWarband();
-        return {added:true,currentCost:estimate,hasAffordable:estimate < target,display};
+        return { added:true, currentCost:estimate, hasAffordable:estimate < target, display:`${size}× ${candidate.mapping.equivalent}` };
       }
+      /* Before a Mordheim battle: roll henchmen for both warbands up to one shared cost, so the sides are even. */
+      let musterRolling = false;
+      function musterSides(campaign) { return [['a',campaign.challengerId],['b',campaign.challengedId]].map(([side,rosterId]) => ({ side, rosterId, name:challengeSideName(campaign,side) })).filter(entry => rosterById(entry.rosterId)); }
+      function musterCost(rosterId) { return Math.round(withRoster(rosterId, () => scoutingCurrentWarbandCost(true))); }
+      function mookMusterMarkup(campaign, index) {
+        const key = campaignBattleKey(campaign,index), sides = musterSides(campaign).map(entry => ({ ...entry, cost:musterCost(entry.rosterId) }));
+        const target = Number(campaign.musterTargets?.[index]) || Math.max(500,...sides.map(entry => Math.ceil(entry.cost / 10) * 10));
+        const gap = sides.length === 2 ? sides[0].cost - sides[1].cost : 0;
+        const verdict = Math.abs(gap) <= target * .05 ? 'The two sides are evenly matched.' : `${sides[gap > 0 ? 0 : 1].name} has ${Math.abs(gap)} gc more on the table.`;
+        const cards = sides.map(({ rosterId, name, cost }) => withRoster(rosterId, () => {
+          const people = scoutingBattleParticipants(), mooks = new Set((data.scoutingHenchmen || []).filter(group => group.mookFor === key).map(group => `henchman-${group.id}`));
+          return `<section class="battle-mode-unit"><h3><span>${safe(name)}</span> <span class="hero-chip">${cost} gc</span></h3><ul class="mook-list">${people.map(person => `<li${person.unavailable ? ' class="is-absent"' : ''}><span>${safe(person.title)}</span><small>${person.unavailable ? `Absent · ${safe(person.unavailable)}` : mooks.has(person.key) ? 'New mooks' : safe(person.type)}</small></li>`).join('') || '<li>Nobody yet.</li>'}</ul></section>`;
+        })).join('');
+        const added = sides.some(({ rosterId }) => withRoster(rosterId, () => (data.scoutingHenchmen || []).some(group => group.mookFor === key)));
+        return `<section class="mook-muster"><h3>Round up some mooks</h3><p>Roll random henchmen for both warbands until each is worth as much as the other. Heroes who are missing this battle aren’t counted.</p>
+          <div class="mook-controls"><div class="field"><label for="musterTarget">Worth of each side (gc)</label><input id="musterTarget" type="number" min="1" step="10" value="${target}"></div><button type="button" class="button primary" data-muster="roll" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Round up some mooks</button>${added ? `<button type="button" class="button ghost" data-muster="clear" data-stage="${index}">Send them home</button>` : ''}</div>
+          <p class="mook-verdict" role="status">${safe(verdict)}</p><div class="battle-duel">${cards}</div></section>
+          <div class="battle-duel-foot"><button type="button" class="button primary" data-muster="start" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Start the battle</button></div>`;
+      }
+      async function handleMuster(button) {
+        const campaign = focusedChallenge(), index = Number(button.dataset.stage), action = button.dataset.muster;
+        if (!campaign || musterRolling) return;
+        const key = campaignBattleKey(campaign,index);
+        if (action === 'start' || action === 'back') {
+          campaign.mustered = { ...campaign.mustered, [index]:action === 'start' };
+          saveChallengeBook(); openCampaignBattle(index); $('#battleModeContent').scrollTop = 0; return;
+        }
+        if (action === 'clear') musterSides(campaign).forEach(({ rosterId }) => withRoster(rosterId, () => { data.scoutingHenchmen = (data.scoutingHenchmen || []).filter(group => group.mookFor !== key); }));
+        if (action === 'roll') {
+          const target = Number($('#musterTarget').value);
+          if (!Number.isFinite(target) || target < 1) { toast('Enter a cost above 0 gc'); return; }
+          campaign.musterTargets = { ...campaign.musterTargets, [index]:target };
+          saveChallengeBook();
+          musterRolling = true; button.disabled = true;
+          try {
+            for (const { rosterId, name } of musterSides(campaign)) for (let rolls = 0; rolls < 200; rolls++) {
+              // Rolling waits for the players, so only the steps around it run on the other roster.
+              const ready = withRoster(rosterId, () => {
+                const candidates = scoutingHenchmanCandidates().slice(0,20), cost = scoutingCurrentWarbandCost(true);
+                return { count:candidates.length, open:cost < target && mooksAffordable(candidates,target - cost) };
+              });
+              if (!ready.count) toast(`${name} has no units to draw henchmen from`);
+              if (!ready.open) break;
+              const sides = scoutingTypeDieSides(ready.count);
+              const [[typeRoll],[sizeRoll]] = await rollDice([{ label:`${name} · Henchman type (D${sides}; re-roll above ${ready.count})`, count:1, sides },{ label:'Group size (D3)', count:1, sides:3 }],{ title:'Round up some mooks' });
+              if (typeRoll <= ready.count) withRoster(rosterId, () => addMookGroup(scoutingHenchmanCandidates().slice(0,20),typeRoll,sizeRoll,scoutingCurrentWarbandCost(true),target,{ mookFor:key }));
+            }
+          } finally { musterRolling = false; }
+        }
+        save(); renderScoutingWarband();
+        if ($('#battleModeDialog').open) openCampaignBattle(index);
+      }
+      document.addEventListener('click', event => { const button = event.target.closest('[data-muster]'); if (button) handleMuster(button); });
       function renderScoutingWarband() {
         const root = $('#scoutingHeroes'), summary = $('#scoutingSummary');
         if (!root || !summary) return;
@@ -6848,14 +7042,28 @@
           if (pointsField) pointsField.value = getBuiltUnitPoints(unit.build);
         }
       });
+      document.addEventListener('click', event => {
+        const pick = event.target.closest('[data-skill-pick]');
+        if (!pick) {
+          document.querySelectorAll('.skill-picker[open]').forEach(picker => { if (!picker.contains(event.target)) picker.open = false; });
+          return;
+        }
+        const picker = pick.closest('.skill-picker'), root = pick.closest('.scout-xp-prompt, .scout-skill-editor'), value = pick.dataset.skillPick;
+        picker.querySelectorAll('[data-skill-pick]').forEach(option => option.setAttribute('aria-pressed',String(option === pick)));
+        picker.querySelector('[data-skill-picked]').textContent = pick.querySelector('strong').textContent;
+        picker.open = false; picker.querySelector('summary').focus();
+        root.querySelector('[data-advance-skill-select], [data-scouting-skill-select]').value = value;
+        const details = root.querySelector('[data-skill-details]');
+        details.innerHTML = value.startsWith('spell:') ? spellChipMarkup(value.slice(6)) : scoutingSkillRuleDetailsMarkup(value);
+        const rule = details.querySelector('.lazy-rule'); if (rule) rule.open = true;
+        root.querySelector('[data-skill-confirm]').disabled = false;
+      });
       document.addEventListener('change', event => {
         const el = event.target;
-        if (el.matches('[data-advance-skill-select]')) {
-          const details = el.closest('.scout-xp-prompt')?.querySelector('[data-advance-skill-details]');
-          const recordButton = el.closest('.scout-xp-prompt')?.querySelector('[data-advance-record-button]');
-          if (details) details.innerHTML = el.value ? scoutingSkillRuleDetailsMarkup(el.value) : '';
-          if (recordButton) recordButton.disabled = !el.value;
-          return;
+        const does = el.matches('select') && [...el.options].some(option => option.dataset.does || option.dataset.rule) && el.closest('[data-choice], .scout-xp-prompt')?.querySelector('[data-choice-text]');
+        if (does) {
+          const chosen = el.selectedOptions[0]?.dataset || {};
+          does.innerHTML = `${safe(chosen.does || '')}${chosen.rule ? lazyRuleMarkup(chosen.rule) : ''}`;
         }
         if (el.matches('[data-advance-stat-select]')) {
           const recordButton = el.closest('.scout-xp-prompt')?.querySelector('[data-advance-record-button]');
@@ -6897,7 +7105,7 @@
           if (el.checked && selected.size >= 3) { el.checked = false; return; }
           if (el.checked) selected.add(el.dataset.spell); else selected.delete(el.dataset.spell);
           wizard.knownSpells = [...selected];
-          wizard.scrolls = (wizard.scrolls || []).map(spell => selected.has(spell) ? spell : '');
+          wizard.scrolls = (wizard.scrolls || []).map(spell => wizardSpells(wizard).includes(spell) ? spell : '');
           unit.spells = spellSelectionText(unit.build);
           refreshConfiguredUnit(unit);
           return;
