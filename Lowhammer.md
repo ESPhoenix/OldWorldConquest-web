@@ -2,11 +2,11 @@
 Goal is to create a limited-scope Old-World modification to make it more compatible with Mordheim
 
 ## Old world roster limitations
-Max 500 pts
+Max 500 pts, or the campaign's starting strength
 No Characters
 Min 2 core
 Max 1 special 
-No Rare (to begin with)
+No Rare (to begin with; see Campaigns and escalation)
 Min 3 champions (a lvl 0 wizard counts as one)
 0-1 lvl 0 wizard (see below)
 
@@ -41,22 +41,55 @@ Each champion and each unit's rank and file starts as the closest Mordheim model
 
 Units, heroes and henchmen can all be named here. The names carry over to the Army and Warband tabs and to battle mode.
 
-## No gold, no domain
-Low-Hammer no longer uses Conquest's gold or its domain of strongholds, barracks, outposts and territories. `Conquest.md` is kept as the original rulebook, so ignore those parts of it. The version that still had them is on the `old-gold` branch.
+## Campaigns and escalation
+This replaces Conquest's progression, along with its gold and its domain of strongholds, barracks, outposts and territories. `Conquest.md` is kept as the original rulebook, so ignore those parts of it. The version that still had gold and the domain is on the `old-gold` branch.
 
-- **Battles** pay no income, and gold can't buy re-rolls or quest points.
-- **Hiring** is free on the Army tab, up to the unit limit for the army's size. New units join at 0 renown.
-- **Upgrading** a unit is free. It opens the unit for changes until the next battle.
+**New campaign**, on the Map tab, sets:
+- the map
+- every army's starting strength: 500, 750 or 1,000 points
+- campaign special rules: still to be decided
+- the extra points at each escalation: 250, 300, 400 or 500
+- the per-army trigger, and whether it counts battles fought or regions claimed
+
+One campaign runs at a time. Starting a new one returns the armies that fought in the last one to their starting lists.
+
+**Before the war begins** armies are built on the Army tab as usual, with the roster limits above and the campaign's points limit. An army with no units, or over the limit, has to be fixed or sit out. Once the war begins, armies are locked until the next escalation. They can still recuperate and retire units.
+
+**Escalations** come twice:
+
+| | Regions | Or battles (the default per-army trigger) |
+|---|---|---|
+| First | Half are claimed | 2 × the number of armies |
+| Second | All are claimed | 4 × the number of armies |
+
+- Battles count everyone's, Mordheim and Old World, since the campaign began.
+- Starting regions count as claimed. The region trigger also needs a campaign to have been decided since the last escalation, so a crowded map doesn't escalate at once.
+- When an escalation is due, no more battles are fought until every army has mustered. Results from before it can't be undone.
+- Every army's points limit goes up by the same amount. It is a limit on the whole army, so an army that has lost units can replace them too.
+- Core units are always available. Everything else needs a boon, or for the level-0 wizard, at least one region.
+- Boons are for that escalation only. Unused ones are lost, and regions still held at the second escalation give their boon again.
+
+**Boons.** Every region has one fixed boon, shown with its lore on the region's card. Whoever holds the region at an escalation gets it:
+
+| Boon | Allows |
+|---|---|
+| Rare slot | One more Rare unit |
+| Special slot | One more Special unit |
+| Magic weapon or armour | One such item |
+| Enchanted or arcane item | One enchanted item, arcane item or talisman |
+| Magic banner | One banner |
+
+Runes count as the item they are carved on, however many there are. Points for units and items still count towards the limit. Magic items in a starting army aren't affected. Edit boons and lore in `scripts/campaign-map-boons.mjs`, then run `npm run maps`.
+
+**Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Injuries and casualties stay.
 - **Recuperating** is free, once per unit per aftermath: a D6 for each casualty, back on a 4+, or a 2+ if the unit sat the battle out.
-- **Unit type limits** are fixed, because territories no longer raise them.
 - **Quests** that paid gold (Defend Your Realm) or exploration rolls (Scout Fertile Lands) have no set reward for now.
-- The vault, muster and renown reference are on the Army tab.
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
 
 ## Campaign maps
 The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
 
-- **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle.
+- **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.

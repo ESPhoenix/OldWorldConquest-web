@@ -240,14 +240,10 @@
     .unit-cost { display: grid; flex: 0 0 auto; min-width: 3.2rem; padding: .35rem .55rem; place-content: center; border: 1px solid #b3362b66; border-radius: var(--radius-sm); color: #fff; background: var(--accent-soft); text-align: center; font: 700 1rem/1 var(--display); font-variant-numeric: tabular-nums; }
     .unit-cost small { margin-top: .2rem; color: #e88a7f; font: 700 .5rem var(--ui); text-transform: uppercase; letter-spacing: .12em; }
     .unit-equipment { display: flex; gap: .4rem; align-items: baseline; color: var(--text-2); font: .78rem/1.45 var(--ui); overflow-wrap: anywhere; }
-    .unit-equipment span, .renown-label { flex: 0 0 auto; color: var(--muted); font: 700 .58rem var(--ui); letter-spacing: .12em; text-transform: uppercase; }
+    .unit-equipment span { flex: 0 0 auto; color: var(--muted); font: 700 .58rem var(--ui); letter-spacing: .12em; text-transform: uppercase; }
     .unit-equipment strong { color: var(--text-2); font: 400 .78rem/1.45 var(--ui); }
     .unit-champion-name { display: flex; gap: .4rem; align-items: baseline; color: var(--green); font: .78rem/1.45 var(--ui); overflow-wrap: anywhere; }
     .unit-champion-name span { color: var(--muted); font: 700 .58rem var(--ui); letter-spacing: .12em; text-transform: uppercase; }
-    .unit-renown { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
-    .renown-track { display: inline-flex; flex-wrap: wrap; gap: 2px; }
-    .renown-box { display: block; width: .5rem; height: .5rem; border-radius: 2px; background: #3a3435; }
-    .renown-box.earned { background: var(--gold); box-shadow: 0 0 6px #c9a45c66; }
     .unit-editor-content { padding-top: .65rem; }
     .unit-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: .8rem; margin-top: 1rem; }
     .unit-cards-grid > .unit-card { margin-top: 0; }
@@ -257,8 +253,6 @@
     .unit-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
     .unit-grid .wide { grid-column: span 2; }
     .unit-grid .full { grid-column: 1 / -1; }
-    .slot-box { display: flex; flex-wrap: wrap; gap: .35rem .8rem; padding: .6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--field); }
-    .slot-box label { display: inline-flex; gap: .35rem; align-items: center; color: var(--text-2); font: 500 .76rem var(--ui); letter-spacing: 0; text-transform: none; }
     .rank-line { align-self: end; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-2); font: .82rem/1.35 var(--ui); }
 
     /* ---------- Dialogs ---------- */
@@ -401,7 +395,7 @@
     .danger-icon svg { width: 1.25rem; height: 1.25rem; }
 
     /* Toasts */
-    .toast-stack { position: fixed; z-index: 100; left: 50%; bottom: 1.25rem; display: grid; gap: .5rem; justify-items: center; transform: translateX(-50%); pointer-events: none; width: min(460px, calc(100% - 2rem)); }
+    .toast-stack { position: fixed; z-index: 100; inset: auto auto 1.25rem 50%; margin: 0; padding: 0; border: 0; overflow: visible; color: inherit; background: none; gap: .5rem; justify-items: center; transform: translateX(-50%); pointer-events: none; width: min(460px, calc(100% - 2rem)); }
     .toast { padding: .7rem 1rem; border: 1px solid var(--line-strong); border-left: 3px solid var(--gold); border-radius: var(--radius-sm); color: var(--text); background: var(--surface-3); box-shadow: var(--shadow); font: 500 .84rem/1.45 var(--ui); animation: toastIn .25s ease-out; pointer-events: auto; }
     .toast.out { animation: toastOut .25s ease-in forwards; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -610,7 +604,6 @@
     .skill-option small { color: var(--text-2); font: .72rem/1.4 var(--ui); }
     .choice-text, .am-does { flex-basis: 100%; margin: .35rem 0 0; color: var(--text-2); font: .78rem/1.45 var(--ui); }
     .choice-text:empty { display: none; }
-    .am-choice { flex-basis: 100%; }
     .scout-advance-choice-label { display: grid; gap: .3rem; max-width: 28rem; margin: .65rem 0; }
     .scout-skill-detail { margin: .35rem 0; padding: .5rem .6rem; border-left: 2px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2); color: var(--text-2); font: .74rem/1.5 var(--ui); }
     .scout-skill-detail strong { color: var(--text); }
@@ -766,7 +759,7 @@
     .am-steps span { flex: 0 0 auto; padding: .28rem .7rem; border-radius: 99px; color: var(--muted); font: 600 .7rem var(--ui); white-space: nowrap; }
     .am-steps span[aria-current="true"] { color: #fff; background: var(--accent); }
     .am-units { display: grid; gap: .45rem; margin-top: 1rem; }
-    .am-unit { display: grid; grid-template-columns: minmax(0, 1fr) 150px 110px 120px; gap: .7rem; align-items: center; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
+    .am-unit { display: grid; grid-template-columns: minmax(0, 1fr) 150px 110px; gap: .7rem; align-items: center; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
     .am-unit:has([data-am-took-part]:not(:checked)) > :not(:first-child) { opacity: .3; pointer-events: none; }
     .am-check { display: flex; align-items: center; gap: .5rem; color: var(--text-2); font: 500 .8rem var(--ui); letter-spacing: 0; text-transform: none; cursor: pointer; }
     .am-check > span { display: grid; gap: .05rem; min-width: 0; }
@@ -785,12 +778,6 @@
     .am-dice-row { flex-wrap: wrap; max-width: 12rem; }
     .am-die { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 4px; color: #1a1616; background: #efe6d4; font: 700 .76rem var(--ui); animation: diceIn .4s cubic-bezier(.2,.9,.3,1.3) both; }
     .am-die.bad { color: #fff; background: var(--danger); }
-    .am-renown { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--line); }
-    .am-renown > div:first-child { display: grid; gap: .1rem; }
-    .am-renown strong { color: var(--text); font-size: .84rem; }
-    .am-renown small { color: var(--muted); font-size: .72rem; }
-    .am-rankup { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-    .am-rankup select { width: auto; min-width: 12rem; padding: .35rem 2rem .35rem .55rem; font-size: .78rem; }
     .pg-result .scout-xp-prompt { margin-top: .7rem; }
     @media (max-width: 640px) {
       .am-unit { grid-template-columns: 1fr 1fr; }
@@ -918,6 +905,40 @@
 
     /* ---------- Campaign map ---------- */
     .war-map-picker { min-width: 15rem; }
+    .toast-stack:popover-open { display: grid; }
+    .segmented button:disabled { opacity: .35; cursor: not-allowed; }
+    .war-escalation { display: grid; gap: .6rem; margin: 0 0 .9rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+    .war-escalation.due { border-color: #ffcf6b; }
+    .war-escalation > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+    .war-escalation h3 { margin: 0; color: var(--text); font: 600 1rem var(--display); letter-spacing: .03em; text-transform: none; }
+    .war-escalation p { margin: 0; color: var(--text-2); font-size: .84rem; }
+    :is(.war-escalation, .escalation-dialog) .quest-progress-label { margin-bottom: .3rem; }
+    .escalation-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem 1.2rem; }
+    .war-boons { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+    .war-boons li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .4rem; font-size: .82rem; }
+    .war-boons li > strong { min-width: 9rem; color: var(--text); font-weight: 600; }
+    .boon-card { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .15rem .7rem; margin: .8rem 0; padding: .75rem .85rem; border: 1px solid #c9a45c55; border-radius: var(--radius-sm); background: var(--gold-soft); }
+    .boon-card > svg { width: 1.5rem; height: 1.5rem; color: var(--gold); }
+    .boon-card strong { color: var(--text); font: 600 .92rem/1.4 var(--display); }
+    .boon-card p { grid-column: 2; margin: 0; }
+    .boon-card .boon-lore { margin-top: .35rem; font-style: italic; line-height: 1.55; }
+    .escalation-dialog { width: min(1180px, calc(100% - 1.5rem)); max-height: 94vh; }
+    .escalation-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+    .escalation-body { display: grid; gap: 1rem; padding: 1rem 1.2rem 1.3rem; overflow: auto; }
+    .escalation-body h3 { margin: 0 0 .5rem; color: var(--text); font: 600 1rem var(--display); letter-spacing: .03em; text-transform: none; }
+    .escalation-body p { margin: 0; color: var(--text-2); font-size: .86rem; }
+    .escalation-armies { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .escalation-armies button { display: flex; align-items: center; gap: .5rem; padding: .45rem .75rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: none; color: var(--text); font: 600 .84rem var(--ui); cursor: pointer; }
+    .escalation-armies button[aria-pressed="true"] { border-color: #ffcf6b; background: var(--surface-3); }
+    .escalation-armies i { width: .75rem; height: .75rem; border-radius: 3px; background: var(--side); }
+    .escalation-armies small { color: var(--muted); font-weight: 500; }
+    .escalation-boons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .6rem; }
+    .escalation-boons .boon-card { margin: 0; align-content: start; }
+    .escalation-dialog .builder-card { margin: 0; }
+    .escalation-dialog .builder-card :is(#builderSummary, #compositionChecks, #recruitLimits) { display: none; }
+    .escalation-dialog .muster-list { max-height: none; }
+    .campaign-setup h3 { margin: 1.1rem 0 .5rem; color: var(--text); font: 600 .95rem var(--display); letter-spacing: .03em; text-transform: none; }
+    .campaign-setup h3:first-child { margin-top: 0; }
     .war-standings { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .8rem; }
     .war-side { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font: 600 .74rem var(--ui); }
     .war-side i { width: .75rem; height: .75rem; border-radius: 3px; background: var(--side, #4a4243); }
@@ -1123,11 +1144,6 @@
               <div class="field"><label for="builderArmy">Faction</label><select id="builderArmy" data-scope="builder" data-field="army"><option value="">Loading…</option></select></div>
               <div class="field"><label for="location">Origin</label><input id="location" data-scope="campaign" data-field="location" placeholder="Nuln" autocomplete="off"></div>
               <div class="field"><label for="generalName">General</label><input id="generalName" data-scope="campaign" data-field="generalName" placeholder="—" autocomplete="off"></div>
-              <div class="field"><label for="startingSize">Size</label>
-                <select id="startingSize" data-scope="campaign" data-field="startingSize" data-segmented>
-                  <option value="Vanguard">Vanguard</option><option value="Brigade">Brigade</option><option value="Division">Division</option><option value="Army">Army</option>
-                </select>
-              </div>
               <div class="field full"><label for="campaignNotes">Notes</label><textarea id="campaignNotes" data-scope="campaign" data-field="notes" placeholder="History, ambitions, grudges…"></textarea></div>
             </div>
             <hr class="subtle-rule">
@@ -1167,7 +1183,6 @@
             <h2>Limits</h2>
             <div class="metrics" id="armyMetrics"></div>
             <ul class="limit-list" id="limitList"></ul>
-            <div id="armyWarnings"></div>
           </section>
         </aside>
       </div>
@@ -1190,16 +1205,15 @@
       <section class="card builder-card">
         <div class="section-head">
           <h2 id="recruitTitle">Starting army</h2>
-          <div class="campaign-shape" style="margin:0"><span>500 pts</span><span>Core ≥ 2</span><span>Special ≤ 1</span><span>Champions ≥ 3</span><span>Lvl 0 Wizard ≤ 1</span></div>
+          <div class="campaign-shape" id="recruitLimits" style="margin:0"></div>
         </div>
-        <p id="recruitUnderway" class="hint" style="margin:0 0 .6rem" hidden>New units join free at 0 renown, up to your unit limit. Existing units are upgraded in the aftermath.</p>
-                <div class="builder-controls">
+        <p id="recruitUnderway" class="hint" style="margin:0 0 .6rem" hidden></p>
+        <div class="builder-controls">
           <div class="field" id="builderCompositionField"><label for="builderComposition">Composition</label><select id="builderComposition" data-scope="builder" data-field="composition"><option value="">—</option></select></div>
           <div class="field" hidden><label for="compositionRule">Matched-play rule</label><select id="compositionRule" data-scope="builder" data-field="compositionRule"><option value="open-war">Open War / Standard</option><option value="grand-melee">Grand Melee</option><option value="combined-arms">Combined Arms</option><option value="grand-melee-combined-arms">Grand Melee + Combined Arms</option><option value="battle-march">Battle March</option></select></div>
           <div class="field" style="grid-column:span 2"><label for="builderCategory">Category</label><select id="builderCategory" data-scope="builder" data-field="category" data-segmented><option value="core">Core</option><option value="special">Special</option><option value="characters">Lvl 0 Wizard</option></select></div>
           <div class="field" id="builderForeignArmyField" hidden><label for="builderForeignArmy">Ally / mercenary faction</label><select id="builderForeignArmy" data-scope="builder" data-field="foreignChoice"></select></div>
           <div class="field" id="builderForeignCategoryField" hidden><label for="builderForeignCategory">Foreign category</label><select id="builderForeignCategory" data-scope="builder" data-field="foreignCategory"><option value="characters">Characters</option><option value="core">Core</option><option value="special">Special</option><option value="rare">Rare</option></select></div>
-          <div class="field" hidden><label for="builderPointsLimit">Points limit</label><input id="builderPointsLimit" type="number" min="1" max="500" step="50" value="500" data-scope="builder" data-field="pointsLimit" readonly></div>
           <div class="field"></div>
           <div class="field" style="grid-column:span 3"><label for="builderUnit">Unit</label><select id="builderUnit"><option value="">—</option></select></div>
           <button class="button primary" id="addCatalogUnit" type="button" disabled><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Add unit</button>
@@ -1221,9 +1235,7 @@
           <summary>Category points</summary>
           <div class="category-breakdown-content" id="categoryBreakdown"></div>
         </details>
-        <div class="metrics" id="armyMetricsPanel" hidden></div>
         <div id="unitList" class="unit-cards-grid"></div>
-        <div id="armyWarningsPanel"></div>
       </section>
       <div class="layout">
         <section class="card">
@@ -1239,14 +1251,6 @@
             <div id="vaultList" class="list"></div>
             <div id="vaultCounts" class="hint" style="margin-top:.75rem"></div>
           </section>
-          <details class="disclosure">
-            <summary>Renown</summary>
-            <div class="disclosure-body">
-              <ul class="limit-list" style="margin:0">
-                <li>General starts at<strong>5</strong></li><li>Veteran ranks<strong>5 · 15 · 30</strong></li><li>Named characters<strong>—</strong></li>
-              </ul>
-            </div>
-          </details>
         </div>
       </div>
       <p class="builder-attribution">Army data from <a href="https://github.com/nthiebes/old-world-builder" target="_blank" rel="noreferrer">Old World Builder</a> by Nico Thiebes · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p>
@@ -1282,9 +1286,10 @@
       <section class="card">
         <div class="section-head">
           <div><h2 id="warMapTitle">Campaign map</h2><p class="hint" id="warMapBlurb"></p></div>
-          <div class="field war-map-picker"><label for="warMapSelect">Map</label><select id="warMapSelect"></select></div>
+          <div class="field war-map-picker" id="warMapPicker"><label for="warMapSelect">Map</label><select id="warMapSelect"></select></div>
         </div>
         <div class="war-standings" id="warStandings"></div>
+        <div id="warEscalation" aria-live="polite"></div>
         <div class="war-layout">
           <div class="war-map" id="warMap"></div>
           <aside class="stack war-aside">
@@ -1292,7 +1297,7 @@
             <section class="side-panel war-inspector" id="warInspector" aria-live="polite"></section>
           </aside>
         </div>
-        <p class="hint war-rules">Select a region to challenge for it. Whoever wins the campaign holds the region.</p>
+        <p class="hint war-rules">Select a region to see its boon, or to challenge for it. Whoever wins its battles holds it, and gets the boon at the next escalation.</p>
         <ul class="war-legend" id="warLegend" hidden>
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg live"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marching to the next battle</li>
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marched, or won the region</li>
@@ -1301,7 +1306,7 @@
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="M" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Mordheim skirmish</li>
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="O" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Old World battle</li>
         </ul>
-        <div class="campaign-action-row no-print"><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button><button class="button danger small" data-reset-campaign="all" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Reset campaign</button></div>
+        <div class="campaign-action-row no-print"><button class="button small" data-new-campaign type="button"><svg width="14" height="14" aria-hidden="true"><use href="#h-banner"/></svg>New campaign</button><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button><button class="button danger small" data-reset-campaign="all" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Reset campaign</button></div>
       </section>
       <section class="card" id="challengeCard" hidden><h2>Campaign</h2><div id="challengeRoot"></div></section>
       <section class="card"><h2>Chronicle</h2><div id="warLog"></div><div id="challengeHistoryRoot"></div></section>
@@ -1309,6 +1314,15 @@
 
   </main>
 
+  <dialog class="battle-dialog escalation-dialog" id="escalationDialog" aria-labelledby="escalationTitle">
+    <div class="battle-dialog-head"><h2 id="escalationTitle">Escalation</h2><button class="dialog-close" type="button" data-escalation="close" aria-label="Close">×</button></div>
+    <div class="escalation-body">
+      <div id="escalationSummary"></div>
+      <div id="escalationBuilder"></div>
+      <div id="escalationUnits"></div>
+    </div>
+    <div class="app-dialog-actions" id="escalationActions"></div>
+  </dialog>
   <dialog class="rules-dialog" id="ruleDialog" aria-labelledby="ruleDialogTitle">
     <div class="rules-dialog-head"><h2 id="ruleDialogTitle">Special rule</h2><button class="dialog-close" type="button" data-close-rules aria-label="Close">×</button></div>
     <div class="rules-dialog-body" id="ruleDialogBody" aria-live="polite"></div>
@@ -1348,7 +1362,7 @@
   </dialog>
   <dialog class="app-dialog post-game-dialog" data-game="O" id="aftermathDialog" aria-labelledby="aftermathTitle">
     <div class="app-dialog-head"><h2 id="aftermathTitle">Aftermath</h2><div class="dialog-head-tools"><button type="button" class="dice-toggle" data-dice-mode-toggle aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg><span data-dice-mode-label>Auto dice</span></button><button class="dialog-close" type="button" data-close-aftermath aria-label="Close">×</button></div></div>
-    <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Injuries · Renown</span><span data-aftermath-page="manage">Quest · Units</span></nav>
+    <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Injuries</span><span data-aftermath-page="manage">Quest · Units</span></nav>
     <div class="app-dialog-body" id="aftermathBody"></div>
     <div class="app-dialog-actions">
       <button class="button ghost" type="button" id="aftermathUndo">Undo</button>
@@ -1376,6 +1390,8 @@
         item.className = 'toast';
         item.textContent = String(message);
         stack.append(item);
+        // Reopening the popover lifts messages above any dialog that is open.
+        if (stack.showPopover) { stack.setAttribute('popover','manual'); if (stack.matches(':popover-open')) stack.hidePopover(); stack.showPopover(); }
         setTimeout(() => { item.classList.add('out'); item.addEventListener('animationend', () => item.remove(), { once:true }); }, duration);
       }
       const alert = message => toast(message);
@@ -1540,10 +1556,10 @@
         const group = document.querySelector(`.segmented[data-segment-for="${CSS.escape(select.id)}"]`);
         if (!group) return;
         const options = [...select.options];
-        const signature = options.map(option => `${option.value}|${option.textContent}`).join('§');
+        const signature = options.map(option => `${option.value}|${option.textContent}|${option.disabled}`).join('§');
         if (group.dataset.signature !== signature) {
           group.dataset.signature = signature;
-          group.innerHTML = options.map(option => `<button type="button" data-value="${escapeHtml(option.value)}" aria-pressed="false" title="${escapeHtml(option.textContent)}">${escapeHtml(option.dataset.short || option.textContent)}</button>`).join('');
+          group.innerHTML = options.map(option => `<button type="button" data-value="${escapeHtml(option.value)}" aria-pressed="false"${option.disabled ? ' disabled' : ''} title="${escapeHtml(option.title || option.textContent)}">${escapeHtml(option.dataset.short || option.textContent)}</button>`).join('');
         }
         group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.value === select.value)));
       }
@@ -1612,32 +1628,14 @@
         'The Gauntlet':'Take and hold the treasure for two turns, or carry it back to your deployment zone. Rout tests are disabled.',
         'Haunted Treasure':'Find the chest in the central building and carry it off your own table edge. The warband that recovers it wins; otherwise the last warband standing wins after Rout tests.'
       };
-      const SIZES = {
-        Vanguard: { points: 500, units: 6 },
-        Brigade: { points: 1000, units: 8 },
-        Division: { points: 1500, units: 12 },
-        Army: { points: 2000, units: 16 }
-      };
       const ROLES = [
         ['character', 'Character'], ['wizard', 'Wizard'], ['special', 'Special'], ['rare', 'Rare'],
         ['cavalry', 'Cavalry'], ['war-machine', 'War Machine / Chariot'], ['allied', 'Allied / Mercenary'],
         ['monstrous', 'Monstrous'], ['behemoth', 'War Beast / Behemoth'], ['other', 'Core / Other']
       ];
-      const SLOTS = [
-        ['special', 'Special'], ['rare', 'Rare'], ['cavalry', 'Cavalry'], ['war-machine', 'War Machine / Chariot'],
-        ['allied', 'Allied / Mercenary'], ['monstrous', 'Monstrous'], ['behemoth', 'War Beast / Behemoth']
-      ];
-      const LIMITS = [
-        ['characters', 'Characters (incl. Wizards)', 2], ['special', 'Special units', 1], ['rare', 'Rare units', 1],
-        ['cavalry', 'Cavalry units', 1], ['war-machine', 'War Machine / Chariot', 1],
-        ['allied', 'Allied / Mercenary', 1], ['monstrous', 'Monstrous units', 0], ['behemoth', 'War Beast / Behemoth', 0],
-        ['magic-items', 'Magic item slots', 1]
-      ];
-      const VETERAN_RANKS = [[5, 'Veteran Warriors'], [15, 'Elite Veteran Warriors'], [30, 'Legendary Veteran Warriors']];
-      const HERO_RANKS = [[5, 'Rising Hero'], [15, 'Mighty Hero'], [30, 'Legendary Hero']];
       const blank = () => ({
-        campaign: { armyName: '', faction: '', location: '', generalName: '', startingSize: 'Vanguard', notes: '', quest: '', questReward: '', questProgress: 0, questGoal: 3, questNotes: '' },
-        builder: { army: '', composition: '', compositionRule: 'open-war', category: 'core', foreignChoice: '', foreignArmy: '', foreignComposition: '', foreignMagicArmy: '', foreignUnitIds: [], foreignCategory: 'characters', pointsLimit: 500, pending: null },
+        campaign: { armyName: '', faction: '', location: '', generalName: '', notes: '', quest: '', questReward: '', questProgress: 0, questGoal: 3, questNotes: '' },
+        builder: { army: '', composition: '', compositionRule: 'open-war', category: 'core', foreignChoice: '', foreignArmy: '', foreignComposition: '', foreignMagicArmy: '', foreignUnitIds: [], foreignCategory: 'characters', pending: null },
          units: [], scoutingHenchmen: [], scoutingOrder: [], vault: [], battles: [], questHistory: []
       });
       let rosterBook = loadRosterBook();
@@ -1757,8 +1755,6 @@
               selector.value = armyId;
               await selectBuilderFaction(armyId, false);
             }
-            data.builder.pointsLimit = 500;
-            $('#builderPointsLimit').value = '500';
             $('#builderCategory').value = data.builder.category || 'core';
             $('#compositionRule').value = data.builder.compositionRule || 'open-war';
             $('#builderStatus').textContent = '';
@@ -1923,6 +1919,7 @@
         if (!select) return;
         const category = $('#builderCategory')?.value || data.builder.category || 'characters';
         const units = catalogUnitsFor(category);
+        select.dataset.category = category;
         select.innerHTML = units.length ? '<option value="">Choose a unit…</option>' + units.map(unit => {
           const points = category === 'characters' ? lowHammerWizardListedPoints(unit) : Number(unit.points || 0);
           return `<option value="${safe(unit.id)}">${safe(datasetUnitName(unit))} · ${points} pts${unit.minimum > 1 ? ` · min ${unit.minimum}` : ''}</option>`;
@@ -2153,24 +2150,44 @@
         return ({ special:'special', rare:'rare' })[category] || 'other';
       }
       function campaignUnderway(rosterData = data) { return (Number(rosterData.aftermathCount) || 0) > 0 || (rosterData.battles || []).some(entry => entry.challengeId || /Conquest|Aftermath/i.test(`${entry.plan} ${entry.notes}`)); }
-      function unitBuildLocked(unit) { return Boolean(unit?.build) && campaignUnderway() && !unit.upgradeUnlocked; }
+      function unitBuildLocked(unit) { return Boolean(unit?.build) && armyMuster() === 'locked'; }
       function renderRecruiter() {
-        const underway = campaignUnderway();
-        $('#recruitTitle').textContent = underway ? `Hire units · ${data.units.length}/${totalUnitLimit()}` : 'Starting army';
-        $('#recruitUnderway').hidden = !underway;
-        const button = $('#addCatalogUnit'), label = underway ? 'Hire unit' : 'Add unit';
-        if (button.dataset.label !== label) { button.dataset.label = label; button.innerHTML = `<svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>${label}`; }
+        const muster = armyMuster(), id = currentRosterId(), locked = muster === 'locked', escalating = muster === 'escalating';
+        $('#recruitTitle').textContent = escalating ? 'Recruit' : locked ? 'Recruitment' : 'Starting army';
+        const note = $('#recruitUnderway');
+        note.hidden = !locked;
+        note.textContent = locked ? `This army is on campaign. ${lockedText()}` : '';
+        $('.builder-card .builder-controls').hidden = locked; $('#builderUnitPreview').hidden = locked;
+        // At an escalation, only the categories this army's boons still allow can be picked.
+        const select = $('#builderCategory'), usage = escalating ? musterUsage(id) : null;
+        const categories = [
+          ['core','Core',true,''],
+          ['special','Special',!usage || usage.used.special < usage.grants.special,'Needs a region with the Special slot boon'],
+          ...(usage ? [['rare','Rare',usage.used.rare < usage.grants.rare,'Needs a region with the Rare slot boon']] : []),
+          ['characters','Lvl 0 Wizard',!usage || (usage.regions > 0 && !data.units.some(unit => unit.build?.lowHammerWizard)),usage?.regions ? 'This army already has its wizard' : 'Needs at least one region']
+        ];
+        const signature = JSON.stringify(categories.map(([key,,open]) => [key,open]));
+        if (select.dataset.signature !== signature) {
+          select.dataset.signature = signature;
+          select.innerHTML = categories.map(([key,label,open,why]) => `<option value="${key}"${open ? '' : ` disabled title="${safe(why)}"`}>${label}</option>`).join('');
+        }
+        if (!categories.some(([key,,open]) => key === data.builder.category && open)) { data.builder.category = 'core'; data.builder.pending = null; }
+        select.value = data.builder.category;
+        if ($('#builderUnit').dataset.category !== data.builder.category) renderBuilderUnitSelect();
+        syncSegmented(select);
       }
       async function addCatalogUnit() {
         const draft = data.builder.pending;
         if (!draft) return;
         const unit = { ...deepCopy(draft), id: uid(), build: deepCopy(draft.build) };
-        if (campaignUnderway()) {
-          if (data.units.length >= totalUnitLimit()) { toast(`Your order of battle is full (${totalUnitLimit()} units)`); return; }
-          unit.renown = 0;
-        }
+        const muster = armyMuster();
+        if (muster === 'locked') { toast(lockedText()); return; }
         unit.build.expanded = false;
         unit.points = getBuiltUnitPoints(unit.build);
+        if (muster === 'escalating') {
+          const problem = musterIssues(currentRosterId(),[...data.units,unit])[0];
+          if (problem) { toast(problem); return; }
+        }
         data.units.push(unit);
         if (unit.general) data.campaign.generalName = unit.name;
         data.builder.pending = null;
@@ -2206,7 +2223,7 @@
         const eligibleGeneral = category === 'characters' && !build.lowHammerWizard && (role === 'character' || role === 'wizard');
         const isFirstGeneral = !data.units.some(unit => unit.general) && eligibleGeneral && !raw.named && Number(build.strength || 1) === 1;
         if (isFirstGeneral) (build.command || []).forEach(command => { if (command.name_en === 'General') command.active = true; });
-        const draft = { id:'pending', name:datasetUnitName(raw), role, extra:[], models:build.strength, points:0, renown:isFirstGeneral ? 5 : 0, casualties:0, injury:'None', wizardLevel:build.lowHammerWizard ? 0 : 1, general:isFirstGeneral, named:Boolean(raw.named), spells:'', magicItems:'', abilities:'', notes:'', build };
+        const draft = { id:'pending', name:datasetUnitName(raw), role, extra:[], models:build.strength, points:0, casualties:0, injury:'None', wizardLevel:build.lowHammerWizard ? 0 : 1, general:isFirstGeneral, named:Boolean(raw.named), spells:'', magicItems:'', abilities:'', notes:'', build };
         draft.points = getBuiltUnitPoints(build);
         data.builder.pending = draft;
         $('#addCatalogUnit').disabled = false;
@@ -2231,7 +2248,7 @@
           <div class="unit-grid">
             <div class="field"><label>Models</label><input type="number" min="${min}" ${max} step="1" value="${safe(unit.models)}" data-pending-field="models" data-stepper></div>
             <div class="field"><label>Points</label><div class="rank-line" id="pendingPoints">${getBuiltUnitPoints(build)} points</div></div>
-            ${!build.lowHammerWizard && (unit.role === 'character' || unit.role === 'wizard') ? `<div class="field"><label class="inline-check"><input type="checkbox" data-pending-field="general" ${unit.general ? 'checked' : ''} ${unit.named || Number(unit.models) !== 1 || (data.units.some(existing => existing.general) && !unit.general) ? 'disabled' : ''}> Campaign general${unit.named ? ' (named characters are ineligible)' : ''}</label>${unit.general ? '<span class="hint">The general begins with 5 renown.</span>' : ''}</div>` : ''}
+            ${!build.lowHammerWizard && (unit.role === 'character' || unit.role === 'wizard') ? `<div class="field"><label class="inline-check"><input type="checkbox" data-pending-field="general" ${unit.general ? 'checked' : ''} ${unit.named || Number(unit.models) !== 1 || (data.units.some(existing => existing.general) && !unit.general) ? 'disabled' : ''}> Campaign general${unit.named ? ' (named characters are ineligible)' : ''}</label></div>` : ''}
             <div class="field"><label>Min / max</label><div class="rank-line">${min} / ${build.maximum || '—'}</div></div>
           </div>
            <details class="build-details" data-pending-main open style="margin-top:.7rem"><summary>Configure</summary><div class="builder-choices">${buildChoiceGroup(unit,'equipment','Weapons & equipment')}${buildChoiceGroup(unit,'armor','Armour')}${buildChoiceGroup(unit,'mounts','Mount')}${renderBuildToggles(unit,'options','Unit options')}${renderBuildToggles(unit,'command','Command options')}${renderBuilderMagic(unit)}${build.lowHammerWizard ? renderLowHammerWizard(unit) : renderBuilderSpells(unit)}${renderBuilderDetachments(unit)}</div></details>
@@ -2581,7 +2598,6 @@
         if (unit.injury === 'Critical Injury') chips.push(`<span class="hero-chip injury" title="Critical injury: starts the next battle with 50% wounds allocated">Starts with ${Math.ceil(wounds / 2)} wound${Math.ceil(wounds / 2) === 1 ? '' : 's'} lost</span>`);
         if (unit.injury === 'Major Injury') chips.push('<span class="hero-chip injury" title="Major injury: starts the next battle with 1 wound allocated">Starts with 1 wound lost</span>');
         if (Number(unit.casualties) > 0) chips.push(`<span class="hero-chip warn" title="Casualty score: remove these models after the unit is first set up">−${Number(unit.casualties)} model${Number(unit.casualties) === 1 ? '' : 's'} at deployment</span>`);
-        if (unit.upgradeUnlocked) chips.push('<span class="hero-chip good">Upgrade open</span>');
         return chips.join('');
       }
       function owGearNames(unit) {
@@ -2696,8 +2712,9 @@
         if (!summary || !root || !categoryRoot) return;
         const built = builtUnits();
         const points = built.reduce((sum,unit) => sum + getBuiltUnitPoints(unit.build),0);
-        const cap = 500;
-        data.builder.pointsLimit = cap;
+        const rosterId = currentRosterId(), cap = armyPointsLimit(rosterId), slots = armySlots(rosterId);
+        // Losses can't be made good in the middle of a campaign, so only a starting army is held to the minimums.
+        const starting = armyMuster(rosterId) === 'free';
         // A level-0 wizard counts as a champion.
         const championCount = built.filter(unit => unit.build.lowHammerWizard).length + built.reduce((count,unit) => count + (unit.build.command || []).filter(command => command.active && isChampion(command)).length,0);
         summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${championCount}</strong><span>Heroes</span></div></div>`;
@@ -2707,13 +2724,13 @@
         const lowHammerWizards = built.filter(unit => unit.build.lowHammerWizard);
         const ordinaryCharacters = built.filter(unit => unit.build.category === 'characters' && !unit.build.lowHammerWizard);
         const lowHammerIssues = [];
-        if (points > cap) lowHammerIssues.push(`Force is ${points - cap} points over the 500-point limit.`);
-        if (coreUnits.length < 2) lowHammerIssues.push(`Low-Hammer requires at least 2 Core units (currently ${coreUnits.length}).`);
-        if (specialUnits.length > 1) lowHammerIssues.push(`Low-Hammer allows at most 1 Special unit (currently ${specialUnits.length}).`);
-        if (rareUnits.length) lowHammerIssues.push('Rare units are not allowed in Low-Hammer.');
+        if (points > cap) lowHammerIssues.push(`Force is ${points - cap} points over the ${cap.toLocaleString()}-point limit.`);
+        if (starting && coreUnits.length < 2) lowHammerIssues.push(`Low-Hammer requires at least 2 Core units (currently ${coreUnits.length}).`);
+        if (specialUnits.length > slots.special) lowHammerIssues.push(`This army can have at most ${slots.special} Special unit${slots.special === 1 ? '' : 's'} (currently ${specialUnits.length}).`);
+        if (rareUnits.length > slots.rare) lowHammerIssues.push(slots.rare ? `This army can have at most ${slots.rare} Rare unit${slots.rare === 1 ? '' : 's'} (currently ${rareUnits.length}).` : 'Rare units need a region with the Rare slot boon.');
         if (ordinaryCharacters.length) lowHammerIssues.push('Ordinary Characters are not allowed; add a level-0 wizard using the dedicated wizard option.');
         if (lowHammerWizards.length > 1) lowHammerIssues.push(`Low-Hammer allows at most 1 level-0 wizard (currently ${lowHammerWizards.length}).`);
-        if (championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 champions, counting a wizard (currently ${championCount}).`);
+        if (starting && championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 champions, counting a wizard (currently ${championCount}).`);
         for (const unit of lowHammerWizards) {
           const wizard = unit.build.lowHammerWizard;
           if (wizardLevelFor(unit.build) !== 0) lowHammerIssues.push(`${unit.name} must remain a level-0 wizard.`);
@@ -2723,12 +2740,14 @@
           if ((wizard.scrolls || []).filter(Boolean).some(spell => !wizardSpells(wizard).includes(spell))) lowHammerIssues.push(`${unit.name} can only prepare scrolls for its known spells.`);
         }
         const lowHammerRows = [
-          ['Core',coreUnits.length,'At least 2'],['Special',specialUnits.length,'At most 1'],
-          ['Rare',rareUnits.length,'None'],['Ordinary Characters',ordinaryCharacters.length,'None'],
+          ['Core',coreUnits.length,'At least 2'],['Special',specialUnits.length,`At most ${slots.special}`],
+          ['Rare',rareUnits.length,slots.rare ? `At most ${slots.rare}` : 'None'],['Ordinary Characters',ordinaryCharacters.length,'None'],
           ['Level-0 Wizards',lowHammerWizards.length,'At most 1'],['Champions and wizard',championCount,'At least 3']
         ];
-        categoryRoot.innerHTML = `<table class="composition-table"><thead><tr><th>Low-Hammer limit</th><th>Selected</th><th>Requirement</th></tr></thead><tbody>${lowHammerRows.map(([name,count,requirement]) => `<tr class="${(name === 'Core' ? count < 2 : name === 'Special' || name === 'Level-0 Wizards' ? count > 1 : name === 'Rare' || name === 'Ordinary Characters' ? count > 0 : count < 3) ? 'over' : ''}"><td>${name}</td><td>${count}</td><td>${requirement}</td></tr>`).join('')}</tbody></table>`;
+        categoryRoot.innerHTML = `<table class="composition-table"><thead><tr><th>Low-Hammer limit</th><th>Selected</th><th>Requirement</th></tr></thead><tbody>${lowHammerRows.map(([name,count,requirement]) => `<tr class="${(name === 'Core' ? starting && count < 2 : name === 'Special' ? count > slots.special : name === 'Rare' ? count > slots.rare : name === 'Level-0 Wizards' ? count > 1 : name === 'Ordinary Characters' ? count > 0 : starting && count < 3) ? 'over' : ''}"><td>${name}</td><td>${count}</td><td>${requirement}</td></tr>`).join('')}</tbody></table>`;
         root.innerHTML = `${lowHammerIssues.length ? `<div class="warn-box"><strong>Low-Hammer roster checks · ${lowHammerIssues.length}</strong><br>${lowHammerIssues.map(safe).join('<br>')}</div>` : ''}`;
+        $('#recruitLimits').innerHTML = [`${cap.toLocaleString()} pts`,'Core ≥ 2',`Special ≤ ${slots.special}`,...(slots.rare ? [`Rare ≤ ${slots.rare}`] : []),'Champions ≥ 3','Lvl 0 Wizard ≤ 1'].map(text => `<span>${text}</span>`).join('');
+        renderEscalation();
         return;
         if (!armyRules || !data.builder.composition) { categoryRoot.innerHTML = '<p class="hint">Choose a faction.</p>'; root.innerHTML = '<div class="hint" style="margin-top:.6rem">Choose a faction/composition to see its army-building checks.</div>'; return; }
         if (!built.length) { categoryRoot.innerHTML = '<p class="hint">No units yet.</p>'; root.innerHTML = '<div class="hint" style="margin-top:.6rem">Add catalog units to see category percentages and composition validation.</div>'; return; }
@@ -2823,7 +2842,6 @@
         const defaults = blank();
         if (!saved || !saved.campaign || !Array.isArray(saved.units)) return defaults;
         const normalized = { ...defaults, ...saved, campaign: { ...defaults.campaign, ...saved.campaign }, builder: { ...defaults.builder, ...saved.builder } };
-        normalized.builder.pointsLimit = 500;
         if (!['core','special','characters'].includes(normalized.builder.category)) normalized.builder.category = 'core';
         for (const key of ['units','scoutingHenchmen','scoutingOrder','vault','battles','questHistory']) if (!Array.isArray(normalized[key])) normalized[key] = [];
         normalized.units.forEach(unit => {
@@ -2925,11 +2943,13 @@
       function chooseHome(mapId, regionId) {
         const state = warState(mapId), roster = choosingRoster(mapId);
         if (!roster || regionOwner(mapId,regionId)) return;
+        // An army is locked once it joins a campaign that has begun, so it has to be ready first.
+        if (state.setup && warBegun(mapId) && (!roster.data.units.length || armyTotal(roster) > armyPointsLimit(roster.id))) { toast(roster.data.units.length ? `${roster.name} is over the ${armyPointsLimit(roster.id).toLocaleString()}-point limit.` : `${roster.name} has no units yet.`); return; }
         const previous = state.homes[roster.id];
         if (previous && state.owners[previous] === roster.id) delete state.owners[previous];
         state.homes[roster.id] = regionId; state.owners[regionId] = roster.id;
         warPick = null; warJoining = false;
-        saveWarBook(); renderWarMap();
+        saveWarBook(); renderAll();
       }
       function toggleSittingOut(mapId, rosterId) {
         const state = warState(mapId);
@@ -2940,12 +2960,265 @@
           delete state.homes[rosterId];
         }
         warPick = null;
-        saveWarBook(); renderWarMap();
+        settleEscalation(); saveWarBook(); renderWarMap();
       }
       /* Armies that can challenge for a region: they border it, or have lost all their land and can strike anywhere */
       function challengersFor(map, region) {
         const owner = regionOwner(map.id,region.id);
         return warPlayers(map.id).filter(roster => roster.id !== owner && (!holdsLand(map.id,roster.id) || region.neighbours.some(id => regionOwner(map.id,id) === roster.id)));
+      }
+      /* Escalation: every army starts a campaign at the same strength, and all of them grow together when the campaign escalates.
+         The settings live on the map's war state, as `setup`. Between escalations armies are locked. */
+      const WAR_STRENGTHS = [500,750,1000], ESCALATION_POINTS = [250,300,400,500], ESCALATION_NAMES = ['First escalation','Second escalation'];
+      const DEFAULT_SETUP = { strength:500, count:'battles', stages:[{ extra:250, share:0.5, perArmy:2 },{ extra:250, share:1, perArmy:4 }] };
+      function currentRosterId() { return rosterBook.rosters.find(roster => roster.data === data)?.id || activeRosterId; }
+      function currentWar() { return warBook.states[warBook.mapId]?.setup ? warState(warBook.mapId) : null; }
+      function warEscalation(state) { return state.escalation ||= { stage:0, open:null, battles:0, settled:0, granted:{} }; }
+      function armyMuster(rosterId = currentRosterId()) {
+        const war = currentWar();
+        if (!war || !(war.begun || war.log.length) || !war.homes[rosterId] || war.out.includes(rosterId)) return 'free';
+        const army = warEscalation(war).open?.armies[rosterId];
+        return army && !army.done ? 'escalating' : 'locked';
+      }
+      function armyPointsLimit(rosterId = currentRosterId()) {
+        const war = currentWar();
+        if (!war || war.out.includes(rosterId)) return DEFAULT_SETUP.strength;
+        return war.setup.stages.slice(0,warEscalation(war).stage).reduce((sum,stage) => sum + stage.extra,war.setup.strength);
+      }
+      /* Special and Rare units an army may hold: one Special from the start, and whatever its boons have added since */
+      function armySlots(rosterId = currentRosterId()) {
+        const war = currentWar(), granted = war ? warEscalation(war).granted[rosterId] || {} : {};
+        return { special:1 + (granted.special || 0), rare:granted.rare || 0 };
+      }
+      function escalationsLeft() { const war = currentWar(); return !war || Boolean(warEscalation(war).open) || warEscalation(war).stage < war.setup.stages.length; }
+      function lockedText() { return escalationsLeft() ? 'Recruits and upgrades wait for the next escalation.' : 'Both escalations are over, so there are no more recruits or upgrades in this campaign.'; }
+      function boonOf(region) { return campaignMaps?.boons?.[region?.boon] || null; }
+      function heldRegions(mapId, rosterId) { return campaignMapFor(mapId).regions.filter(region => regionOwner(mapId,region.id) === rosterId); }
+      function boonCardMarkup(region, titled = false) {
+        const boon = boonOf(region);
+        return boon ? `<div class="boon-card"><svg aria-hidden="true"><use href="#${boon.icon}"/></svg><strong>${safe(titled ? `${region.name}: ${midSentence(boon.label).toLowerCase()}` : boon.label)}</strong><p>${titled ? '' : escalationsLeft() ? 'At the next escalation: ' : 'Spent, now that both escalations are over: '}${safe(titled ? boon.effect : midSentence(boon.effect.charAt(0).toLowerCase() + boon.effect.slice(1)))}</p><p class="boon-lore">${safe(region.boonLore)}</p></div>` : '';
+      }
+      function magicKind(type) { return Object.values(campaignMaps?.boons || {}).find(boon => boon.types?.includes(type))?.item || null; }
+      function magicCounts(units) {
+        const counts = { arms:0, arcane:0, banner:0 };
+        for (const unit of units) for (const group of [...(unit.build?.items || []),...(unit.build?.command || []).filter(command => command.active).map(command => command.magic)]) {
+          const runes = new Set();
+          for (const item of group?.selected || []) {
+            const kind = magicKind(item.type);
+            if (!kind) continue;
+            // Several runes on one item make one runic item.
+            if (/runes$/.test(item.type)) runes.add(kind); else counts[kind] += Number(item.amount || 1);
+          }
+          for (const kind of runes) counts[kind]++;
+        }
+        return counts;
+      }
+      /* What an army has added since the escalation began, against what its boons allow */
+      function musterUsage(rosterId, units = rosterById(rosterId)?.data.units || []) {
+        const army = currentWar() && warEscalation(currentWar()).open?.armies[rosterId];
+        if (!army) return null;
+        const known = new Set(army.snapshot.map(unit => unit.id)), recruits = units.filter(unit => !known.has(unit.id));
+        const before = magicCounts(army.snapshot), now = magicCounts(units);
+        const used = { special:recruits.filter(unit => unit.build?.category === 'special').length, rare:recruits.filter(unit => unit.build?.category === 'rare').length };
+        for (const kind of Object.keys(now)) used[kind] = Math.max(0,now[kind] - before[kind]);
+        return { used, grants:army.grants, regions:army.regions.length, recruits };
+      }
+      function musterIssues(rosterId, units = rosterById(rosterId)?.data.units || []) {
+        const usage = musterUsage(rosterId,units), issues = [];
+        if (!usage) return issues;
+        const over = units.reduce((sum,unit) => sum + unitPoints(unit),0) - armyPointsLimit(rosterId);
+        if (over > 0) issues.push(`The army is ${over} points over its ${armyPointsLimit(rosterId).toLocaleString()}-point limit.`);
+        const names = { special:['Special unit','Special units'], rare:['Rare unit','Rare units'], arms:['magic weapon or armour','magic weapons or armour'], arcane:['enchanted or arcane item','enchanted or arcane items'], banner:['magic banner','magic banners'] };
+        for (const [kind,[one,many]] of Object.entries(names)) {
+          const allowed = usage.grants[kind] || 0;
+          if (usage.used[kind] > allowed) issues.push(allowed ? `This army’s boons allow ${allowed} new ${allowed === 1 ? one : many}, and it has added ${usage.used[kind]}.` : `This army has no boon for a new ${one}.`);
+        }
+        const wizards = units.filter(unit => unit.build?.lowHammerWizard).length;
+        if (!usage.regions && usage.recruits.some(unit => unit.build?.lowHammerWizard)) issues.push('An army with no regions can only recruit Core units.');
+        if (wizards > 1) issues.push('An army can have only one level-0 wizard.');
+        return issues;
+      }
+      /* The next escalation, and how close the campaign is to it */
+      function escalationStatus(map) {
+        const state = warState(map.id);
+        if (!state.setup) return null;
+        const escalation = warEscalation(state), index = escalation.open ? escalation.stage - 1 : escalation.stage, rule = state.setup.stages[index];
+        const claimed = map.regions.filter(region => regionOwner(map.id,region.id)).length, armies = warPlayers(map.id).length;
+        const battles = state.log.filter(entry => entry.battle).length, settled = state.log.filter(entry => !entry.battle && entry.campaignId).length;
+        const status = { state, escalation, index, rule, name:ESCALATION_NAMES[index], claimed, armies, battles, settled };
+        if (!rule) return status;
+        const byRegions = state.setup.count === 'regions', perArmy = rule.perArmy * armies;
+        status.regionTarget = Math.min(Math.ceil(map.regions.length * rule.share),byRegions ? perArmy : Infinity);
+        status.battleTarget = byRegions ? null : perArmy;
+        // Starting regions count as claimed, so a crowded map waits for a campaign to be decided before land alone escalates it.
+        status.due = !escalation.open && warBegun(map.id) && ((settled > escalation.settled && claimed >= status.regionTarget) || (!byRegions && battles > escalation.battles && battles >= perArmy));
+        return status;
+      }
+      function escalationWaits(mapId) { return challengeBook.live.some(campaign => campaign.mapId === mapId && (campaign.results || []).some((_,index) => aftermathPending(campaign,index))); }
+      /* While an escalation is due or under way, nobody fights: every army musters first */
+      function escalationHold(mapId) {
+        const map = campaignMaps && mapId ? campaignMapFor(mapId) : null, status = map && escalationStatus(map);
+        return status?.escalation.open ? `The ${status.name.toLowerCase()} is under way. Every army must finish mustering before the next battle.`
+          : status?.due ? `The ${status.name.toLowerCase()} is due. Start it before the next battle.` : '';
+      }
+      function beginEscalation() {
+        const map = campaignMapFor(warBook.mapId), status = map && escalationStatus(map);
+        if (!status?.due || escalationWaits(map.id)) return;
+        const { escalation } = status, armies = {};
+        for (const roster of warPlayers(map.id).filter(item => status.state.homes[item.id])) {
+          const regions = heldRegions(map.id,roster.id), grants = { special:0, rare:0, arms:0, arcane:0, banner:0 };
+          regions.forEach(region => { if (region.boon in grants) grants[region.boon]++; });
+          armies[roster.id] = { grants, regions:regions.map(region => region.id), snapshot:deepCopy(roster.data.units), done:false };
+          const granted = escalation.granted[roster.id] ||= {};
+          for (const kind of ['special','rare']) granted[kind] = (granted[kind] || 0) + grants[kind];
+        }
+        // Results up to here led to the escalation, so they can no longer be undone.
+        challengeBook.live.filter(campaign => campaign.mapId === map.id).forEach(campaign => (campaign.results || []).forEach(result => { result.sealed = true; }));
+        Object.assign(escalation,{ stage:escalation.stage + 1, open:{ armies }, battles:status.battles, settled:status.settled });
+        status.state.log.push({ id:uid(), date:today(), text:`The campaign escalates. Every army may now field ${armyPointsLimit(Object.keys(armies)[0]).toLocaleString()} points.` });
+        saveChallengeBook(); saveWarBook(); save(); renderAll(); openEscalation();
+      }
+      /* Drops armies that have left the campaign, and closes the escalation once everyone left has mustered */
+      function settleEscalation() {
+        const war = currentWar(), open = war && warEscalation(war).open;
+        if (!open) return false;
+        for (const id of Object.keys(open.armies)) if (!rosterById(id) || !war.homes[id] || war.out.includes(id)) delete open.armies[id];
+        if (Object.values(open.armies).some(army => !army.done)) return false;
+        war.escalation.open = null;
+        return true;
+      }
+      let escalationReturnRosterId = null;
+      function openEscalation() {
+        const open = currentWar() && warEscalation(currentWar()).open;
+        if (!open) return;
+        const dialog = $('#escalationDialog'), ids = Object.keys(open.armies);
+        escalationReturnRosterId = activeRosterId;
+        // The army builder moves into the dialog while it is open, so both screens build units the same way.
+        $('#escalationBuilder').append($('.builder-card'));
+        if (!dialog.open) dialog.showModal();
+        if (!open.armies[activeRosterId] || open.armies[activeRosterId].done) switchToRoster(ids.find(id => !open.armies[id].done) || ids[0]);
+        renderEscalation();
+      }
+      function renderEscalation() {
+        const dialog = $('#escalationDialog'), war = currentWar(), open = war && warEscalation(war).open;
+        if (!dialog?.open || !open || !campaignMaps) return;
+        const id = currentRosterId(), army = open.armies[id], map = campaignMapFor(warBook.mapId);
+        $('#escalationTitle').textContent = ESCALATION_NAMES[war.escalation.stage - 1];
+        const tabs = Object.entries(open.armies).map(([key,entry]) => `<button type="button" data-escalation="army" data-id="${safe(key)}" aria-pressed="${key === id}" style="--side:${sideColour(key)}"><i></i>${safe(challengeRosterName(key))}<small>${entry.done ? 'Ready' : 'Mustering'}</small></button>`).join('');
+        if (!army) { $('#escalationSummary').innerHTML = `<div class="escalation-armies">${tabs}</div>`; $('#escalationBuilder').hidden = true; $('#escalationUnits').innerHTML = ''; $('#escalationActions').innerHTML = ''; return; }
+        const usage = musterUsage(id), issues = musterIssues(id), known = new Set(army.snapshot.map(unit => unit.id)), extra = war.setup.stages[war.escalation.stage - 1].extra;
+        const regions = army.regions.map(key => map.regions.find(region => region.id === key)).filter(Boolean);
+        const chips = Object.entries(army.grants).filter(([,count]) => count).map(([kind,count]) => `<span class="hero-chip${usage.used[kind] > count ? ' injury' : ' good'}">${safe(campaignMaps.boons[kind].label)} ${usage.used[kind]}/${count} used</span>`).join('');
+        $('#escalationSummary').innerHTML = `<div class="stack"><div class="escalation-armies">${tabs}</div>
+          <div>${gaugeMarkup(`${challengeRosterName(id)} · points`,totalPoints(),armyPointsLimit(id),'pts')}<p>The limit has gone up by ${extra} points. Recruit new units, upgrade the ones you have, or both.</p></div>
+          <div><h3>Boons</h3>${regions.length ? `<p>Core units need no boon.</p><div class="hero-chips">${chips}</div><div class="escalation-boons" style="margin-top:.7rem">${regions.map(region => boonCardMarkup(region,true)).join('')}</div>` : '<p>This army holds no regions, so it can recruit only Core units. It can still upgrade the units it has, but not with magic items.</p>'}</div>
+          ${issues.length ? `<div class="warn-box">${issues.map(safe).join('<br>')}</div>` : ''}</div>`;
+        $('#escalationBuilder').hidden = army.done;
+        $('#escalationUnits').innerHTML = `<h3>Units</h3><div class="muster-list">${data.units.map(unit => army.done
+          ? `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}</strong><small>${unitPoints(unit)} pts</small></span></div>`
+          : musterRow(unit,{ edit:true, tag:known.has(unit.id) ? '' : ' <span class="hero-chip good">New</span>' })).join('') || '<p>No units left.</p>'}</div>`;
+        $('#escalationActions').innerHTML = army.done
+          ? '<button type="button" class="button ghost" data-escalation="reopen">Change this army</button><button type="button" class="button primary" data-escalation="close">Back to the map</button>'
+          : `<button type="button" class="button ghost" data-escalation="restart">Start over</button><button type="button" class="button primary" data-escalation="done"${issues.length ? ' disabled' : ''}>${safe(challengeRosterName(id))} is ready</button>`;
+      }
+      async function handleEscalation(action, id) {
+        const dialog = $('#escalationDialog');
+        if (action === 'begin') { beginEscalation(); return; }
+        if (action === 'open') { openEscalation(); return; }
+        if (action === 'close') { dialog.close(); return; }
+        const open = currentWar() && warEscalation(currentWar()).open, army = open?.armies[action === 'army' ? id : currentRosterId()];
+        if (!army) return;
+        if (action === 'army') { switchToRoster(id); renderEscalation(); return; }
+        if (action === 'reopen') { army.done = false; saveWarBook(); renderAll(); return; }
+        if (action === 'restart') {
+          if (!await confirmDialog({ title:'Start over', confirmLabel:'Start over', message:`Put ${escapeHtml(challengeRosterName(currentRosterId()))} back to how it was when the escalation began?` })) return;
+          data.units = deepCopy(army.snapshot); data.builder.pending = null;
+          save(); renderAll(); return;
+        }
+        if (action === 'done') {
+          if (musterIssues(currentRosterId()).length) return;
+          army.done = true; data.builder.pending = null;
+          const finished = settleEscalation();
+          saveWarBook(); save(); renderAll();
+          if (finished) { dialog.close(); toast('Every army has mustered. The campaign goes on.'); return; }
+          switchToRoster(Object.keys(open.armies).find(key => !open.armies[key].done)); renderEscalation();
+          $('#escalationDialog .escalation-body').scrollTop = 0;
+        }
+      }
+      document.addEventListener('click', event => {
+        const button = event.target.closest('[data-escalation]');
+        if (button) { handleEscalation(button.dataset.escalation,button.dataset.id); return; }
+        if (event.target.closest('[data-new-campaign]')) startNewCampaign();
+      });
+      $('#escalationDialog').addEventListener('close', () => {
+        $('#panel-army').prepend($('.builder-card'));
+        if (escalationReturnRosterId && rosterById(escalationReturnRosterId)) switchToRoster(escalationReturnRosterId);
+        escalationReturnRosterId = null;
+        renderAll();
+      });
+      /* The strip above the map: campaign strength, progress to the next escalation, and the boons each army would get */
+      function renderWarEscalation(map) {
+        const root = $('#warEscalation'), status = escalationStatus(map);
+        if (!status) {
+          root.innerHTML = `<section class="war-escalation"><header><h3>${warBegun(map.id) ? 'Campaign without escalations' : 'No campaign yet'}</h3><button type="button" class="button primary small" data-new-campaign>New campaign</button></header><p>${warBegun(map.id) ? 'This one began before escalations were added. You can play it out, or start a new campaign to use them.' : 'Start one to choose the map, the armies’ starting strength and how the campaign escalates.'}</p></section>`;
+          return;
+        }
+        const { state, escalation, rule, name, due } = status, players = warPlayers(map.id).filter(roster => state.homes[roster.id]);
+        const limit = state.setup.stages.slice(0,escalation.stage).reduce((sum,stage) => sum + stage.extra,state.setup.strength);
+        const waiting = due && escalationWaits(map.id);
+        let heading = `${limit.toLocaleString()}-point campaign`, body = '', action = '';
+        if (escalation.open) {
+          const armies = Object.values(escalation.open.armies);
+          heading = `${name} · ${limit.toLocaleString()} points`;
+          body = `<p>${armies.filter(army => army.done).length} of ${armies.length} armies have mustered. Battles resume when everyone is ready.</p>`;
+          action = '<button type="button" class="button primary" data-escalation="open">Muster armies</button>';
+        } else if (!rule) body = '<p>The campaign is at full strength. There are no more escalations.</p>';
+        else {
+          body = `${due ? `<p><strong>The ${name.toLowerCase()} is due.</strong> ${waiting ? 'Finish the aftermath of the last battle first.' : `Every army gets ${rule.extra} more points. Results so far can’t be undone once it starts.`}</p>` : `<p>${name}: +${rule.extra} points for every army, when either bar fills.</p>`}
+            <div class="escalation-gauges">${gaugeMarkup('Regions claimed',status.claimed,status.regionTarget)}${status.battleTarget ? gaugeMarkup('Battles fought',status.battles,status.battleTarget) : ''}</div>`;
+          if (!status.battleTarget) body = body.replace('when either bar fills','when the bar fills');
+          if (due) action = `<button type="button" class="button primary" data-escalation="begin"${waiting ? ' disabled' : ''}>Start the ${name.toLowerCase()}</button>`;
+        }
+        const boons = rule && !escalation.open && warBegun(map.id) ? `<ul class="war-boons" aria-label="Boons at the next escalation">${players.map(roster => {
+          const held = heldRegions(map.id,roster.id), kinds = Object.entries(campaignMaps.boons).map(([kind,boon]) => [boon,held.filter(region => region.boon === kind).length]).filter(([,count]) => count);
+          return `<li><strong>${safe(roster.name)}</strong>${kinds.map(([boon,count]) => `<span class="hero-chip good">${safe(boon.label)}${count > 1 ? ` ×${count}` : ''}</span>`).join('') || '<span class="hero-chip">Core units only</span>'}</li>`;
+        }).join('')}</ul>` : '';
+        root.innerHTML = `<section class="war-escalation${due || escalation.open ? ' due' : ''}"><header><h3>${heading}</h3>${action}</header>${body}${boons}</section>`;
+      }
+      /* New campaign: one campaign runs at a time, so starting one ends the last and returns its armies to their starting lists */
+      async function startNewCampaign() {
+        if (!campaignMaps) { toast('The campaign maps are still loading.'); return; }
+        const last = currentWar()?.setup || DEFAULT_SETUP, running = Object.values(warBook.states).some(state => state.log?.length || state.begun) || rosterBook.rosters.some(roster => campaignUnderway(roster.data));
+        const field = (id,label,options,value,segmented) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${id}"${segmented ? ' data-segmented' : ''}>${options.map(([key,text]) => `<option value="${key}"${String(key) === String(value) ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></div>`;
+        const number = (id,label,value) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="number" min="1" max="20" step="1" required value="${value}" data-stepper></div>`;
+        const extras = ESCALATION_POINTS.map(points => [points,`+${points}`]);
+        const body = `<div class="campaign-setup">
+          ${running ? '<p class="warn-box" style="margin-top:0">This ends the current campaign and clears its map. Armies that have fought go back to their lists from before their first battle.</p>' : ''}
+          <h3>Map</h3>${field('newMap','Where the war is fought',campaignMaps.maps.map(map => [map.id,`${map.name} · ${map.regions.length} regions`]),warBook.mapId || campaignMaps.maps[0].id)}
+          <h3>Starting strength</h3>${field('newStrength','Points limit for every army',WAR_STRENGTHS.map(points => [points,`${points.toLocaleString()} points`]),last.strength,true)}
+          <h3>Special rules</h3><p class="hint">None yet. These are still to be decided.</p>
+          <h3>Escalation</h3>${field('newCount','Per-army trigger counts',[['battles','Battles fought'],['regions','Regions claimed']],last.count,true)}
+          <h3>First escalation</h3><p class="hint">When half the regions are claimed, or the per-army trigger is reached.</p><div class="grid">${field('newExtra0','Extra points',extras,last.stages[0].extra,true)}${number('newPer0','Trigger, × number of armies',last.stages[0].perArmy)}</div>
+          <h3>Second escalation</h3><p class="hint">When every region is claimed, or the per-army trigger is reached.</p><div class="grid">${field('newExtra1','Extra points',extras,last.stages[1].extra,true)}${number('newPer1','Trigger, × number of armies',last.stages[1].perArmy)}</div></div>`;
+        const result = await openAppDialog({ title:'New campaign', body, confirmLabel:'Start campaign', wide:true, onOpen:dialog => enhanceControls(dialog) });
+        if (!result) return;
+        const setup = { strength:Number(result.newStrength), count:result.newCount, stages:[0,1].map(index => ({ extra:Number(result[`newExtra${index}`]), share:DEFAULT_SETUP.stages[index].share, perArmy:Math.max(1,Number(result[`newPer${index}`]) || 1) })) };
+        resetRosters(rosterBook.rosters.filter(roster => campaignUnderway(roster.data)));
+        challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook();
+        warBook = { mapId:result.newMap, states:{ [result.newMap]:{ setup } } }; saveWarBook();
+        warPick = null; warParties = {}; warJoining = false; warSelection = { regionId:null, siteId:null };
+        save(); populateFields(); setTab('map');
+        toast('New campaign started. Choose a starting region for each army.');
+      }
+      function resetRosters(targets) {
+        let partial = 0;
+        targets.forEach(item => {
+          const { data:fresh, restored } = resetRosterProgress(item.id === activeRosterId ? data : item.data);
+          if (!restored) partial++;
+          item.data = fresh;
+          if (item.id === activeRosterId) data = fresh;
+        });
+        return partial;
       }
       /* Campaigns run side by side: each army fights one at a time, and each region hosts one at a time.
          challengeBook.live also keeps finished campaigns until they are closed, so their last result can be undone. */
@@ -3094,10 +3367,10 @@
       function releaseTerritory(rosterIds) {
         for (const state of Object.values(warBook.states)) {
           for (const held of [state.owners,state.sites]) for (const [key,owner] of Object.entries(held || {})) if (rosterIds.includes(owner)) delete held[key];
-          for (const id of rosterIds) delete state.homes?.[id];
+          for (const id of rosterIds) { delete state.homes?.[id]; delete state.escalation?.granted[id]; }
           state.marches = (state.marches || []).filter(march => !rosterIds.includes(march.rosterId) && (march.outcome || challengeBook.live.some(campaign => campaign.id === march.campaignId)));
         }
-        saveWarBook();
+        settleEscalation(); saveWarBook();
       }
       function nextSites(mapId) { return challengeBook.live.filter(campaign => campaign.status === 'active' && campaign.mapId === mapId && campaign.shape[campaign.results.length] === 'M').map(campaign => campaign.sites?.[campaign.results.length]).filter(Boolean); }
       /* Each army has its own line to the province. From the first battle on they fight the same campaign, so one ink trail follows them both. */
@@ -3169,7 +3442,7 @@
         root.innerHTML = `<svg class="war-svg" viewBox="0 0 ${map.width} ${map.height}" role="group" aria-label="Map of ${safe(map.name)}"><path class="war-sea" d="${map.sea}"/>
           ${map.regions.map(region => {
             const owner = regionOwner(map.id,region.id), [fill,glyph] = TERRAIN[region.terrain];
-            return `<g class="war-region" data-war-region="${safe(region.id)}" tabindex="0" role="button" aria-pressed="${region === selected}" aria-label="${safe(`${region.name}, ${holderLabel(map.id,region.id)}`)}"><path class="war-land" d="${region.path}" fill="${fill}"/>${owner ? `<path class="war-claim" style="--side:${sideColour(owner)}" d="${region.path}"/>` : ''}<g class="war-decor">${region.decor.map(([x,y]) => icon(glyph,x,y,20)).join('')}</g></g>`;
+            return `<g class="war-region" data-war-region="${safe(region.id)}" tabindex="0" role="button" aria-pressed="${region === selected}" aria-label="${safe(`${region.name}, ${holderLabel(map.id,region.id)}`)}"><title>${safe(`${region.name}${boonOf(region) ? ` · ${boonOf(region).label}` : ''}`)}</title><path class="war-land" d="${region.path}" fill="${fill}"/>${owner ? `<path class="war-claim" style="--side:${sideColour(owner)}" d="${region.path}"/>` : ''}<g class="war-decor">${region.decor.map(([x,y]) => icon(glyph,x,y,20)).join('')}</g></g>`;
           }).join('')}
           ${fronts.map(region => `<path class="war-outline front" d="${region.path}"/>`).join('')}<path class="war-outline selected" d="${selected.path}"/>
           ${marches.filter((march,index) => marches.findIndex(other => other.campaignId === march.campaignId) === index).map(march => marchMarkup(map,march,marches.some(other => other.campaignId === march.campaignId && movedOn(other)),true)).join('')}
@@ -3183,7 +3456,8 @@
             return `<g data-game="M" class="war-site${next.includes(site.id) ? ' current' : ''}${site.id === warSelection.siteId ? ' selected' : ''}" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" tabindex="0" role="button" aria-label="${safe(`${site.name}, ${type.label.toLowerCase()} in ${region.name}`)}"${holder ? ` style="--side:${sideColour(holder)}"` : ''}><title>${safe(site.name)}</title><circle cx="${site.x}" cy="${site.y}" r="14"/>${icon(type.icon,site.x,site.y,18)}</g>`;
           })).join('')}${map.regions.map(region => pastBattleMarkup(map,region)).join('')}</svg>`;
         $('#warLegend').hidden = !state.marches.length && !state.log.some(entry => entry.battle);
-        renderWarParley(); renderWarInspector(map,selected,next);
+        $('#warMapPicker').hidden = Boolean(state.setup); $('#warMapClear').hidden = Boolean(state.setup);
+        renderWarEscalation(map); renderWarParley(); renderWarInspector(map,selected,next);
         const homes = $('#warMapHomes'), movable = !state.log.length;
         homes.textContent = movable ? 'Change starting regions' : warJoining ? 'Done adding armies' : 'Bring in another army';
         homes.hidden = (movable && fronts.length > 0) || !warReady(map.id) || (!movable && !state.out.length);
@@ -3191,17 +3465,17 @@
       }
       function renderWarInspector(map, region, next) {
         const state = warState(map.id), owner = regionOwner(map.id,region.id), scenarios = scenarioTitles();
-        const atStake = Boolean(regionChallenge(map.id,region.id)), choosing = !warReady(map.id);
+        const atStake = Boolean(regionChallenge(map.id,region.id)), choosing = !warReady(map.id), idle = !state.setup && !warBegun(map.id);
         const battles = state.log.filter(entry => entry.battle && entry.regionId === region.id);
         const sites = region.locations.map(site => {
           const type = campaignMaps.locationTypes[site.type], holder = rosterById(state.sites[site.id]), open = site.id === warSelection.siteId;
           const detail = open ? `<small>${safe(type.battle)}… ${safe(type.scenarios.map(id => scenarios[id]).filter(Boolean).join(', '))}</small>` : '';
           return `<li><button type="button" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" aria-expanded="${open}"><svg aria-hidden="true"><use href="#${type.icon}"/></svg><span><strong>${safe(site.name)}</strong><small>${safe(type.label)}${holder ? ` · last won by ${safe(holder.name)}` : ''}${next.includes(site.id) ? ' · next battle here' : ''}</small>${detail}</span></button></li>`;
         }).join('');
-        $('#warInspector').innerHTML = `<h3>${safe(region.name)}${atStake ? '<span class="badge warn">At stake</span>' : ''}</h3><p>${safe(region.blurb)}</p>
+        $('#warInspector').innerHTML = `<h3>${safe(region.name)}${atStake ? '<span class="badge warn">At stake</span>' : ''}</h3><p>${safe(region.blurb)}</p>${boonCardMarkup(region)}
           <p><strong>${owner ? `Held by ${safe(challengeRosterName(owner))}` : 'Unclaimed'}</strong></p>
           <p class="insp-next">Borders ${safe(region.neighbours.map(id => map.regions.find(item => item.id === id).prose).join(', '))}.</p>
-          ${atStake ? '' : choosing ? homeButton(map,region) : challengeForm(map,region)}
+          ${atStake || idle ? '' : choosing ? homeButton(map,region) : challengeForm(map,region)}
           <ul class="war-sites">${sites}</ul>
           ${battles.length ? `<details class="war-past" open><summary>Past battles · ${battles.length}</summary><ul>${battles.slice().reverse().map(entry => `<li>${safe(entry.text)}</li>`).join('')}</ul></details>` : ''}
           ${choosing ? '' : `<details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(warPlayers(map.id),owner)}</select></div></details>`}`;
@@ -3213,6 +3487,8 @@
       }
       function challengeForm(map, region) {
         const owner = regionOwner(map.id,region.id), held = owner && armyChallenge(owner);
+        const hold = escalationHold(map.id);
+        if (hold) return `<p class="hint">${safe(hold)}</p>`;
         const engaged = campaign => `is already on campaign for ${safe(campaignFront(campaign)?.prose || 'another region')}`;
         if (held) return `<p class="hint">${safe(challengeRosterName(owner))} ${engaged(held)}. Each army fights one campaign at a time.</p>`;
         const bordering = challengersFor(map,region), challengers = bordering.filter(roster => !armyChallenge(roster.id));
@@ -3233,20 +3509,24 @@
         const map = campaignMapFor(warBook.mapId), focus = focusedChallenge();
         const status = campaign => ({ pending:'Awaiting an answer', accepted:'Choosing quests', complete:'Finished' })[campaign.status] || `Battle ${campaign.results.length + 1} of ${campaign.shape.length}`;
         const list = challengeBook.live.length > 1 ? `<h3>Campaigns</h3><ul class="war-homes war-campaigns">${challengeBook.live.map(campaign => `<li><button type="button" data-war-focus="${safe(campaign.id)}" aria-pressed="${campaign === focus}"><span>${safe(campaignFront(campaign)?.name || 'Contested land')}<small>${safe(`${challengeSideName(campaign,'a')} vs ${challengeSideName(campaign,'b')} · ${status(campaign)}`)}</small></span></button></li>`).join('')}</ul>` : '';
-        const markup = [warReady(map.id) && !warJoining ? '' : startingRegionsMarkup(map),focus ? list + parleyMarkup(focus) : ''].filter(Boolean).map(part => `<div>${part}</div>`).join('');
+        const markup = [(!warState(map.id).setup && !warBegun(map.id)) || (warReady(map.id) && !warJoining) ? '' : startingRegionsMarkup(map),focus ? list + parleyMarkup(focus) : ''].filter(Boolean).map(part => `<div>${part}</div>`).join('');
         root.innerHTML = markup;
         root.hidden = !markup;
       }
+      function armyTotal(roster) { return roster.data.units.reduce((sum,unit) => sum + unitPoints(unit),0); }
       function startingRegionsMarkup(map) {
         const state = warState(map.id), choosing = choosingRoster(map.id), players = warPlayers(map.id), begun = warBegun(map.id);
         const rows = rosterBook.rosters.map(roster => {
           const out = state.out.includes(roster.id), placed = !out && isPlaced(map.id,roster.id), home = map.regions.find(region => region.id === state.homes[roster.id]);
+          const strength = out ? '' : ` · ${armyTotal(roster).toLocaleString()} / ${armyPointsLimit(roster.id).toLocaleString()} pts`;
           const status = out ? 'Sitting out' : placed ? home?.name || 'Already on the map' : roster === choosing ? 'Choosing now' : 'Still to choose';
-          return `<li><button type="button" data-war-pick="${safe(roster.id)}" aria-pressed="${roster === choosing}" style="--side:${sideColour(roster.id)}"${out || (begun && placed) ? ' disabled' : ''}><i></i><span>${safe(roster.name)}<small>${safe(status)}</small></span></button>${begun && placed ? '' : `<button type="button" class="button ghost small" data-war-out="${safe(roster.id)}" aria-label="${safe(`${roster.name}: ${out ? 'join this map' : 'sit out'}`)}">${out ? 'Join' : 'Sit out'}</button>`}</li>`;
+          return `<li><button type="button" data-war-pick="${safe(roster.id)}" aria-pressed="${roster === choosing}" style="--side:${sideColour(roster.id)}"${out || (begun && placed) ? ' disabled' : ''}><i></i><span>${safe(roster.name)}<small>${safe(status + strength)}</small></span></button>${begun && placed ? '' : `<button type="button" class="button ghost small" data-war-out="${safe(roster.id)}" aria-label="${safe(`${roster.name}: ${out ? 'join this map' : 'sit out'}`)}">${out ? 'Join' : 'Sit out'}</button>`}</li>`;
         }).join('');
         const prompt = players.length < 2 ? 'A war needs at least two armies. Add another roster with the + at the top.' : choosing && !isPlaced(map.id,choosing.id) ? `${choosing.name}, select a region on the map to start in.` : choosing ? `Select a new starting region for ${choosing.name}.` : 'Everyone has a starting region.';
-        const missing = players.length < 2 || players.some(roster => !isPlaced(map.id,roster.id));
-        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${begun ? '' : `<div class="insp-actions"><button type="button" class="button primary" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button></div>`}`;
+        // Every army starts level: it needs units, and can't be over the campaign's points.
+        const unfit = state.setup && !begun ? players.map(roster => !roster.data.units.length ? `${roster.name} has no units yet. Build it on the Army tab, or let it sit out.` : armyTotal(roster) > armyPointsLimit(roster.id) ? `${roster.name} is over the ${armyPointsLimit(roster.id).toLocaleString()}-point limit.` : '').filter(Boolean) : [];
+        const missing = unfit.length > 0 || players.length < 2 || players.some(roster => !isPlaced(map.id,roster.id));
+        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${unfit.length ? `<p class="warn-box">${unfit.map(safe).join('<br>')}</p>` : ''}${begun ? '' : `<div class="insp-actions"><button type="button" class="button primary" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button></div>`}`;
       }
       function parleyMarkup(campaign) {
         const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b'), region = campaignFront(campaign), land = region?.prose || 'the contested land';
@@ -3259,7 +3539,7 @@
         }
         if (campaign.status === 'complete') return `<h3>Campaign over</h3><p>${safe(campaignTerritoryEpilogue(campaign,aName,bName) || `${campaign.finalWinner === 'draw' ? 'Neither side' : campaign.finalWinner === 'a' ? aName : bName} wins the campaign.`)}</p><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button></div>`;
         const index = campaign.results.length, site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
-        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong class="game-name" data-game="${campaign.shape[index]}">${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}<div class="insp-actions" data-game="${campaign.shape[index]}"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
+        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong class="game-name" data-game="${campaign.shape[index]}">${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}${escalationHold(campaign.mapId) ? `<p class="warn-box">${safe(escalationHold(campaign.mapId))}</p>` : ''}<div class="insp-actions" data-game="${campaign.shape[index]}"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"${escalationHold(campaign.mapId) ? ' disabled' : ''}><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
       }
       function scenarioTitles() {
         const titles = {};
@@ -3291,8 +3571,8 @@
         }
         const out = event.target.closest('[data-war-out]');
         if (out) { toggleSittingOut(mapId,out.dataset.warOut); return; }
-        if (event.target.closest('#warBegin')) { warState(mapId).begun = true; saveWarBook(); renderWarMap(); return; }
-        if (event.target.closest('#warMapHomes')) { if (warState(mapId).log.length) warJoining = !warJoining; else warState(mapId).begun = false; warPick = null; saveWarBook(); renderWarMap(); return; }
+        if (event.target.closest('#warBegin')) { warState(mapId).begun = true; saveWarBook(); renderAll(); return; }
+        if (event.target.closest('#warMapHomes')) { if (warState(mapId).log.length) warJoining = !warJoining; else warState(mapId).begun = false; warPick = null; saveWarBook(); renderAll(); return; }
         if (event.target.closest('#warMapClear')) {
           const map = campaignMapFor(warBook.mapId);
           if (map && map.regions.some(region => regionChallenge(map.id,region.id))) { toast('Finish or withdraw the challenges on this map first.'); return; }
@@ -3462,8 +3742,7 @@
         return shuffledCampaignPool(pool)[0]?.id;
       }
       function campaignPointsLimit(campaign) {
-        const limits = [campaign.challengerId,campaign.challengedId].map(id => Number(rosterById(id)?.data?.builder?.pointsLimit) || 0).filter(Boolean);
-        return limits.length ? Math.min(...limits) : 500;
+        return Math.min(armyPointsLimit(campaign.challengerId),armyPointsLimit(campaign.challengedId));
       }
       function ensureCampaignOldWorldScenario(campaign,index) {
         if (!oldWorldScenarios.length || (campaign.mapId && !campaignMaps)) return false;
@@ -3653,7 +3932,7 @@
       function practiceBriefMarkup() {
         const scenario = oldWorldScenarios.find(entry => entry.id === practiceScenario) || oldWorldScenarios[0];
         if (!scenario) return '';
-        const facts = scenarioFacts(scenario,'a',{ a:data.name || 'Your army', b:'Your opponent' },Number(data.builder?.pointsLimit) || 500);
+        const facts = scenarioFacts(scenario,'a',{ a:data.name || 'Your army', b:'Your opponent' },armyPointsLimit());
         const options = (title,list) => `<optgroup label="${title}">${list.map(entry => `<option value="${entry.id}"${entry.id === scenario.id ? ' selected' : ''}>${safe(entry.name)}</option>`).join('')}</optgroup>`;
         return `<section class="battle-brief" id="practiceBrief" aria-label="Scenario and objectives">
           <div class="practice-pick"><label for="practiceScenario">Scenario</label><select id="practiceScenario">${options('Main rulebook',oldWorldScenarios.filter(entry => entry.rulebook))}${options('Arcane Journals',oldWorldScenarios.filter(entry => !entry.rulebook))}</select><button type="button" class="button small" data-practice-draw><svg width="13" height="13" aria-hidden="true"><use href="#i-dice"/></svg>Draw one</button></div>
@@ -3670,7 +3949,7 @@
       document.addEventListener('change', event => { if (event.target.id === 'practiceScenario') { setPracticeScenario(event.target.value); $('#practiceScenario')?.focus(); } });
       document.addEventListener('click', event => {
         if (!event.target.closest('[data-practice-draw]')) return;
-        const points = Number(data.builder?.pointsLimit) || 500;
+        const points = armyPointsLimit();
         setPracticeScenario(drawOldWorldScenario(oldWorldScenarios.filter(entry => !entry.rulebook && points <= (entry.maxPoints || Infinity)).map(entry => entry.id),[practiceScenario]));
         $('[data-practice-draw]')?.focus();
       });
@@ -3853,7 +4132,8 @@
             details += campaignAftermathMarkup(campaign,index);
           } else if (current) {
             if (index > 0 && aftermathPending(campaign,index - 1)) details += '<p class="warn-box">Finish the last battle’s aftermath before this one is fought.</p>';
-            details += `<div class="campaign-action-row campaign-fight"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Fight battle</button><span class="hint">Both armies side by side</span></div>`;
+            if (escalationHold(campaign.mapId)) details += `<p class="warn-box">${safe(escalationHold(campaign.mapId))}</p>`;
+            details += `<div class="campaign-action-row campaign-fight"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"${escalationHold(campaign.mapId) ? ' disabled' : ''}><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Fight battle</button><span class="hint">Both armies side by side</span></div>`;
             details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Result</label><select id="campaignWinner${index}" name="winner" required><option value="">Choose…</option><option value="a">${safe(aName)} wins</option><option value="b">${safe(bName)} wins</option><option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>`;
             details += campaignBranchPreview(campaign,index,type,matchup,aName,bName);
           }
@@ -4089,6 +4369,8 @@
         const form = $(`[data-campaign-result-form="${index}"]`);
         const winner = form?.querySelector('[name="winner"]')?.value;
         if (!['a','b','draw'].includes(winner)) { alert('Select a battle result first.'); return; }
+        const hold = escalationHold(campaign.mapId);
+        if (hold) { toast(hold); return; }
         const type = campaign.shape[index];
         const objectives = {
           a:Boolean(form.querySelector('[name="objectiveA"]')?.checked),
@@ -4133,6 +4415,7 @@
       }
       function undoChallengeResult(campaign) {
         if (!campaign.results.length || campaign.status === 'accepted') return;
+        if (campaign.results[campaign.results.length - 1].sealed) { toast('An escalation has happened since this battle, so its result can’t be undone.'); return; }
         const last = campaign.results.pop();
         for (const side of ['a','b']) {
           const roster = rosterById(side === 'a' ? campaign.challengerId : campaign.challengedId);
@@ -4151,7 +4434,7 @@
         if (action === 'create') {
           const map = campaignMapFor(warBook.mapId), region = map?.regions.find(item => item.id === warSelection.regionId);
           const challenger = rosterById(actionElement.dataset.challenger), target = rosterById(actionElement.dataset.opponent);
-          if (!region || !challenger || !target || target === challenger || !warReady(map.id)) return;
+          if (!region || !challenger || !target || target === challenger || !warReady(map.id) || escalationHold(map.id)) return;
           if (armyChallenge(challenger.id) || armyChallenge(target.id) || regionChallenge(map.id,region.id)) return;
           closeChallenges(campaign => !isUnderway(campaign) && (campaign.regionId === region.id || [challenger.id,target.id].some(id => [campaign.challengerId,campaign.challengedId].includes(id))));
           const campaign = {
@@ -4171,7 +4454,7 @@
         }
         if (action === 'generate') { generateChallengeCampaign(current); return; }
         if (action === 'record-result') { recordChallengeResult(current,Number(actionElement?.dataset.stage)); return; }
-        if (action === 'fight') { const stage = Number(actionElement?.dataset.stage); prepareCampaignBattle(current,stage); openCampaignBattle(stage); return; }
+        if (action === 'fight') { const hold = escalationHold(current.mapId); if (hold) { toast(hold); return; } const stage = Number(actionElement?.dataset.stage); prepareCampaignBattle(current,stage); openCampaignBattle(stage); return; }
         if (action === 'aftermath') {
           const stage = Number(actionElement?.dataset.stage), side = actionElement?.dataset.side;
           const campaign = findChallenge(actionElement?.dataset.challenge) || current;
@@ -4198,36 +4481,14 @@
         try {
           const current = activeRoster();
           if (current && !rosterBook.rosters.some(roster => roster !== current && roster.data === data)) current.data = data;
-          rosterBook.rosters.forEach(roster => { if (roster.data && !campaignUnderway(roster.data)) roster.data.campaignStart = armySnapshot(roster.data); });
+          const escalated = Boolean(currentWar()?.escalation?.stage);
+          rosterBook.rosters.forEach(roster => { if (roster.data && !campaignUnderway(roster.data) && !(escalated && armyMuster(roster.id) !== 'free')) roster.data.campaignStart = armySnapshot(roster.data); });
           rosterBook.activeId = activeRosterId;
           localStorage.setItem(STORAGE_KEY, JSON.stringify({ format:'Old World Conquest Rosters', version:2, activeId:activeRosterId, rosters:rosterBook.rosters }));
           const status = $('#saveStatus');
           status.title = `Saved · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
           status.classList.remove('error', 'pulse'); void status.offsetWidth; status.classList.add('pulse');
         } catch (_) { const status = $('#saveStatus'); status.classList.add('error'); status.title = 'Could not save locally — export a backup'; toast('Could not save locally — export a backup'); }
-      }
-      function startInfo() { return SIZES[data.campaign.startingSize] || SIZES.Vanguard; }
-      function unitSlots(unit) {
-        if (unit.build && ['allies','mercenaries'].includes(unit.build.category)) return new Set(['allied']);
-        const set = new Set(unit.extra || []);
-        if (unit.role === 'character' || unit.role === 'wizard') set.add('characters');
-        else if (unit.role && unit.role !== 'other') set.add(unit.role);
-        return set;
-      }
-      function rankFor(unit) {
-        if (unit.named) return 'Named character';
-        const renown = Number(unit.renown || 0);
-        const character = unit.role === 'character' || unit.role === 'wizard';
-        const ranks = character ? HERO_RANKS : VETERAN_RANKS;
-        let rank = character ? 'Hero' : 'Untested Warriors';
-        for (const [threshold, title] of ranks) if (renown >= threshold) rank = title;
-        const tier = renown >= 30 ? 3 : renown >= 15 ? 2 : renown >= 5 ? 1 : 0;
-        return character ? `${rank} · ${tier} item slot${tier === 1 ? '' : 's'}` : `${rank} · ${tier} veteran abil${tier === 1 ? 'ity' : 'ities'}`;
-      }
-      function unitCountBySlot() {
-        const counts = Object.fromEntries(LIMITS.map(([key]) => [key, 0]));
-        for (const unit of data.units) for (const slot of unitSlots(unit)) if (slot in counts) counts[slot]++;
-        return counts;
       }
       function unitPoints(unit) { return unit.build ? getBuiltUnitPoints(unit.build) : Number(unit.points || 0); }
       function unitEquipmentSummary(unit) {
@@ -4273,7 +4534,6 @@
         $$('.unit-card.is-dragging,.scout-unit-card.is-dragging,.drag-over-before,.drag-over-after').forEach(card => card.classList.remove('is-dragging','drag-over-before','drag-over-after'));
         activeReorderDrag = null;
       }
-      function totalUnitLimit() { return startInfo().units; }
       function setInput(id, value) { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = value ?? ''; }
       function populateFields() {
         renderRosterManager();
@@ -4311,24 +4571,11 @@
         }).join('');
       }
       function updateSummaries() {
-        const start = startInfo();
-        const totalLimit = totalUnitLimit(), count = unitCountBySlot();
-        $('#startMetrics').innerHTML = `<div class="metric"><strong>${start.points.toLocaleString()}</strong><span>Starting points</span></div><div class="metric"><strong>${totalLimit}</strong><span>Unit limit</span></div>`;
-        const armyMetrics = `<div class="metric"><strong>${data.units.length}/${totalLimit}</strong><span>Order units</span></div><div class="metric"><strong>${totalPoints().toLocaleString()}</strong><span>Roster points</span></div>`;
-        $('#armyMetrics').innerHTML = armyMetrics;
-        $('#armyMetricsPanel').innerHTML = armyMetrics;
-        const list = $('#limitList');
-        list.innerHTML = LIMITS.map(([key, label, cap]) => {
-          const used = count[key] || 0;
-          return `<li class="${used > cap ? 'over' : ''}"><span>${label}</span><strong>${used} / ${cap}</strong></li>`;
-        }).join('');
-        const warnings = [];
-        if (data.units.length > totalLimit) warnings.push(`Unit count exceeds the current limit of ${totalLimit}.`);
-        for (const [key, label, cap] of LIMITS) if ((count[key] || 0) > cap) warnings.push(`${label} exceeds its limit (${count[key]} / ${cap}).`);
-        if (totalPoints() > start.points) warnings.push(`Roster points exceed the ${start.points.toLocaleString()}-point starting size. Later recruitment may take a campaign roster above its initial points allowance.`);
-        const html = warnings.length ? `<div class="warn-box"><strong>Roster checks</strong><br>${warnings.map(safe).join('<br>')}</div>` : '';
-        $('#armyWarnings').innerHTML = html;
-        $('#armyWarningsPanel').innerHTML = html;
+        const rosterId = currentRosterId(), limit = armyPointsLimit(rosterId), slots = armySlots(rosterId), points = totalPoints();
+        const count = category => data.units.filter(unit => unit.build?.category === category).length;
+        $('#startMetrics').innerHTML = `<div class="metric"><strong>${limit.toLocaleString()}</strong><span>Points limit</span></div><div class="metric"><strong>${points.toLocaleString()}</strong><span>Roster points</span></div>`;
+        $('#armyMetrics').innerHTML = `<div class="metric"><strong>${data.units.length}</strong><span>Units</span></div><div class="metric"><strong>${points.toLocaleString()} / ${limit.toLocaleString()}</strong><span>Points</span></div>`;
+        $('#limitList').innerHTML = [['Special units',count('special'),slots.special],['Rare units',count('rare'),slots.rare],['Level-0 wizard',data.units.filter(unit => unit.build?.lowHammerWizard).length,1]].map(([label,used,cap]) => `<li class="${used > cap ? 'over' : ''}"><span>${label}</span><strong>${used} / ${cap}</strong></li>`).join('');
         const goal = Number(data.campaign.questGoal || 0), progress = Number(data.campaign.questProgress || 0);
         const questBar = $('#questProgressBar');
         const percent = goal ? Math.min(100, Math.round(progress / goal * 100)) : 0;
@@ -4345,7 +4592,7 @@
         const expandedBuildCards = new Set(activeUnitId && dialogContent?.querySelector('[data-build-main][open]') ? [activeUnitId] : []);
         const expandedReferences = new Set(activeUnitId && dialogContent?.querySelector('.unit-reference[open]') ? [activeUnitId] : []);
         root.innerHTML = data.units.map((u, i) => `<article class="unit-card ${u.general ? 'is-general' : ''} ${['character','wizard'].includes(u.role) ? 'is-hero' : 'is-troop'}" data-id="${safe(u.id)}" data-order-type="unit" data-order-key="${safe(u.id)}" draggable="true">
-          <div class="unit-top"><div class="unit-summary"><div class="unit-title"><span class="unit-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="unit-number">${i + 1}</span><strong>${safe(u.name || 'Unnamed unit')}</strong><span class="unit-type-tag ${['character','wizard'].includes(u.role) ? 'hero' : 'troop'}">${['character','wizard'].includes(u.role) ? 'Hero' : 'Troop'}</span><span class="unit-size">${unitSizeText(u)}</span></div>${unitChampionNameMarkup(u)}${unitConditionChips(u) ? `<div class="hero-chips">${unitConditionChips(u)}</div>` : ''}<div class="unit-equipment"><span>Equipment</span><strong>${safe(unitEquipmentSummary(u))}</strong></div><div class="unit-renown"><span class="renown-label">Renown</span>${u.named ? '<span class="badge">Named · no renown</span>' : `<span class="renown-track" role="img" aria-label="${Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0)))} of 30 renown earned${Number(u.renown) > 30 ? `; ${Number(u.renown)} total` : ''}" title="${Number(u.renown) || 0} renown">${Array.from({length:30},(_,slot) => `<span class="renown-box ${slot < Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0))) ? 'earned' : ''}"></span>`).join('')}</span>`}<span class="badge">${safe(rankFor(u))}</span></div></div><span class="unit-cost" aria-label="${unitPoints(u).toLocaleString()} points" title="${unitPoints(u).toLocaleString()} points">${unitPoints(u).toLocaleString()}<small>points</small></span></div>
+          <div class="unit-top"><div class="unit-summary"><div class="unit-title"><span class="unit-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="unit-number">${i + 1}</span><strong>${safe(u.name || 'Unnamed unit')}</strong><span class="unit-type-tag ${['character','wizard'].includes(u.role) ? 'hero' : 'troop'}">${['character','wizard'].includes(u.role) ? 'Hero' : 'Troop'}</span><span class="unit-size">${unitSizeText(u)}</span></div>${unitChampionNameMarkup(u)}${unitConditionChips(u) ? `<div class="hero-chips">${unitConditionChips(u)}</div>` : ''}<div class="unit-equipment"><span>Equipment</span><strong>${safe(unitEquipmentSummary(u))}</strong></div></div><span class="unit-cost" aria-label="${unitPoints(u).toLocaleString()} points" title="${unitPoints(u).toLocaleString()} points">${unitPoints(u).toLocaleString()}<small>points</small></span></div>
           <button class="unit-details-button" type="button" data-open-unit-details data-unit-id="${safe(u.id)}" data-unit-title="${safe(u.name || 'Unnamed unit')}">Edit details</button>${u.build ? `<button class="unit-details-button arm-button no-print" data-game="M" type="button" data-arm-open="${safe(u.id)}">Arm for Skirmish</button>` : ''}
           <template data-unit-details><div class="unit-editor-content">
           <div class="record-head"><span class="hint"></span><button class="button danger small no-print" data-action="remove-unit" data-id="${safe(u.id)}" type="button">Remove unit</button></div>
@@ -4355,19 +4602,17 @@
             <div class="field wide"><label>Name</label><input data-collection="units" data-id="${safe(u.id)}" data-field="name" value="${safe(u.name)}" placeholder="Unit name"></div>
             <div class="field"><label>Role</label><select data-collection="units" data-id="${safe(u.id)}" data-field="role">${ROLES.map(([v, label]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
             <div class="field"><label>Points</label><input type="number" min="0" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="points" value="${safe(u.build ? getBuiltUnitPoints(u.build) : u.points)}" ${u.build ? 'readonly title="Calculated from the selected unit and options"' : ''}></div>
-            <div class="field"><label>Models</label><input type="number" min="${Number(u.build?.minimum || 1)}" ${u.build?.maximum ? `max="${Number(u.build.maximum)}"` : ''} step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="models" value="${safe(u.models)}" ${unitBuildLocked(u) ? 'disabled title="Add models as an upgrade in the aftermath"' : ''}></div>
-            <div class="field"><label>Renown</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="renown" value="${safe(u.renown)}" ${u.named ? 'disabled title="Named characters do not gain renown"' : campaignUnderway() ? 'readonly title="Renown is earned in the aftermath"' : ''}></div>
+            <div class="field"><label>Models</label><input type="number" min="${Number(u.build?.minimum || 1)}" ${u.build?.maximum ? `max="${Number(u.build.maximum)}"` : ''} step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="models" value="${safe(u.models)}" ${unitBuildLocked(u) ? 'disabled title="Add models at the next escalation"' : ''}></div>
             <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}" ${campaignUnderway() ? 'readonly title="Casualties are rolled and recuperated in the aftermath"' : ''}></div>
             <div class="field"><label>Injury</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury" ${campaignUnderway() ? 'disabled title="Injuries are rolled in the aftermath"' : ''}><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
              <div class="field"><label>Wizard level</label><input type="number" min="0" max="4" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="wizardLevel" value="${safe(u.build?.lowHammerWizard ? 0 : u.wizardLevel)}" ${u.role !== 'wizard' || u.build?.lowHammerWizard ? 'disabled' : ''}></div>
-            <div class="field"><label>Extra slots</label><div class="slot-box">${SLOTS.map(([key, label]) => `<label><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="extra" value="${key}" ${(u.extra || []).includes(key) ? 'checked' : ''}>${safe(label)}</label>`).join('')}</div></div>
              <div class="field"><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="general" ${u.general ? 'checked' : ''} ${u.named || u.build?.lowHammerWizard ? 'disabled title="This model cannot be a campaign general"' : ''}> General</label><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="named" ${u.named ? 'checked' : ''}> Named character</label></div>
             <div class="field"><label>Magic items</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="magicItems" placeholder="Equipped items">${safe(u.magicItems)}</textarea></div>
             <div class="field"><label>Spells</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="spells" placeholder="Known / selected spells" ${u.build ? `readonly title="${u.build.lowHammerWizard ? 'Select known spells in the level-0 wizard panel' : 'Select generated spells in the Army Builder options below'}"` : ''}>${safe(u.build ? spellSelectionText(u.build) : u.spells)}</textarea></div>
-            <div class="field"><label>Veteran abilities</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="abilities" placeholder="Record abilities earned">${safe(u.abilities)}</textarea></div>
+            ${u.abilities ? `<div class="field"><label>Abilities</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="abilities" >${safe(u.abilities)}</textarea></div>` : ''}
             <div class="field"><label>Notes</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="notes" placeholder="Equipment, upgrades, injury details…">${safe(u.notes)}</textarea></div>
           </div>
-           ${u.build ? `<details class="build-details" data-build-main data-unit-id="${safe(u.id)}" style="margin-top:.7rem" ${(u.build.expanded || expandedBuildCards.has(u.id)) ? 'open' : ''}><summary>Configure unit · ${safe(displayName(u.build.category))} · ${safe(displayName(u.build.composition))}${unitBuildLocked(u) ? ' · <span class="lock-tag">locked</span>' : u.upgradeUnlocked ? ' · <span class="lock-tag open">upgrade open</span>' : ''}</summary>${unitBuildLocked(u) ? '<p class="lock-note">Unlock upgrades in the aftermath, or under Muster on the Army tab.</p>' : ''}<fieldset class="build-fieldset" ${unitBuildLocked(u) ? 'disabled' : ''}><div class="builder-choices">${buildChoiceGroup(u,'equipment','Weapons & equipment')}${buildChoiceGroup(u,'armor','Armour')}${buildChoiceGroup(u,'mounts','Mount')}${renderBuildToggles(u,'options','Unit options')}${renderBuildToggles(u,'command','Command options')}${renderBuilderMagic(u)}${u.build.lowHammerWizard ? renderLowHammerWizard(u) : renderBuilderSpells(u)}${renderBuilderDetachments(u)}</div></fieldset></details>` : ''}
+           ${u.build ? `<details class="build-details" data-build-main data-unit-id="${safe(u.id)}" style="margin-top:.7rem" ${(u.build.expanded || expandedBuildCards.has(u.id)) ? 'open' : ''}><summary>Configure unit · ${safe(displayName(u.build.category))} · ${safe(displayName(u.build.composition))}${unitBuildLocked(u) ? ' · <span class="lock-tag">locked</span>' : ''}</summary>${unitBuildLocked(u) ? `<p class="lock-note">${lockedText()}</p>` : ''}<fieldset class="build-fieldset" ${unitBuildLocked(u) ? 'disabled' : ''}><div class="builder-choices">${buildChoiceGroup(u,'equipment','Weapons & equipment')}${buildChoiceGroup(u,'armor','Armour')}${buildChoiceGroup(u,'mounts','Mount')}${renderBuildToggles(u,'options','Unit options')}${renderBuildToggles(u,'command','Command options')}${renderBuilderMagic(u)}${u.build.lowHammerWizard ? renderLowHammerWizard(u) : renderBuilderSpells(u)}${renderBuilderDetachments(u)}</div></fieldset></details>` : ''}
           </div></template>
         </article>`).join('');
         refreshUnitDetailsDialog();
@@ -4795,14 +5040,6 @@
       }
 
       /* ---------- Conquest aftermath sequence (Old World battles) ---------- */
-      const VETERAN_ABILITIES = [
-        ['Exemplars of Valour','Once per battle: +1 to a Leadership roll.'],
-        ['Disciplined Battle-drill','Once per battle: +1 WS for a single turn.'],
-        ['Fleet of Foot','Once per battle: +1 Movement for a single turn.'],
-        ['Deadly Volley','Once per battle: +1 BS for a single turn.'],
-        ['Defensive Formation','Once per battle: ignore AP −1 for a single turn.'],
-        ['Devastating Charge','Once per battle: re-roll a charge roll.']
-      ];
       function unitNeedsInjuryRoll(unit) {
         if (unit.role === 'character' || unit.role === 'wizard' || unit.build?.lowHammerWizard) return true;
         const wounds = scoutingStatMaximum(unitProfile(unit.build)[0]?.W);
@@ -4812,13 +5049,12 @@
         if (total <= 3) return { key:'killed', name:'Killed!', effect:'Removed from the order of battle.' };
         if (total <= 5) return { key:'critical', name:'Critical Injury', effect:'Starts the next battle with 50% wounds (rounding up) allocated.' };
         if (total <= 7) return { key:'major', name:'Major Injury', effect:'Starts the next battle with 1 wound allocated.' };
-        if (total <= 11) return { key:'minor', name:'Minor Injury', effect:'No effect.' };
-        return { key:'forged', name:'Forged in Battle', effect:'Gains 2D6 renown.' };
+        return { key:'minor', name:'Minor Injury', effect:'No effect.' };
       }
       let aftermathState = null;
       function openConquestAftermath(context = {}) {
         if (!data.units.length) { toast(`${activeRoster()?.name || 'This roster'} has no units`); context.onFinish?.(true); return; }
-        const points = Number(data.builder.pointsLimit) || startInfo().points;
+        const points = armyPointsLimit();
         aftermathState = { context, page:'battle', snapshot:JSON.stringify(data), points, finished:false };
         renderAftermathBattle();
         $('#aftermathDialog').showModal();
@@ -4844,12 +5080,10 @@
               ? `<label class="am-check small"><input type="checkbox" data-am-slain><span>Slain</span></label>`
               : `<div class="field"><label>Slain</label><input type="number" min="0" max="${Math.max(1,Number(unit.models) || 1)}" step="1" value="0" data-am-casualties data-stepper></div>`}
             ${named || injury ? '<span></span>' : '<label class="am-check small"><input type="checkbox" data-am-destroyed><span>Destroyed</span></label>'}
-            <label class="am-check small" title="Bonus renown: wholly within enemy territory at the end"><input type="checkbox" data-am-enemy-territory><span>In enemy half</span></label>
           </article>`;
         }).join('');
         $('#aftermathBody').innerHTML = `<div class="grid three">
             <div class="field"><label for="amOutcome">Result</label><select id="amOutcome" data-segmented><option${outcome === 'Victory' ? ' selected' : ''}>Victory</option><option${outcome === 'Draw' ? ' selected' : ''}>Draw</option><option${outcome === 'Defeat' ? ' selected' : ''}>Defeat</option></select></div>
-            <div class="field"><label for="amFavoured">Favoured warriors · +D6 renown</label><select id="amFavoured">${data.units.filter(unit => !unit.named).map(unit => `<option value="${safe(unit.id)}">${safe(unit.name || 'Unit')}</option>`).join('')}</select></div>
           </div>
           <div class="am-units">${rows}</div>`;
         $('#aftermathBack').hidden = true;
@@ -4861,13 +5095,12 @@
         aftermathState.rolling = true;
         const body = $('#aftermathBody');
         const outcome = $('#amOutcome').value;
-        const favouredId = $('#amFavoured')?.value;
         const requests = [];
         const ask = (label, count, sides, apply, names) => { if (count > 0) requests.push({ group:{ label, count, sides, names }, apply }); };
         const units = data.units.map(unit => {
           const row = body.querySelector(`[data-am-unit="${CSS.escape(unit.id)}"]`);
           const tookPart = Boolean(row?.querySelector('[data-am-took-part]')?.checked);
-          const entry = { id:unit.id, name:unit.name || 'Unit', tookPart, named:Boolean(unit.named), injuryRoll:unitNeedsInjuryRoll(unit), renown:[] };
+          const entry = { id:unit.id, name:unit.name || 'Unit', tookPart, named:Boolean(unit.named), injuryRoll:unitNeedsInjuryRoll(unit) };
           if (!tookPart) return entry;
           entry.slain = Boolean(row.querySelector('[data-am-slain]')?.checked);
           entry.casualtyCount = Math.max(0,Number(row.querySelector('[data-am-casualties]')?.value) || 0);
@@ -4877,67 +5110,34 @@
             const count = entry.destroyed ? Math.max(entry.casualtyCount,Number(unit.models) || 1) : entry.casualtyCount;
             ask(`${entry.name} · Casualties (1s count)`,count,6,dice => { entry.casualtyDice = dice; });
           }
-          const destroyed = entry.destroyed || (entry.injuryRoll && entry.slain);
-          if (!entry.named && !destroyed) entry.renown.push({ label:'Survived', value:1 });
-          if (!entry.named && row.querySelector('[data-am-enemy-territory]')?.checked) ask(`${entry.name} · Enemy territory (4+)`,1,6,([roll]) => entry.renown.push({ label:`Enemy territory (${roll})`, value:roll >= 4 ? 1 : 0 }));
-          if (!entry.named && unit.id === favouredId) ask(`${entry.name} · Favoured warriors (D6)`,1,6,([roll]) => entry.renown.push({ label:'Favoured warriors', value:roll }));
           return entry;
         });
         try {
           const rolls = await rollDice(requests.map(request => request.group),{ title:'Aftermath rolls' });
           requests.forEach((request,index) => request.apply(rolls[index]));
-          const forged = units.filter(entry => entry.injury?.key === 'forged');
-          if (forged.length) {
-            const forgedRolls = await rollDice(forged.map(entry => ({ label:`${entry.name} · Forged in Battle renown (2D6)`, count:2, sides:6 })),{ title:'Forged in Battle' });
-            forged.forEach((entry,index) => { entry.forgedDice = forgedRolls[index]; });
-          }
         } finally { aftermathState.rolling = false; }
         Object.assign(aftermathState, { outcome, units });
         renderAftermathResults();
-      }
-      function aftermathRenown(entry) {
-        const forged = entry.injury?.key === 'forged' ? entry.forgedDice.reduce((a,b) => a + b,0) : 0;
-        return entry.renown.reduce((sum,item) => sum + item.value,0) + forged;
       }
       function renderAftermathResults() {
         aftermathState.page = 'results';
         const { units } = aftermathState;
         const injuries = units.filter(entry => entry.injury || entry.casualtyDice?.length).map(entry => {
           if (entry.injury) {
-            return `<div class="pg-injury${entry.injury.key === 'killed' ? ' fatal' : ['minor','forged'].includes(entry.injury.key) ? ' lucky' : ''}"><div class="pg-dice">${entry.injuryDice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${safe(entry.name)} · ${safe(entry.injury.name)}</strong><small>${safe(entry.injury.effect)}${entry.forgedDice ? ` +${entry.forgedDice[0] + entry.forgedDice[1]} renown` : ''}</small></div></div>`;
+            return `<div class="pg-injury${entry.injury.key === 'killed' ? ' fatal' : entry.injury.key === 'minor' ? ' lucky' : ''}"><div class="pg-dice">${entry.injuryDice.map(value => scoutingDieMarkup(value,6,'')).join('')}</div><div><strong>${safe(entry.name)} · ${safe(entry.injury.name)}</strong><small>${safe(entry.injury.effect)}</small></div></div>`;
           }
           const ones = entry.casualtyDice.filter(value => value === 1).length;
           return `<div class="pg-injury${ones ? '' : ' lucky'}"><div class="pg-dice am-dice-row">${entry.casualtyDice.map(value => `<span class="am-die${value === 1 ? ' bad' : ''}">${value}</span>`).join('')}</div><div><strong>${safe(entry.name)} · ${ones ? `+${ones} casualt${ones === 1 ? 'y' : 'ies'}` : 'No casualties'}</strong><small>${entry.casualtyDice.length} casualty ${entry.casualtyDice.length === 1 ? 'die' : 'dice'}</small></div></div>`;
         }).join('') || '<p class="hint">No losses.</p>';
-        const renown = units.filter(entry => entry.tookPart && !entry.named && entry.injury?.key !== 'killed').map(entry => {
-          const unit = data.units.find(item => item.id === entry.id);
-          const total = aftermathRenown(entry);
-          const before = Number(unit?.renown) || 0;
-          const tierBefore = before >= 30 ? 3 : before >= 15 ? 2 : before >= 5 ? 1 : 0;
-          const tierAfter = before + total >= 30 ? 3 : before + total >= 15 ? 2 : before + total >= 5 ? 1 : 0;
-          const character = unit?.role === 'character' || unit?.role === 'wizard';
-          const known = String(unit?.abilities || '');
-          const choices = VETERAN_ABILITIES.filter(([name]) => !known.includes(name));
-          const rankUp = tierAfter > tierBefore && !(entry.destroyed);
-          const vaultItems = data.vault.filter(item => !item.assigned && item.name && item.kind !== 'Spell');
-          const vaultOptions = vaultItems.length ? `<optgroup label="Magic item from the vault">${vaultItems.map(item => `<option value="vault:${safe(item.id)}" data-does="${safe(`This unit takes the ${item.kind.toLowerCase()} ${item.name} from the vault.`)}" data-rule="${safe(item.name)}">${safe(item.name)} · ${safe(item.kind)}</option>`).join('')}</optgroup>` : '';
-          const picks = rankUp ? Array.from({ length:tierAfter - tierBefore },(_,index) => character
-            ? (vaultItems.length ? `<div class="am-choice" data-choice><select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Equip a vault item (optional)…</option>${vaultOptions}</select>${choiceTextMarkup()}</div>` : '')
-            : `<div class="am-choice" data-choice><select data-am-ability="${safe(entry.id)}" data-am-ability-index="${index}"><option value="">Veteran ability…</option><optgroup label="Veteran abilities">${choices.map(([name,text]) => `<option value="${safe(name)}" data-does="${safe(text)}">${safe(name)}</option>`).join('')}</optgroup>${vaultOptions}</select>${choiceTextMarkup()}</div>`).join('') : '';
-          return `<div class="am-renown"><div><strong>${safe(entry.name)}</strong><small>${entry.renown.map(item => `${safe(item.label)} +${item.value}`).join(' · ')}${entry.forgedDice ? ` · Forged +${entry.forgedDice[0] + entry.forgedDice[1]}` : ''}</small></div><span class="pg-xp">+${total} <small>→ ${before + total}</small></span>${rankUp ? `<div class="am-rankup"><span class="hero-chip good">${safe(rankFor({ ...unit, renown:before + total }).split(' · ')[0])}</span>${character ? `<span class="hint">+1 magic item slot: it can carry one more magic item from the vault.</span>${picks}` : picks}</div>` : ''}</div>`;
-        }).join('') || '<p class="hint">No renown gained.</p>';
-        $('#aftermathBody').innerHTML = `<section class="am-section"><h3>Injuries &amp; casualties</h3>${injuries}</section>
-          <section class="am-section"><h3>Renown</h3>${renown}</section>`;
+        $('#aftermathBody').innerHTML = `<section class="am-section"><h3>Injuries &amp; casualties</h3>${injuries}</section>`;
         $('#aftermathBack').hidden = false;
         $('#aftermathNext').textContent = 'Apply';
         aftermathHeader();
       }
       function applyAftermathResults() {
         const { units, outcome, context } = aftermathState;
-        const body = $('#aftermathBody');
         data.aftermathCount = (Number(data.aftermathCount) || 0) + 1;
         tickAbsentHeroes();
-        data.units.forEach(unit => { delete unit.upgradeUnlocked; });
         aftermathTurn().satOut = units.filter(entry => !entry.tookPart).map(entry => entry.id);
         const notes = [];
         let generalKilled = false;
@@ -4946,7 +5146,7 @@
           if (!unit || !entry.tookPart) return;
           unit.injury = 'None';
           if (entry.injury) {
-            { const phrase = { critical:'suffers a critical injury', major:'suffers a major injury', minor:'shrugs off a minor injury', forged:'is forged in battle' }[entry.injury.key]; if (phrase) notes.push(`${entry.name} ${phrase}`); }
+            { const phrase = { critical:'suffers a critical injury', major:'suffers a major injury', minor:'shrugs off a minor injury' }[entry.injury.key]; if (phrase) notes.push(`${entry.name} ${phrase}`); }
             if (entry.injury.key === 'critical') unit.injury = 'Critical Injury';
             if (entry.injury.key === 'major') unit.injury = 'Major Injury';
           }
@@ -4954,19 +5154,6 @@
             const ones = entry.casualtyDice.filter(value => value === 1).length;
             unit.casualties = (Number(unit.casualties) || 0) + ones;
             if (ones) notes.push(`${entry.name} takes ${ones} casualt${ones === 1 ? 'y' : 'ies'}`);
-          }
-          if (!entry.named && entry.injury?.key !== 'killed') {
-            unit.renown = (Number(unit.renown) || 0) + aftermathRenown(entry);
-            const picks = [...body.querySelectorAll(`[data-am-ability="${CSS.escape(entry.id)}"]`)].map(select => select.value).filter(Boolean);
-            const abilities = picks.filter(value => !value.startsWith('vault:'));
-            if (abilities.length) unit.abilities = [String(unit.abilities || '').trim(),...abilities].filter(Boolean).join('\n');
-            picks.filter(value => value.startsWith('vault:')).forEach(value => {
-              const item = data.vault.find(entry_ => entry_.id === value.slice(6));
-              if (!item || item.assigned) return;
-              item.assigned = unit.id;
-              unit.magicItems = [String(unit.magicItems || '').trim(),item.name].filter(Boolean).join('\n');
-              notes.push(`${unit.name} takes ${item.name} from the vault`);
-            });
           }
         });
         const removed = [];
@@ -4995,17 +5182,14 @@
         aftermathState.page = 'manage';
         const goal = Number(data.campaign.questGoal) || 0, progress = Number(data.campaign.questProgress) || 0;
         const characters = data.units.filter(unit => (unit.role === 'character' || unit.role === 'wizard') && !unit.named && !unit.build?.lowHammerWizard);
-        const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint · +5 renown</button></div><p class="am-does">They lead the army from now on and gain 5 renown towards their next rank.</p>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
+        const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint</button></div><p class="am-does">They lead the army from now on.</p>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
         const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div></section>` : '';
         const recuperate = data.units.filter(unit => Number(unit.casualties) > 0 || aftermathTurn().used[`recuperate-${unit.id}`]).map(unit =>
           `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">casualties ${Number(unit.casualties)}</span></span>${recuperateMarkup(unit)}</div>`).join('');
-        const upgrades = data.units.filter(unit => unit.build).map(unit =>
-          `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">${unitPoints(unit)} pts</span></span>${unit.upgradeUnlocked ? '<span class="hero-chip good">Upgrade open · edit on the Army tab</span>' : musterButton('upgrade','Upgrade',unit)}</div>`).join('');
         $('#aftermathBody').innerHTML = `${general}${removed}
           <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && findChallenge(aftermathState.context.challengeId) ? campaignProgressMarkup(findChallenge(aftermathState.context.challengeId),aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
           <section class="am-section"><h3>Recuperate</h3>${recuperate ? '<p class="am-does">Roll a D6 for each casualty. A 4+ brings it back, or a 2+ if the unit sat the battle out.</p>' : ''}${recuperate || '<p class="hint">No casualties to recover.</p>'}</section>
-          <section class="am-section"><h3>Upgrade units</h3>${upgrades ? '<p class="am-does">Opens the unit on the Army tab until the next battle, so you can add models, weapons, armour or options.</p>' : ''}${upgrades || '<p class="hint">No units.</p>'}</section>
-          <section class="am-section"><h3>Recruit</h3><p class="hint">Hire units on the Army tab, up to ${totalUnitLimit()} in your order of battle.</p></section>`;
+          ${armyMuster() === 'locked' ? `<p class="hint">${lockedText()}</p>` : ''}`;
         $('#aftermathBack').hidden = true;
         $('#aftermathNext').textContent = 'Finish';
         aftermathHeader();
@@ -5016,7 +5200,7 @@
           const unit = data.units.find(item => item.id === $('#amNewGeneral')?.value);
           if (!unit) return;
           data.units.forEach(item => { item.general = false; });
-          unit.general = true; unit.renown = (Number(unit.renown) || 0) + 5;
+          unit.general = true;
           data.campaign.generalName = unit.name;
           aftermathState.generalKilled = false;
           toast(`${unit.name} is the new general`);
@@ -5036,7 +5220,7 @@
         $('#aftermathDialog').close();
       }
 
-      /* ---------- Muster: upgrade, recuperate and retire units (Army tab and aftermath) ---------- */
+      /* ---------- Muster: edit, recuperate and retire units (Army tab, aftermath and escalation) ---------- */
       function aftermathTurn() {
         const key = Number(data.aftermathCount) || 0;
         if (data.aftermathTurn?.key !== key) data.aftermathTurn = { key, used:{}, satOut:[] };
@@ -5052,11 +5236,6 @@
       async function musterAction(action, id) {
         const unit = data.units.find(item => item.id === id);
         if (!unit) return;
-        if (action === 'upgrade') {
-          if (!unit.build || unit.upgradeUnlocked) return;
-          unit.upgradeUnlocked = true;
-          toast(`${unit.name} can be upgraded on the Army tab until the next battle`);
-        }
         if (action === 'recuperate') {
           const turn = aftermathTurn(), key = `recuperate-${unit.id}`;
           if (turn.used[key] || !(Number(unit.casualties) > 0)) return;
@@ -5080,22 +5259,24 @@
         if ($('#aftermathDialog')?.open && aftermathState?.page === 'manage') renderAftermathManage();
       }
       function renderMuster() {
-        const root = $('#musterPanel'), underway = campaignUnderway();
-        const limit = totalUnitLimit(), count = data.units.length, counts = unitCountBySlot();
-        const pct = Math.min(100,Math.round(count / Math.max(1,limit) * 100));
-        const slots = LIMITS.filter(([key,,cap]) => cap > 0 || counts[key] > 0).map(([key,label,cap]) => `<span class="hero-chip${counts[key] > cap ? ' injury' : ''}">${safe(label.replace(/ units$/,''))} ${counts[key]}/${cap}</span>`).join('');
-        const rows = data.units.map(unit => `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}</strong><small>${unitPoints(unit)} pts${Number(unit.casualties) ? ` · ${Number(unit.casualties)} casualt${Number(unit.casualties) === 1 ? 'y' : 'ies'}` : ''}${unit.upgradeUnlocked ? ' · upgrade open' : ''}</small></span><span class="muster-actions">
-            ${unit.upgradeUnlocked ? `<button type="button" class="button small" data-muster-edit="${safe(unit.id)}">Edit</button>` : unit.build && underway ? musterButton('upgrade','Upgrade',unit) : ''}
-            ${underway ? recuperateMarkup(unit) : ''}
+        const underway = campaignUnderway(), muster = armyMuster(), limit = armyPointsLimit(), points = totalPoints();
+        const rows = data.units.map(unit => musterRow(unit,{ edit:muster !== 'locked', recuperate:underway })).join('') || '<div class="empty">No units yet.</div>';
+        $('#musterPanel').innerHTML = `${gaugeMarkup('Points fielded',points,limit,'pts')}
+          ${underway && data.units.length ? '<p class="am-does"><b>Recuperate</b> rolls a D6 for each casualty, once per aftermath, and brings it back on a 4+, or a 2+ if the unit sat the battle out.</p>' : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>`;
+      }
+      function musterRow(unit, { edit, recuperate = false, tag = '' }) {
+        return `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}${tag}</strong><small>${unitPoints(unit)} pts · ${safe(displayName(unit.build?.lowHammerWizard ? 'wizard' : unit.build?.category || unit.role))}${Number(unit.casualties) ? ` · ${Number(unit.casualties)} casualt${Number(unit.casualties) === 1 ? 'y' : 'ies'}` : ''}</small></span><span class="muster-actions">
+            ${edit ? `<button type="button" class="button small" data-muster-edit="${safe(unit.id)}">Edit</button>` : ''}
+            ${recuperate ? recuperateMarkup(unit) : ''}
             ${musterButton('retire','Retire',unit,'danger')}
-          </span></div>`).join('') || '<div class="empty">No units yet.</div>';
-        root.innerHTML = `<div class="muster-gauge"><div class="quest-progress-label"><span>Order of battle</span><strong>${count} / ${limit} units</strong></div><div class="quest-progress-track"><div class="quest-progress-fill" style="width:${pct}%"></div></div><p class="hint">${totalPoints().toLocaleString()} pts fielded.</p></div>
-          <div class="hero-chips">${slots}</div>
-          ${underway && data.units.length ? '<p class="am-does"><b>Upgrade</b> opens a unit until the next battle, so you can add models, weapons, armour or options. <b>Recuperate</b> rolls a D6 for each casualty, once per aftermath, and brings it back on a 4+, or a 2+ if the unit sat the battle out.</p>' : ''}<div class="muster-list">${rows}</div>`;
+          </span></div>`;
+      }
+      function gaugeMarkup(label, value, target, unit = '') {
+        return `<div class="muster-gauge"><div class="quest-progress-label"><span>${safe(label)}</span><strong>${value.toLocaleString()} / ${target.toLocaleString()}${unit ? ` ${unit}` : ''}</strong></div><div class="quest-progress-track"><div class="quest-progress-fill" style="width:${Math.min(100,Math.round(value / Math.max(1,target) * 100))}%"></div></div></div>`;
       }
       document.addEventListener('click', async event => {
         const edit = event.target.closest('[data-muster-edit]');
-        if (edit) { setTab('army'); requestAnimationFrame(() => $$('[data-open-unit-details]').find(button => button.dataset.unitId === edit.dataset.musterEdit)?.click()); return; }
+        if (edit) { if (!$('#escalationDialog').open) setTab('army'); requestAnimationFrame(() => $$('[data-open-unit-details]').find(button => button.dataset.unitId === edit.dataset.musterEdit)?.click()); return; }
         const button = event.target.closest('[data-muster-action]');
         if (button) await musterAction(button.dataset.musterAction,button.dataset.id);
       });
@@ -5110,8 +5291,8 @@
         const strip = record => { if (record) progress.forEach(key => delete record[key]); };
         army.scoutingHenchmen = (army.scoutingHenchmen || []).filter(group => !group.mookFor);
         (army.units || []).forEach(unit => {
-          unit.renown = 0; unit.casualties = 0; unit.injury = 'None';
-          delete unit.upgradeUnlocked;
+          unit.casualties = 0; unit.injury = 'None';
+          delete unit.renown; delete unit.upgradeUnlocked;
           (unit.build?.command || []).forEach(strip);
           const wizard = unit.build?.lowHammerWizard;
           if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
@@ -5136,19 +5317,12 @@
         const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
           <p>This removes all campaign progress and can't be undone.</p>
           ${count > 1 ? `<div class="field" style="margin-bottom:.8rem"><label for="resetScope">Reset</label><select id="resetScope" name="scope" data-segmented><option value="one">${escapeHtml(roster.name)}</option><option value="all"${scope === 'all' ? ' selected' : ''}>Every army</option></select></div>` : ''}
-          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, quests, vaults, renown, casualties, injuries, and everything heroes and henchmen gained.</p>
-          <p><b>Kept:</b> each army's list as it stood before its first campaign battle, with its Mordheim gear. The fallen return, and units hired since then leave.</p>`;
+          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, quests, vaults, escalations, casualties, injuries, and everything heroes and henchmen gained.</p>
+          <p><b>Kept:</b> each army's list as it stood before its first campaign battle, with its Mordheim gear, and the campaign’s map and settings. The fallen return, and units recruited since then leave.</p>`;
         const result = await openAppDialog({ title:'Are you sure?', body, confirmLabel:'Reset campaign', danger:true, onOpen: dialog => enhanceControls(dialog) });
         if (!result) return;
-        const targets = result.scope === 'all' ? rosterBook.rosters : [roster];
-        let partial = 0;
-        targets.forEach(item => {
-          const { data:fresh, restored } = resetRosterProgress(item.id === activeRosterId ? data : item.data);
-          if (!restored) partial++;
-          item.data = fresh;
-          if (item.id === activeRosterId) data = fresh;
-        });
-        if (result.scope === 'all') { challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook(); warBook.states = {}; saveWarBook(); }
+        const partial = resetRosters(result.scope === 'all' ? rosterBook.rosters : [roster]);
+        if (result.scope === 'all') { challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook(); const setup = currentWar()?.setup; warBook.states = setup ? { [warBook.mapId]:{ setup } } : {}; saveWarBook(); }
         else forgetChallenges([roster.id]);
         warPick = null; warParties = {}; warJoining = false; warSelection = { regionId:null, siteId:null };
         save(); populateFields(); renderAll(); renderChallengeCampaign(); renderWarMap();
@@ -5303,7 +5477,9 @@
         if (!item) {
           if (aftermathReturnRosterId) switchToRoster(aftermathReturnRosterId);
           aftermathReturnRosterId = null;
-          setTab('map'); renderChallengeCampaign();
+          setTab('map'); renderChallengeCampaign(); renderWarMap();
+          const status = campaignMaps && escalationStatus(campaignMapFor(warBook.mapId));
+          if (status?.due && !escalationWaits(warBook.mapId)) { $('#warEscalation').scrollIntoView({ block:'center' }); toast(`The ${status.name.toLowerCase()} is due.`); }
           return;
         }
         switchToRoster(item.rosterId);
@@ -6674,15 +6850,11 @@
           const list = data[collection];
           entry = list && list.find(item => item.id === id);
           if (!entry) return;
-          if (field === 'extra') {
-            const values = [...$$(`[data-collection="units"][data-id="${CSS.escape(id)}"][data-field="extra"]:checked`)].map(box => box.value);
-            entry.extra = values;
-          } else if (el.type === 'checkbox') entry[field] = el.checked;
+          if (el.type === 'checkbox') entry[field] = el.checked;
           else if (el.type === 'number') entry[field] = Number(el.value || 0);
           else entry[field] = el.value;
           if (collection === 'units' && field === 'models' && entry.build) entry.build.strength = Math.max(1, Number(entry.models || 1));
           if (collection === 'units' && field === 'general' && el.checked) {
-            if (!entry.named) entry.renown = Math.max(Number(entry.renown || 0), 5);
             data.units.forEach(other => { if (other.id !== id) other.general = false; });
             data.campaign.generalName = entry.name || data.campaign.generalName;
             if (entry.build) {
@@ -6726,7 +6898,7 @@
         }
         }
         save(); renderScoutingWarband(); updateSummaries(); renderBuilderValidation();
-        if (collection === 'units' && ['role','renown','named','general'].includes(field)) renderUnits();
+        if (collection === 'units' && ['role','named','general'].includes(field)) renderUnits();
         if (collection === 'units' && field === 'models' && entry?.build) {
           const pointsField = unitPointsFieldFor(id);
           if (pointsField) pointsField.value = getBuiltUnitPoints(entry.build);
@@ -6778,10 +6950,8 @@
               if (el.checked && data.units.some(existing => existing.general)) { el.checked = false; alert('This roster already has a general.'); return; }
               unit.general = el.checked;
               if (unit.general) {
-                unit.renown = 5;
                 (unit.build.command || []).forEach(command => { if (command.name_en === 'General') command.active = true; });
               } else {
-                unit.renown = 0;
                 (unit.build.command || []).forEach(command => { if (command.name_en === 'General') command.active = false; });
               }
               renderBuilderPreview();
@@ -6895,7 +7065,6 @@
             if (Number(pending.models) !== 1 && pending.general) {
               pending.general = false;
               (pending.build.command || []).forEach(command => { if (command.name_en === 'General') command.active = false; });
-              pending.renown = 0;
             }
             renderBuilderPreview(); save();
           }
@@ -6927,7 +7096,6 @@
                 unit.general = Boolean(generalCommand.active);
                 data.units.forEach(other => { if (other.id !== unit.id && unit.general) other.general = false; });
                 data.campaign.generalName = unit.general ? unit.name : '';
-                if (unit.general && !unit.named) unit.renown = Math.max(Number(unit.renown || 0),5);
               }
             }
           }
@@ -7349,7 +7517,7 @@
         const entry = await formDialog({ title:'Record battle', confirmLabel:'Record', fields:[
           { name:'date', label:'Date', type:'date', value:today() },
           { name:'opponent', label:'Opponent', placeholder:'Army or player' },
-          { name:'points', label:'Points', type:'number', value:'500' },
+          { name:'points', label:'Points', type:'number', value:String(armyPointsLimit()) },
           { name:'result', label:'Result', type:'select', value:'Major victory', options:['Major victory','Minor victory','Draw','Minor defeat','Major defeat'] },
           { name:'plan', label:'Battleplan', full:true },
           { name:'notes', label:'Notes', type:'textarea', full:true }

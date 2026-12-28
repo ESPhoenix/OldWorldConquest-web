@@ -1,6 +1,7 @@
-/* Combines campaign-map-sources.mjs with the traced campaign-map-outlines.json into Mord-World/campaign-maps.json: SVG paths with shared borders, neighbours, labels and icon positions. */
+/* Combines campaign-map-sources.mjs and campaign-map-boons.mjs with the traced campaign-map-outlines.json into Mord-World/campaign-maps.json: SVG paths with shared borders, neighbours, labels and icon positions. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { LOCATION_TYPES, MAPS } from './campaign-map-sources.mjs';
+import { BOONS, REGION_BOONS } from './campaign-map-boons.mjs';
 
 const CELL = 2, WIDTH = 1000, BEYOND = -1, SEA = -2;
 const fmt = value => String(Math.round(value * 10) / 10);
@@ -175,7 +176,7 @@ function buildMap(map, outline) {
       decor.push([Math.round(cell.x),Math.round(cell.y)]);
     }
     return {
-      id:region.id, name:region.name, prose:prose(region), terrain:region.terrain, blurb:region.blurb, path:trace(index),
+      id:region.id, name:region.name, prose:prose(region), terrain:region.terrain, blurb:region.blurb, boon:REGION_BOONS[map.id]?.[region.id]?.[0], boonLore:REGION_BOONS[map.id]?.[region.id]?.[1], path:trace(index),
       neighbours:[...shared[index]].filter(([,length]) => length * CELL >= 16).map(([other]) => map.regions[other].id),
       label:{ x:Math.round(label.x), y:Math.round(label.y), lines },
       locations:placed.sort((a,b) => a.position - b.position).map(({ position, type, name, x, y }) => ({ id:`${region.id}-${position + 1}`, type, name, x:Math.round(x), y:Math.round(y) })),
@@ -191,6 +192,9 @@ function validate(maps,pools) {
   for (const id of known) if (!Object.values(LOCATION_TYPES).some(type => type.scenarios.includes(id))) problems.push(`No location type hosts ${id}.`);
   for (const map of maps) {
     if (map.regions.length < 5 || map.regions.length > 10) problems.push(`${map.id} has ${map.regions.length} regions.`);
+    for (const region of map.regions) if (!BOONS[region.boon] || !region.boonLore) problems.push(`${map.id}/${region.id} needs a boon and its lore.`);
+    for (const boon of Object.keys(BOONS)) if (!map.regions.some(region => region.boon === boon)) problems.push(`${map.id} has no region with the ${boon} boon.`);
+    for (const id of Object.keys(REGION_BOONS[map.id] || {})) if (!map.regions.some(region => region.id === id)) problems.push(`${map.id}: boon for unknown region ${id}.`);
     const reached = new Set([map.regions[0].id]);
     for (const id of reached) map.regions.find(region => region.id === id).neighbours.forEach(next => reached.add(next));
     if (reached.size !== map.regions.length) problems.push(`${map.id}: not every region can be reached overland.`);
@@ -206,5 +210,5 @@ const pools = JSON.parse(await readFile(new URL('../Mord-World/Conquest_Mordheim
 const outlines = JSON.parse(await readFile(new URL('campaign-map-outlines.json',import.meta.url),'utf8'));
 const maps = MAPS.map(map => buildMap(map,outlines[map.id]));
 validate(maps,pools);
-await writeFile(new URL('../Mord-World/campaign-maps.json',import.meta.url),`${JSON.stringify({ version:1, locationTypes:LOCATION_TYPES, maps })}\n`);
+await writeFile(new URL('../Mord-World/campaign-maps.json',import.meta.url),`${JSON.stringify({ version:1, locationTypes:LOCATION_TYPES, boons:BOONS, maps })}\n`);
 console.log(maps.map(map => `${map.name}: ${map.regions.length} regions, ${map.regions.reduce((sum,region) => sum + region.locations.length,0)} locations`).join('\n'));
