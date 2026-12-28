@@ -1151,7 +1151,7 @@
             <div class="metrics" id="startMetrics"></div>
             <div class="danger-zone no-print">
               <button class="button ghost small" id="loadTestListsButton" type="button">Load test lists</button>
-              <button class="button ghost small" id="resetCampaignButton" type="button">Reset campaign</button>
+              <button class="button ghost small" data-reset-campaign="one" type="button">Reset campaign</button>
               <button class="button danger small" id="deleteRosterButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete roster</button>
             </div>
           </section>
@@ -1338,7 +1338,7 @@
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="M" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Mordheim skirmish</li>
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="O" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Old World battle</li>
         </ul>
-        <div class="campaign-action-row no-print"><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button></div>
+        <div class="campaign-action-row no-print"><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button><button class="button danger small" data-reset-campaign="all" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Reset campaign</button></div>
       </section>
       <section class="card" id="challengeCard" hidden><h2>Campaign</h2><div id="challengeRoot"></div></section>
       <section class="card"><h2>Chronicle</h2><div id="warLog"></div><div id="challengeHistoryRoot"></div></section>
@@ -5577,7 +5577,10 @@
       function resetRosterProgress(rosterData) {
         const start = rosterData.campaignStart;
         const army = deepCopy(start || armySnapshot(rosterData));
-        const strip = record => { if (record) PROGRESS_KEYS.forEach(key => delete record[key]); };
+        // Skills an army started with are in its starting snapshot. Without one, they can't be told from skills it earned.
+        const progress = start ? PROGRESS_KEYS : [...PROGRESS_KEYS,'mordheimSkills'];
+        const strip = record => { if (record) progress.forEach(key => delete record[key]); };
+        army.scoutingHenchmen = (army.scoutingHenchmen || []).filter(group => !group.mookFor);
         (army.units || []).forEach(unit => {
           unit.renown = 0; unit.casualties = 0; unit.injury = 'None';
           delete unit.upgradeUnlocked;
@@ -5585,7 +5588,7 @@
           const wizard = unit.build?.lowHammerWizard;
           if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
         });
-        (army.scoutingHenchmen || []).forEach(strip);
+        army.scoutingHenchmen.forEach(strip);
         const campaign = { ...rosterData.campaign, strongholdLevel:'Stronghold', barracks:0, outposts:0, quest:'', questReward:'', questProgress:0, questGoal:3, questNotes:'' };
         const reset = normalizeRosterData({ campaign, builder:{ ...rosterData.builder, pending:null }, units:army.units || [], scoutingHenchmen:army.scoutingHenchmen || [], scoutingOrder:army.scoutingOrder || [], territories:[], vault:[], ledger:[], battles:[], questHistory:[] });
         reset.campaignStart = armySnapshot(reset);
@@ -5598,16 +5601,17 @@
         saveChallengeBook();
         releaseTerritory(rosterIds);
       }
-      async function resetCampaign() {
+      async function resetCampaign(scope) {
         const roster = activeRoster();
         if (!roster) return;
         const count = rosterBook.rosters.length;
         const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
-          <div class="field"><label for="resetScope">Reset</label><select id="resetScope" name="scope" data-segmented><option value="one">${escapeHtml(roster.name)}</option>${count > 1 ? `<option value="all">All ${count} rosters</option>` : ''}</select></div>
-          <p>Wipes gold, battles, quests, territories, the stronghold, the vault, renown, casualties, injuries and all hero experience, advances and injuries, along with any 1v1 challenges involved and every region held on the campaign maps. Each army goes back to the units it had before its first campaign game, so the fallen return and later hires are dismissed.</p>
-          <label class="check-row"><input type="checkbox" name="confirm" required> I understand this can't be undone</label>`;
-        const result = await openAppDialog({ title:'Reset campaign', body, confirmLabel:'Reset', danger:true, onOpen: dialog => enhanceControls(dialog) });
-        if (!result || !result.confirm) return;
+          <p>This removes all campaign progress and can't be undone.</p>
+          ${count > 1 ? `<div class="field" style="margin-bottom:.8rem"><label for="resetScope">Reset</label><select id="resetScope" name="scope" data-segmented><option value="one">${escapeHtml(roster.name)}</option><option value="all"${scope === 'all' ? ' selected' : ''}>Every army</option></select></div>` : ''}
+          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, gold, quests, territories, strongholds, vaults, renown, casualties, injuries, and everything heroes and henchmen gained.</p>
+          <p><b>Kept:</b> each army's list as it stood before its first campaign battle, with its Mordheim gear. The fallen return, and units hired since then leave.</p>`;
+        const result = await openAppDialog({ title:'Are you sure?', body, confirmLabel:'Reset campaign', danger:true, onOpen: dialog => enhanceControls(dialog) });
+        if (!result) return;
         const targets = result.scope === 'all' ? rosterBook.rosters : [roster];
         let partial = 0;
         targets.forEach(item => {
@@ -5618,7 +5622,8 @@
         });
         if (result.scope === 'all') { challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook(); warBook.states = {}; saveWarBook(); }
         else forgetChallenges([roster.id]);
-        save(); populateFields(); renderAll();
+        warPick = null; warParties = {}; warJoining = false; warSelection = { regionId:null, siteId:null };
+        save(); populateFields(); renderAll(); renderChallengeCampaign(); renderWarMap();
         toast(`${result.scope === 'all' ? 'All campaigns' : roster.name} reset${partial ? ' · no starting snapshot, so units were kept as they are' : ''}`);
       }
       /* Test lists: ready-made roster exports in test_lists/, loaded once on first visit */
@@ -7871,7 +7876,7 @@
       });
       $('#postGameButton').addEventListener('click', () => openPostGame({}));
       $('#loadTestListsButton').addEventListener('click', () => loadTestLists());
-      $('#resetCampaignButton').addEventListener('click', resetCampaign);
+      $$('[data-reset-campaign]').forEach(button => button.addEventListener('click', () => resetCampaign(button.dataset.resetCampaign)));
       try { if (!localStorage.getItem(TEST_LISTS_FLAG)) loadTestLists({ quiet:true }); } catch (_) {}
       document.addEventListener('click', event => { if (event.target.closest('[data-dice-mode-toggle]')) setDiceMode(diceMode === 'manual' ? 'auto' : 'manual'); });
       syncDiceToggles();
