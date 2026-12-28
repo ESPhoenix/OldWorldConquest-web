@@ -1,4 +1,4 @@
-/* Turns the rough outlines in campaign-map-sources.mjs into Mord-World/campaign-maps.json: SVG paths with shared borders, neighbours, labels and icon positions. */
+/* Combines campaign-map-sources.mjs with the traced campaign-map-outlines.json into Mord-World/campaign-maps.json: SVG paths with shared borders, neighbours, labels and icon positions. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { LOCATION_TYPES, MAPS } from './campaign-map-sources.mjs';
 
@@ -9,67 +9,14 @@ function random(seed) {
   let state = seed >>> 0;
   return () => { state = (state + 0x6D2B79F5) >>> 0; let t = state; t = Math.imul(t ^ (t >>> 15),t | 1); t ^= t + Math.imul(t ^ (t >>> 7),t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-function noiseField(seed) {
-  const hash = (x,y) => { let h = Math.imul(x,374761393) ^ Math.imul(y,668265263) ^ Math.imul(seed,1274126177); h = Math.imul(h ^ (h >>> 13),1274126177); return ((h ^ (h >>> 16)) >>> 0) / 2147483648 - 1; };
-  const smooth = t => t * t * (3 - 2 * t);
-  const sample = (x,y) => { const xi = Math.floor(x), yi = Math.floor(y), u = smooth(x - xi), v = smooth(y - yi); return (hash(xi,yi) * (1 - u) + hash(xi + 1,yi) * u) * (1 - v) + (hash(xi,yi + 1) * (1 - u) + hash(xi + 1,yi + 1) * u) * v; };
-  return (x,y) => sample(x / 70,y / 70) * 0.6 + sample(x / 28,y / 28) * 0.28 + sample(x / 11,y / 11) * 0.12;
-}
-function inside(polygon,x,y) {
-  let hit = false;
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const [xi,yi] = polygon[i], [xj,yj] = polygon[j];
-    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) hit = !hit;
-  }
-  return hit;
-}
-
-function labelGrid(map) {
-  const columns = WIDTH / CELL, rows = Math.ceil(map.height / CELL);
+/* Unpacks a traced outline into cells holding a region's index, SEA or BEYOND. */
+function labelGrid(map, outline) {
+  const { columns, rows, labels, runs } = outline;
+  const codes = labels.map(label => label === '~sea' ? SEA : label === '~beyond' ? BEYOND : map.regions.findIndex(region => region.id === label));
+  labels.forEach((label,index) => { if (codes[index] === -1 && label !== '~beyond') throw new Error(`${map.id}: traced region ${label} has no entry.`); });
   const grid = new Int8Array(columns * rows);
-  const warpX = noiseField(map.seed), warpY = noiseField(map.seed + 1000);
-  for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
-    const x = (column + 0.5) * CELL, y = (row + 0.5) * CELL;
-    const wx = x + warpX(x,y) * 34, wy = y + warpY(x,y) * 34;
-    let label = map.sea.some(polygon => inside(polygon,wx,wy)) ? SEA : BEYOND;
-    if ((map.water || []).some(polygon => inside(polygon,wx,wy))) label = SEA;
-    else if (map.land.some(polygon => inside(polygon,wx,wy))) {
-      let best = Infinity;
-      map.regions.forEach((region,index) => region.seeds.forEach(([sx,sy]) => {
-        const distance = (wx - sx) ** 2 + (wy - sy) ** 2;
-        if (distance < best) { best = distance; label = index; }
-      }));
-    }
-    grid[row * columns + column] = label;
-  }
-  return absorbFragments({ grid, columns, rows });
-}
-/* Every region should be one connected piece: hand detached scraps to whichever label surrounds them. */
-function absorbFragments(field) {
-  const { grid, columns, rows } = field;
-  const seen = new Int32Array(grid.length).fill(-1), pieces = [];
-  for (let start = 0; start < grid.length; start++) {
-    if (seen[start] >= 0) continue;
-    const label = grid[start], cells = [start], borders = new Map();
-    seen[start] = pieces.length;
-    for (let head = 0; head < cells.length; head++) {
-      const cell = cells[head], column = cell % columns;
-      for (const next of [column ? cell - 1 : -1,column < columns - 1 ? cell + 1 : -1,cell - columns,cell + columns]) {
-        if (next < 0 || next >= grid.length) continue;
-        if (grid[next] !== label) borders.set(grid[next],(borders.get(grid[next]) || 0) + 1);
-        else if (seen[next] < 0) { seen[next] = pieces.length; cells.push(next); }
-      }
-    }
-    pieces.push({ label, cells, borders });
-  }
-  const largest = new Map();
-  for (const piece of pieces) if (piece.cells.length > (largest.get(piece.label)?.cells.length || 0)) largest.set(piece.label,piece);
-  for (const piece of pieces) {
-    if (piece.label >= 0 ? piece === largest.get(piece.label) : piece.cells.length > 600) continue;
-    const [target] = [...piece.borders].sort((a,b) => b[1] - a[1])[0] || [];
-    if (target !== undefined) for (const cell of piece.cells) grid[cell] = target;
-  }
-  return field;
+  for (let run = 0, cell = 0; run < runs.length; run += 2) { grid.fill(codes[runs[run]],cell,cell + runs[run + 1]); cell += runs[run + 1]; }
+  return { grid, columns, rows };
 }
 
 function simplify(points,tolerance) {
@@ -182,8 +129,8 @@ function labelLines(name) {
 /* The name as it reads mid-sentence: "the Forest of Châlons", but plain "Reikland". */
 const prose = ({ name, article }) => article ? `the ${name}` : name.replace(/^The /,'the ');
 
-function buildMap(map) {
-  const field = labelGrid(map), { grid, columns, rows } = field;
+function buildMap(map, outline) {
+  const field = labelGrid(map,outline), { grid, columns, rows } = field;
   const trace = tracer(field), seaDistance = distanceField(field,label => label === SEA,false);
   const shared = map.regions.map(() => new Map());
   for (let i = 0; i < grid.length; i++) for (const j of [i % columns < columns - 1 ? i + 1 : -1,i + columns]) {
@@ -235,7 +182,7 @@ function buildMap(map) {
       decor,
     };
   });
-  return { id:map.id, name:map.name, prose:prose(map), game:map.game, blurb:map.blurb, width:WIDTH, height:map.height, sea:trace(SEA), regions };
+  return { id:map.id, name:map.name, prose:prose(map), game:map.game, blurb:map.blurb, width:WIDTH, height:rows * CELL, sea:trace(SEA), regions };
 }
 
 function validate(maps,pools) {
@@ -256,7 +203,8 @@ function validate(maps,pools) {
 }
 
 const pools = JSON.parse(await readFile(new URL('../Mord-World/Conquest_Mordheim_Scenario_Pools.json',import.meta.url),'utf8'));
-const maps = MAPS.map(buildMap);
+const outlines = JSON.parse(await readFile(new URL('campaign-map-outlines.json',import.meta.url),'utf8'));
+const maps = MAPS.map(map => buildMap(map,outlines[map.id]));
 validate(maps,pools);
 await writeFile(new URL('../Mord-World/campaign-maps.json',import.meta.url),`${JSON.stringify({ version:1, locationTypes:LOCATION_TYPES, maps })}\n`);
 console.log(maps.map(map => `${map.name}: ${map.regions.length} regions, ${map.regions.reduce((sum,region) => sum + region.locations.length,0)} locations`).join('\n'));
