@@ -71,7 +71,7 @@ At every Old World node, display both players' actual side-objectives from their
 - **Defend Your Realm:** 1 quest point for each friendly unit wholly within the player's territory at battle end.
 - **Scout Fertile Lands:** complete the quest if any friendly unit is wholly within 4″ of a battlefield edge and wholly outside the player's territory.
 
-For each of the first three quests, a player may spend 1 Gold at the end of the battle for 1 additional quest point. For Scout Fertile Lands, 1 Gold can complete the quest instead. Report the number of points earned, resulting progress toward the three-point threshold, or quest completion and normal reward. The tracker starts from the roster's existing quest progress when the selected quest matches; campaign progress is shown separately, and players should update their roster Quest Logs and claim rewards there.
+Report the number of points earned, resulting progress toward the three-point threshold, or quest completion. The tracker starts from the roster's existing quest progress when the selected quest matches; campaign progress is shown separately, and players should update their roster Quest Logs and claim rewards there.
 
 ### Optional quest progress
 
@@ -80,7 +80,7 @@ Use separate **Campaign Quest Marks** so the interlude does not silently change 
 - A player earns one mark for winning a Mordheim game, or for achieving their scenario objective in a draw.
 - A mark can be recorded as **one quest point** toward Search for the Artefact, Master of Magic, or Defend Your Realm. Quest progress still cannot exceed the quest's normal completion threshold.
 - For Scout Fertile Lands, a mark completes the quest only if the Mordheim scenario's objective involves scouting, crossing, or securing a route/territory and that player achieves it. Otherwise the mark is narrative only.
-- On completing a quest, award its normal printed reward. Marks do not award Gold, exploration rolls, renown, injuries, casualties, or territory by themselves.
+- On completing a quest, award its reward if it has one. Marks do not award renown, injuries or casualties by themselves.
 - If the group does not want Mordheim to advance official quests, keep marks as narrative tokens and use the boons only.
 
 This is an explicit optional exception to the current matrix document's default that Mordheim outcomes do not add Conquest quest points or rewards.

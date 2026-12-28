@@ -36,5 +36,5 @@ Scenario title, hook, quest objectives, and thematic boon are displayed from the
 
 - Treat the selected Mordheim scenario as a short narrative interlude between two Conquest battles.
 - Use each army's active quest as the story motive; the listed hooks can be adapted to the factions and campaign location.
-- Unless a later campaign rule says otherwise, Mordheim outcomes do **not** add Conquest quest points, Gold, renown, injuries, or casualties. Resolve Conquest progress only under the existing rules after a Conquest battle.
+- Unless a later campaign rule says otherwise, Mordheim outcomes do **not** add Conquest quest points, renown, injuries, or casualties. Resolve Conquest progress only under the existing rules after a Conquest battle.
 - The selected scenarios are existing Mordheim scenarios from the local scrape; use their own rules as written, subject to any mutually agreed campaign adaptation.

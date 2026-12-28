@@ -8,12 +8,7 @@
     "location": "",
     "generalName": "",
     "startingSize": "Vanguard",
-    "startingGold": 5,
     "notes": "",
-    "strongholdName": "",
-    "strongholdLevel": "Stronghold",
-    "barracks": 0,
-    "outposts": 0,
     "quest": "",
     "questReward": "",
     "questProgress": 0,
@@ -34,7 +29,6 @@
     "pointsLimit": 500,
     "pending": null
   },
-  "territories": [],
   "units": [
     {
       "id": "mx6bp8c4-6qgm51",
@@ -1327,7 +1321,6 @@
   ],
   "scoutingOrder": [],
   "vault": [],
-  "ledger": [],
   "battles": [],
   "questHistory": []
 }
