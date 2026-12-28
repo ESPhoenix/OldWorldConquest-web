@@ -1176,6 +1176,7 @@
     "beastmen-raiders-0-2-bestigors": {
       "warband": "Beastmen Raiders",
       "matchedModel": "Bestigors",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "4",
@@ -1200,6 +1201,7 @@
     "beastmen-raiders-0-1-centigors": {
       "warband": "Beastmen Raiders",
       "matchedModel": "Centigors",
+      "kind": "hero",
       "stats": {
         "M": "8",
         "WS": "4",
@@ -1237,6 +1239,7 @@
     "beastmen-raiders-0-1-minotaur": {
       "warband": "Beastmen Raiders",
       "matchedModel": "Minotaur",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "4",
@@ -1278,6 +1281,7 @@
       "beastmen-raiders-0-5-gor": {
       "warband": "Beastmen Raiders",
       "matchedModel": "Gor",
+      "kind": "henchman",
       "stats": {
         "M": "5",
         "WS": "4",
@@ -1302,6 +1306,7 @@
     "beastmen-raiders-ungors": {
       "warband": "Beastmen Raiders",
       "matchedModel": "Ungor",
+      "kind": "henchman",
       "stats": {
         "M": "5",
         "WS": "3",
@@ -1331,6 +1336,7 @@
     "the-sons-of-hashut-0-3-blunderbuss-chaos-dwarfs": {
       "warband": "The Sons of Hashut",
       "matchedModel": "Blunderbuss Chaos Dwarfs",
+      "kind": "henchman",
       "stats": {
         "M": "3",
         "WS": "4",
@@ -1379,6 +1385,7 @@
     "the-sons-of-hashut-0-1-bull-centaur": {
       "warband": "The Sons of Hashut",
       "matchedModel": "Bull Centaur",
+      "kind": "hero",
       "stats": {
         "M": "7",
         "WS": "4",
@@ -1432,6 +1439,7 @@
     "the-sons-of-hashut-0-6-chaos-dwarf-warriors": {
       "warband": "The Sons of Hashut",
       "matchedModel": "Chaos Dwarf Warriors",
+      "kind": "henchman",
       "stats": {
         "M": "3",
         "WS": "4",
@@ -1480,6 +1488,7 @@
     "the-sons-of-hashut-4-hobgoblins": {
       "warband": "The Sons of Hashut",
       "matchedModel": "+ Hobgoblins",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -1537,6 +1546,7 @@
     "the-sons-of-hashut-0-2-chaos-dwarf-champions": {
       "warband": "The Sons of Hashut",
       "matchedModel": "Chaos Dwarf Champions",
+      "kind": "hero",
       "stats": {
         "M": "3",
         "WS": "5",
@@ -1585,6 +1595,7 @@
     "marauders-of-chaos-0-1-spawn-of-chaos": {
       "warband": "Marauders of Chaos",
       "matchedModel": "Spawn of Chaos",
+      "kind": "henchman",
       "stats": {
         "M": "2D6",
         "WS": "3",
@@ -1646,6 +1657,7 @@
     "marauders-of-chaos-chaos-marauders": {
       "warband": "Marauders of Chaos",
       "matchedModel": "Chaos Marauders",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -1682,6 +1694,7 @@
     "marauders-of-chaos-0-1-seer": {
       "warband": "Marauders of Chaos",
       "matchedModel": "Seer",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -1727,6 +1740,7 @@
     "court-of-the-profane-pleasures-0-1-slaaneshi-devout": {
       "warband": "Court of the Profane Pleasures",
       "matchedModel": "Slaaneshi Devout",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -1764,6 +1778,7 @@
     "carnival-of-chaos-0-2-plague-bearers": {
       "warband": "Carnival of Chaos",
       "matchedModel": "Plague Bearers",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -1825,6 +1840,7 @@
     "dark-elves-0-2-fellblades": {
       "warband": "Dark Elves",
       "matchedModel": "Fellblades",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "5",
@@ -1862,6 +1878,7 @@
     "dark-elves-0-1-beastmaster": {
       "warband": "Dark Elves",
       "matchedModel": "Beastmaster",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "4",
@@ -1899,6 +1916,7 @@
     "dark-elves-0-5-shades": {
       "warband": "Dark Elves",
       "matchedModel": "Shades",
+      "kind": "henchman",
       "stats": {
         "M": "5",
         "WS": "3",
@@ -1936,6 +1954,7 @@
     "dark-elves-0-1-dark-elf-sorceress": {
       "warband": "Dark Elves",
       "matchedModel": "Dark Elf Sorceress",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "4",
@@ -1973,6 +1992,7 @@
     "dwarf-treasure-hunters-0-2-dwarf-troll-slayers": {
       "warband": "Dwarf Treasure Hunters",
       "matchedModel": "Dwarf Troll Slayers",
+      "kind": "hero",
       "stats": {
         "M": "3",
         "WS": "4",
@@ -2013,6 +2033,7 @@
     "dwarf-treasure-hunters-dwarf-clansmen": {
       "warband": "Dwarf Treasure Hunters",
       "matchedModel": "Dwarf Clansmen",
+      "kind": "henchman",
       "stats": {
         "M": "3",
         "WS": "4",
@@ -2032,6 +2053,7 @@
     "dwarf-rangers-0-5-dwarf-longbeards": {
       "warband": "Dwarf Rangers",
       "matchedModel": "Dwarf Longbeards",
+      "kind": "henchman",
       "stats": {
         "M": "3",
         "WS": "5",
@@ -2061,6 +2083,7 @@
     "dwarf-treasure-hunters-0-5-dwarf-thunderers": {
       "warband": "Dwarf Treasure Hunters",
       "matchedModel": "Dwarf Thunderers",
+      "kind": "henchman",
       "stats": {
         "M": "3",
         "WS": "4",
@@ -2080,6 +2103,7 @@
     "dwarf-treasure-hunters-1-dwarf-noble": {
       "warband": "Dwarf Treasure Hunters",
       "matchedModel": "Dwarf Noble",
+      "kind": "hero",
       "stats": {
         "M": "3",
         "WS": "5",
@@ -2104,6 +2128,7 @@
     "dwarf-rangers-0-5-dwarf-crossbowmen": {
       "warband": "Dwarf Rangers",
       "matchedModel": "Dwarf Crossbowmen",
+      "kind": "henchman",
       "stats": {
         "M": "3",
         "WS": "4",
@@ -2128,6 +2153,7 @@
     "imperial-outriders-1-knight": {
       "warband": "Imperial Outriders",
       "matchedModel": "Knight",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2161,6 +2187,7 @@
     "gunnery-school-of-nuln-0-7-marksmen": {
       "warband": "Gunnery School of Nuln",
       "matchedModel": "Marksmen",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -2185,6 +2212,7 @@
     "averlander-mercenaries-0-1-sergeant": {
       "warband": "Averlander Mercenaries",
       "matchedModel": "Sergeant",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2204,6 +2232,7 @@
     "outlaws-of-stirwood-forest-1-bandit-leader": {
       "warband": "Outlaws of Stirwood Forest",
       "matchedModel": "Bandit Leader",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2233,6 +2262,7 @@
     "ostlander-mercenaries-0-1-priest-of-taal": {
       "warband": "Ostlander Mercenaries",
       "matchedModel": "Priest of Taal",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -2266,6 +2296,7 @@
     "hochland-bandits-0-4-looters": {
       "warband": "Hochland Bandits",
       "matchedModel": "Looters",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -2295,6 +2326,7 @@
     "ostlander-mercenaries-0-1-ogre": {
       "warband": "Ostlander Mercenaries",
       "matchedModel": "Ogre",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "3",
@@ -2340,6 +2372,7 @@
     "imperial-outriders-0-2-outriders": {
       "warband": "Imperial Outriders",
       "matchedModel": "Outriders",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2369,6 +2402,7 @@
     "gunnery-school-of-nuln-0-5-pistoliers": {
       "warband": "Gunnery School of Nuln",
       "matchedModel": "Pistoliers",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2393,6 +2427,7 @@
     "merchant-caravans-0-5-marksmen": {
       "warband": "Merchant Caravans",
       "matchedModel": "Marksmen",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -2433,6 +2468,7 @@
     "merchant-caravans-0-2-knights-vanguard": {
       "warband": "Merchant Caravans",
       "matchedModel": "Knights Vanguard",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2486,6 +2522,7 @@
     "battle-monks-of-cathay-0-5-warrior-monks": {
       "warband": "Battle Monks of Cathay",
       "matchedModel": "Warrior Monks",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -2518,6 +2555,7 @@
     "battle-monks-of-cathay-0-5-raging-peasants": {
       "warband": "Battle Monks of Cathay",
       "matchedModel": "Raging Peasants",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -2567,6 +2605,7 @@
     "shadow-warriors-shadow-warrior": {
       "warband": "Shadow Warriors",
       "matchedModel": "Shadow Warrior",
+      "kind": "henchman",
       "stats": {
         "M": "5",
         "WS": "4",
@@ -2607,6 +2646,7 @@
     "shadow-warriors-0-3-shadow-walker": {
       "warband": "Shadow Warriors",
       "matchedModel": "Shadow Walker",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "5",
@@ -2647,6 +2687,7 @@
     "bretonnians-1-questing-knight": {
       "warband": "Bretonnians",
       "matchedModel": "Questing Knight",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2675,6 +2716,7 @@
     "bretonnians-0-2-knights-errant": {
       "warband": "Bretonnians",
       "matchedModel": "Knights Errant",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -2699,6 +2741,7 @@
     "bretonnians-0-8-men-at-arms": {
       "warband": "Bretonnians",
       "matchedModel": "Men-at-Arms",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -2718,6 +2761,7 @@
     "bretonnians-0-3-squires": {
       "warband": "Bretonnians",
       "matchedModel": "Squires",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -2737,6 +2781,7 @@
     "bretonnian-chapel-guard-0-7-bowmen": {
       "warband": "Bretonnian Chapel Guard",
       "matchedModel": "Bowmen",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -2774,6 +2819,7 @@
     "lizardmen-0-2-skink-great-crests": {
       "warband": "Lizardmen",
       "matchedModel": "Skink Great Crests",
+      "kind": "hero",
       "stats": {
         "M": "6",
         "WS": "3",
@@ -2822,6 +2868,7 @@
     "lizardmen-0-1-saurus-totem-warrior": {
       "warband": "Lizardmen",
       "matchedModel": "Saurus Totem Warrior",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -2870,6 +2917,7 @@
     "lizardmen-0-1-kroxigor": {
       "warband": "Lizardmen",
       "matchedModel": "Kroxigor",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "3",
@@ -2939,6 +2987,7 @@
     "lizardmen-0-4-saurus-braves": {
       "warband": "Lizardmen",
       "matchedModel": "Saurus Braves",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -2987,6 +3036,7 @@
     "lizardmen-skink-braves": {
       "warband": "Lizardmen",
       "matchedModel": "Skink Braves",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "2",
@@ -3035,6 +3085,7 @@
     "maneaters-0-2-bulls": {
       "warband": "Maneaters",
       "matchedModel": "Bulls",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "3",
@@ -3084,6 +3135,7 @@
     "maneaters-0-3-youngbloods": {
       "warband": "Maneaters",
       "matchedModel": "Youngbloods",
+      "kind": "hero",
       "stats": {
         "M": "6",
         "WS": "2",
@@ -3128,6 +3180,7 @@
     "black-orcs-0-2-black-orcs": {
       "warband": "Black Orcs",
       "matchedModel": "Black Orcs",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -3161,6 +3214,7 @@
     "orc-mob-goblin-warriors": {
       "warband": "Orc Mob",
       "matchedModel": "Goblin Warriors",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -3193,6 +3247,7 @@
     "forest-goblins-forest-goblins": {
       "warband": "Forest Goblins",
       "matchedModel": "Forest Goblins",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -3222,6 +3277,7 @@
     "night-goblins-night-goblins": {
       "warband": "Night Goblins",
       "matchedModel": "Night Goblins",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -3250,6 +3306,7 @@
     "night-goblins-0-5-cave-squigs": {
       "warband": "Night Goblins",
       "matchedModel": "Cave Squigs",
+      "kind": "henchman",
       "stats": {
         "M": "2D6",
         "WS": "4",
@@ -3291,6 +3348,7 @@
     "orc-mob-orc-boyz": {
       "warband": "Orc Mob",
       "matchedModel": "Orc Boyz",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -3315,6 +3373,7 @@
     "orc-mob-0-2-orc-big-uns": {
       "warband": "Orc Mob",
       "matchedModel": "Orc Big ‘Uns",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -3334,6 +3393,7 @@
     "tileans-warriors": {
       "warband": "Tileans",
       "matchedModel": "Warriors",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -3362,6 +3422,7 @@
     "skaven-of-clan-pestilens-0-2-plague-monks": {
       "warband": "Skaven of Clan Pestilens",
       "matchedModel": "Plague Monks",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "4",
@@ -3381,6 +3442,7 @@
     "skaven-of-clan-pestilens-giant-rats": {
       "warband": "Skaven of Clan Pestilens",
       "matchedModel": "Giant rats",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "2",
@@ -3400,6 +3462,7 @@
     "skaven-of-clan-pestilens-0-2-monk-initiates": {
       "warband": "Skaven of Clan Pestilens",
       "matchedModel": "Monk Initiates",
+      "kind": "hero",
       "stats": {
         "M": "5",
         "WS": "2",
@@ -3419,6 +3482,7 @@
     "skaven-of-clan-pestilens-0-1-rat-ogre": {
       "warband": "Skaven of Clan Pestilens",
       "matchedModel": "Rat ogre",
+      "kind": "henchman",
       "stats": {
         "M": "6",
         "WS": "3",
@@ -3451,6 +3515,7 @@
     "tomb-guardians-0-2-tomb-guardians": {
       "warband": "Tomb Guardians",
       "matchedModel": "Tomb Guardians",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -3512,6 +3577,7 @@
     "tomb-guardians-skeleton-warriors": {
       "warband": "Tomb Guardians",
       "matchedModel": "Skeleton warriors",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -3573,6 +3639,7 @@
     "tomb-guardians-0-1-skeleton-chariot": {
       "warband": "Tomb Guardians",
       "matchedModel": "Skeleton Chariot",
+      "kind": "henchman",
       "stats": {
         "M": "-",
         "WS": "-",
@@ -3654,6 +3721,7 @@
     "tomb-guardians-0-3-tomb-scorpions": {
       "warband": "Tomb Guardians",
       "matchedModel": "Tomb Scorpions",
+      "kind": "henchman",
       "stats": {
         "M": "5",
         "WS": "2",
@@ -3723,6 +3791,7 @@
     "the-cursed-cavalcade-0-2-companions": {
       "warband": "The Cursed Cavalcade",
       "matchedModel": "Companions",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -3742,6 +3811,7 @@
     "the-restless-dead-0-2-scarecrows": {
       "warband": "The Restless Dead",
       "matchedModel": "Scarecrows",
+      "kind": "henchman",
       "stats": {
         "M": "5",
         "WS": "3",
@@ -3798,6 +3868,7 @@
     "the-restless-dead-0-3-wights": {
       "warband": "The Restless Dead",
       "matchedModel": "Wights",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -3838,6 +3909,7 @@
     "the-restless-dead-0-8-skeletons": {
       "warband": "The Restless Dead",
       "matchedModel": "Skeletons",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "2",
@@ -3882,6 +3954,7 @@
     "court-of-the-profane-pleasures-0-5-cultists": {
       "warband": "Court of the Profane Pleasures",
       "matchedModel": "Cultists",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",
@@ -3910,6 +3983,7 @@
     "norse-explorers-marauders": {
       "warband": "Norse Explorers",
       "matchedModel": "Marauders",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -3934,6 +4008,7 @@
     "norse-explorers-0-2-beserkers": {
       "warband": "Norse Explorers",
       "matchedModel": "Beserkers",
+      "kind": "hero",
       "stats": {
         "M": "4",
         "WS": "4",
@@ -3963,6 +4038,7 @@
     "norse-explorers-0-1-wulfen": {
       "warband": "Norse Explorers",
       "matchedModel": "Wulfen",
+      "kind": "hero",
       "stats": {
         "M": "6",
         "WS": "4",
@@ -3996,6 +4072,7 @@
     "witch-hunters-0-5-flagellants": {
       "warband": "Witch Hunters",
       "matchedModel": "Flagellants",
+      "kind": "henchman",
       "stats": {
         "M": "4",
         "WS": "3",

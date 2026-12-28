@@ -26,13 +26,18 @@ Need to make a weaker version that can be used in the old world battles
 - At start of game, can create up to 3 scrolls (bound spell lvl 0) for any combo of known spells
 - Can cast one of these scrolls once per turn
 - dispel at 12" at +0  
-- 1 Fated Dispel per game: a free dispel at unlimited range  
+- 1 Fated Dispel per game: a free dispel at unlimited range. It belongs to the army, so Battle mode shows it above the unit cards  
 - Scrolls, casting and dispels are tracked in Battle mode
 
 ### Tasks:
 For each army, go through mordheim rosters and find wizards that can be used to represent the lvl 0 wizards. 
 Create option in Old world roster builder to add the lvl 0 wizard to the roster, and give appropriate mount options (cheapest only from old world equiv.)
 
+
+## Arm for Skirmish
+On the Army tab, Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.
+
+Each champion and each unit's rank and file starts as the closest Mordheim model. "Fights as" swaps it for any other hero or henchman, and the cost, characteristics, skills and equipment list follow. Henchmen already in the warband change with their unit.
 
 ## Campaign maps
 The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
@@ -41,8 +46,10 @@ The war is run from the Map tab: starting regions, challenges, the campaign and 
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
 - The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region.
+- Battle mode opens with the scenario, how to win, who attacks and each side's quest.
+- **Before each Mordheim battle, round up some mooks.** The app rolls random henchmen for both warbands until each is worth the same number of gold crowns. Heroes who miss the battle aren't counted.
 - **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
-- Arrows show each army's marches and stay on the map: moving while the campaign runs, solid if the army won the region, dotted if it was turned back. Crossed swords mark past battles.
+- Arrows show each army's marches and stay on the map: from where it stood to its first battle, then one arrow from each battle or skirmish to the next. The next leg moves, and the arrows turn dotted if the army loses the campaign. An arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours.
 - **Whoever wins the campaign holds the region.** The last game decides the campaign. A draw leaves the region as it was.
 - **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
 
