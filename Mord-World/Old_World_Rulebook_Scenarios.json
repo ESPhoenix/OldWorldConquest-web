@@ -1,0 +1,141 @@
+{
+  "description": "Old World scenarios from the main rulebook, condensed in our own words, in the same format as Old_World_Arcane_Scenarios.json. 'deploy': 'zones' is the usual roll-off for zones and first turn, and 'vpFor' is the game size that bonus VP are scaled from.",
+  "scenarios": [
+    {
+      "id": "open-battle",
+      "name": "Open Battle",
+      "source": "Warhammer: The Old World rulebook, p. 288",
+      "plain": true,
+      "neutral": true,
+      "hook": "No tricks and nowhere to hide: two armies meet on an open field and fight it out.",
+      "setup": "Place terrain however you agree.",
+      "deploy": "zones",
+      "goal": "Destroy the enemy army",
+      "win": "Score more Victory Points than your enemy.",
+      "objective": "",
+      "rules": [],
+      "length": "6 rounds, or agree on a random length: from the end of round 5, roll a D6 and add the round number, and the battle ends on 10 or more"
+    },
+    {
+      "id": "break-point",
+      "name": "Break Point",
+      "source": "Warhammer: The Old World rulebook, p. 290",
+      "neutral": true,
+      "hook": "Neither army will leave until the other is finished.",
+      "setup": "Place terrain however you agree. The armies start closer together than usual.",
+      "deploy": "zones",
+      "goal": "Break the enemy army first",
+      "win": "The first army to break loses, and its enemy wins a crushing victory. If both break at once, compare Victory Points.",
+      "objective": "",
+      "rules": [
+        { "name": "Break Point", "text": "An army’s break point is a quarter of its starting Unit Strength, characters included, rounded down. An army below it at the start of any turn has broken. Units in reserve, or off the table in pursuit, still count." }
+      ],
+      "length": "No turn limit"
+    },
+    {
+      "id": "flank-attack",
+      "name": "Flank Attack",
+      "source": "Warhammer: The Old World rulebook, p. 292",
+      "neutral": true,
+      "hook": "Each general has quietly sent a column around the side, and hopes the other hasn’t thought of it.",
+      "setup": "Each player secretly splits off a flanking force of up to a third of their points, with at least one unit that isn’t a character and without the general. Each also secretly writes down left or right.",
+      "deploy": "Roll off: the winner picks zone A or B and who deploys first. Take turns placing main force units in the central zones, then reveal the flanking forces and place each in its chosen flank. Roll off for the first turn.",
+      "goal": "Destroy the enemy army",
+      "win": "Score more Victory Points than your enemy.",
+      "objective": "",
+      "rules": [],
+      "length": "6 rounds"
+    },
+    {
+      "id": "meeting-engagement",
+      "name": "Meeting Engagement",
+      "source": "Warhammer: The Old World rulebook, p. 294",
+      "neutral": true,
+      "hook": "Two armies on the march run into each other before either is ready.",
+      "setup": "Place terrain however you agree. Before deploying, roll a D6 for every unit, characters and war machines included. On a 1 it’s late and starts in reserve.",
+      "deploy": "zones",
+      "goal": "Destroy the enemy army",
+      "win": "Score more Victory Points than your enemy.",
+      "objective": "",
+      "rules": [
+        { "name": "Late Arrivals", "text": "From turn two, reserves enter in Compulsory Moves from the long table edge inside their own zone." }
+      ],
+      "length": "6 rounds"
+    },
+    {
+      "id": "mountain-pass",
+      "name": "Mountain Pass",
+      "source": "Warhammer: The Old World rulebook, p. 296",
+      "neutral": true,
+      "hook": "The only way through is a narrow valley, and the enemy is in it.",
+      "setup": "The long table edges are sheer cliffs. The armies fight along the length of the table.",
+      "deploy": "zones",
+      "goal": "Destroy the enemy army",
+      "win": "Score more Victory Points than your enemy.",
+      "objective": "",
+      "rules": [
+        { "name": "Bottleneck", "text": "Nothing can enter, leave or flee across the long edges unless it is Ethereal or can Fly. That includes reserves." }
+      ],
+      "length": "6 rounds, or agree on a random length: from the end of round 5, roll a D6 and add the round number, and the battle ends on 10 or more"
+    },
+    {
+      "id": "command-and-control",
+      "name": "Command & Control",
+      "source": "Warhammer: The Old World rulebook, p. 298",
+      "vpFor": 2000,
+      "neutral": true,
+      "hook": "Whoever holds the high tower sees everything, so both armies march straight for it.",
+      "setup": "Place one special feature, such as a watchtower, in the centre of the table.",
+      "deploy": "zones",
+      "goal": "Hold the special feature",
+      "objective": "Whoever controls the special feature at the end scores {200} VP, on top of anything it’s normally worth.",
+      "rules": [],
+      "length": "6 rounds, or agree on a random length: from the end of round 5, roll a D6 and add the round number, and the battle ends on 10 or more"
+    },
+    {
+      "id": "surprise-encounter",
+      "name": "Surprise Encounter",
+      "source": "Warhammer: The Old World rulebook, p. 308 (The Dark Monolith, first battle)",
+      "neutral": true,
+      "hook": "Scouts stumble into scouts, and both armies come running.",
+      "setup": "Split the table into six equal zones.",
+      "deploy": "The loser of a roll-off goes first. Take turns placing one unit that isn’t a character in an empty zone until each side has three. Each player may then add one character to one of those units, and everything else is in reserve. Roll off for the first turn; whoever finished deploying first adds 1.",
+      "goal": "Destroy the enemy army",
+      "win": "Score more Victory Points than your enemy.",
+      "objective": "",
+      "rules": [
+        { "name": "Surprise Battle", "text": "In round one, a unit must pass a Leadership test to declare a charge." },
+        { "name": "Reserves", "text": "Reserves can enter in Compulsory Moves of any turn, the first included, from a table edge in one of the three zones where that player started a unit. Roll a D3 to pick which." }
+      ],
+      "length": "6 rounds"
+    },
+    {
+      "id": "the-dark-monolith",
+      "name": "The Dark Monolith",
+      "source": "Warhammer: The Old World rulebook, p. 310 (The Dark Monolith, second battle)",
+      "vpFor": 2000,
+      "neutral": true,
+      "hook": "A black stone stands on the hill, and both armies want what it offers.",
+      "setup": "Place a large hill in the centre, ideally more than [12] wide, with an arcane monolith or a monument of glory on top.",
+      "deploy": "zones",
+      "goal": "Hold the monolith",
+      "objective": "Whoever controls the monolith at the end scores {200} VP, on top of anything it’s normally worth.",
+      "rules": [],
+      "length": "6 rounds, or agree on a random length: from the end of round 5, roll a D6 and add the round number, and the battle ends on 10 or more"
+    },
+    {
+      "id": "heroic-last-stand",
+      "name": "Heroic Last Stand",
+      "source": "Warhammer: The Old World rulebook, p. 312 (The Dark Monolith, third battle)",
+      "hook": "Surrounded on a hilltop, one army has only to survive.",
+      "attacker": "the army closing in",
+      "defender": "the army on the hill",
+      "setup": "Place a large hill in the centre, ideally more than [12] wide, with an arcane monolith or a monument of glory on top. The defender deploys everything in the central square. The attacker then deploys anywhere more than [8] from every defending model.",
+      "goal": "Defender: survive",
+      "win": "The defender wins if any of its army is left at the end of round 5, and wins a major victory if it lasts to the end of round 6. Otherwise the attacker wins, with a major victory if it’s all over by the end of round 2.",
+      "objective": "",
+      "rules": [],
+      "length": "6 rounds, or until the defender is wiped out, defender first"
+    }
+  ]
+}
