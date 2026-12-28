@@ -234,6 +234,7 @@
     .unit-card.drag-over-before { box-shadow: inset 0 3px 0 var(--gold); }
     .unit-card.drag-over-after { box-shadow: inset 0 -3px 0 var(--gold); }
     .unit-type-tag { padding: .14rem .45rem; border: 1px solid; border-radius: 99px; font: 700 .56rem var(--ui); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .unit-size { color: var(--text-2); font: 600 .8rem var(--ui); white-space: nowrap; }
     .unit-type-tag.hero { border-color: #a98bc055; color: var(--violet); background: var(--violet-soft); }
     .unit-type-tag.troop { border-color: #7fa27a55; color: var(--green); background: var(--green-soft); }
     .unit-top strong { color: var(--text); overflow-wrap: anywhere; }
@@ -276,7 +277,8 @@
     .arm-dialog[open] { display: flex; flex-direction: column; }
     .arm-content { display: grid; gap: .9rem; overflow: auto; padding: 1rem 1.2rem 1.3rem; }
     .arm-content > .hint { margin: 0; }
-    .arm-unit h3 { margin: 0 0 .45rem; color: var(--text); font: 600 1rem var(--display); }
+    .arm-unit-name { margin: 0 0 .55rem; }
+    .arm-unit-name input { color: var(--text); font: 600 1rem var(--display); }
     .arm-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: .7rem; align-items: start; }
     .arm-side { padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
     .arm-side header, .arm-side header > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -286,7 +288,7 @@
     .arm-items li { display: flex; justify-content: space-between; align-items: center; gap: .7rem; padding: .4rem 0; border-top: 1px solid var(--line); font-size: .84rem; }
     .arm-items small { color: var(--gold); font-size: .73rem; }
     .arm-items .arm-facts { display: block; color: var(--text-2); }
-    .arm-side > .arm-map { margin: .6rem 0 .3rem; }
+    .arm-side > .arm-name, .arm-side > .arm-map { margin: .6rem 0 .3rem; }
     .arm-pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .6rem 0; }
     .arm-pickers .field { margin: 0; }
     .arm-button { margin-left: .4rem; color: var(--game); }
@@ -453,6 +455,7 @@
     /* ---------- Battle mode ---------- */
     .battle-mode-unit { padding: .9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); }
     .battle-mode-unit h3 { margin: 0 0 .25rem; color: var(--text); font: 600 .95rem var(--display); letter-spacing: .03em; text-transform: none; }
+    .battle-mode-unit h3 .unit-size { margin-left: .5rem; }
     .battle-mode-unit .unit-reference { margin-top: .35rem; }
     #battleModeContent { max-height: calc(92vh - 4.5rem); overflow: auto; align-content: start; }
     .mordheim-battle-card { scroll-margin-top: 5.5rem; }
@@ -2431,7 +2434,7 @@
           const exclusiveActive = field === 'command' && option.exclusive === true && (unit.build.command || []).find(other => other !== option && other.active && other.exclusive === true);
           const disabled = option.alwaysActive || Boolean(exclusiveActive && !option.active);
           const childExclusive = (option.options || []).find(child => child.active && child.exclusive);
-          const customChampionName = field === 'command' && /champion/i.test(option.name_en || '') ? String(option.mordheimCustomName || '').trim() : '';
+          const customChampionName = field === 'command' && isChampion(option) ? String(option.mordheimCustomName || '').trim() : '';
           return `<div><label><input type="checkbox" data-build-toggle="${field}" data-id="${safe(unit.id)}" data-index="${index}" ${option.active || option.alwaysActive ? 'checked' : ''} ${disabled ? 'disabled' : ''}>${safe(option.name_en || 'Option')}${customChampionName ? ` · ${safe(customChampionName)}` : ''} · ${Number(option.points || 0)} pts${option.perModel ? '/model' : ''}</label>${option.notes?.name_en ? `<span class="build-option-note">${safe(option.notes.name_en)}</span>` : ''}${option.stackable ? `<label class="build-option-note">Count <input type="number" min="${Number(option.minimum || 0)}" max="${Number(option.maximum || 99)}" value="${Number(option.stackableCount || option.minimum || 0)}" data-build-stack="${field}" data-id="${safe(unit.id)}" data-index="${index}" style="width:4.2rem;padding:.2rem"></label>` : ''}${(option.active || option.alwaysActive) ? (option.options || []).map((child,childIndex) => `<label style="margin-left:1rem"><input type="checkbox" data-build-child="${field}" data-id="${safe(unit.id)}" data-index="${index}" data-child-index="${childIndex}" ${child.active || child.alwaysActive ? 'checked' : ''} ${child.alwaysActive || (childExclusive && child.exclusive && !child.active) ? 'disabled' : ''}>${safe(child.name_en || 'Sub-option')} · ${Number(child.points || 0)} pts</label>`).join('') : ''}</div>`;
         }).join('')}</div></div>`;
       }
@@ -2702,10 +2705,15 @@
       }
       function unitAbsentHeroes(unit) {
         if (unit?.build?.lowHammerWizard) { const reason = heroUnavailableReason(unit.build.lowHammerWizard); return reason ? [{ label:'Wizard', reason, record:unit.build.lowHammerWizard, whole:true }] : []; }
-        return (unit?.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '') && heroUnavailableReason(command)).map(command => ({ label:scoutingCommandLabel(command.name_en) || 'Champion', reason:heroUnavailableReason(command), record:command, whole:false }));
+        return (unit?.build?.command || []).filter(command => command.active && isChampion(command) && heroUnavailableReason(command)).map(command => ({ label:scoutingCommandLabel(command.name_en) || 'Champion', reason:heroUnavailableReason(command), record:command, whole:false }));
       }
       function tickAbsentHeroes() {
         data.units.forEach(unit => unitAbsentHeroes(unit).forEach(({record}) => { if (Number(record.mordheimMissGames) > 0) record.mordheimMissGames = Number(record.mordheimMissGames) - 1; }));
+      }
+      /* "20 models", or "20 + 10 models" with a detachment of ten. */
+      function unitSizeText(unit) {
+        const sizes = [Math.max(1,Number(unit.models) || 1),...(unit.build?.detachments || []).map(item => Number(item.build?.strength) || 1)];
+        return `${sizes.join(' + ')} model${sizes.length === 1 && sizes[0] === 1 ? '' : 's'}`;
       }
       function unitConditionChips(unit) {
         const chips = unitAbsentHeroes(unit).map(({label,reason,whole}) => `<span class="hero-chip danger" title="${whole ? 'This model' : `The ${safe(label)}`} must sit out the next game">${safe(label)} absent · ${safe(reason)}</span>`);
@@ -2744,7 +2752,7 @@
       function oldWorldBattleMarkup() {
         if (!data.units.length) return '<div class="empty">No units yet.</div>';
         {
-          return fatedDispelMarkup() + data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}</h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
+          return fatedDispelMarkup() + data.units.map((unit,index) => `<article class="battle-mode-unit"><h3>${index + 1}. ${safe(unit.name || 'Unnamed unit')}${unit.general ? ' · General' : ''}<span class="unit-size">${unitSizeText(unit)}</span></h3>${unitConditionChips(unit) ? `<div class="hero-chips">${unitConditionChips(unit)}</div>` : ''}${owGearMarkup(unit)}${unit.build?.lowHammerWizard ? lowHammerWizardBattleMarkup(unit) : ''}${unit.build ? renderUnitReference(unit.build,unit).replace('<details class="unit-reference">','<details class="unit-reference" open>') : ''}</article>`).join('');
         }
       }
       async function openRuleDescription(name, path) {
@@ -2830,14 +2838,14 @@
         const points = built.reduce((sum,unit) => sum + getBuiltUnitPoints(unit.build),0);
         const cap = 500;
         data.builder.pointsLimit = cap;
-        const activeChampionCount = built.reduce((count,unit) => count + (unit.build.command || []).filter(command => command.active && /champion/i.test(command.name_en || '')).length,0);
-        summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${activeChampionCount}</strong><span>Active champions</span></div></div>`;
+        // A level-0 wizard counts as a champion.
+        const championCount = built.filter(unit => unit.build.lowHammerWizard).length + built.reduce((count,unit) => count + (unit.build.command || []).filter(command => command.active && isChampion(command)).length,0);
+        summary.innerHTML = `<div class="metrics" style="margin-top:.8rem"><div class="metric"><strong>${points.toLocaleString()} / ${cap.toLocaleString()}</strong><span>Built army points</span></div><div class="metric"><strong>${built.length}</strong><span>Catalog units</span></div><div class="metric"><strong>${championCount}</strong><span>Heroes</span></div></div>`;
         const coreUnits = built.filter(unit => unit.build.category === 'core');
         const specialUnits = built.filter(unit => unit.build.category === 'special');
         const rareUnits = built.filter(unit => unit.build.category === 'rare');
         const lowHammerWizards = built.filter(unit => unit.build.lowHammerWizard);
         const ordinaryCharacters = built.filter(unit => unit.build.category === 'characters' && !unit.build.lowHammerWizard);
-        const championCount = activeChampionCount;
         const lowHammerIssues = [];
         if (points > cap) lowHammerIssues.push(`Force is ${points - cap} points over the 500-point limit.`);
         if (coreUnits.length < 2) lowHammerIssues.push(`Low-Hammer requires at least 2 Core units (currently ${coreUnits.length}).`);
@@ -2845,7 +2853,7 @@
         if (rareUnits.length) lowHammerIssues.push('Rare units are not allowed in Low-Hammer.');
         if (ordinaryCharacters.length) lowHammerIssues.push('Ordinary Characters are not allowed; add a level-0 wizard using the dedicated wizard option.');
         if (lowHammerWizards.length > 1) lowHammerIssues.push(`Low-Hammer allows at most 1 level-0 wizard (currently ${lowHammerWizards.length}).`);
-        if (championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 active champions (currently ${championCount}).`);
+        if (championCount < 3) lowHammerIssues.push(`Low-Hammer requires at least 3 champions, counting a wizard (currently ${championCount}).`);
         for (const unit of lowHammerWizards) {
           const wizard = unit.build.lowHammerWizard;
           if (wizardLevelFor(unit.build) !== 0) lowHammerIssues.push(`${unit.name} must remain a level-0 wizard.`);
@@ -2857,7 +2865,7 @@
         const lowHammerRows = [
           ['Core',coreUnits.length,'At least 2'],['Special',specialUnits.length,'At most 1'],
           ['Rare',rareUnits.length,'None'],['Ordinary Characters',ordinaryCharacters.length,'None'],
-          ['Level-0 Wizards',lowHammerWizards.length,'At most 1'],['Champions',championCount,'At least 3']
+          ['Level-0 Wizards',lowHammerWizards.length,'At most 1'],['Champions and wizard',championCount,'At least 3']
         ];
         categoryRoot.innerHTML = `<table class="composition-table"><thead><tr><th>Low-Hammer limit</th><th>Selected</th><th>Requirement</th></tr></thead><tbody>${lowHammerRows.map(([name,count,requirement]) => `<tr class="${(name === 'Core' ? count < 2 : name === 'Special' || name === 'Level-0 Wizards' ? count > 1 : name === 'Rare' || name === 'Ordinary Characters' ? count > 0 : count < 3) ? 'over' : ''}"><td>${name}</td><td>${count}</td><td>${requirement}</td></tr>`).join('')}</tbody></table>`;
         root.innerHTML = `${lowHammerIssues.length ? `<div class="warn-box"><strong>Low-Hammer roster checks · ${lowHammerIssues.length}</strong><br>${lowHammerIssues.map(safe).join('<br>')}</div>` : ''}`;
@@ -4333,7 +4341,7 @@
       function unitChampionNameMarkup(unit) {
         const records = unit?.build?.lowHammerWizard
           ? [{ label:'Wizard', record:unit.build.lowHammerWizard }]
-          : (unit?.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '')).map(command => ({ label:scoutingCommandLabel(command.name_en) || 'Champion', record:command }));
+          : (unit?.build?.command || []).filter(command => command.active && isChampion(command)).map(command => ({ label:scoutingCommandLabel(command.name_en) || 'Champion', record:command }));
         return records.map(({label,record}) => {
           const name = String(record.mordheimCustomName || '').trim();
           const xp = Number(record.mordheimExperience) || 0;
@@ -4404,7 +4412,7 @@
         const expandedBuildCards = new Set(activeUnitId && dialogContent?.querySelector('[data-build-main][open]') ? [activeUnitId] : []);
         const expandedReferences = new Set(activeUnitId && dialogContent?.querySelector('.unit-reference[open]') ? [activeUnitId] : []);
         root.innerHTML = data.units.map((u, i) => `<article class="unit-card ${u.general ? 'is-general' : ''} ${['character','wizard'].includes(u.role) ? 'is-hero' : 'is-troop'}" data-id="${safe(u.id)}" data-order-type="unit" data-order-key="${safe(u.id)}" draggable="true">
-          <div class="unit-top"><div class="unit-summary"><div class="unit-title"><span class="unit-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="unit-number">${i + 1}</span><strong>${safe(u.name || 'Unnamed unit')}</strong><span class="unit-type-tag ${['character','wizard'].includes(u.role) ? 'hero' : 'troop'}">${['character','wizard'].includes(u.role) ? 'Hero' : 'Troop'}</span></div>${unitChampionNameMarkup(u)}${unitConditionChips(u) ? `<div class="hero-chips">${unitConditionChips(u)}</div>` : ''}<div class="unit-equipment"><span>Equipment</span><strong>${safe(unitEquipmentSummary(u))}</strong></div><div class="unit-renown"><span class="renown-label">Renown</span>${u.named ? '<span class="badge">Named · no renown</span>' : `<span class="renown-track" role="img" aria-label="${Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0)))} of 30 renown earned${Number(u.renown) > 30 ? `; ${Number(u.renown)} total` : ''}" title="${Number(u.renown) || 0} renown">${Array.from({length:30},(_,slot) => `<span class="renown-box ${slot < Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0))) ? 'earned' : ''}"></span>`).join('')}</span>`}<span class="badge">${safe(rankFor(u))}</span></div></div><span class="unit-cost" aria-label="${unitPoints(u).toLocaleString()} points" title="${unitPoints(u).toLocaleString()} points">${unitPoints(u).toLocaleString()}<small>points</small></span></div>
+          <div class="unit-top"><div class="unit-summary"><div class="unit-title"><span class="unit-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><span class="unit-number">${i + 1}</span><strong>${safe(u.name || 'Unnamed unit')}</strong><span class="unit-type-tag ${['character','wizard'].includes(u.role) ? 'hero' : 'troop'}">${['character','wizard'].includes(u.role) ? 'Hero' : 'Troop'}</span><span class="unit-size">${unitSizeText(u)}</span></div>${unitChampionNameMarkup(u)}${unitConditionChips(u) ? `<div class="hero-chips">${unitConditionChips(u)}</div>` : ''}<div class="unit-equipment"><span>Equipment</span><strong>${safe(unitEquipmentSummary(u))}</strong></div><div class="unit-renown"><span class="renown-label">Renown</span>${u.named ? '<span class="badge">Named · no renown</span>' : `<span class="renown-track" role="img" aria-label="${Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0)))} of 30 renown earned${Number(u.renown) > 30 ? `; ${Number(u.renown)} total` : ''}" title="${Number(u.renown) || 0} renown">${Array.from({length:30},(_,slot) => `<span class="renown-box ${slot < Math.min(30,Math.max(0,Math.floor(Number(u.renown) || 0))) ? 'earned' : ''}"></span>`).join('')}</span>`}<span class="badge">${safe(rankFor(u))}</span></div></div><span class="unit-cost" aria-label="${unitPoints(u).toLocaleString()} points" title="${unitPoints(u).toLocaleString()} points">${unitPoints(u).toLocaleString()}<small>points</small></span></div>
           <button class="unit-details-button" type="button" data-open-unit-details data-unit-id="${safe(u.id)}" data-unit-title="${safe(u.name || 'Unnamed unit')}">Edit details</button>${u.build ? `<button class="unit-details-button arm-button no-print" data-game="M" type="button" data-arm-open="${safe(u.id)}">Arm for Skirmish</button>` : ''}
           <template data-unit-details><div class="unit-editor-content">
           <div class="record-head"><span class="hint"></span><button class="button danger small no-print" data-action="remove-unit" data-id="${safe(u.id)}" type="button">Remove unit</button></div>
@@ -4462,6 +4470,9 @@
       function normalizeScoutingLabel(value) {
         return String(value || '').replace(/\s*\{[^}]*\}/g,'').replace(/\s*\([^)]*\)/g,'').replace(/&/g,' and ').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
       }
+      // Unit champions the army lists give only their own title, without the word "champion".
+      const CHAMPION_TITLES = new Set(['Assassin',"Ba'hal",'Bladelord','Bladesinger','Boss','Captain','Doom Wolf','Drakemaster','Elder','Glade Knight','Greyback','Guardian','Handler','Handmaiden of the Thorn','Hell Knight','Hellwraith','High Sister','Keeper of the Flame',"Lord's Bowmen",'Nymph','Plague Deacon','Royal Clan Veteran','Seneschal','Sentinel','Shadow Walker','Shartak','Venerable Ancient','Wild Hunter','Wildwood Warden','Wind Rider'].map(normalizeScoutingLabel));
+      function isChampion(command) { return /champion/i.test(command.name_en || '') || CHAMPION_TITLES.has(normalizeScoutingLabel(command.name_en)); }
       function scoutingCommandLabel(value) {
         return String(value || '').replace(/\s*\(champion\).*$/i,'').replace(/,\s*.*$/,'').trim();
       }
@@ -4514,7 +4525,7 @@
       function scoutingActiveChampionMatches(unit) {
         if (!scoutingCatalog || !unit?.build) return [];
         return (unit.build.command || []).flatMap((command,commandIndex) => {
-          if (!command.active || !/champion/i.test(command.name_en || '')) return [];
+          if (!command.active || !isChampion(command)) return [];
           const match = scoutingProfileFor(unit.build,command);
           return match?.profile ? [{ command, commandIndex, match }] : [];
         });
@@ -4766,7 +4777,7 @@
         if (!scoutingCatalog) return [];
         const entries = [];
         data.units.forEach(unit => (unit.build?.command || []).forEach((command,commandIndex) => {
-          if (!command.active || !/champion/i.test(command.name_en || '')) return;
+          if (!command.active || !isChampion(command)) return;
           const match = scoutingProfileFor(unit.build,command);
           const model = singularModelName(match?.mapping?.equivalent || 'Hero');
           entries.push({ kind:'hero', id:unit.id, commandIndex:String(commandIndex), unit, record:command, model,
@@ -5997,7 +6008,7 @@
         if (!record) return;
         const state = scoutingExperience(record);
         if (!state.ready) return;
-        const advanceName = isHeroKind(kind) ? (mordheimHeroEntries().find(hero => hero.record === record)?.name || 'Hero') : (record.equivalent || 'Henchmen');
+        const advanceName = isHeroKind(kind) ? (mordheimHeroEntries().find(hero => hero.record === record)?.name || 'Hero') : (henchmenGroupName(record) || record.equivalent || 'Henchmen');
         const [[first,second]] = await rollDice([{ label:`${advanceName} · Advance (2D6)`, count:2, sides:6 }],{ title:'Advance roll' });
         const total = first + second;
         const subRoll = async what => rollOne(`${advanceName} · ${what} (D6)`,6,'Advance roll');
@@ -6121,7 +6132,7 @@
       function scoutingBattleParticipants() {
         const participants = [];
         data.units.forEach(unit => (unit.build?.command || []).forEach((command,commandIndex) => {
-          if (!command.active || !/champion/i.test(command.name_en || '')) return;
+          if (!command.active || !isChampion(command)) return;
           const match = scoutingProfileFor(unit.build,command);
           const profile = match?.profile || null;
           const equivalent = match?.mapping?.equivalent || 'No Mordheim equivalent found';
@@ -6168,7 +6179,7 @@
           participants.push({
             cardId:`mordheim-battle-card-henchman-${group.id}`,
             key:`henchman-${group.id}`,
-            title:`${group.equivalent} × ${Number(group.size || 1)}`,
+            title:henchmenGroupTitle(group),
             type:'Henchmen',
             source:group.sourceName || '',
             equivalent:group.equivalent || '',
@@ -6337,7 +6348,7 @@
       function scoutingMordheimLoadoutContext(build, unit) {
         const wizard = Boolean(build?.lowHammerWizard);
         const owner = wizard ? build.lowHammerWizard : unit;
-        const command = wizard ? null : (build?.command || []).find(item => item.active && /champion/i.test(item.name_en || ''));
+        const command = wizard ? null : (build?.command || []).find(item => item.active && isChampion(item));
         const match = command ? scoutingProfileFor(build,command) : null;
         const profileId = match?.mapping?.profileId || '';
         const proxyId = build?.lowHammerWizard?.proxyId || lowHammerWizardProxyFor(build?.lowHammerWizard,build?.army || data.builder.army)?.id || '';
@@ -6489,18 +6500,18 @@
         const found = [], wizard = unit.build?.lowHammerWizard, hero = scoutingMordheimLoadoutContext(unit.build,unit);
         const usual = hero.command && scoutingProfileFor(unit.build,{ ...hero.command, mordheimProfileId:'' })?.mapping.profileId;
         const heroMap = hero.command && { source:scoutingCommandLabel(hero.command.name_en), usual:usual || '', chosen:hero.command.mordheimProfileId || '', holder:() => hero.command };
-        if (hero.command && !hero.profileId) found.push({ role:'hero', label:'Hero', model:'No match yet', map:heroMap, owner:() => hero.owner });
+        if (hero.command && !hero.profileId) found.push({ role:'hero', label:'Hero', model:'No match yet', map:heroMap, named:() => wizard || hero.command, owner:() => hero.owner });
         if (wizard || (hero.command && hero.profileId)) {
-          const model = singularModelName(hero.catalog?.model || scoutingCatalog.profiles?.[hero.profileId]?.matchedModel || 'Hero'), named = String((wizard || hero.command).mordheimCustomName || '').trim();
+          const model = singularModelName(hero.catalog?.model || scoutingCatalog.profiles?.[hero.profileId]?.matchedModel || 'Hero');
           const cost = scoutingHeroCost(wizard ? wizard.profileId : hero.profileId,unit.build,unit,wizard ? lowHammerWizardProxyFor(wizard,unit.build.army || data.builder.army)?.hireCost : null);
-          found.push({ role:'hero', label:'Hero', map:heroMap, profileId:hero.profileId, model:named ? `${named}, ${model}` : model, catalog:hero.catalog, entries:scoutingMordheimLoadoutEntries(unit.build,unit,hero), edited:Boolean(hero.owner?.mordheimLoadoutEdited), cost:`${scoutingFormatCost(cost.combined)}`, owner:() => hero.owner });
+          found.push({ role:'hero', label:'Hero', map:heroMap, profileId:hero.profileId, model, named:() => wizard || hero.command, catalog:hero.catalog, entries:scoutingMordheimLoadoutEntries(unit.build,unit,hero), edited:Boolean(hero.owner?.mordheimLoadoutEdited), cost:`${scoutingFormatCost(cost.combined)}`, owner:() => hero.owner });
         }
         const candidate = candidates.find(item => item.unit === unit), henchmen = () => (unit.mordheimHenchmen ||= {});
         const map = unit.build?.category !== 'characters' && { source:'Rank and file', usual:usualHenchmanMapping(unit)?.profileId || '', chosen:unit.mordheimHenchmen?.profileId || '', holder:henchmen };
-        if (!candidate && map) found.push({ role:'henchmen', label:'Henchmen', model:'No match yet', map, owner:henchmen });
+        if (!candidate && map) found.push({ role:'henchmen', label:'Henchmen', model:'No match yet', map, named:henchmen, owner:henchmen });
         if (candidate) {
           const catalog = mordheimLoadoutCatalog?.profiles?.[candidate.mapping.profileId], saved = unit.mordheimHenchmen;
-          found.push({ role:'henchmen', label:'Henchmen', map, profileId:candidate.mapping.profileId, model:candidate.mapping.equivalent, catalog, edited:Boolean(saved?.mordheimLoadoutEdited),
+          found.push({ role:'henchmen', label:'Henchmen', map, profileId:candidate.mapping.profileId, model:candidate.mapping.equivalent, named:henchmen, catalog, edited:Boolean(saved?.mordheimLoadoutEdited),
             entries:saved?.mordheimLoadoutEdited ? saved.mordheimLoadout || [] : scoutingMordheimLoadoutDefaults({ ...unit.build, command:[] },{ mordheimEquipmentChoices:{} },catalog),
             cost:`${Math.round(scoutingHenchmanPerModelCost(candidate))} gc each`, owner:henchmen });
         }
@@ -6520,19 +6531,29 @@
           Object.assign(group,{ unitId:unit.id, profileId:candidate.mapping.profileId, equivalent:candidate.mapping.equivalent, mappingNote:candidate.mapping.mappingNote || '', maxSize:candidate.maxSize, equipment:deepCopy(equipment), costMin:group.size * total('costMin'), costMax:group.size * total('costMax'), unpricedEquipmentCount:candidate.unpricedEquipmentCount });
         });
       }
+      function unitArmyRaces(unit) {
+        const armyId = unit.build?.army || data.builder.army, races = scoutingFactionMappings(scoutingCatalog?.armyRaces,armyManifest?.armies?.find(army => army.id === armyId)?.name_en || displayName(armyId),armyId);
+        return Array.isArray(races) ? races : [];
+      }
       function skirmishMapMarkup(unit, role, { source, usual, chosen }, target) {
         const profiles = scoutingCatalog.profiles, id = `arm-${safe(unit.id)}-${role}-map`, kind = role === 'hero' ? 'hero' : 'henchman';
-        const byWarband = new Map();
-        Object.entries(profiles).forEach(([profileId,profile]) => byWarband.set(profile.warband,[...(byWarband.get(profile.warband) || []),profileId]));
+        // The unit's own race comes first, then the usual match's, then the rest by name.
+        const byGroup = new Map(), races = [...new Set([...unitArmyRaces(unit),profiles[usual]?.race].filter(Boolean))], place = race => races.includes(race) ? races.indexOf(race) : races.length;
+        Object.entries(profiles).forEach(([profileId,profile]) => {
+          const label = [profile.race,profile.warband].filter(Boolean).join(' · ');
+          if (!byGroup.has(label)) byGroup.set(label,{ race:profile.race || '', warband:profile.warband, ids:[] });
+          byGroup.get(label).ids.push(profileId);
+        });
         const own = profiles[usual]?.warband;
-        const groups = [...byWarband].sort(([a],[b]) => (b === own) - (a === own) || a.localeCompare(b));
+        const groups = [...byGroup].sort(([,a],[,b]) => place(a.race) - place(b.race) || a.race.localeCompare(b.race) || (b.warband === own) - (a.warband === own) || a.warband.localeCompare(b.warband));
         const option = profileId => `<option value="${safe(profileId)}"${profileId === chosen ? ' selected' : ''}>${safe(mordheimModelName(profileId))} · ${profiles[profileId].kind}, ${scoutingCatalog.hireCosts[profileId]} gc</option>`;
         const sorted = ids => [...ids].sort((a,b) => (profiles[b].kind === kind) - (profiles[a].kind === kind) || mordheimModelName(a).localeCompare(mordheimModelName(b)));
-        return `<div class="field arm-map"><label for="${id}">${safe(source)} fights as</label><select id="${id}" data-arm-map ${target}><option value="">${usual ? `${safe(mordheimModelName(usual))} (usual match)` : `Choose a ${kind}…`}</option>${groups.map(([warband,ids]) => `<optgroup label="${safe(warband)}">${sorted(ids).map(option).join('')}</optgroup>`).join('')}</select></div>`;
+        return `<div class="field arm-map"><label for="${id}">${safe(source)} fights as</label><select id="${id}" data-arm-map ${target}><option value="">${usual ? `${safe(mordheimModelName(usual))} (usual match)` : `Choose a ${kind}…`}</option>${groups.map(([label,{ ids }]) => `<optgroup label="${safe(label)}">${sorted(ids).map(option).join('')}</optgroup>`).join('')}</select></div>`;
       }
-      function skirmisherMarkup(unit, { role, label, model, map, profileId, catalog, entries = [], edited, cost }) {
-        const target = `data-arm-id="${safe(unit.id)}" data-arm-role="${role}"`;
-        const mapping = map ? skirmishMapMarkup(unit,role,map,target) : '';
+      function skirmisherMarkup(unit, { role, label, model, named, map, profileId, catalog, entries = [], edited, cost }) {
+        const target = `data-arm-id="${safe(unit.id)}" data-arm-role="${role}"`, nameId = `arm-${safe(unit.id)}-${role}-name`;
+        const nameField = `<div class="field arm-name"><label for="${nameId}">${label} name</label><input id="${nameId}" type="text" maxlength="80" value="${safe(named().mordheimCustomName || '')}" placeholder="Unnamed" data-arm-name ${target}></div>`;
+        const mapping = nameField + (map ? skirmishMapMarkup(unit,role,map,target) : '');
         if (map && !profileId) return `<section class="arm-side"><header><div><span class="scout-type-tag ${role === 'hero' ? 'hero' : 'henchman'}">${label}</span><h4>${model}</h4></div></header>${mapping}</section>`;
         const stats = scoutingCatalog.profiles?.[profileId]?.stats;
         const pickers = LOADOUT_CATEGORIES.map(([category,title]) => {
@@ -6553,7 +6574,7 @@
       function renderArmDialog() {
         const content = $('#armContent'), scroll = content.scrollTop, candidates = scoutingHenchmanCandidates();
         const units = data.units.map(unit => ({ unit, people:unit.build ? skirmishers(unit,candidates) : [] })), eligible = units.filter(entry => entry.people.length), others = units.filter(entry => !entry.people.length);
-        content.innerHTML = `<p class="hint">Mordheim gear only: it doesn’t change what the unit carries in the Old World. Henchmen you round up carry what you give them here.</p>${eligible.map(({ unit, people }) => `<article class="arm-unit" data-arm-unit-card="${safe(unit.id)}"><h3>${safe(unit.name || 'Unnamed unit')}</h3><div class="arm-sides">${people.map(person => skirmisherMarkup(unit,person)).join('')}</div></article>`).join('') || '<div class="empty">Add a unit that isn’t a lone character to arm it here.</div>'}${eligible.length && others.length ? `<p class="hint">Can’t join skirmishes: ${safe(others.map(({ unit }) => unit.name).join(', '))}.</p>` : ''}`;
+        content.innerHTML = `<p class="hint">Mordheim gear only: it doesn’t change what the unit carries in the Old World. Henchmen you round up carry what you give them here.</p>${eligible.map(({ unit, people }) => `<article class="arm-unit" data-arm-unit-card="${safe(unit.id)}"><div class="field arm-unit-name"><label for="arm-${safe(unit.id)}-unit-name">Unit name</label><input id="arm-${safe(unit.id)}-unit-name" type="text" maxlength="80" value="${safe(unit.name || '')}" placeholder="Unnamed unit" data-arm-name data-arm-id="${safe(unit.id)}" data-arm-role="unit"></div><div class="arm-sides">${people.map(person => skirmisherMarkup(unit,person)).join('')}</div></article>`).join('') || '<div class="empty">Add a unit that isn’t a lone character to arm it here.</div>'}${eligible.length && others.length ? `<p class="hint">Can’t join skirmishes: ${safe(others.map(({ unit }) => unit.name).join(', '))}.</p>` : ''}`;
         content.scrollTop = scroll;
       }
       async function openArmDialog(unitId) {
@@ -6582,6 +6603,24 @@
         save(); renderArmDialog(); renderScoutingWarband();
         document.getElementById(focus)?.focus({ preventScroll:true });
       }
+      // Names a unit, its hero or its henchmen. Henchmen already in the warband take the name too.
+      function nameSkirmisher(input) {
+        const unit = data.units.find(item => item.id === input.dataset.armId), role = input.dataset.armRole;
+        if (!unit) return;
+        if (role === 'unit') unit.name = input.value;
+        else {
+          const person = skirmishers(unit).find(item => item.role === role);
+          if (!person) return;
+          if (role === 'henchmen') unitHenchmen(unit).forEach(group => { group.unitId = unit.id; });
+          person.named().mordheimCustomName = input.value;
+        }
+        save();
+      }
+      function henchmenGroupName(group) {
+        const unit = group.unitId && data.units.find(item => item.id === group.unitId);
+        return String(unit?.mordheimHenchmen?.mordheimCustomName || '').trim();
+      }
+      function henchmenGroupTitle(group) { return `${henchmenGroupName(group) || group.equivalent} × ${Number(group.size || 1)}`; }
       function changeSkirmishGear(element, change) {
         const unit = data.units.find(item => item.id === element.dataset.armId), person = unit && skirmishers(unit).find(item => item.role === element.dataset.armRole);
         if (!person) return;
@@ -6602,7 +6641,9 @@
         });
         if (reset) changeSkirmishGear(reset, () => 'reset');
       });
+      document.addEventListener('input', event => { if (event.target.matches('[data-arm-name]')) nameSkirmisher(event.target); });
       document.addEventListener('change', event => {
+        if (event.target.matches('[data-arm-name]')) { renderUnits(); renderScoutingWarband(); }
         const select = event.target.closest('[data-arm-add]'), map = event.target.closest('[data-arm-map]');
         if (map) remapSkirmisher(map);
         if (select?.value) changeSkirmishGear(select, (entries,catalog) => {
@@ -6708,7 +6749,7 @@
       function scoutingCostMidpoint(cost) { return (Number(cost.min || 0) + Number(cost.max || 0)) / 2; }
       function scoutingCurrentWarbandCost(fitOnly = false) {
         const fights = record => !fitOnly || !heroUnavailableReason(record);
-        const heroCost = data.units.flatMap(unit => (unit.build?.command || []).filter(command => command.active && /champion/i.test(command.name_en || '') && fights(command)).map(command => ({unit,command})))
+        const heroCost = data.units.flatMap(unit => (unit.build?.command || []).filter(command => command.active && isChampion(command) && fights(command)).map(command => ({unit,command})))
           .reduce((sum,{unit,command}) => {
             const match = scoutingProfileFor(unit.build,command);
             const cost = scoutingHeroCost(match?.mapping?.profileId,unit.build,unit);
@@ -6894,15 +6935,15 @@
       function musterSides(campaign) { return [['a',campaign.challengerId],['b',campaign.challengedId]].map(([side,rosterId]) => ({ side, rosterId, name:challengeSideName(campaign,side) })).filter(entry => rosterById(entry.rosterId)); }
       function musterCost(rosterId) { return Math.round(withRoster(rosterId, () => scoutingCurrentWarbandCost(true))); }
       function mookMusterMarkup(campaign, index) {
-        const key = campaignBattleKey(campaign,index), sides = musterSides(campaign).map(entry => ({ ...entry, cost:musterCost(entry.rosterId) }));
+        const sides = musterSides(campaign).map(entry => ({ ...entry, cost:musterCost(entry.rosterId) }));
         const target = Number(campaign.musterTargets?.[index]) || Math.max(500,...sides.map(entry => Math.ceil(entry.cost / 10) * 10));
         const gap = sides.length === 2 ? sides[0].cost - sides[1].cost : 0;
         const verdict = Math.abs(gap) <= target * .05 ? 'The two sides are evenly matched.' : `${sides[gap > 0 ? 0 : 1].name} has ${Math.abs(gap)} gc more on the table.`;
         const cards = sides.map(({ rosterId, name, cost }) => withRoster(rosterId, () => {
-          const people = scoutingBattleParticipants(), mooks = new Set((data.scoutingHenchmen || []).filter(group => group.mookFor === key).map(group => `henchman-${group.id}`));
-          return `<section class="battle-mode-unit"><h3><span>${safe(name)}</span> <span class="hero-chip">${cost} gc</span></h3><ul class="mook-list">${people.map(person => `<li${person.unavailable ? ' class="is-absent"' : ''}><span>${safe(person.title)}</span><small>${person.unavailable ? `Absent · ${safe(person.unavailable)}` : mooks.has(person.key) ? 'New mooks' : safe(person.type)}</small></li>`).join('') || '<li>Nobody yet.</li>'}</ul></section>`;
+          const people = scoutingBattleParticipants();
+          return `<section class="battle-mode-unit"><h3><span>${safe(name)}</span> <span class="hero-chip">${cost} gc</span></h3><ul class="mook-list">${people.map(person => `<li${person.unavailable ? ' class="is-absent"' : ''}><span>${safe(person.title)}</span><small>${person.unavailable ? `Absent · ${safe(person.unavailable)}` : safe(person.type)}</small></li>`).join('') || '<li>Nobody yet.</li>'}</ul></section>`;
         })).join('');
-        const added = sides.some(({ rosterId }) => withRoster(rosterId, () => (data.scoutingHenchmen || []).some(group => group.mookFor === key)));
+        const added = sides.some(({ rosterId }) => withRoster(rosterId, () => (data.scoutingHenchmen || []).length > 0));
         return `<section class="mook-muster"><h3>Round up some mooks</h3><p>Roll random henchmen for both warbands until each is worth as much as the other. Heroes who are missing this battle aren’t counted.</p>
           <div class="mook-controls"><div class="field"><label for="musterTarget">Worth of each side (gc)</label><input id="musterTarget" type="number" min="1" step="10" value="${target}"></div><button type="button" class="button primary" data-muster="roll" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Round up some mooks</button>${added ? `<button type="button" class="button ghost" data-muster="clear" data-stage="${index}">Send them home</button>` : ''}</div>
           <p class="mook-verdict" role="status">${safe(verdict)}</p><div class="battle-duel">${cards}</div></section>
@@ -6916,7 +6957,7 @@
           campaign.mustered = { ...campaign.mustered, [index]:action === 'start' };
           saveChallengeBook(); openCampaignBattle(index); $('#battleModeContent').scrollTop = 0; return;
         }
-        if (action === 'clear') musterSides(campaign).forEach(({ rosterId }) => withRoster(rosterId, () => { data.scoutingHenchmen = (data.scoutingHenchmen || []).filter(group => group.mookFor !== key); }));
+        if (action === 'clear') musterSides(campaign).forEach(({ rosterId }) => withRoster(rosterId, () => { data.scoutingHenchmen = []; data.scoutingOrder = (data.scoutingOrder || []).filter(key => !String(key).startsWith('henchman-')); }));
         if (action === 'roll') {
           const target = Number($('#musterTarget').value);
           if (!Number.isFinite(target) || target < 1) { toast('Enter a cost above 0 gc'); return; }
@@ -6964,7 +7005,7 @@
           typeRoll.disabled = !diceCandidates.length;
         }
         const heroes = data.units.flatMap(unit => (unit.build?.command || []).flatMap((command,commandIndex) =>
-          command.active && /champion/i.test(command.name_en || '') ? [{ unit, command, commandIndex, match:scoutingProfileFor(unit.build,command) }] : []));
+          command.active && isChampion(command) ? [{ unit, command, commandIndex, match:scoutingProfileFor(unit.build,command) }] : []));
         const lowHammerWizardUnit = data.units.find(unit => unit.build?.lowHammerWizard);
         const lowHammerWizard = lowHammerWizardUnit?.build?.lowHammerWizard;
         const lowHammerWizardProxy = lowHammerWizard && lowHammerWizardProxyFor(lowHammerWizard,lowHammerWizardUnit.build.army || data.builder.army);
@@ -7026,7 +7067,7 @@
           const equipmentMarkup = group.equipment?.length ? `<p class="scout-henchman-equipment"><strong>Old World selected gear → Mordheim mapping (per model):</strong> ${group.equipment.map(item => `${safe(item.oldWorldName)} → ${safe(item.equivalent)}${Number.isFinite(item.costMin) && Number.isFinite(item.costMax) ? ` (${safe(scoutingFormatCost({min:item.costMin,max:item.costMax,count:1}) + ' per model')})` : ' (price unavailable)'}`).join(' · ')}${group.unpricedEquipmentCount ? ` · ${Number(group.unpricedEquipmentCount)} mapped item${group.unpricedEquipmentCount === 1 ? '' : 's'} without a fixed price excluded from the estimate` : ''}</p>` : `<p class="scout-henchman-equipment">No mapped equipment selected on the Old World unit.${group.unpricedEquipmentCount ? ` ${Number(group.unpricedEquipmentCount)} mapped item${group.unpricedEquipmentCount === 1 ? '' : 's'} without a fixed price excluded from the estimate.` : ''}</p>`;
           const groupCost = { min:Number(group.costMin || 0),max:Number(group.costMax || 0),count:1 };
           const cardKey = `henchman-${group.id}`;
-          return { key:cardKey, markup:`<article class="scout-henchman-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3>${safe(group.equivalent)} × ${Number(group.size || 1)}</h3><span class="scout-type-tag henchman">Henchman</span></div><p class="scout-card-source">${safe(group.sourceName)}</p></div><span class="scout-cost-badge" title="${safe(scoutingFormatCost(groupCost))}" aria-label="Henchman group cost ${safe(scoutingFormatCost(groupCost))}">${safe(scoutingCostBadge(groupCost))}<small>gc</small></span></div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(group.equipment))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(group.equivalent)} × ${Number(group.size || 1)}">View details</button><template data-scout-details><div class="scout-card-detail-content"><div class="scout-card-actions"><button class="button danger small no-print" type="button" data-action="remove-scouting-henchman" data-id="${safe(group.id)}">Remove group</button></div><p class="scout-equivalent"><strong>Mordheim henchmen:</strong> ${safe(profile?.warband || 'Mapped warband')} · Hire and equipment: ${safe(scoutingFormatCost(groupCost))}</p>${statsMarkup}${equipmentMarkup}${group.mappingNote ? `<p class="scout-note">${safe(group.mappingNote)}</p>` : ''}</div></template></article>` };
+          return { key:cardKey, markup:`<article class="scout-henchman-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3>${safe(henchmenGroupTitle(group))}</h3><span class="scout-type-tag henchman">Henchman</span></div><p class="scout-card-source">${henchmenGroupName(group) ? `${safe(group.equivalent)} · ` : ''}${safe(group.sourceName)}</p></div><span class="scout-cost-badge" title="${safe(scoutingFormatCost(groupCost))}" aria-label="Henchman group cost ${safe(scoutingFormatCost(groupCost))}">${safe(scoutingCostBadge(groupCost))}<small>gc</small></span></div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(group.equipment))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(henchmenGroupTitle(group))}">View details</button><template data-scout-details><div class="scout-card-detail-content"><div class="scout-card-actions"><button class="button danger small no-print" type="button" data-action="remove-scouting-henchman" data-id="${safe(group.id)}">Remove group</button></div><p class="scout-equivalent"><strong>Mordheim henchmen:</strong> ${safe(profile?.warband || 'Mapped warband')} · Hire and equipment: ${safe(scoutingFormatCost(groupCost))}</p>${statsMarkup}${equipmentMarkup}${group.mappingNote ? `<p class="scout-note">${safe(group.mappingNote)}</p>` : ''}</div></template></article>` };
         });
         const lowHammerWizardMarkup = lowHammerWizard ? (() => {
           const equivalent = lowHammerWizardProfile?.matchedModel ? singularModelName(lowHammerWizardProfile.matchedModel) : 'Unassigned Mordheim wizard proxy';

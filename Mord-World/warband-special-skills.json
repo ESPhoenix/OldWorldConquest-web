@@ -65,7 +65,8 @@
       "warbands": [
         "dwarf-treasure-hunters",
         "dwarf-rangers",
-        "sons-of-hashut"
+        "sons-of-hashut",
+        "black-dwarfs"
       ]
     },
     "resource-hunter": {
@@ -74,7 +75,8 @@
       "effect": "Changes one Exploration die by 1, up or down.",
       "warbands": [
         "dwarf-treasure-hunters",
-        "dwarf-rangers"
+        "dwarf-rangers",
+        "black-dwarfs"
       ]
     },
     "true-grit": {
@@ -84,7 +86,8 @@
       "warbands": [
         "dwarf-treasure-hunters",
         "dwarf-rangers",
-        "sons-of-hashut"
+        "sons-of-hashut",
+        "black-dwarfs"
       ]
     },
     "thick-skull": {
@@ -94,7 +97,8 @@
       "warbands": [
         "dwarf-treasure-hunters",
         "dwarf-rangers",
-        "sons-of-hashut"
+        "sons-of-hashut",
+        "black-dwarfs"
       ]
     },
     "dwarf-combat-master": {
@@ -111,7 +115,8 @@
       "effect": "Troll Slayers only. Doubles Attacks on the turn it charges, at −1 to hit.",
       "warbands": [
         "dwarf-treasure-hunters-slayer",
-        "dwarf-rangers-slayer"
+        "dwarf-rangers-slayer",
+        "pit-fighters-slayer"
       ]
     },
     "monster-slayer": {
@@ -120,7 +125,8 @@
       "effect": "Troll Slayers only. Always wounds on a 4+ whatever the target’s Toughness, or better if its Strength allows.",
       "warbands": [
         "dwarf-treasure-hunters-slayer",
-        "dwarf-rangers-slayer"
+        "dwarf-rangers-slayer",
+        "pit-fighters-slayer"
       ]
     },
     "berserker": {
@@ -129,7 +135,8 @@
       "effect": "Troll Slayers only. +1 to hit on the turn it charges.",
       "warbands": [
         "dwarf-treasure-hunters-slayer",
-        "dwarf-rangers-slayer"
+        "dwarf-rangers-slayer",
+        "pit-fighters-slayer"
       ]
     },
     "ard-ead": {
@@ -206,7 +213,8 @@
       "category": "Special",
       "effect": "Living enemies are −1 to hit it in hand-to-hand combat. It can’t carry open flames, and fire attacks hit it at +1 Strength.",
       "warbands": [
-        "ostlander"
+        "ostlander",
+        "horned-hunters"
       ]
     },
     "taunt": {
@@ -222,7 +230,8 @@
       "category": "Special",
       "effect": "Ordinary animals never attack it, and up to two of its wardogs don’t count towards the warband’s size.",
       "warbands": [
-        "ostlander"
+        "ostlander",
+        "horned-hunters"
       ]
     },
     "blood-oath": {
@@ -311,7 +320,10 @@
         "dark-elves",
         "shadow-warriors",
         "lizardmen-skink",
-        "night-goblins"
+        "night-goblins",
+        "horned-hunters",
+        "night-goblins-web",
+        "skaven-eshin"
       ]
     },
     "master-of-poisons": {
@@ -336,7 +348,9 @@
       "effect": "Enemies halve their Initiative when trying to spot it while hidden.",
       "warbands": [
         "hochland-bandits",
-        "shadow-warriors"
+        "shadow-warriors",
+        "horned-hunters",
+        "night-goblins-web"
       ]
     },
     "jump-back": {
@@ -449,7 +463,8 @@
       "category": "Special",
       "effect": "Use at the start of a turn: +1 Attack and +D3\" movement that turn, then takes D3 Strength 3 hits with no armour save.",
       "warbands": [
-        "skaven-pestilens"
+        "skaven-pestilens",
+        "skaven-eshin"
       ]
     },
     "censer-bearer": {
@@ -798,6 +813,286 @@
       "warbands": [
         "sons-of-hashut"
       ]
+    },
+    "sand-worm": {
+      "name": "Sand Worm",
+      "category": "Special",
+      "effect": "May hide in open ground by burying itself in sand. No use inside buildings.",
+      "warbands": [
+        "arabian-tomb-raiders"
+      ]
+    },
+    "hit-and-run": {
+      "name": "Hit and Run",
+      "category": "Special",
+      "effect": "May run and still shoot, at −2 to hit instead of the usual −1 for moving.",
+      "warbands": [
+        "arabian-tomb-raiders"
+      ]
+    },
+    "weather-tolerant": {
+      "name": "Weather Tolerant",
+      "category": "Special",
+      "effect": "Ignores the effects of heat and other weather.",
+      "warbands": [
+        "arabian-tomb-raiders"
+      ]
+    },
+    "master-trapper": {
+      "name": "Master Trapper",
+      "category": "Special",
+      "effect": "Its trip wires reach 4\", and its traps go off on a 2+.",
+      "warbands": [
+        "horned-hunters"
+      ]
+    },
+    "pathfinder": {
+      "name": "Pathfinder",
+      "category": "Special",
+      "effect": "Roll one extra D6 when exploring. Only one per warband.",
+      "warbands": [
+        "horned-hunters"
+      ]
+    },
+    "sea-shanty-singer": {
+      "name": "Sea Shanty Singer",
+      "category": "Special",
+      "effect": "At the start of its combat phase, one living enemy in base contact must pass a Leadership test or lose 1 Attack that turn.",
+      "warbands": [
+        "pirates"
+      ]
+    },
+    "sea-legs": {
+      "name": "Sea Legs",
+      "category": "Special",
+      "effect": "Ignores the hits from a fall on a 4+, and may re-roll the Initiative test to avoid falling when knocked down or stunned near an edge.",
+      "warbands": [
+        "pirates"
+      ]
+    },
+    "cutlass-master": {
+      "name": "Cutlass Master",
+      "category": "Special",
+      "effect": "With a sword, parries on a roll equal to the hit roll as well as higher, while in cover, in a building or within 2\" of terrain.",
+      "warbands": [
+        "pirates"
+      ]
+    },
+    "booming-voice": {
+      "name": "Booming Voice",
+      "category": "Special",
+      "effect": "Captain only. Once a turn, a pirate within 8\" re-rolls a failed test to stay in combat or to stop running. The Captain must be standing and out of combat.",
+      "warbands": [
+        "pirates"
+      ]
+    },
+    "hardy-constitution": {
+      "name": "Hardy Constitution",
+      "category": "Special",
+      "effect": "Turns a critical hit against it into a normal wound on a 5+.",
+      "warbands": [
+        "pirates"
+      ]
+    },
+    "swashbuckler": {
+      "name": "Swashbuckler",
+      "category": "Special",
+      "effect": "At the end of any combat phase, may pass a Leadership test to make a normal move out of combat without being struck.",
+      "warbands": [
+        "pirates"
+      ]
+    },
+    "bulging-biceps": {
+      "name": "Bulging Biceps",
+      "category": "Special",
+      "effect": "Heavy weapons keep their Strength bonus in every round of combat, not only the first.",
+      "warbands": [
+        "pit-fighters"
+      ]
+    },
+    "force-of-will": {
+      "name": "Force of Will",
+      "category": "Special",
+      "effect": "When taken out of action, gets back up on a D6 equal to or under its Toughness. It must keep passing each round at a further −1, and the second time it is out for good.",
+      "warbands": [
+        "pit-fighters"
+      ]
+    },
+    "arms-master": {
+      "name": "Arms Master",
+      "category": "Special",
+      "effect": "Ignores the “difficult to use” rule, so it can pair any weapon with a buckler or a second weapon.",
+      "warbands": [
+        "pit-fighters"
+      ]
+    },
+    "body-slam": {
+      "name": "Body Slam",
+      "category": "Special",
+      "effect": "When it charges, may swap its attacks for a single one at +1 Strength and +1 to hit, with no weapon bonuses. It is a critical hit on a 5+.",
+      "warbands": [
+        "pit-fighters"
+      ]
+    },
+    "grizzled-veteran": {
+      "name": "Grizzled Veteran",
+      "category": "Special",
+      "effect": "Immune to all psychology.",
+      "warbands": [
+        "pit-fighters"
+      ]
+    },
+    "skink-hunter": {
+      "name": "Skink Hunter",
+      "category": "Special",
+      "effect": "Always strikes first against Skinks in the first round of combat.",
+      "warbands": [
+        "amazons-lustria"
+      ]
+    },
+    "elixir-of-life": {
+      "name": "Elixir of Life",
+      "category": "Special",
+      "effect": "After a battle, may re-roll one Serious Injury roll and must keep the second result.",
+      "warbands": [
+        "amazons-lustria"
+      ]
+    },
+    "mesmerising-dance": {
+      "name": "Mesmerising Dance",
+      "category": "Special",
+      "effect": "Enemies in base contact must pass a Leadership test each turn or they cannot attack. No effect on Lizardmen or Undead.",
+      "warbands": [
+        "amazons-lustria"
+      ]
+    },
+    "savage-fury": {
+      "name": "Savage Fury",
+      "category": "Special",
+      "effect": "+1 Attack when it charges, and immune to Fear and charm effects.",
+      "warbands": [
+        "amazons-lustria"
+      ]
+    },
+    "concealment": {
+      "name": "Concealment",
+      "category": "Special",
+      "effect": "While it hides in jungle, enemies spot it at only half the usual range.",
+      "warbands": [
+        "amazons-lustria"
+      ]
+    },
+    "fungus-farmer": {
+      "name": "Fungus Farmer",
+      "category": "Special",
+      "effect": "Instead of searching for a rare item, picks D3−1 Mad Cap Mushrooms. They must be used in the next battle and can’t be sold.",
+      "warbands": [
+        "night-goblins-web"
+      ]
+    },
+    "netter-squig": {
+      "name": "Netter",
+      "category": "Special",
+      "effect": "When charged, may throw its net to cut the charge by D6\". The charge fails if it no longer reaches. The net is used up.",
+      "warbands": [
+        "night-goblins-web"
+      ]
+    },
+    "ride-squig": {
+      "name": "Ride Squig",
+      "category": "Special",
+      "effect": "May ride one of the warband’s squigs. Hits strike the rider on a 1–2 and the squig on a 3–6. On a double or triple for movement, it must roll its Strength or less on a D6 to stay on.",
+      "warbands": [
+        "night-goblins-web"
+      ]
+    },
+    "sneaky-git-ambush": {
+      "name": "Sneaky Git",
+      "category": "Special",
+      "effect": "May charge from hiding at an enemy it can’t see, with no Initiative test and no 4\" limit. The target fights the first round at half Weapon Skill and Initiative.",
+      "warbands": [
+        "night-goblins-web"
+      ]
+    },
+    "chaos-engineer": {
+      "name": "Chaos Engineer",
+      "category": "Special",
+      "effect": "+3 when searching for Chaos armour or obsidian weapons, ignoring the Gift of Chaos rule. It can never wear Chaos armour itself.",
+      "warbands": [
+        "black-dwarfs"
+      ]
+    },
+    "tyrant": {
+      "name": "Tyrant",
+      "category": "Special",
+      "effect": "Leader only. Failed Rout tests can be re-rolled while it is standing. If it goes out of action, the warband must test at once.",
+      "warbands": [
+        "black-dwarfs"
+      ]
+    },
+    "sign-of-sigmar": {
+      "name": "Sign of Sigmar",
+      "category": "Special",
+      "effect": "Possessed and Undead opponents lose one attack against it in the first round of combat, to a minimum of 1.",
+      "warbands": [
+        "sisters-of-sigmar"
+      ]
+    },
+    "protection-of-sigmar": {
+      "name": "Protection of Sigmar",
+      "category": "Special",
+      "effect": "A spell that would affect it is cancelled on a 4+, for everyone it would have affected.",
+      "warbands": [
+        "sisters-of-sigmar"
+      ]
+    },
+    "utter-determination": {
+      "name": "Utter Determination",
+      "category": "Special",
+      "effect": "Matriarch only. Failed Rout tests can be re-rolled.",
+      "warbands": [
+        "sisters-of-sigmar"
+      ]
+    },
+    "righteous-fury": {
+      "name": "Righteous Fury",
+      "category": "Special",
+      "effect": "Hates Skaven, Undead, Possessed, Beastmen, Dark Elves and every other evil warband.",
+      "warbands": [
+        "sisters-of-sigmar"
+      ]
+    },
+    "absolute-faith": {
+      "name": "Absolute Faith",
+      "category": "Special",
+      "effect": "May re-roll Fear tests, and never tests for fighting alone against several opponents.",
+      "warbands": [
+        "sisters-of-sigmar"
+      ]
+    },
+    "tail-fighting": {
+      "name": "Tail Fighting",
+      "category": "Special",
+      "effect": "Holds a shield, knife or sword in its tail, for +1 Attack with that weapon or +1 to its armour save.",
+      "warbands": [
+        "skaven-eshin"
+      ]
+    },
+    "wall-runner": {
+      "name": "Wall Runner",
+      "category": "Special",
+      "effect": "Climbs walls and other sheer surfaces without an Initiative test.",
+      "warbands": [
+        "skaven-eshin"
+      ]
+    },
+    "art-of-silent-death": {
+      "name": "Art of Silent Death",
+      "category": "Special",
+      "effect": "Fights unarmed with no penalty and +1 Attack, and causes critical hits on a 5–6 to wound. With Fighting Claws the bonus is +2 Attacks.",
+      "warbands": [
+        "skaven-eshin"
+      ]
     }
   },
   "listsByProfile": {
@@ -821,7 +1116,17 @@
       "lizardmen-saurus"
     ],
     "bretonnians-0-3-squires": [],
-    "merchant-caravans-0-2-knights-vanguard": []
+    "merchant-caravans-0-2-knights-vanguard": [],
+    "dwarf-rangers-0-2-dwarf-troll-slayers": [
+      "dwarf-rangers",
+      "dwarf-rangers-slayer"
+    ],
+    "lizardmen-1-skink-priest": [
+      "lizardmen-skink"
+    ],
+    "pit-fighters-0-1-dwarf-troll-slayer": [
+      "pit-fighters-slayer"
+    ]
   },
   "wizards": {
     "warlock": {
