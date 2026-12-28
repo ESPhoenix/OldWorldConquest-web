@@ -1,0 +1,111 @@
+/*
+ * The boon each region gives its holder at the next escalation, and the lore behind it.
+ * Every region has one fixed boon. Run `npm run maps` after editing.
+ *
+ * Boons are defined in BOONS. `slot` boons let the army recruit one more unit of that category;
+ * `item` boons let it add one magic item of those types (as named in the army builder's magic-items.json).
+ */
+
+export const BOONS = {
+  rare:    { label:'Rare slot',              icon:'h-keep',   slot:'rare',    short:'+1 Rare unit',             effect:'Recruit one extra Rare unit.' },
+  special: { label:'Special slot',           icon:'h-tent',   slot:'special', short:'+1 Special unit',          effect:'Recruit one extra Special unit.' },
+  arms:    { label:'Magic weapon or armour', icon:'h-anvil',  item:'arms',    short:'+1 magic weapon or armour', effect:'Give one unit a magic weapon or magic armour.', types:['weapon','armor','armor-mages','weapon-runes','ranged-weapon-runes','armor-runes'] },
+  arcane:  { label:'Enchanted or arcane item', icon:'h-tower', item:'arcane', short:'+1 enchanted or arcane item', effect:'Give one unit an enchanted item, arcane item or talisman.', types:['enchanted-item','arcane-item','talisman','talismanic-runes','engineering-runes','incantation-scroll'] },
+  banner:  { label:'Magic banner',           icon:'h-banner', item:'banner',  short:'+1 magic banner',          effect:'Give one unit a magic banner.', types:['banner','banner-runes','daemonic-icon-common','daemonic-icon-khorne','daemonic-icon-nurgle','daemonic-icon-slaanesh','daemonic-icon-tzeentch'] },
+};
+
+export const REGION_BOONS = {
+  empire: {
+    nordland:   ['special','The sea-wolves come with every autumn tide, and every autumn the men of Nordland meet them in the surf. Those who live to see winter are fit for any general’s line, and few of them have a home left to return to.'],
+    ostland:    ['arcane','Wyrdstone still glitters in the gutters of Mordheim. Men who creep out of that accursed city with their wits intact seldom come empty-handed, and they rarely ask what a trinket does before they sell it.'],
+    middenland: ['banner','In the Temple of Ulric the Eternal Flame has never guttered. A standard passed through its cold white heart does not burn, but the wolves of the Drakwald fall silent when it is carried by.'],
+    hochland:   ['special','A Hochlander learns to shoot before he learns to pray. In the shadow of the Middle Mountains the slow go hungry and the careless are eaten, so an army that winters here never wants for keen-eyed killers.'],
+    talabecland:['banner','The foresters of Talabheim cut one banner pole each year, from an oak that Taal himself has struck with lightning. They say an army that marches beneath it cannot lose its way, nor its nerve.'],
+    reikland:   ['arcane','By night strange lights burn above the Colleges of Magic. The wizards of Altdorf guard their secrets jealously, but even a Magister has debts, and even a sealed vault has a doorkeeper who drinks.'],
+    stirland:   ['arms','The barrow-kings of Stirland were laid to rest with the blades they carried beside Sigmar. The peasants know which mounds lie open. They also know why nobody goes back for the rest.'],
+    sylvania:   ['rare','No bell tolls in Sylvania, for there are none left alive to ring it. Yet there are things in the crypts below Drakenhof that will march for any master bold enough to wake them, and foolish enough to try.'],
+    averland:   ['special','The horse-lords of Averland have ridden against the greenskins since before there was an Empire. Their stables are the envy of the south, and an army with a full purse and a full muster-roll may take its pick.'],
+    wissenland: ['rare','The furnaces of Nuln burn day and night, and the river runs black with their leavings. Here the great guns are cast and blessed and given names, and here a conqueror may demand the finest of them.'],
+  },
+  bretonnia: {
+    couronne:   ['banner','In the great chapel of Couronne the damsels stitch by candlelight, and never speak of what they see in the thread. It is said no banner woven there has fallen while a true heart held it aloft.'],
+    lyonesse:   ['arcane','Mousillon rots beside the sea, shunned by all honest folk. Its hovels hide the relics of a dukedom damned, and there is always some leering hedge-witch who will part with one for a handful of silver.'],
+    arden:      ['rare','Something vast moves among the oldest trees of Arden. The charcoal-burners leave it offerings and do not look up. It has been known to follow an army it favours, and to eat one it does not.'],
+    gisoreux:   ['arms','Montfort has held the pass against orc and Empire alike for a thousand years. Its smiths beat grudges into the steel with every hammer-blow, and its armouries have never yet been emptied.'],
+    bordeleaux: ['banner','The first Grail chapel stands on the cliffs of Bordeleaux, where Marcus knelt before the Lady. Colours laid upon its altar through one night of vigil are never again quite of this world.'],
+    bastonne:   ['arms','Gilles slew the dragon Smearghus and wore its hide until he died. Every smithy in Bastonne swears it owns one of the scales. A few of them are telling the truth.'],
+    parravon:   ['special','Pegasi nest among the crags of Parravon, proud beasts that throw a hundred riders for every one they suffer. Those who master them look down upon the rest of the world, and rarely let it forget.'],
+    chalons:    ['special','Many a knight has ridden into Châlons on an errand of valour and never found the road home. They live there still, half wild and wholly fearless, and will follow any lord who offers them a worthy death.'],
+    carcassonne:['special','The shepherds of Carcassonne count orcs as other men count sheep. Born to the mountain watch and blooded before their beards grow, they have forgotten more of war than most armies ever learn.'],
+    'athel-loren':['rare','When the trees of Athel Loren go to war, the earth itself recoils. No mortal commands them. But the forest remembers its friends, and it has been known to lend them something terrible.'],
+  },
+  badlands: {
+    'border-princes':['special','Every rogue, deserter and disgraced knight in the Old World comes at last to the Border Princes. Pay them well and they will fight like heroes. Pay them late and they will fight for somebody else.'],
+    'black-fire-pass':['banner','Here Sigmar broke the greenskin horde, and here men and dwarfs first bled beneath a single standard. Any banner raised upon that ground still stirs, even when there is no wind.'],
+    'silver-road':['arms','The forges of Karaz-a-Karak have not cooled since the ancestors walked. A dwarf will not sell his grandfather’s axe, but he may lend it to settle a grudge, and he will remember to ask for it back.'],
+    'barak-varr': ['rare','Ironclads crouch at anchor in the vast sea-cave of Barak Varr. The Engineers’ Guild disapproves of most of what is built in its workshops, which is how one knows that it works.'],
+    'blood-river':['banner','So many tribes have died along the Blood River that its mud is more bone than earth. Their tattered standards still jut from the shallows, and some have drunk deep enough to grow a hunger of their own.'],
+    'death-pass': ['arcane','Below Karak Eight Peaks lie halls no lamp has lit for three thousand years. Goblins, ratmen and dwarfs all bleed for the treasures left there, and now and then one of them reaches the surface.'],
+    'the-badlands':['rare','The biggest and the worst come down to the Stinking Waterhole to drink. Anyone still standing there at sundown has earned the right to pick a fight with them, and perhaps to lead them to a better one.'],
+    'karak-azul': ['arms','King Kazador’s smiths are the finest in the world, and the angriest. Ever since the greenskins dishonoured his hall they have forged weapons for one purpose only, and they care little who swings them.'],
+    marshes:      ['arcane','Pale lights drift over the Marshes of Madness, and those who follow them are not seen again. Those who wait until dawn, and dig where the lights went down, have found stranger things than bodies.'],
+  },
+  kislev: {
+    'northern-wastes':['rare','Under a sky the colour of an old wound, the Dark Gods watch and are amused. What crawls out of the Wastes is seldom sane and never safe, but it is always, always strong.'],
+    'troll-country':['rare','There is nothing to eat in Troll Country except what else is looking for food. Beasts that thrive here can be driven south with fire and goaded into battle, provided that somebody else goes first.'],
+    praag:        ['arcane','Since the Great War the stones of Praag have wept and whispered. The city’s wise men wall up the worst of what they find. The rest is sold by night, wrapped in prayer-strips, to those who do not listen.'],
+    goromadny:    ['arms','Karak Vlag was taken whole by the winds of Chaos, and was gone two hundred years. The hold is silent now, but its armouries were full on the day it vanished, and dwarf work does not rust.'],
+    erengrad:     ['special','The docks of Erengrad breed hard folk. They have burned under Norscan raids more times than their priests can count, and each time they built the walls again out of the raiders’ own ships.'],
+    'kislev-city':['banner','The Tzarina’s ice witches breathe upon the cloth, and frost spreads across it in the shape of a bear. It never thaws. Soldiers who march behind it no longer feel the cold, or much of anything else.'],
+    'eastern-oblast':['special','The Ungol say that a man on foot is only half born. Out on the eastern steppe they ride before they walk, shoot before they speak, and sing about it for ever afterwards.'],
+    'southern-oblast':['arms','Ursun’s priests bury their finest weapons beneath the birches, that the Bear God might sharpen them while he sleeps. To dig one up is blasphemy. To dig one up and win with it is devotion.'],
+  },
+  ulthuan: {
+    nagarythe: ['special','The Shadow Warriors have no home but the ruin their cousins made of it. They do not take prisoners, nor sing, nor sleep soundly, and they will stand beside anyone who hates as well as they do.'],
+    chrace:    ['special','No Chracian is counted grown until he has slain a white lion alone and taken its pelt. The Phoenix King draws his own guard from this rugged land. Whoever holds it may draw from the same well.'],
+    cothique:  ['rare','The mariners of Cothique have hauled horrors out of the northern deep since the Sundering. Not all of them were killed. Some were chained, and fed, and taught to hate the right people.'],
+    avelorn:   ['banner','In the Everqueen’s glades the very leaves lean down to listen. Her handmaidens weave them into banners that never fade, and wounded warriors who look upon one remember every spring they have ever seen.'],
+    saphery:   ['arcane','The White Tower of Hoeth holds more wisdom than all the libraries of men. Its Loremasters part with their treasures rarely and with visible regret, as one might hand a candle to a child.'],
+    yvresse:   ['banner','When Grom the Paunch burned his way to Tor Yvresse, the Warden raised a lone standard above the last waystone, and the mist itself came to its aid. The mist has not forgotten how.'],
+    eataine:   ['arms','The armouries of Lothern equip the finest fleet in the world. Every blade is oiled, every suit of mail numbered, and a few of them were old when the first king of men was learning to use a stick.'],
+    caledor:   ['arms','At Vaul’s Anvil the priests of the smith-god work blind, for they have given their eyes to their craft. What they draw from the volcano’s heart takes a century to make, and a moment to end a war.'],
+    tiranoc:   ['rare','The sea took the best of Tiranoc in a single night. Its princes still harness their chariots at low tide and race the waves over their fathers’ drowned halls, daring the ocean to try again.'],
+    ellyrion:  ['arcane','The horse-lords of Ellyrion speak a tongue older than spells. Charms braided into their steeds’ manes have turned aside arrows, dragonfire and, on one famous occasion, bad advice.'],
+  },
+  lustria: {
+    'creeping-jungle':['special','The trail south is marked by the bones of those who took it. Men who have walked it twice are worth their weight in Lustrian gold, which is as well, for that is what they charge.'],
+    skeggi:      ['arms','Losteriksson’s folk crossed an ocean with nothing but axes and ill manners. In the longhouses of Skeggi hang the blades that won them a continent’s worth of enemies, and every one has been blooded.'],
+    'vampire-coast':['rare','Luthor Harkon is quite mad, and commands a fleet that has not drawn breath in centuries. He has cannon, leviathans and time to spare, and on certain nights he can be persuaded to share.'],
+    'green-mist':['arcane','The mist about Xlanhuapec is not weather. It is a spell, spoken once by a slann and never ended. Things left in it overnight come back changed, and hum faintly when the moons are full.'],
+    tlaxtlan:    ['special','You will not see the chameleon skinks of Tlaxtlan. You may see a leaf tremble, or a companion fall with a dart in his throat. It is far better to have them on your side of the clearing.'],
+    'spine-of-sotek':['banner','When Sotek came, he came as a serpent of fire across the sky, and the ratmen burned. The skinks paint his likeness in the blood of their foes. The paint has never been known to dry.'],
+    itza:        ['arcane','Lord Kroak has been dead for seven thousand years and has not yet stopped casting. Gold plaques heaped about his relic-throne hum with his displeasure, and even the least of them could unmake a tower.'],
+    headhunters: ['arms','The hunters of these jungles take a trophy from every worthy kill, and hang it where the next one will see. Among the skulls are blades from every land under the sun. None of their owners needs them now.'],
+    'turtle-isles':['rare','What the tide leaves on these beaches it means to come back for. Great shelled beasts haul themselves ashore beneath the monoliths, and the saurus have long known the drumbeat that rouses them to war.'],
+    quetza:      ['banner','Clan Pestilens hung its rotting banners from the temples of Quetza, and the city died of looking at them. A few still flap there, thick with flies. Only the desperate would carry one. Many have.'],
+  },
+  nehekhara: {
+    araby:         ['arcane','In the souks of Al Haikk one may buy a carpet that flies, a lamp that whispers or a curse for one’s mother-in-law. The merchants swear that all of it is genuine. Regrettably, some of it is.'],
+    'great-desert':['special','The desert kills the weak by noon and the foolish by nightfall. The riders who make their home among its dunes are neither, and will guide, scout and slit throats for anyone who holds the wells.'],
+    zandri:        ['rare','The war-fleets of Zandri once made half the world pay tribute. Their colossal figureheads still stand knee-deep in the silt with weapons drawn, awaiting a command that has never been withdrawn.'],
+    khemri:        ['banner','Settra ordered that his icons be carried to the ends of the earth, and Settra did not say when to stop. The standards of Khemri have flown for four thousand years, and the dead still straighten when they pass.'],
+    numas:         ['special','The living nomads of Numas believe their dead prince to be a god, and he has never seen cause to correct them. They fight with a zealot’s joy, for they have already met what waits beyond.'],
+    nagashizzar:   ['rare','Nagash raised his fortress over a mountain of warpstone and drank deep of its poison. The Cursed Pit has not run dry. Whatever is lowered into it comes back larger, and no longer answers to its name.'],
+    lahmia:        ['arcane','Neferata’s handmaidens fled Lahmia with its secrets, but they could not carry everything. Behind the temple’s fallen doors lie phials, mirrors and rings, all of them beautiful and none of them harmless.'],
+    quatar:        ['banner','A whole host of kings sleeps along the Charnel Valley, and every one was buried with his standard. When the wind turns, the hundreds stir together, and the living find that they have begun to march in step.'],
+    lybaras:       ['arms','The engineers of Lybaras worshipped the asp and the plumb-line alike. Their blades were folded by moonlight, quenched in venom and balanced to a hair, and High Queen Khalida herself has used no other.'],
+    'ka-sabar':    ['arms','In Ka-Sabar men learned to work bronze while the rest of the world was still sharpening flint. The mines are quiet and the smiths long embalmed, but the dead do keep their tools in excellent order.'],
+  },
+  cathay: {
+    'western-bastion':['special','A sentry on the Great Bastion serves until he dies, and here at the wind-scoured end of the wall that is rarely long. Those who last a year at the Snake Gate fear nothing that walks.'],
+    'nan-gau':      ['arms','All night the hammers of Nan-Gau ring out along the wall. The Storm Dragon demands perfection of her smiths, and breaks with her own claws any blade that falls short of it.'],
+    'plains-of-xen':['rare','Sky-lanterns rise from the Plains of Xen as big as houses, bristling with guns and hung about with bells. The crews say the view is magnificent. They do not talk about the landings.'],
+    'warpstone-desert':['arcane','Zhao Ming, the Iron Dragon, breathes the fumes of the warpstone sands and calls it study. His alchemists follow his example as best they can. Those who survive have much to sell and little hair.'],
+    riverlands:     ['banner','Every boat upon the great lake flies a prayer-flag to the river dragons. The oldest have been soaked by a thousand storms, and an army that marches beneath one is said to flow around its enemies like water.'],
+    nongchang:      ['special','The Nongchang Basin feeds an empire, and in lean years it feeds the empire’s armies with sons. Peasant levies march out of the paddies in the spring. Hard veterans march home again, though fewer.'],
+    'imperial-road':['banner','No army may approach Wei-Jin save beneath a banner sealed by the Celestial Court. The silk is embroidered with the Dragon Emperor’s own decree, and even daemons have been seen to hesitate before it.'],
+    'mount-li':     ['arcane','The merchants of Haichai trade in jade, silk and things best left at the bottom of the sea. The pirates do too, but the pirates are more honest about where they found them.'],
+    'moon-forests': ['arcane','Under the silver boughs the Monkey King’s followers laugh at emperors and wager with spirits. They have won a great many curious prizes this way, and will gamble them again with anyone who amuses them.'],
+    'jade-delta':   ['rare','Beneath Beichai stand the Terracotta Vaults, rank upon rank of giants baked from river clay. They wake for the blood of dragons, for the peril of the realm and, it is whispered, for the right bribe.'],
+  },
+};
