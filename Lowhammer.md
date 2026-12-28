@@ -87,7 +87,7 @@ Runes count as the item they are carved on, however many there are. Points for u
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
 
 ## Campaign maps
-The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
+The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. Below the map it also has the open army's name, faction, notes, battle record and personal quest.
 
 - **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
