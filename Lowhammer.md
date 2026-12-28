@@ -35,12 +35,13 @@ Create option in Old world roster builder to add the lvl 0 wizard to the roster,
 
 
 ## Campaign maps
-Challenge campaigns are fought over a map, chosen when the quests are.
+The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
 
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
-- **Old World battles decide who holds a region.** The winner takes it; a draw changes nothing. If one side already holds the region, it defends.
-- The region at stake must border land one side holds. An army with no land can strike anywhere, and a third player's regions are off limits.
-- **Mordheim battles are fought at a location inside the region at stake.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
-- Before the first challenge, each roster can claim a starting region on the Map tab.
+- **Every army on a map chooses a different starting region before anyone can issue a challenge.** Armies that aren't playing can sit out and join later.
+- **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
+- The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region. One campaign runs at a time.
+- **Whoever wins the campaign holds the region.** The last game decides the campaign. A draw leaves the region as it was.
+- **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
 
 Edit `scripts/campaign-map-sources.mjs` and run `npm run maps` to change names and locations. To move borders, edit the markers in `scripts/trace-campaign-maps.py` and trace again.
