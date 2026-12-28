@@ -40,7 +40,9 @@ The war is run from the Map tab: starting regions, challenges, the campaign and 
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
-- The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region. One campaign runs at a time.
+- The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region.
+- **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
+- Arrows show each army's marches and stay on the map: moving while the campaign runs, solid if the army won the region, dotted if it was turned back. Crossed swords mark past battles.
 - **Whoever wins the campaign holds the region.** The last game decides the campaign. A draw leaves the region as it was.
 - **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
 
