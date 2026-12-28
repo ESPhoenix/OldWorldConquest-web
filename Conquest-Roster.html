@@ -6935,15 +6935,15 @@
       function musterSides(campaign) { return [['a',campaign.challengerId],['b',campaign.challengedId]].map(([side,rosterId]) => ({ side, rosterId, name:challengeSideName(campaign,side) })).filter(entry => rosterById(entry.rosterId)); }
       function musterCost(rosterId) { return Math.round(withRoster(rosterId, () => scoutingCurrentWarbandCost(true))); }
       function mookMusterMarkup(campaign, index) {
-        const key = campaignBattleKey(campaign,index), sides = musterSides(campaign).map(entry => ({ ...entry, cost:musterCost(entry.rosterId) }));
+        const sides = musterSides(campaign).map(entry => ({ ...entry, cost:musterCost(entry.rosterId) }));
         const target = Number(campaign.musterTargets?.[index]) || Math.max(500,...sides.map(entry => Math.ceil(entry.cost / 10) * 10));
         const gap = sides.length === 2 ? sides[0].cost - sides[1].cost : 0;
         const verdict = Math.abs(gap) <= target * .05 ? 'The two sides are evenly matched.' : `${sides[gap > 0 ? 0 : 1].name} has ${Math.abs(gap)} gc more on the table.`;
         const cards = sides.map(({ rosterId, name, cost }) => withRoster(rosterId, () => {
-          const people = scoutingBattleParticipants(), mooks = new Set((data.scoutingHenchmen || []).filter(group => group.mookFor === key).map(group => `henchman-${group.id}`));
-          return `<section class="battle-mode-unit"><h3><span>${safe(name)}</span> <span class="hero-chip">${cost} gc</span></h3><ul class="mook-list">${people.map(person => `<li${person.unavailable ? ' class="is-absent"' : ''}><span>${safe(person.title)}</span><small>${person.unavailable ? `Absent · ${safe(person.unavailable)}` : mooks.has(person.key) ? 'New mooks' : safe(person.type)}</small></li>`).join('') || '<li>Nobody yet.</li>'}</ul></section>`;
+          const people = scoutingBattleParticipants();
+          return `<section class="battle-mode-unit"><h3><span>${safe(name)}</span> <span class="hero-chip">${cost} gc</span></h3><ul class="mook-list">${people.map(person => `<li${person.unavailable ? ' class="is-absent"' : ''}><span>${safe(person.title)}</span><small>${person.unavailable ? `Absent · ${safe(person.unavailable)}` : safe(person.type)}</small></li>`).join('') || '<li>Nobody yet.</li>'}</ul></section>`;
         })).join('');
-        const added = sides.some(({ rosterId }) => withRoster(rosterId, () => (data.scoutingHenchmen || []).some(group => group.mookFor === key)));
+        const added = sides.some(({ rosterId }) => withRoster(rosterId, () => (data.scoutingHenchmen || []).length > 0));
         return `<section class="mook-muster"><h3>Round up some mooks</h3><p>Roll random henchmen for both warbands until each is worth as much as the other. Heroes who are missing this battle aren’t counted.</p>
           <div class="mook-controls"><div class="field"><label for="musterTarget">Worth of each side (gc)</label><input id="musterTarget" type="number" min="1" step="10" value="${target}"></div><button type="button" class="button primary" data-muster="roll" data-stage="${index}"><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Round up some mooks</button>${added ? `<button type="button" class="button ghost" data-muster="clear" data-stage="${index}">Send them home</button>` : ''}</div>
           <p class="mook-verdict" role="status">${safe(verdict)}</p><div class="battle-duel">${cards}</div></section>
@@ -6957,7 +6957,7 @@
           campaign.mustered = { ...campaign.mustered, [index]:action === 'start' };
           saveChallengeBook(); openCampaignBattle(index); $('#battleModeContent').scrollTop = 0; return;
         }
-        if (action === 'clear') musterSides(campaign).forEach(({ rosterId }) => withRoster(rosterId, () => { data.scoutingHenchmen = (data.scoutingHenchmen || []).filter(group => group.mookFor !== key); }));
+        if (action === 'clear') musterSides(campaign).forEach(({ rosterId }) => withRoster(rosterId, () => { data.scoutingHenchmen = []; data.scoutingOrder = (data.scoutingOrder || []).filter(key => !String(key).startsWith('henchman-')); }));
         if (action === 'roll') {
           const target = Number($('#musterTarget').value);
           if (!Number.isFinite(target) || target < 1) { toast('Enter a cost above 0 gc'); return; }

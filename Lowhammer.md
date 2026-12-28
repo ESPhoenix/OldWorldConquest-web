@@ -50,7 +50,7 @@ The war is run from the Map tab: starting regions, challenges, the campaign and 
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
 - The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region.
 - Battle mode opens with the scenario, how to win, who attacks and each side's quest.
-- **Before each Mordheim battle, round up some mooks.** The app rolls random henchmen for both warbands until each is worth the same number of gold crowns. Heroes who miss the battle aren't counted.
+- **Before each Mordheim battle, round up some mooks.** The app rolls random henchmen for both warbands until each is worth the same number of gold crowns. Heroes who miss the battle aren't counted. "Send them home" clears every henchman from both warbands.
 - **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
 - Arrows show each army's marches and stay on the map: from where it stood to its first battle, then one arrow from each battle or skirmish to the next. The next leg moves, and the arrows turn dotted if the army loses the campaign. An arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours.
 - **Whoever wins the campaign holds the region.** The last game decides the campaign. A draw leaves the region as it was.
