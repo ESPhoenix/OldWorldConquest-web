@@ -41,6 +41,18 @@ Each champion and each unit's rank and file starts as the closest Mordheim model
 
 Units, heroes and henchmen can all be named here. The names carry over to the Army and Warband tabs and to battle mode.
 
+## No gold, no domain
+Low-Hammer no longer uses Conquest's gold or its domain of strongholds, barracks, outposts and territories. `Conquest.md` is kept as the original rulebook, so ignore those parts of it. The version that still had them is on the `old-gold` branch.
+
+- **Battles** pay no income, and gold can't buy re-rolls or quest points.
+- **Hiring** is free on the Army tab, up to the unit limit for the army's size. New units join at 0 renown.
+- **Upgrading** a unit is free. It opens the unit for changes until the next battle.
+- **Recuperating** is free, once per unit per aftermath: a D6 for each casualty, back on a 4+, or a 2+ if the unit sat the battle out.
+- **Unit type limits** are fixed, because territories no longer raise them.
+- **Quests** that paid gold (Defend Your Realm) or exploration rolls (Scout Fertile Lands) have no set reward for now.
+- The vault, muster and renown reference are on the Army tab.
+- Mordheim gold crowns are only a model's price, used to match two warbands' values.
+
 ## Campaign maps
 The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
 
