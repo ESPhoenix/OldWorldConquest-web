@@ -322,7 +322,11 @@
     .battle-brief-plan .battle-brief-win { margin-top: 0; }
     .battle-brief-plan .battle-brief-sides { grid-template-columns: minmax(0, 1fr); }
     .battle-brief .vp-help { margin: .3rem 0; color: var(--text-2); font-size: .87rem; }
-    .vp-help summary { cursor: pointer; }
+    .vp-help summary, .scenario-terms summary { cursor: pointer; }
+    .scenario-terms { margin: .5rem 0; color: var(--text-2); font: .85rem/1.5 var(--ui); }
+    .term-link { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; text-decoration: underline dotted var(--gold) 1.5px; text-underline-offset: .2em; cursor: pointer; }
+    .term-link:hover, .scenario-rules a { color: var(--gold); }
+    .scenario-rules a { white-space: nowrap; }
     .battle-brief .vp-help p { font-size: .87rem; }
     .practice-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .9rem; }
     .practice-pick select { flex: 0 1 18rem; min-width: 0; width: auto; }
@@ -1022,8 +1026,14 @@
     .war-march .head { fill: var(--ink); stroke: #0d0a09; stroke-width: 1.5; }
     .war-leg.live .line { stroke-dasharray: 12 8; animation: war-march 1s linear infinite; }
     .war-leg[data-game] .head { fill: var(--game); stroke: #fff6e2; }
+    .war-trail .casing { stroke: #e6d6b4; stroke-width: 4.5; opacity: .4; }
+    .war-trail .line { stroke: #2a211b; stroke-width: 2.2; }
+    .war-trail .war-leg .head { fill: #2a211b; stroke: #e6d6b4; stroke-width: 1; stroke-opacity: .6; }
+    .war-trail .war-leg.live .line { stroke-dasharray: 7 5; animation-name: war-trail; }
+    @keyframes war-trail { to { stroke-dashoffset: -12; } }
     .war-march.turned .line { stroke-dasharray: 1 8; }
     .war-march.faded { opacity: .5; }
+    .war-trail.faded { opacity: .75; }
     @keyframes war-march { to { stroke-dashoffset: -20; } }
     @media (prefers-reduced-motion: reduce) { .war-leg.live .line { animation: none; } }
     .war-fought { color: #fff6e2; cursor: pointer; }
@@ -1384,6 +1394,7 @@
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg live"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marching to the next battle</li>
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marched, or won the region</li>
           <li><svg viewBox="0 0 34 12" class="war-march turned" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Lost the campaign</li>
+          <li><svg viewBox="0 0 34 12" class="war-march war-trail" aria-hidden="true"><g class="war-leg"><path class="casing" d="M2 6H24"/><path class="line" d="M2 6H24"/><path class="head" d="M34 6 24 1.5v9z"/></g></svg>Both armies, from battle to battle</li>
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="M" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Mordheim skirmish</li>
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="O" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Old World battle</li>
         </ul>
@@ -3286,7 +3297,8 @@
         saveWarBook();
       }
       function nextSites(mapId) { return challengeBook.live.filter(campaign => campaign.status === 'active' && campaign.mapId === mapId && campaign.shape[campaign.results.length] === 'M').map(campaign => campaign.sites?.[campaign.results.length]).filter(Boolean); }
-      function marchMarkup(map, march, faded) {
+      /* Each army has its own line to the province. From the first battle on they fight the same campaign, so one ink trail follows them both. */
+      function marchMarkup(map, march, faded, trail = false) {
         const middle = id => { const { x, y } = map.regions.find(region => region.id === id).label; return [x,y]; };
         const toward = ([ax,ay],[bx,by],distance) => { const length = Math.hypot(bx - ax,by - ay) || 1; return [ax + (bx - ax) * distance / length,ay + (by - ay) * distance / length]; };
         // Arrows start and stop at the edge of a region's name or a battle's mark instead of running under it.
@@ -3297,12 +3309,12 @@
           return toward(at,to,Math.min(length * Math.min(halfWidth / (dx || .01),halfHeight / (dy || .01)),length * .7));
         };
         const clear = (stop,to) => stop.name ? clearName(stop.name,stop.at,to) : toward(stop.at,to,Math.min(18,Math.hypot(to[0] - stop.at[0],to[1] - stop.at[1]) * .4));
-        // The two armies bow to opposite sides, so they stay apart when they walk between the same battles.
-        const side = findChallenge(march.campaignId)?.challengedId === march.rosterId ? -1 : 1;
+        // The two armies bow to opposite sides, so they stay apart when they set out from the same place.
+        const side = !trail && findChallenge(march.campaignId)?.challengedId === march.rosterId ? -1 : 1;
         const arrow = (from,to,via) => {
           const [ax,ay] = from.at, [bx,by] = to.at, length = Math.hypot(bx - ax,by - ay), bow = side * Math.max(12,length * .16) / (length || 1);
           const points = [from.at,...(via.length ? via : [[(ax + bx) / 2 - (by - ay) * bow,(ay + by) / 2 + (bx - ax) * bow]]),to.at], last = points.length - 1;
-          const size = length < 70 ? 9 : 14, tip = clear(to,points[last - 1]), neck = toward(tip,points[last - 1],size);
+          const size = trail ? 9 : length < 70 ? 9 : 14, tip = clear(to,points[last - 1]), neck = toward(tip,points[last - 1],size);
           points[0] = clear(from,points[1]); points[last] = neck;
           // Bends at each region on the way, straight between them.
           let line = `M${points[0]}`;
@@ -3312,11 +3324,13 @@
         };
         const start = march.route[0], end = march.route[march.route.length - 1], camp = marchCamp(map,march), stops = marchStops(map,march);
         if (!stops.length && start !== end) stops.push({ at:middle(end), name:end, next:!march.outcome });
-        let from = camp ? { at:camp } : { at:middle(start), name:start }, via = march.route.slice(1,-1).map(middle), legs = '';
-        for (const stop of stops) {
-          if (stop.at.join() !== from.at.join()) legs += arrow(from,stop,via);
-          from = stop; via = [];
+        const differ = (from,to) => from && to && from.at.join() !== to.at.join();
+        if (trail) {
+          const legs = stops.slice(1).map((stop,index) => differ(stops[index],stop) ? arrow(stops[index],stop,[]) : '').join('');
+          return legs && `<g class="war-march war-trail${faded ? ' faded' : ''}">${legs}</g>`;
         }
+        const from = camp ? { at:camp } : { at:middle(start), name:start };
+        const legs = differ(from,stops[0]) ? arrow(from,stops[0],march.route.slice(1,-1).map(middle)) : '';
         return `<g class="war-march${march.outcome && march.outcome !== 'won' ? ' turned' : ''}${faded ? ' faded' : ''}" style="--side:${sideColour(march.rosterId)}">${legs}</g>`;
       }
       function pastBattleMarkup(map, region) {
@@ -3346,6 +3360,8 @@
         const conqueror = counts.find(entry => entry.count === map.regions.length);
         $('#warStandings').innerHTML = `${counts.map(({ roster, count }) => `<span class="war-side" style="--side:${sideColour(roster.id)}"><i></i>${safe(roster.name)} · ${count}</span>`).join('')}<span class="war-side"><i></i>Unclaimed · ${unclaimed}</span>${conqueror ? `<span class="badge good">${safe(conqueror.roster.name)} has conquered ${safe(map.prose)}</span>` : ''}`;
         const selected = map.regions.find(region => region.id === warSelection.regionId);
+        const marches = state.marches.filter(march => rosterById(march.rosterId));
+        const movedOn = march => Boolean(march.outcome) && marches.slice(marches.indexOf(march) + 1).some(later => later.rosterId === march.rosterId);
         const icon = (id,x,y,size) => `<use href="#${id}" x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}"/>`;
         root.innerHTML = `<svg class="war-svg" viewBox="0 0 ${map.width} ${map.height}" role="group" aria-label="Map of ${safe(map.name)}"><path class="war-sea" d="${map.sea}"/>
           ${map.regions.map(region => {
@@ -3353,7 +3369,8 @@
             return `<g class="war-region" data-war-region="${safe(region.id)}" tabindex="0" role="button" aria-pressed="${region === selected}" aria-label="${safe(`${region.name}, ${holderLabel(map.id,region.id)}`)}"><path class="war-land" d="${region.path}" fill="${fill}"/>${owner ? `<path class="war-claim" style="--side:${sideColour(owner)}" d="${region.path}"/>` : ''}<g class="war-decor">${region.decor.map(([x,y]) => icon(glyph,x,y,20)).join('')}</g></g>`;
           }).join('')}
           ${fronts.map(region => `<path class="war-outline front" d="${region.path}"/>`).join('')}<path class="war-outline selected" d="${selected.path}"/>
-          ${state.marches.filter(march => rosterById(march.rosterId)).map((march,index,all) => marchMarkup(map,march,Boolean(march.outcome) && all.slice(index + 1).some(later => later.rosterId === march.rosterId))).join('')}
+          ${marches.filter((march,index) => marches.findIndex(other => other.campaignId === march.campaignId) === index).map(march => marchMarkup(map,march,marches.some(other => other.campaignId === march.campaignId && movedOn(other)),true)).join('')}
+          ${marches.map(march => marchMarkup(map,march,movedOn(march))).join('')}
           ${map.regions.map(region => {
             const { x, y, lines } = region.label, owner = regionOwner(map.id,region.id), top = y + 6 - (lines.length - 1) * 9.5 - (owner ? 5 : 0);
             return `${lines.map((line,index) => `<text class="war-name" x="${x}" y="${top + index * 19}">${safe(line)}</text>`).join('')}${owner ? `<text class="war-holder" x="${x}" y="${top + lines.length * 19 - 4}">${safe(challengeRosterName(owner))}</text>` : ''}`;
@@ -3614,10 +3631,11 @@
         return true;
       }
       /* Old World scenarios: the main rulebook's battles, and Arcane Journal battles that suit each quest pairing */
-      let oldWorldScenarios = [], deploymentMaps = {};
-      Promise.all(['Old_World_Arcane_Scenarios','Old_World_Rulebook_Scenarios','Old_World_Deployment_Maps'].map(file => fetch(new URL(`Mord-World/${file}.json`,window.location.href)).then(response => response.ok ? response.json() : null))).then(([arcane,rulebook,maps]) => {
+      let oldWorldScenarios = [], deploymentMaps = {}, scenarioTerms = [];
+      Promise.all(['Old_World_Arcane_Scenarios','Old_World_Rulebook_Scenarios','Old_World_Deployment_Maps','Old_World_Scenario_Terms'].map(file => fetch(new URL(`Mord-World/${file}.json`,window.location.href)).then(response => response.ok ? response.json() : null))).then(([arcane,rulebook,maps,glossary]) => {
         oldWorldScenarios = [...(rulebook?.scenarios || []).map(scenario => ({ ...scenario, rulebook:true })),...(arcane?.scenarios || [])];
         deploymentMaps = maps?.maps || {};
+        scenarioTerms = glossary?.terms || [];
         if (oldWorldScenarios.length && typeof renderChallengeCampaign === 'function') renderChallengeCampaign();
       }).catch(() => {});
       function arcanePoolFor(campaign, forcedAttacker = null) {
@@ -3670,11 +3688,35 @@
         const found = campaignOldWorldScenarioAt(campaign,index);
         return found && scenarioFacts(found.scenario,found.attacker,{ a:challengeSideName(campaign,'a'), b:challengeSideName(campaign,'b') },campaignPointsLimit(campaign));
       }
+      // Links the first mention of each game term in a piece of escaped scenario text, and notes it in `found` for the list below the scenario.
+      function linkScenarioTerms(escaped,scenario,found) {
+        const terms = scenarioTerms.filter(term => !term.not?.includes(scenario.id)), linked = new Set();
+        const phrases = terms.flatMap(term => term.match.map(phrase => ({ term, phrase }))).sort((x,y) => y.phrase.length - x.phrase.length);
+        if (!phrases.length) return escaped;
+        const pattern = new RegExp(`\\b(?:${phrases.map(({ phrase }) => phrase).join('|')})\\b`,'g');
+        return escaped.replace(pattern,match => {
+          const term = phrases.find(({ phrase }) => phrase === match).term;
+          found.add(term);
+          if (term.also) found.add(scenarioTerms.find(entry => entry.name === term.also));
+          if (linked.has(term)) return match;
+          linked.add(term);
+          return `<button type="button" class="term-link" data-scenario-term="${safe(term.name)}">${match}</button>`;
+        });
+      }
+      const fullRuleLink = term => term.url ? ` <a href="https://tow.whfb.app/${safe(term.url)}" target="_blank" rel="noreferrer">Full rule${term.page ? ` (rulebook p. ${safe(term.page)})` : ''} ↗</a>` : '';
+      document.addEventListener('click', event => {
+        const button = event.target.closest('[data-scenario-term]'), term = button && scenarioTerms.find(entry => entry.name === button.dataset.scenarioTerm);
+        if (!term) return;
+        $('#ruleDialogTitle').textContent = term.name;
+        $('#ruleDialogBody').innerHTML = `<p>${safe(term.text)}</p><p>${fullRuleLink(term)}</p>`;
+        if (!$('#ruleDialog').open) $('#ruleDialog').showModal();
+      });
       function scenarioFacts(scenario,attacker,names,points) {
         const attackerName = names[attacker], defenderName = names[attacker === 'a' ? 'b' : 'a'];
         const table = deploymentTable(scenario,points);
         const scale = points / (Number(scenario.writtenFor || scenario.vpFor) || points);
-        const text = value => safe(value || '').replace(/\[(\d+)\]/g,(_,inches) => `${table.length(Number(inches))}″`).replace(/\{(\d+)\}/g,(_,value) => `<b>${scaledVp(value,scale)}</b>`);
+        const found = new Set();
+        const text = value => linkScenarioTerms(safe(value || ''),scenario,found).replace(/\[(\d+)\]/g,(_,inches) => `${table.length(Number(inches))}″`).replace(/\{(\d+)\}/g,(_,value) => `<b>${scaledVp(value,scale)}</b>`);
         const objective = text(scenario.objective);
         const round5 = value => Math.round(value / 5) * 5;
         const forces = scenario.split ? (() => {
@@ -3686,11 +3728,13 @@
         })() : '';
         const rules = scenario.rules?.length ? `<ul class="scenario-rules">${scenario.rules.map(rule => `<li><b>${safe(rule.name)}.</b> ${text(rule.text)}</li>`).join('')}</ul>` : '';
         const scaled = Math.abs(scale - 1) > 0.01 && /\{\d/.test(scenario.objective || '') ? ` · ${scenario.writtenFor ? `written for ${Number(scenario.writtenFor).toLocaleString()} pts, ` : ''}bonuses scaled to ${points}` : '';
+        const win = scenario.win ? `${text(scenario.win)}${objective ? ` ${objective}` : ''}` : `Standard Victory Points, plus the following. ${objective}`;
+        const setup = `${text(scenario.setup)}${scenario.deploy ? `</p><p><b>Deployment:</b> ${text(scenario.deploy === 'zones' ? ZONE_DEPLOYMENT : scenario.deploy)}` : ''}`;
         const usesPoints = !scenario.win || scenario.win.includes('Victory Points');
         return { scenario, attacker, attackerName, defenderName, forces, rules,
-          win:scenario.win ? `${text(scenario.win)}${objective ? ` ${objective}` : ''}` : `Standard Victory Points, plus the following. ${objective}`,
+          win, setup,
           points:usesPoints ? `<details class="vp-help"><summary>How Victory Points work</summary><p>${VICTORY_POINTS}</p></details>` : '',
-          setup:`${text(scenario.setup)}${scenario.deploy ? `</p><p><b>Deployment:</b> ${text(scenario.deploy === 'zones' ? ZONE_DEPLOYMENT : scenario.deploy)}` : ''}`,
+          terms:found.size ? `<ul class="scenario-rules">${scenarioTerms.filter(term => found.has(term)).map(term => `<li><b>${safe(term.name)}.</b> ${safe(term.text)}${fullRuleLink(term)}</li>`).join('')}</ul>` : '',
           map:deploymentMapMarkup(scenario,attacker,names,points),
           source:`${safe(scenario.source)}${scaled}` };
       }
@@ -3797,6 +3841,7 @@
           <p><b>Setup:</b> ${facts.setup}</p>
           ${forces}
           ${rules}
+          ${facts.terms ? `<details class="scenario-terms"><summary>Game rules mentioned here</summary>${facts.terms}</details>` : ''}
           <p class="campaign-note">${safe(scenario.length)} · ${source}</p>
         </div>`;
       }
@@ -3832,7 +3877,7 @@
             <div class="battle-brief-win"><h4>How to win</h4><p>${facts.win}</p>${facts.points}<p><b>Length:</b> ${safe(facts.scenario.length)}</p></div>
             ${sides}
           </div></div>
-          <div class="battle-brief-setup"><p><b>Setup:</b> ${facts.setup}</p>${facts.forces}${facts.rules ? `<p><b>Scenario rules</b></p>${facts.rules}` : ''}<p class="campaign-note">${facts.source}</p></div>`;
+          <div class="battle-brief-setup"><p><b>Setup:</b> ${facts.setup}</p>${facts.forces}${facts.rules ? `<p><b>Scenario rules</b></p>${facts.rules}` : ''}${facts.terms ? `<p><b>Game rules mentioned here</b></p>${facts.terms}` : ''}<p class="campaign-note">${facts.source}</p></div>`;
       }
       // The scenario, roles and objectives of one campaign battle, shown at the top of battle mode.
       function battleBriefMarkup(campaign,index) {
