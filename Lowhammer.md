@@ -37,6 +37,8 @@ Create option in Old world roster builder to add the lvl 0 wizard to the roster,
 ## Arm for Skirmish
 On the Army tab, Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.
 
+Each champion and each unit's rank and file starts as the closest Mordheim model. "Fights as" swaps it for any other hero or henchman, and the cost, characteristics, skills and equipment list follow. Henchmen already in the warband change with their unit.
+
 ## Campaign maps
 The war is run from the Map tab: starting regions, challenges, the campaign and battle mode.
 
@@ -44,6 +46,7 @@ The war is run from the Map tab: starting regions, challenges, the campaign and 
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
 - The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region.
+- Battle mode opens with the scenario, how to win, who attacks and each side's quest.
 - **Before each Mordheim battle, round up some mooks.** The app rolls random henchmen for both warbands until each is worth the same number of gold crowns. Heroes who miss the battle aren't counted.
 - **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
 - Arrows show each army's marches and stay on the map: from where it stood to its first battle, then one arrow from each battle or skirmish to the next. The next leg moves, and the arrows turn dotted if the army loses the campaign. An arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours.

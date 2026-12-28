@@ -286,6 +286,7 @@
     .arm-items li { display: flex; justify-content: space-between; align-items: center; gap: .7rem; padding: .4rem 0; border-top: 1px solid var(--line); font-size: .84rem; }
     .arm-items small { color: var(--gold); font-size: .73rem; }
     .arm-items .arm-facts { display: block; color: var(--text-2); }
+    .arm-side > .arm-map { margin: .6rem 0 .3rem; }
     .arm-pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .6rem 0; }
     .arm-pickers .field { margin: 0; }
     .arm-button { margin-left: .4rem; color: var(--game); }
@@ -300,14 +301,23 @@
     .mook-list .is-absent span { color: var(--muted); text-decoration: line-through; }
     .choice-text .lazy-rule { margin: .35rem 0 0 .4rem; }
     .battle-duel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
-    .battle-side { display: grid; gap: .7rem; align-content: start; min-width: 0; }
+    .battle-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; align-content: start; min-width: 0; }
     .battle-side-head { position: sticky; top: -.9rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
     .battle-side-head h3 { margin: 0; font: 600 .95rem var(--display); letter-spacing: .06em; color: var(--text); }
     .battle-side + .battle-side .battle-side-head { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
     .battle-side:first-child .battle-side-head { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
-    .battle-duel-scenario { margin: 0 0 .8rem; color: var(--muted); font: 600 .75rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
-    .battle-duel-foot { position: sticky; bottom: -.9rem; display: flex; justify-content: flex-end; gap: .5rem; margin-top: .9rem; padding: .7rem 0; background: linear-gradient(transparent, var(--surface) 35%); }
-    @media (max-width: 900px) { .battle-duel { grid-template-columns: 1fr; } }
+    .battle-brief { margin: 0 0 1rem; padding: 1rem 1.1rem; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--text); font: .9rem/1.55 var(--ui); }
+    .battle-brief > h3 { margin: 0 0 .3rem; font: 600 1.45rem/1.2 var(--display); }
+    .battle-brief p { margin: .3rem 0; }
+    .battle-brief h4 { margin: 0; color: var(--game); font: 600 .95rem var(--ui); }
+    .battle-brief-win { margin: .8rem 0; padding: .75rem .9rem; border-radius: var(--radius-sm); background: var(--surface); }
+    .battle-brief-win p { font-size: 1.02rem; }
+    .battle-brief-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .battle-brief-side h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--text); }
+    .battle-brief-setup { margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+    .battle-brief .scenario-rules { color: var(--text); font-size: .87rem; }
+    .battle-duel-foot { position: sticky; bottom: -.9rem; z-index: 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: .9rem; padding: .7rem 0; background: linear-gradient(transparent, var(--surface) 35%); }
+    @media (max-width: 900px) { .battle-duel, .battle-brief-sides { grid-template-columns: minmax(0, 1fr); } }
     .aftermath-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
     .aftermath-label { color: var(--muted); font: 600 .7rem var(--ui); letter-spacing: .08em; text-transform: uppercase; }
     .aftermath-step { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font: 500 .8rem var(--ui); }
@@ -2728,7 +2738,7 @@
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Old World';
         dialog.dataset.mode = 'oldworld'; dialog.dataset.game = 'O';
-        root.innerHTML = oldWorldBattleMarkup();
+        root.innerHTML = armyBriefMarkup('O') + oldWorldBattleMarkup();
         if (!dialog.open) dialog.showModal();
       }
       function oldWorldBattleMarkup() {
@@ -3591,30 +3601,69 @@
         return scenario ? { scenario, attacker:selection.attacker } : null;
       }
       function scaledVp(value, scale) { return Math.max(5,Math.round(Number(value) * scale / 5) * 5); }
-      function oldWorldScenarioMarkup(campaign,index,aName,bName,played) {
+      function oldWorldScenarioFacts(campaign,index) {
         const found = campaignOldWorldScenarioAt(campaign,index);
-        if (!found) return '';
+        if (!found) return null;
         const { scenario, attacker } = found;
-        const attackerName = attacker === 'a' ? aName : bName, defenderName = attacker === 'a' ? bName : aName;
-        if (played) return `<p class="campaign-note"><strong>${safe(scenario.name)}</strong>, with ${safe(attackerName)} attacking.</p>`;
+        const attackerName = challengeSideName(campaign,attacker), defenderName = challengeSideName(campaign,attacker === 'a' ? 'b' : 'a');
         const points = campaignPointsLimit(campaign);
         const scale = points / (Number(scenario.writtenFor) || points);
         const objective = safe(scenario.objective).replace(/\{(\d+)\}/g,(_,value) => `<b>${scaledVp(value,scale)}</b>`);
         const round5 = value => Math.round(value / 5) * 5;
-        const split = scenario.split ? (() => {
+        const forces = scenario.split ? (() => {
           const splitter = scenario.split.side === 'defender' ? defenderName : attackerName, other = scenario.split.side === 'defender' ? attackerName : defenderName;
           const parts = scenario.split.parts.map(part => `${round5(points * part.share)} pts ${part.label.toLowerCase()}`);
           const otherPoints = round5(points * (scenario.split.attackerShare ?? 1));
           return `<p><b>Forces:</b> ${safe(splitter)} fields a ${safe(parts.join(' and a '))}${otherPoints !== points ? `, while ${safe(other)} fields ${otherPoints} pts` : ''}.</p>`;
         })() : '';
+        const rules = scenario.rules?.length ? `<ul class="scenario-rules">${scenario.rules.map(rule => `<li><b>${safe(rule.name)}.</b> ${safe(rule.text)}</li>`).join('')}</ul>` : '';
+        const scaled = Math.abs(scale - 1) > 0.01 ? ` · written for ${Number(scenario.writtenFor).toLocaleString()} pts, bonuses scaled to ${points}` : '';
+        return { scenario, attacker, attackerName, defenderName, objective, forces, rules, source:`${safe(scenario.source)}${scaled}` };
+      }
+      function oldWorldScenarioMarkup(campaign,index,played) {
+        const facts = oldWorldScenarioFacts(campaign,index);
+        if (!facts) return '';
+        const { scenario, attackerName, defenderName, objective, forces, rules, source } = facts;
+        if (played) return `<p class="campaign-note"><strong>${safe(scenario.name)}</strong>, with ${safe(attackerName)} attacking.</p>`;
         return `<div class="scenario-card">
           <p><strong>${safe(scenario.name)}</strong>: ${safe(scenario.hook)} <strong>${safe(attackerName)}</strong> attacks as ${safe(scenario.attacker)}, and <strong>${safe(defenderName)}</strong> defends as ${safe(scenario.defender)}.</p>
           <p><b>Setup:</b> ${safe(scenario.setup)}</p>
-          ${split}
+          ${forces}
           <p><b>Objective:</b> Standard Victory Points, plus the following. ${objective}</p>
-          ${scenario.rules?.length ? `<ul class="scenario-rules">${scenario.rules.map(rule => `<li><b>${safe(rule.name)}.</b> ${safe(rule.text)}</li>`).join('')}</ul>` : ''}
-          <p class="campaign-note">${safe(scenario.length)} · ${safe(scenario.source)}${Math.abs(scale - 1) > 0.01 ? ` · written for ${Number(scenario.writtenFor).toLocaleString()} pts, bonuses scaled to ${points}` : ''}</p>
+          ${rules}
+          <p class="campaign-note">${safe(scenario.length)} · ${source}</p>
         </div>`;
+      }
+      // The scenario, roles and objectives of one campaign battle, shown at the top of battle mode.
+      function battleBriefMarkup(campaign,index) {
+        const type = campaign.shape[index];
+        const changed = type === 'M' ? [ensureCampaignScenario(campaign,index),campaign.mapId ? ensureCampaignSite(campaign,index) : false] : [ensureCampaignOldWorldScenario(campaign,index)];
+        if (changed.some(Boolean)) saveChallengeBook();
+        const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null, facts = type === 'O' ? oldWorldScenarioFacts(campaign,index) : null;
+        if (!facts && !roles?.matchup) return '';
+        const attacker = facts?.attacker || roles.attacker, name = facts?.scenario.name || roles.matchup.scenario;
+        const win = facts ? `Standard Victory Points, plus the following. ${facts.objective}` : safe(SCENARIO_OBJECTIVES[name] || 'Use the selected scenario’s published victory condition.');
+        const hook = facts?.scenario.hook || roles.matchup.hook;
+        const sides = [attacker,attacker === 'a' ? 'b' : 'a'].map((side,i) => {
+          const role = i ? 'defender' : 'attacker', quest = side === 'a' ? campaign.questA : campaign.questB;
+          const aim = facts ? { focus:oldWorldQuestRule(quest).detail } : mordheimQuestObjective(quest,role,name);
+          return `<div class="battle-brief-side"><h4><span>${safe(challengeSideName(campaign,side))}</span> <span class="badge">${i ? 'Defender' : 'Attacker'}</span></h4>${facts ? `<p>Fights as ${safe(facts.scenario[role])}.</p>` : ''}<p><b>Quest: ${safe(quest)}.</b> ${safe(aim.focus)}${aim.credit ? ` ${safe(aim.credit)}` : ''}</p></div>`;
+        }).join('');
+        const boon = type === 'O' && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon;
+        return `<section class="battle-brief" aria-label="Scenario and objectives">
+          <h3>${safe(name)}</h3>
+          ${campaign.mapId ? campaignFrontMarkup(campaign,index,false) : ''}
+          <p>${safe(hook.charAt(0).toUpperCase() + hook.slice(1))}</p>
+          <div class="battle-brief-win"><h4>How to win</h4><p>${win}</p>${facts ? `<p><b>Length:</b> ${safe(facts.scenario.length)}</p>` : ''}</div>
+          <div class="battle-brief-sides">${sides}</div>
+          ${boon ? `<div class="success-box"><strong>${safe(challengeSideName(campaign,campaign.results[index - 1].winner))} holds the ${safe(boon.name || boon.title)}:</strong> ${safe(boon.effect)}</div>` : ''}
+          ${facts ? `<div class="battle-brief-setup"><p><b>Setup:</b> ${safe(facts.scenario.setup)}</p>${facts.forces}${facts.rules ? `<p><b>Scenario rules</b></p>${facts.rules}` : ''}<p class="campaign-note">${facts.source}</p></div>` : ''}
+        </section>`;
+      }
+      // Battle mode for a single army leads with its campaign's next battle, when that battle is this game.
+      function armyBriefMarkup(type) {
+        const campaign = armyChallenge(activeRosterId), index = campaign?.results.length;
+        return campaign?.status === 'active' && campaign.shape[index] === type ? battleBriefMarkup(campaign,index) : '';
       }
       function campaignBranchPreview(campaign,index,type,matchup,aName,bName) {
         const nextType = campaign.shape[index + 1];
@@ -3753,7 +3802,7 @@
           }
           if (type === 'O' && (current || result)) {
             scenarioSelectionChanged = ensureCampaignOldWorldScenario(campaign,index) || scenarioSelectionChanged;
-            details += oldWorldScenarioMarkup(campaign,index,aName,bName,Boolean(result));
+            details += oldWorldScenarioMarkup(campaign,index,Boolean(result));
           }
           if (type === 'O' && index > 0 && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon) {
             const boon = campaign.results[index - 1].boon;
@@ -4427,8 +4476,16 @@
       function scoutingMatchLikelihoodLabel(value) {
         return ({ strong:'Strong match', good:'Good match', approximate:'Approximate match', weak:'Weak match', none:'No direct match' })[value] || '';
       }
+      function mordheimModelName(profileId) { return singularModelName(String(scoutingCatalog?.profiles?.[profileId]?.matchedModel || '').replace(/^\+\s*/,'')); }
+      // A profile picked in Arm for Skirmish, which replaces the usual match.
+      function scoutingChosenMapping(profileId) {
+        const profile = profileId && scoutingCatalog?.profiles?.[profileId];
+        return profile ? { profileId, equivalent:mordheimModelName(profileId), warband:profile.warband, mappingNote:`Chosen in Arm for Skirmish, from ${profile.warband}.` } : null;
+      }
       function scoutingProfileFor(build, command) {
         if (!scoutingCatalog || !build) return null;
+        const chosen = scoutingChosenMapping(command?.mordheimProfileId);
+        if (chosen) return { mapping:chosen, profile:scoutingCatalog.profiles[chosen.profileId] };
         const armyId = build.army || data.builder.army;
         const armyName = armyManifest?.armies?.find(army => army.id === armyId)?.name_en || displayName(armyId);
         const unitName = datasetUnitName(build);
@@ -4578,7 +4635,7 @@
       function singularModelName(value) {
         const name = String(value || '').trim();
         if (!name) return name;
-        const fixed = { 'men-at-arms':'Man-at-Arms', 'beserkers':'Berserker', 'berserkers':'Berserker', 'orc big ‘uns':'Orc Big ‘Un', "orc big 'uns":"Orc Big 'Un" };
+        const fixed = { 'men-at-arms':'Man-at-Arms', 'orc boyz':'Orc Boy', 'beserkers':'Berserker', 'berserkers':'Berserker', 'orc big ‘uns':'Orc Big ‘Un', "orc big 'uns":"Orc Big 'Un" };
         if (fixed[name.toLowerCase()]) return fixed[name.toLowerCase()];
         const ofIndex = name.search(/\s+of\s+/i);
         if (ofIndex > 0) return `${singularModelName(name.slice(0,ofIndex))}${name.slice(ofIndex)}`;
@@ -5621,14 +5678,14 @@
         if (type === 'M' && !scoutingCatalog) { try { await loadScoutingSources(); } catch (_) {} }
         const dialog = $('#battleModeDialog'), root = $('#battleModeContent');
         const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b');
+        const brief = battleBriefMarkup(campaign,index);
         const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null;
         const owFound = type === 'O' ? campaignOldWorldScenarioAt(campaign,index) : null;
-        const scenario = type === 'M' ? roles?.matchup?.scenario : (owFound?.scenario?.title || owFound?.scenario?.name);
         dialog.dataset.mode = 'dual'; dialog.dataset.game = type;
         dialog.dataset.stage = String(index);
         $('#battleModeTitle').textContent = `${type === 'M' ? 'Mordheim' : 'Old World'} · ${aName} vs ${bName}`;
         if (type === 'M' && scoutingCatalog && !campaign.results[index] && !campaign.mustered?.[index]) {
-          root.innerHTML = `${scenario ? `<p class="battle-duel-scenario">${safe(scenario)}</p>` : ''}${mookMusterMarkup(campaign,index)}`;
+          root.innerHTML = `${brief}${mookMusterMarkup(campaign,index)}`;
           if (!dialog.open) dialog.showModal();
           return;
         }
@@ -5642,7 +5699,7 @@
             .replace(/(id="|data-target-id="|href="#)(mordheim-battle-)/g,`$1${side}-$2`);
           return `<section class="battle-side" data-battle-roster="${safe(rosterId)}"><header class="battle-side-head"><h3>${safe(name)}</h3>${role ? `<span class="badge">${role}</span>` : ''}</header>${markup}</section>`;
         }).join('');
-        root.innerHTML = `${scenario ? `<p class="battle-duel-scenario">${safe(scenario)}</p>` : ''}<div class="battle-duel">${sides}</div><div class="battle-duel-foot">${type === 'M' && !campaign.results[index] ? `<button type="button" class="button ghost" data-muster="back" data-stage="${index}">Change forces</button>` : ''}<button type="button" class="button primary" data-battle-finish><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Battle over · record the result</button></div>`;
+        root.innerHTML = `${brief}<div class="battle-duel">${sides}</div><div class="battle-duel-foot">${type === 'M' && !campaign.results[index] ? `<button type="button" class="button ghost" data-muster="back" data-stage="${index}">Change forces</button>` : ''}<button type="button" class="button primary" data-battle-finish><svg width="15" height="15" aria-hidden="true"><use href="#i-dice"/></svg>Battle over · record the result</button></div>`;
         root.querySelectorAll('.battle-side').forEach((side,i) => { side.scrollTop = scroll[i] || 0; });
         if (!dialog.open) dialog.showModal();
       }
@@ -6161,7 +6218,7 @@
         const root = $('#battleModeContent');
         $('#battleModeTitle').textContent = 'Battle mode · Mordheim';
         dialog.dataset.mode = 'mordheim'; dialog.dataset.game = 'M';
-        root.innerHTML = mordheimBattleMarkup();
+        root.innerHTML = armyBriefMarkup('M') + mordheimBattleMarkup();
         if (!dialog.open) dialog.showModal();
       }
       function mordheimBattleMarkup() {
@@ -6425,31 +6482,54 @@
       /* Everyone a unit sends to a skirmish: its champion or wizard, and the rank and file it can lend as henchmen. */
       function skirmishers(unit, candidates = scoutingHenchmanCandidates()) {
         const found = [], wizard = unit.build?.lowHammerWizard, hero = scoutingMordheimLoadoutContext(unit.build,unit);
+        const usual = hero.command && scoutingProfileFor(unit.build,{ ...hero.command, mordheimProfileId:'' })?.mapping.profileId;
+        const heroMap = hero.command && { source:scoutingCommandLabel(hero.command.name_en), usual:usual || '', chosen:hero.command.mordheimProfileId || '', holder:() => hero.command };
+        if (hero.command && !hero.profileId) found.push({ role:'hero', label:'Hero', model:'No match yet', map:heroMap, owner:() => hero.owner });
         if (wizard || (hero.command && hero.profileId)) {
           const model = singularModelName(hero.catalog?.model || scoutingCatalog.profiles?.[hero.profileId]?.matchedModel || 'Hero'), named = String((wizard || hero.command).mordheimCustomName || '').trim();
           const cost = scoutingHeroCost(wizard ? wizard.profileId : hero.profileId,unit.build,unit,wizard ? lowHammerWizardProxyFor(wizard,unit.build.army || data.builder.army)?.hireCost : null);
-          found.push({ role:'hero', label:'Hero', model:named ? `${named}, ${model}` : model, catalog:hero.catalog, entries:scoutingMordheimLoadoutEntries(unit.build,unit,hero), edited:Boolean(hero.owner?.mordheimLoadoutEdited), cost:`${scoutingFormatCost(cost.combined)}`, owner:() => hero.owner });
+          found.push({ role:'hero', label:'Hero', map:heroMap, profileId:hero.profileId, model:named ? `${named}, ${model}` : model, catalog:hero.catalog, entries:scoutingMordheimLoadoutEntries(unit.build,unit,hero), edited:Boolean(hero.owner?.mordheimLoadoutEdited), cost:`${scoutingFormatCost(cost.combined)}`, owner:() => hero.owner });
         }
-        const candidate = candidates.find(item => item.unit === unit);
+        const candidate = candidates.find(item => item.unit === unit), henchmen = () => (unit.mordheimHenchmen ||= {});
+        const map = unit.build?.category !== 'characters' && { source:'Rank and file', usual:usualHenchmanMapping(unit)?.profileId || '', chosen:unit.mordheimHenchmen?.profileId || '', holder:henchmen };
+        if (!candidate && map) found.push({ role:'henchmen', label:'Henchmen', model:'No match yet', map, owner:henchmen });
         if (candidate) {
           const catalog = mordheimLoadoutCatalog?.profiles?.[candidate.mapping.profileId], saved = unit.mordheimHenchmen;
-          found.push({ role:'henchmen', label:'Henchmen', model:candidate.mapping.equivalent, catalog, edited:Boolean(saved?.mordheimLoadoutEdited),
+          found.push({ role:'henchmen', label:'Henchmen', map, profileId:candidate.mapping.profileId, model:candidate.mapping.equivalent, catalog, edited:Boolean(saved?.mordheimLoadoutEdited),
             entries:saved?.mordheimLoadoutEdited ? saved.mordheimLoadout || [] : scoutingMordheimLoadoutDefaults({ ...unit.build, command:[] },{ mordheimEquipmentChoices:{} },catalog),
-            cost:`${Math.round(scoutingHenchmanPerModelCost(candidate))} gc each`, owner:() => (unit.mordheimHenchmen ||= {}) });
+            cost:`${Math.round(scoutingHenchmanPerModelCost(candidate))} gc each`, owner:henchmen });
         }
         return found;
       }
       /* Henchmen already in the warband are drawn from the same unit, so they carry what it has been given. */
-      function rearmHenchmen(unit) {
+      function unitHenchmen(unit) {
+        const sourceName = datasetUnitName(unit.build), profileId = (scoutingChosenMapping(unit.mordheimHenchmen?.profileId) || usualHenchmanMapping(unit))?.profileId;
+        return (data.scoutingHenchmen || []).filter(group => group.unitId ? group.unitId === unit.id : group.sourceName === sourceName && group.profileId === profileId);
+      }
+      // Henchmen already in the warband follow their unit's gear and Mordheim profile.
+      function rearmHenchmen(unit, groups = unitHenchmen(unit)) {
         const candidate = scoutingHenchmanCandidates().find(item => item.unit === unit);
         if (!candidate) return;
         const equipment = scoutingHenchmanEquipment(candidate), total = key => candidate.hireCost[key === 'costMin' ? 'min' : 'max'] + equipment.reduce((sum,item) => sum + Number(item[key] || 0),0);
-        (data.scoutingHenchmen || []).filter(group => group.unitId ? group.unitId === unit.id : group.sourceName === candidate.sourceName && group.profileId === candidate.mapping.profileId).forEach(group => {
-          Object.assign(group,{ equipment:deepCopy(equipment), costMin:group.size * total('costMin'), costMax:group.size * total('costMax'), unpricedEquipmentCount:candidate.unpricedEquipmentCount });
+        groups.forEach(group => {
+          Object.assign(group,{ unitId:unit.id, profileId:candidate.mapping.profileId, equivalent:candidate.mapping.equivalent, mappingNote:candidate.mapping.mappingNote || '', maxSize:candidate.maxSize, equipment:deepCopy(equipment), costMin:group.size * total('costMin'), costMax:group.size * total('costMax'), unpricedEquipmentCount:candidate.unpricedEquipmentCount });
         });
       }
-      function skirmisherMarkup(unit, { role, label, model, catalog, entries, edited, cost }) {
+      function skirmishMapMarkup(unit, role, { source, usual, chosen }, target) {
+        const profiles = scoutingCatalog.profiles, id = `arm-${safe(unit.id)}-${role}-map`, kind = role === 'hero' ? 'hero' : 'henchman';
+        const byWarband = new Map();
+        Object.entries(profiles).forEach(([profileId,profile]) => byWarband.set(profile.warband,[...(byWarband.get(profile.warband) || []),profileId]));
+        const own = profiles[usual]?.warband;
+        const groups = [...byWarband].sort(([a],[b]) => (b === own) - (a === own) || a.localeCompare(b));
+        const option = profileId => `<option value="${safe(profileId)}"${profileId === chosen ? ' selected' : ''}>${safe(mordheimModelName(profileId))} · ${profiles[profileId].kind}, ${scoutingCatalog.hireCosts[profileId]} gc</option>`;
+        const sorted = ids => [...ids].sort((a,b) => (profiles[b].kind === kind) - (profiles[a].kind === kind) || mordheimModelName(a).localeCompare(mordheimModelName(b)));
+        return `<div class="field arm-map"><label for="${id}">${safe(source)} fights as</label><select id="${id}" data-arm-map ${target}><option value="">${usual ? `${safe(mordheimModelName(usual))} (usual match)` : `Choose a ${kind}…`}</option>${groups.map(([warband,ids]) => `<optgroup label="${safe(warband)}">${sorted(ids).map(option).join('')}</optgroup>`).join('')}</select></div>`;
+      }
+      function skirmisherMarkup(unit, { role, label, model, map, profileId, catalog, entries = [], edited, cost }) {
         const target = `data-arm-id="${safe(unit.id)}" data-arm-role="${role}"`;
+        const mapping = map ? skirmishMapMarkup(unit,role,map,target) : '';
+        if (map && !profileId) return `<section class="arm-side"><header><div><span class="scout-type-tag ${role === 'hero' ? 'hero' : 'henchman'}">${label}</span><h4>${model}</h4></div></header>${mapping}</section>`;
+        const stats = scoutingCatalog.profiles?.[profileId]?.stats;
         const pickers = LOADOUT_CATEGORIES.map(([category,title]) => {
           const options = (catalog?.items || []).map((item,index) => ({ item, index })).filter(({ item }) => item.category === category);
           return options.length ? `<div class="field"><label for="arm-${safe(unit.id)}-${role}-${category}">${title}</label><select id="arm-${safe(unit.id)}-${role}-${category}" data-arm-add ${target}><option value="">Add…</option>${options.map(({ item, index }) => `<option value="${index}">${safe(item.name)} · ${safe(item.costLabel || 'cost unlisted')}</option>`).join('')}</select></div>` : '';
@@ -6460,6 +6540,7 @@
           return `<li><span><strong>${safe(item.name)}${Number(item.amount) > 1 ? ` ×${Number(item.amount)}` : ''}</strong> <small>${safe(item.costLabel || 'Cost unlisted')}</small>${facts ? `<small class="arm-facts">${safe(facts)}</small>` : ''}</span><button type="button" class="button small ghost" data-arm-remove="${index}" ${target} aria-label="Remove ${safe(item.name)}">Remove</button></li>`;
         }).join('');
         return `<section class="arm-side"><header><div><span class="scout-type-tag ${role === 'hero' ? 'hero' : 'henchman'}">${label}</span><h4>${safe(model)}</h4></div><span class="hero-chip">${safe(cost)}</span></header>
+          ${mapping}${stats ? `<p class="hint">${(scoutingCatalog.statOrder || Object.keys(stats)).map(key => `${safe(key)} ${safe(stats[key])}`).join(' · ')}</p>` : ''}
           ${items ? `<ul class="arm-items">${items}</ul>` : '<p class="hint">No equipment.</p>'}
           ${pickers ? `<div class="arm-pickers">${pickers}</div>` : '<p class="hint">This model has no equipment list, so it fights as it is.</p>'}${catalog?.restrictions ? `<p class="hint">${safe(catalog.restrictions)}</p>` : ''}
           ${edited ? `<button type="button" class="button small ghost" data-arm-reset ${target}>Reset to Old World gear</button>` : ''}</section>`;
@@ -6467,7 +6548,7 @@
       function renderArmDialog() {
         const content = $('#armContent'), scroll = content.scrollTop, candidates = scoutingHenchmanCandidates();
         const units = data.units.map(unit => ({ unit, people:unit.build ? skirmishers(unit,candidates) : [] })), eligible = units.filter(entry => entry.people.length), others = units.filter(entry => !entry.people.length);
-        content.innerHTML = `<p class="hint">Mordheim gear only: it doesn’t change what the unit carries in the Old World. Henchmen you round up carry what you give them here.</p>${eligible.map(({ unit, people }) => `<article class="arm-unit" data-arm-unit-card="${safe(unit.id)}"><h3>${safe(unit.name || 'Unnamed unit')}</h3><div class="arm-sides">${people.map(person => skirmisherMarkup(unit,person)).join('')}</div></article>`).join('') || '<div class="empty">Add a unit with a champion, or one with a Mordheim equivalent, to arm it here.</div>'}${eligible.length && others.length ? `<p class="hint">Can’t join skirmishes: ${safe(others.map(({ unit }) => unit.name).join(', '))}.</p>` : ''}`;
+        content.innerHTML = `<p class="hint">Mordheim gear only: it doesn’t change what the unit carries in the Old World. Henchmen you round up carry what you give them here.</p>${eligible.map(({ unit, people }) => `<article class="arm-unit" data-arm-unit-card="${safe(unit.id)}"><h3>${safe(unit.name || 'Unnamed unit')}</h3><div class="arm-sides">${people.map(person => skirmisherMarkup(unit,person)).join('')}</div></article>`).join('') || '<div class="empty">Add a unit that isn’t a lone character to arm it here.</div>'}${eligible.length && others.length ? `<p class="hint">Can’t join skirmishes: ${safe(others.map(({ unit }) => unit.name).join(', '))}.</p>` : ''}`;
         content.scrollTop = scroll;
       }
       async function openArmDialog(unitId) {
@@ -6477,6 +6558,24 @@
         if (!$('#armDialog').open) $('#armDialog').showModal();
         const card = unitId && $(`[data-arm-unit-card="${CSS.escape(unitId)}"]`);
         if (card) card.scrollIntoView({ block:'start' }); else $('#armContent').scrollTop = 0;
+      }
+      // Gives a champion or a unit's rank and file another Mordheim profile. Gear you chose stays if the new model may carry it.
+      function remapSkirmisher(select) {
+        const unit = data.units.find(item => item.id === select.dataset.armId), find = () => skirmishers(unit).find(item => item.role === select.dataset.armRole);
+        const person = unit && find(), focus = select.id;
+        if (!person?.map) return;
+        const groups = person.role === 'henchmen' ? unitHenchmen(unit) : [], holder = person.map.holder(), key = person.role === 'hero' ? 'mordheimProfileId' : 'profileId';
+        if (select.value && select.value !== person.map.usual) holder[key] = select.value; else delete holder[key];
+        const next = find(), owner = person.owner();
+        if (owner.mordheimLoadoutEdited && next?.catalog) {
+          const allowed = new Set((next.catalog.items || []).map(item => normalizeScoutingLabel(item.name)));
+          const lost = (owner.mordheimLoadout || []).filter(item => !item.mapped && !allowed.has(normalizeScoutingLabel(item.name)));
+          owner.mordheimLoadout = (owner.mordheimLoadout || []).filter(item => !lost.includes(item));
+          if (lost.length) toast(`${next.model} can’t carry: ${lost.map(item => item.name).join(', ')}`);
+        }
+        if (person.role === 'henchmen') rearmHenchmen(unit,groups);
+        save(); renderArmDialog(); renderScoutingWarband();
+        document.getElementById(focus)?.focus({ preventScroll:true });
       }
       function changeSkirmishGear(element, change) {
         const unit = data.units.find(item => item.id === element.dataset.armId), person = unit && skirmishers(unit).find(item => item.role === element.dataset.armRole);
@@ -6499,22 +6598,25 @@
         if (reset) changeSkirmishGear(reset, () => 'reset');
       });
       document.addEventListener('change', event => {
-        const select = event.target.closest('[data-arm-add]');
+        const select = event.target.closest('[data-arm-add]'), map = event.target.closest('[data-arm-map]');
+        if (map) remapSkirmisher(map);
         if (select?.value) changeSkirmishGear(select, (entries,catalog) => {
           const item = catalog.items[Number(select.value)], held = entries.find(entry => entry.id === item.id);
           if (held) held.amount = Math.min(20,(Number(held.amount) || 1) + 1); else entries.push({ ...deepCopy(item), amount:1 });
         });
       });
+      function usualHenchmanMapping(unit) {
+        const armyId = unit.build.army || data.builder.army;
+        const armyName = armyManifest?.armies?.find(army => army.id === armyId)?.name_en || displayName(armyId);
+        const sourceName = datasetUnitName(unit.build);
+        return Object.entries(scoutingFactionMappings(scoutingCatalog.coreModelMappings,armyName,armyId)).find(([name]) => normalizeScoutingLabel(name) === normalizeScoutingLabel(sourceName))?.[1] || null;
+      }
       function scoutingHenchmanCandidates() {
         if (!scoutingCatalog || !scoutingEquipmentMap) return [];
         const candidates = [];
         data.units.filter(unit => unit.build && unit.build.category !== 'characters').forEach(unit => {
-          const armyId = unit.build.army || data.builder.army;
-          const armyName = armyManifest?.armies?.find(army => army.id === armyId)?.name_en || displayName(armyId);
-          const factionMappings = Object.entries(scoutingCatalog.coreModelMappings || {}).find(([name]) => normalizeScoutingLabel(name) === normalizeScoutingLabel(armyName))?.[1];
-          if (!factionMappings) return;
           const sourceName = datasetUnitName(unit.build);
-          const mapping = Object.entries(factionMappings).find(([name]) => normalizeScoutingLabel(name) === normalizeScoutingLabel(sourceName))?.[1];
+          const mapping = scoutingChosenMapping(unit.mordheimHenchmen?.profileId) || usualHenchmanMapping(unit);
           if (!mapping?.profileId || !scoutingCostBounds(mapping.hireCostGc ?? scoutingCatalog.hireCosts?.[mapping.profileId])) return;
           const profile = scoutingCatalog.profiles?.[mapping.profileId];
           if (!profile) return;
