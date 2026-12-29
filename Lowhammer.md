@@ -114,7 +114,7 @@ The Map tab comes first, and the war is run from it: starting regions, challenge
 
 - **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
-- **Every army on a map chooses a different starting region before anyone can issue a challenge.** Armies that aren't playing can sit out and join later.
+- **Every army on a map chooses a different starting region before anyone can issue a challenge.** Select a region on the map, then confirm it in the Starting regions box. Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
 - The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region.
 - Battle mode opens with the scenario, how to win, who attacks and each side's quest.

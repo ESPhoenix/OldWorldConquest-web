@@ -3559,7 +3559,7 @@
           const detail = open ? `<small>${safe(type.battle)}… ${safe(type.scenarios.map(id => scenarios[id]).filter(Boolean).join(', '))}</small>` : '';
           return `<li><button type="button" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" aria-expanded="${open}"><svg aria-hidden="true"><use href="#${type.icon}"/></svg><span><strong>${safe(site.name)}</strong><small>${safe(type.label)}${holder ? ` · last won by ${safe(holder.name)}` : ''}${next.includes(site.id) ? ' · next battle here' : ''}</small>${detail}</span></button></li>`;
         }).join('');
-        const action = atStake || idle ? '' : choosing ? homeButton(map,region) : challengeForm(map,region);
+        const action = atStake || idle || choosing ? '' : challengeForm(map,region);
         $('#warInspector').innerHTML = `<h3>${safe(region.name)}${atStake ? '<span class="badge warn">At stake</span>' : ''}</h3>
           <p>${safe(region.blurb)} <strong>${owner ? `Held by ${safe(challengeRosterName(owner))}.` : 'Unclaimed.'}</strong></p>
           <p class="insp-next">Borders ${safe(region.neighbours.map(id => map.regions.find(item => item.id === id).prose).join(', '))}.</p>
@@ -3568,11 +3568,6 @@
           <ul class="war-sites">${sites}</ul>
           ${battles.length ? `<details class="war-past"><summary>Past battles · ${battles.length}</summary><ul>${battles.slice().reverse().map(entry => `<li>${safe(entry.text)}</li>`).join('')}</ul></details>` : ''}
           ${choosing ? '' : `<details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(warPlayers(map.id),owner)}</select></div></details>`}</div></div>`;
-      }
-      function homeButton(map, region) {
-        const roster = choosingRoster(map.id), owner = regionOwner(map.id,region.id);
-        if (owner) return owner === roster?.id ? '' : '<p class="hint">Every army needs a different starting region.</p>';
-        return roster ? `<div class="insp-actions"><button type="button" class="button primary" data-war-home="${safe(region.id)}">${safe(roster.name)} starts here</button></div>` : '';
       }
       function challengeForm(map, region) {
         const owner = regionOwner(map.id,region.id), held = owner && armyChallenge(owner);
@@ -3626,11 +3621,14 @@
           const status = out ? 'Sitting out' : placed ? home?.name || 'Already on the map' : roster === choosing ? 'Choosing now' : 'Still to choose';
           return `<li><button type="button" data-war-pick="${safe(roster.id)}" aria-pressed="${roster === choosing}" style="--side:${sideColour(roster.id)}"${out || (begun && placed) ? ' disabled' : ''}><i></i><span>${safe(roster.name)}<small>${safe(status + strength)}</small></span></button>${begun && placed ? '' : `<button type="button" class="button ghost small" data-war-out="${safe(roster.id)}" aria-label="${safe(`${roster.name}: ${out ? 'join this map' : 'sit out'}`)}">${out ? 'Join' : 'Sit out'}</button>`}</li>`;
         }).join('');
-        const prompt = players.length < 2 ? 'A war needs at least two armies. Add another roster with the + at the top.' : choosing && !isPlaced(map.id,choosing.id) ? `${choosing.name}, select a region on the map to start in.` : choosing ? `Select a new starting region for ${choosing.name}.` : 'Everyone has a starting region.';
+        // The region selected on the map is confirmed here, for the army that is choosing.
+        const picked = map.regions.find(region => region.id === warSelection.regionId), holder = choosing && picked && regionOwner(map.id,picked.id), rival = holder && holder !== choosing.id;
+        const start = choosing && picked && !holder && players.length > 1 ? `<button type="button" class="button primary" data-war-home="${safe(picked.id)}">Start in ${safe(picked.prose)}</button>` : '';
+        const prompt = players.length < 2 ? 'A war needs at least two armies. Add another roster with the + at the top.' : choosing && !isPlaced(map.id,choosing.id) ? `${rival ? `${sentenceStart(picked.prose)} is taken. ` : ''}${choosing.name}, select a ${rival ? 'free ' : ''}region on the map${start ? ', then confirm it here' : ' to start in'}.` : choosing ? `${rival ? `${sentenceStart(picked.prose)} is taken. ` : ''}Select a new starting region for ${choosing.name}.` : 'Everyone has a starting region.';
         // Every army starts level: it needs units, and can't be over the campaign's points.
         const unfit = state.setup && !begun ? players.map(roster => !roster.data.units.length ? `${roster.name} has no units yet. Build it on the Army tab, or let it sit out.` : armyTotal(roster) > armyPointsLimit(roster.id) ? `${roster.name} is over the ${armyPointsLimit(roster.id).toLocaleString()}-point limit.` : '').filter(Boolean) : [];
         const missing = unfit.length > 0 || players.length < 2 || players.some(roster => !isPlaced(map.id,roster.id));
-        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${unfit.length ? `<p class="warn-box">${unfit.map(safe).join('<br>')}</p>` : ''}${begun ? '' : `<div class="insp-actions"><button type="button" class="button primary" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button></div>`}`;
+        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${unfit.length ? `<p class="warn-box">${unfit.map(safe).join('<br>')}</p>` : ''}${start || !begun ? `<div class="insp-actions">${start}${begun ? '' : `<button type="button" class="button ${start ? 'ghost' : 'primary'}" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button>`}</div>` : ''}`;
       }
       function parleyMarkup(campaign) {
         const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b'), region = campaignFront(campaign), land = region?.prose || 'the contested land';
