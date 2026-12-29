@@ -3104,8 +3104,16 @@
         if (!open) return false;
         for (const id of Object.keys(open.armies)) if (!rosterById(id) || !war.homes[id] || war.out.includes(id)) delete open.armies[id];
         if (Object.values(open.armies).some(army => !army.done)) return false;
+        // The refunds for lost units have been spent, or passed up.
+        Object.keys(open.armies).forEach(id => { delete rosterById(id).data.lostUnits; });
         war.escalation.open = null;
         return true;
+      }
+      /* A lost unit's points go back to its army at the next escalation. The limit covers the whole army, so the room is already there: this names it. */
+      function lostPoints(rosterData = data) { return (rosterData.lostUnits || []).reduce((sum,unit) => sum + unit.points,0); }
+      function refundText(limit, army) {
+        const lost = data.lostUnits || [], spend = Math.max(0,limit - army.snapshot.reduce((sum,unit) => sum + unitPoints(unit),0));
+        return `${lost.length ? ` Losses refund ${lostPoints()} points: ${lost.map(unit => `${unit.name} (${unit.points})`).join(', ')}.` : ''} This army has ${spend.toLocaleString()} points to spend.`;
       }
       let escalationReturnRosterId = null;
       function openEscalation() {
@@ -3130,7 +3138,7 @@
         const regions = army.regions.map(key => map.regions.find(region => region.id === key)).filter(Boolean);
         const chips = Object.entries(army.grants).filter(([,count]) => count).map(([kind,count]) => `<span class="hero-chip${usage.used[kind] > count ? ' injury' : ' good'}">${safe(campaignMaps.boons[kind].label)} ${usage.used[kind]}/${count} used</span>`).join('');
         $('#escalationSummary').innerHTML = `<div class="stack"><div class="escalation-armies">${tabs}</div>
-          <div>${gaugeMarkup(`${challengeRosterName(id)} · points`,totalPoints(),armyPointsLimit(id),'pts')}<p>The limit has gone up by ${extra} points. Recruit new units, upgrade the ones you have, or both.</p></div>
+          <div>${gaugeMarkup(`${challengeRosterName(id)} · points`,totalPoints(),armyPointsLimit(id),'pts')}<p>The limit has gone up by ${extra} points.${safe(refundText(armyPointsLimit(id),army))} Recruit new units, upgrade the ones you have, or both.</p></div>
           <div><h3>Boons</h3>${regions.length ? `<p>Core units need no boon.</p><div class="hero-chips">${chips}</div><div class="escalation-boons" style="margin-top:.7rem">${regions.map(region => boonCardMarkup(region,true)).join('')}</div>` : '<p>This army holds no regions, so it can recruit only Core units. It can still upgrade the units it has, but not with magic items.</p>'}</div>
           ${issues.length ? `<div class="warn-box">${issues.map(safe).join('<br>')}</div>` : ''}</div>`;
         $('#escalationBuilder').hidden = army.done;
@@ -5180,6 +5188,7 @@
           }
         });
         const removed = [];
+        let refund = 0;
         units.forEach(entry => {
           const unit = data.units.find(item => item.id === entry.id);
           if (!unit) return;
@@ -5188,12 +5197,15 @@
           if (!killed && !wiped) return;
           if (unit.general) generalKilled = true;
           if (String(unit.magicItems || '').trim()) data.vault.push({ id:uid(), kind:'Magic Item', name:String(unit.magicItems).trim(), assigned:'' });
+          (data.lostUnits ||= []).push({ name:entry.name, points:unitPoints(unit) });
+          refund += unitPoints(unit);
           data.units.splice(data.units.indexOf(unit),1);
           removed.push(`${entry.name} ${killed ? 'is killed' : 'is lost to casualties'}`);
         });
         if (generalKilled) data.campaign.generalName = '';
         aftermathState.generalKilled = generalKilled;
         aftermathState.removed = removed;
+        aftermathState.refund = refund;
         const summary = `Aftermath: ${[...notes,...removed].join('; ') || 'no lasting losses'}.`;
         const logEntry = context.challengeId ? data.battles.find(entry => entry.challengeId === context.challengeId && Number(entry.stageIndex) === Number(context.stageIndex)) : null;
         if (logEntry) logEntry.notes = [logEntry.notes,summary].filter(Boolean).join('\n');
@@ -5206,7 +5218,7 @@
         const goal = Number(data.campaign.questGoal) || 0, progress = Number(data.campaign.questProgress) || 0;
         const characters = data.units.filter(unit => (unit.role === 'character' || unit.role === 'wizard') && !unit.named && !unit.build?.lowHammerWizard);
         const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint</button></div><p class="am-does">They lead the army from now on.</p>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
-        const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div></section>` : '';
+        const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div>${currentWar() ? `<p class="am-does">${escalationsLeft() ? `${aftermathState.refund} points come back at the next escalation, to spend on new units or upgrades.` : 'Both escalations are over, so the points are not refunded.'}</p>` : ''}</section>` : '';
         $('#aftermathBody').innerHTML = `${general}${removed}
           <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && findChallenge(aftermathState.context.challengeId) ? campaignProgressMarkup(findChallenge(aftermathState.context.challengeId),aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
           <p class="hint">${findChallenge(aftermathState.context?.challengeId)?.status === 'complete' ? 'The campaign is over, so every unit recovers.' : 'Casualties last until the end of this campaign. Then every unit recovers.'}</p>
@@ -5264,7 +5276,7 @@
         const underway = campaignUnderway(), muster = armyMuster(), limit = armyPointsLimit(), points = totalPoints();
         const rows = data.units.map(unit => musterRow(unit,{ edit:muster !== 'locked' })).join('') || '<div class="empty">No units yet.</div>';
         $('#musterPanel').innerHTML = `${gaugeMarkup('Points fielded',points,limit,'pts')}
-          ${underway && data.units.some(unit => Number(unit.casualties) > 0) ? '<p class="am-does">Casualties last until the end of this campaign. Then every unit recovers.</p>' : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>`;
+          ${underway && data.units.some(unit => Number(unit.casualties) > 0) ? '<p class="am-does">Casualties last until the end of this campaign. Then every unit recovers.</p>' : ''}${lostPoints() && muster === 'locked' && escalationsLeft() ? `<p class="am-does">Refund at the next escalation: ${lostPoints()} points for lost units.</p>` : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>`;
       }
       function musterRow(unit, { edit, tag = '' }) {
         return `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}${tag}</strong><small>${unitPoints(unit)} pts · ${safe(displayName(unit.build?.lowHammerWizard ? 'wizard' : unit.build?.category || unit.role))}${Number(unit.casualties) ? ` · ${Number(unit.casualties)} casualt${Number(unit.casualties) === 1 ? 'y' : 'ies'}` : ''}</small></span><span class="muster-actions">

@@ -65,7 +65,7 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 - One bar on the Map tab counts towards both, with a mark where each escalation comes.
 - Everyone's battles count, Mordheim and Old World, since the campaign began. Regions claimed don't.
 - When an escalation is due, no more battles are fought until every army has mustered. Results from before it can't be undone.
-- Every army's points limit goes up by the same amount. It is a limit on the whole army, so an army that has lost units can replace them too.
+- Every army's points limit goes up by the same amount. It is a limit on the whole army, so a lost unit's points are refunded: they can be spent again on new units or upgrades, by the same recruiting rules. The new unit starts without the old one's experience and progression.
 - Core units are always available. Everything else needs a boon, or for the level-0 wizard, at least one region.
 - Boons are for that escalation only. Unused ones are lost, and regions still held at the second escalation give their boon again.
 
@@ -82,7 +82,7 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 Runes count as the item they are carved on, however many there are. Points for units and items still count towards the limit. Magic items in a starting army aren't affected. Edit boons and lore in `scripts/campaign-map-boons.mjs`, then run `npm run maps`.
 
 **Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Injuries and casualties stay.
-- **Nobody recuperates between the battles of a campaign.** Casualties add up until the campaign for that region is over and its last aftermath is done. Then every unit of both armies recovers all its casualties and injuries. A unit that was killed or lost all its models is still gone, and heroes keep their Mordheim injuries.
+- **Nobody recuperates between the battles of a campaign.** Casualties add up until the campaign for that region is over and its last aftermath is done. Then every unit of both armies recovers all its casualties and injuries. A unit that was killed or lost all its models is gone for good, and its points come back at the next escalation. Nothing is refunded after the second escalation. Heroes keep their Mordheim injuries.
 - **Quests** that paid gold (Defend Your Realm) or exploration rolls (Scout Fertile Lands) have no set reward for now.
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
 
