@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Three thematically curated Mordheim scenario choices for every attacker-quest / defender-quest matchup. The campaign generator shuffles each cell's choices at campaign creation and avoids repeating a scenario within a campaign when possible.",
+  "description": "Mordheim scenarios for campaign battles. Each location type on the campaign maps lists the ones it can host, in scripts/campaign-map-sources.mjs.",
   "scenarios": {
     "hidden-treasure": { "title": "Hidden Treasure", "url": "Mordheimer_Scraped/campaigns/scenarios/mordheim-rulebook/hidden-treasure.md", "tag": "relic", "hook": "Search ruined cellars for a chest before a rival warband carries it away." },
     "haunted-treasure": { "title": "Haunted Treasure", "url": "Mordheimer_Scraped/campaigns/scenarios/archive-pestilen/haunted-treasure-archive-pestilen.md", "tag": "relic", "hook": "Find the chest in a ruined house while a Banshee guards the hoard." },
@@ -28,31 +28,5 @@
     "street-fight": { "title": "Street Fight", "url": "Mordheimer_Scraped/campaigns/scenarios/mordheim-rulebook/street-fight.md", "tag": "urban", "hook": "Rival scouts fight for passage down a street with no retreat." },
     "rescue": { "title": "Rescue", "url": "Mordheimer_Scraped/campaigns/scenarios/archive-pestilen/rescue.md", "tag": "route", "hook": "Attackers break into a hideout to free a captured warrior." },
     "the-gauntlet": { "title": "The Gauntlet", "url": "Mordheimer_Scraped/campaigns/scenarios/town-cryer/the-gauntlet.md", "tag": "relic", "hook": "Warbands race through trapped corridors toward an ancient treasure." }
-  },
-  "matrix": {
-    "Search for the Artefact": {
-      "Search for the Artefact": ["hidden-treasure", "wyrdstone-hunt", "finders-keepers"],
-      "Master of Magic": ["item-lost", "gift-of-truthsayers", "ogham-stones"],
-      "Defend Your Realm": ["defend-the-find", "defend-the-tomb", "tomb-raid"],
-      "Scout Fertile Lands": ["breakthrough", "finders-keepers", "through-black-fire-pass"]
-    },
-    "Master of Magic": {
-      "Search for the Artefact": ["item-lost", "lost-temple-slann", "hidden-treasure"],
-      "Master of Magic": ["great-library", "wizards-tower", "ogham-stones"],
-      "Defend Your Realm": ["wizards-tower", "watchtower", "defend-the-find"],
-      "Scout Fertile Lands": ["item-lost", "lost-temple-slann", "gift-of-truthsayers"]
-    },
-    "Defend Your Realm": {
-      "Search for the Artefact": ["defend-the-find", "defend-the-tomb", "haunted-treasure"],
-      "Master of Magic": ["wizards-tower", "watchtower", "great-library"],
-      "Defend Your Realm": ["occupy", "defend-the-village", "defend-the-oasis"],
-      "Scout Fertile Lands": ["surprise-attack", "encampment-raid", "protect-the-prince"]
-    },
-    "Scout Fertile Lands": {
-      "Search for the Artefact": ["breakthrough", "wyrdstone-hunt", "finders-keepers"],
-      "Master of Magic": ["item-lost", "lost-temple-slann", "gift-of-truthsayers"],
-      "Defend Your Realm": ["river-watch", "defend-the-oasis", "through-black-fire-pass"],
-      "Scout Fertile Lands": ["street-fight", "rescue", "the-gauntlet"]
-    }
   }
 }

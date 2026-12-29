@@ -212,10 +212,6 @@ function validate(maps,pools) {
     const reached = new Set([map.regions[0].id]);
     for (const id of reached) map.regions.find(region => region.id === id).neighbours.forEach(next => reached.add(next));
     if (reached.size !== map.regions.length) problems.push(`${map.id}: not every region can be reached overland.`);
-    for (const region of map.regions) {
-      const hosted = new Set(region.locations.flatMap(location => LOCATION_TYPES[location.type].scenarios));
-      for (const [attacker,row] of Object.entries(pools.matrix)) for (const [defender,ids] of Object.entries(row)) if (!ids.some(id => hosted.has(id))) problems.push(`${map.id}/${region.id}: nowhere to fight ${attacker} against ${defender} (${ids.join(', ')}).`);
-    }
   }
   if (problems.length) throw new Error(`Campaign maps are invalid:\n${problems.join('\n')}`);
 }
