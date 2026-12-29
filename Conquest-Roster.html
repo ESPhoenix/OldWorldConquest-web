@@ -3053,10 +3053,10 @@
       /* Escalation: every army starts a campaign at the same strength, and all of them grow together when the campaign escalates.
          The settings live on the map's war state, as `setup`. Between escalations armies are locked. */
       const WAR_STRENGTHS = [500,750,1000], ESCALATION_POINTS = [250,300,400,500], ESCALATION_NAMES = ['First escalation','Second escalation'];
-      const DEFAULT_SETUP = { strength:500, stages:[{ extra:250, perArmy:2 },{ extra:250, perArmy:4 }] };
+      const DEFAULT_SETUP = { strength:500, stages:[{ extra:250, provinces:2 },{ extra:250, provinces:4 }] };
       function currentRosterId() { return rosterBook.rosters.find(roster => roster.data === data)?.id || activeRosterId; }
       function currentWar() { return warBook.states[warBook.mapId]?.setup ? warState(warBook.mapId) : null; }
-      function warEscalation(state) { return state.escalation ||= { stage:0, open:null, battles:0, granted:{} }; }
+      function warEscalation(state) { return state.escalation ||= { stage:0, open:null, claimed:0, granted:{} }; }
       function armyMuster(rosterId = currentRosterId()) {
         const war = currentWar();
         if (!war || !(war.begun || war.log.length) || !war.homes[rosterId] || war.out.includes(rosterId)) return 'free';
@@ -3126,11 +3126,13 @@
         const state = warState(map.id);
         if (!state.setup) return null;
         const escalation = warEscalation(state), index = escalation.open ? escalation.stage - 1 : escalation.stage, rule = state.setup.stages[index];
-        // One count drives both escalations: every battle fought by anyone, Mordheim or Old World.
-        const battles = state.log.filter(entry => entry.battle).length, armies = warPlayers(map.id).length, targets = [];
-        for (const stage of state.setup.stages) targets.push(Math.max(stage.perArmy * armies,(targets[targets.length - 1] || 0) + 1));
-        const status = { state, escalation, index, rule, name:ESCALATION_NAMES[index], battles, targets };
-        status.due = Boolean(rule) && !escalation.open && warBegun(map.id) && battles > escalation.battles && battles >= targets[index];
+        // One count drives both escalations: every time an army takes a province in a campaign, unclaimed or from another army.
+        // Starting regions and changes by hand don't count. Entries from before the count was kept are known by their wording.
+        const claimed = state.log.filter(entry => entry.claimed ?? (!entry.battle && Boolean(entry.campaignId) && / wins the campaign (?:\S+ )?and takes /.test(entry.text))).length, targets = [];
+        // Campaigns set up when battles were counted use the default numbers.
+        state.setup.stages.forEach((stage,at) => targets.push(Math.max(stage.provinces || DEFAULT_SETUP.stages[at].provinces,(targets[at - 1] || 0) + 1)));
+        const status = { state, escalation, index, rule, name:ESCALATION_NAMES[index], claimed, targets };
+        status.due = Boolean(rule) && !escalation.open && warBegun(map.id) && claimed > (escalation.claimed || 0) && claimed >= targets[index];
         return status;
       }
       function escalationWaits(mapId) { return challengeBook.live.some(campaign => campaign.mapId === mapId && (campaign.results || []).some((_,index) => aftermathPending(campaign,index))); }
@@ -3153,7 +3155,7 @@
         }
         // Results up to here led to the escalation, so they can no longer be undone.
         challengeBook.live.filter(campaign => campaign.mapId === map.id).forEach(campaign => (campaign.results || []).forEach(result => { result.sealed = true; }));
-        Object.assign(escalation,{ stage:escalation.stage + 1, open:{ armies }, battles:status.battles });
+        Object.assign(escalation,{ stage:escalation.stage + 1, open:{ armies }, claimed:status.claimed });
         status.state.log.push({ id:uid(), date:today(), text:`The campaign escalates. Every army may now field ${armyPointsLimit(Object.keys(armies)[0]).toLocaleString()} points.` });
         saveChallengeBook(); saveWarBook(); save(); renderAll(); openEscalation();
       }
@@ -3244,12 +3246,12 @@
         renderAll();
       });
       /* One bar for the whole campaign, with a mark where each escalation comes */
-      function escalationBarMarkup({ state, escalation, battles, targets }) {
+      function escalationBarMarkup({ state, escalation, claimed, targets }) {
         const end = targets[targets.length - 1], percent = value => Math.min(100,value / end * 100);
         const widths = targets.map((target,index) => `minmax(max-content, ${target - (targets[index - 1] || 0)}fr)`).join(' ');
-        return `<div><div class="quest-progress-label"><span>Battles fought</span><strong>${battles > end ? battles : `${battles} / ${end}`}</strong></div>
-          <div class="escalation-track" role="progressbar" aria-label="Battles fought" aria-valuemin="0" aria-valuemax="${end}" aria-valuenow="${Math.min(end,battles)}"><div class="quest-progress-fill" style="width:${percent(battles)}%"></div>${targets.map(target => `<i style="left:${percent(target)}%"></i>`).join('')}</div>
-          <ol class="escalation-marks" style="grid-template-columns:${widths}">${targets.map((target,index) => `<li${index < escalation.stage || battles >= target ? ' class="reached"' : ''}><strong>${ESCALATION_NAMES[index]}</strong>${target} battles · +${state.setup.stages[index].extra} pts</li>`).join('')}</ol></div>`;
+        return `<div><div class="quest-progress-label"><span>Provinces claimed</span><strong>${claimed > end ? claimed : `${claimed} / ${end}`}</strong></div>
+          <div class="escalation-track" role="progressbar" aria-label="Provinces claimed" aria-valuemin="0" aria-valuemax="${end}" aria-valuenow="${Math.min(end,claimed)}"><div class="quest-progress-fill" style="width:${percent(claimed)}%"></div>${targets.map(target => `<i style="left:${percent(target)}%"></i>`).join('')}</div>
+          <ol class="escalation-marks" style="grid-template-columns:${widths}">${targets.map((target,index) => `<li${index < escalation.stage || claimed >= target ? ' class="reached"' : ''}><strong>${ESCALATION_NAMES[index]}</strong>${target} province${target === 1 ? '' : 's'} · +${state.setup.stages[index].extra} pts</li>`).join('')}</ol></div>`;
       }
       /* The strip above the map: campaign strength, progress to the next escalation, and the boons each army would get */
       function renderWarEscalation(map) {
@@ -3286,12 +3288,12 @@
           <h3>Map</h3>${field('newMap','Where the war is fought',campaignMaps.maps.map(map => [map.id,`${map.name} · ${map.regions.length} regions`]),warBook.mapId || campaignMaps.maps[0].id)}
           <h3>Starting strength</h3>${field('newStrength','Points limit for every army',WAR_STRENGTHS.map(points => [points,`${points.toLocaleString()} points`]),last.strength,true)}
           <h3>Special rules</h3><p class="hint">None yet. These are still to be decided.</p>
-          <h3>Escalation</h3><p class="hint">Both escalations count battles fought by every army, Mordheim and Old World, since the campaign began. The second has to come after the first.</p>
-          ${ESCALATION_NAMES.map((name,index) => `<h3>${name}</h3><div class="grid">${field(`newExtra${index}`,'Extra points',extras,last.stages[index].extra,true)}${number(`newPer${index}`,'Battles, × number of armies',last.stages[index].perArmy)}</div>`).join('')}</div>`;
+          <h3>Escalation</h3><p class="hint">Both count the provinces every army has claimed in campaigns, whether unclaimed or taken from another army. Starting regions don’t count. The second has to come after the first.</p>
+          ${ESCALATION_NAMES.map((name,index) => `<h3>${name}</h3><div class="grid">${field(`newExtra${index}`,'Extra points',extras,last.stages[index].extra,true)}${number(`newClaims${index}`,'Provinces claimed',last.stages[index].provinces || DEFAULT_SETUP.stages[index].provinces)}</div>`).join('')}</div>`;
         const result = await openAppDialog({ title:'New campaign', body, confirmLabel:'Start campaign', wide:true, onOpen:dialog => enhanceControls(dialog) });
         if (!result) return;
-        const setup = { strength:Number(result.newStrength), stages:[0,1].map(index => ({ extra:Number(result[`newExtra${index}`]), perArmy:Math.max(1,Number(result[`newPer${index}`]) || 1) })) };
-        setup.stages[1].perArmy = Math.max(setup.stages[1].perArmy,setup.stages[0].perArmy + 1);
+        const setup = { strength:Number(result.newStrength), stages:[0,1].map(index => ({ extra:Number(result[`newExtra${index}`]), provinces:Math.max(1,Number(result[`newClaims${index}`]) || 1) })) };
+        setup.stages[1].provinces = Math.max(setup.stages[1].provinces,setup.stages[0].provinces + 1);
         resetRosters(rosterBook.rosters.filter(roster => campaignUnderway(roster.data)));
         challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook();
         warBook = { mapId:result.newMap, states:{ [result.newMap]:{ setup } } }; saveWarBook();
@@ -3505,7 +3507,7 @@
         if (!front) return;
         const state = warState(campaign.mapId), winnerId = result.winner === 'a' ? campaign.challengerId : result.winner === 'b' ? campaign.challengedId : null;
         const winner = winnerId && challengeRosterName(winnerId);
-        const log = (text,battle) => { const id = uid(); state.log.push({ id, date:result.date, type:campaign.shape[index], text, regionId:front.id, campaignId:campaign.id, ...battle }); return id; };
+        const log = (text,extra) => { const id = uid(); state.log.push({ id, date:result.date, type:campaign.shape[index], text, regionId:front.id, campaignId:campaign.id, ...extra }); return id; };
         const site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
         if (site) {
           result.site = { mapId:campaign.mapId, regionId:front.id, id:site.id, previous:state.sites[site.id] || null };
@@ -3521,7 +3523,7 @@
           const text = !victorId ? `The campaign for ${front.prose} ends level at ${scores.a} campaign points each, and ${holder ? `${holder} keeps it` : 'it stays unclaimed'}.`
             : previous === victorId ? `${victor} wins the campaign ${tally} and keeps ${front.prose}.`
               : `${victor} wins the campaign ${tally} and takes ${front.prose}${holder ? ` from ${holder}` : ''}.`;
-          result.territory = { mapId:campaign.mapId, regionId:front.id, previous, owner, changed:owner !== previous, logId:log(text) };
+          result.territory = { mapId:campaign.mapId, regionId:front.id, previous, owner, changed:owner !== previous, logId:log(text,{ claimed:owner !== previous }) };
           result.messages.push(text);
           for (const march of campaignMarches(campaign)) march.outcome = !victorId ? 'draw' : march.rosterId === victorId ? 'won' : 'lost';
         }

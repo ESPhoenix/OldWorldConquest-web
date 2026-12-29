@@ -49,7 +49,7 @@ This replaces Conquest's progression, along with its gold and its domain of stro
 - every army's starting strength: 500, 750 or 1,000 points
 - campaign special rules: still to be decided
 - the extra points at each escalation: 250, 300, 400 or 500
-- how many battles bring on each escalation, as a multiple of the number of armies
+- how many claimed provinces bring on each escalation
 
 One campaign runs at a time. Starting a new one returns the armies that fought in the last one to their starting lists.
 
@@ -57,13 +57,14 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 
 **Escalations** come twice:
 
-| | Battles fought, by default |
+| | Provinces claimed, by default |
 |---|---|
-| First | 2 × the number of armies |
-| Second | 4 × the number of armies |
+| First | 2 |
+| Second | 4 |
 
 - One bar on the Map tab counts towards both, with a mark where each escalation comes.
-- Everyone's battles count, Mordheim and Old World, since the campaign began. Regions claimed don't.
+- A province counts each time an army takes it in a campaign, whether it was unclaimed or another army's. Every army's claims add up. Starting regions, provinces successfully defended and changes made by hand don't count.
+- Campaigns set up when battles were counted use the default numbers, and count the provinces already claimed in them.
 - When an escalation is due, no more battles are fought until every army has mustered. Results from before it can't be undone.
 - Every army's points limit goes up by the same amount. It is a limit on the whole army, so a lost unit's points are refunded: they can be spent again on new units or upgrades, by the same recruiting rules. The new unit starts without the old one's experience and progression.
 - Core units are always available. Everything else needs a boon, or for the level-0 wizard, at least one region.
