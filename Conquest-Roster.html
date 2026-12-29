@@ -2445,11 +2445,20 @@
         'orion':'orion, the king in the woods',
         'araloth':'araloth, lord of talsyn'
       };
+      // Profiles the rules index lacks: the Renegades 2.0 army lists and the Gargantuan Treemen.
+      const profileRow = (Name, line) => Object.fromEntries([['Name',Name],...['M','WS','BS','S','T','W','I','A','Ld'].map((key,index) => [key,line.split(' ')[index]])]);
+      const EXTRA_PROFILES = {
+        'skink cohort':[profileRow('Skink','6 2 3 3 2 1 4 1 5'),profileRow('Skink Brave','6 2 4 3 2 1 4 1 5')],
+        'skaven dregs':[profileRow('Skaven Dreg','5 2 2 3 3 1 4 1 2'),profileRow('Packmaster','6 3 3 3 3 1 4 1 6')],
+        'vampire lord':[profileRow('Vampire Lord','6 7 5 5 5 4 6 5 9')],
+        'gargantuan treeman':[profileRow('Gargantuan Treeman','5 6 4 6 7 7 1 6 10')],
+        'gargantuan treeman ancient':[profileRow('Gargantuan Treeman Ancient','5 5 5 6 7 7 1 4 10')]
+      };
       function statsForName(name) {
         const stats = ruleIndexEntry(name)?.stats || [];
         if (stats.length) return stats;
-        const alias = PROFILE_ALIASES[normalizeRuleName(name).replace(/\s+renegade$/,'')];
-        return (alias && rulesIndexCatalog?.[alias]?.stats) || [];
+        const key = normalizeRuleName(name).replace(/\s+renegade$/,'');
+        return rulesIndexCatalog?.[PROFILE_ALIASES[key]]?.stats || EXTRA_PROFILES[key] || [];
       }
       function unitProfile(build) {
         if (!build) return [];
