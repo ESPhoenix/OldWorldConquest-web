@@ -686,7 +686,7 @@
     .campaign-score :is(th, td) { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .campaign-score :is(th, td):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
     .campaign-score small { display: block; color: var(--muted); }
-    .campaign-score tfoot :is(th, td) { border-bottom: 0; color: var(--text); font-weight: 700; }
+    .campaign-score tr:last-child td { border-bottom: 0; }
     .campaign-past { opacity: .75; }
     .challenge-banner { margin: .8rem 0; padding: .8rem 1rem; border-left: 2px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-2); background: var(--gold-soft); font: .84rem/1.55 var(--ui); }
     .challenge-banner strong { color: var(--gold); }
@@ -978,14 +978,34 @@
     .war-inspector { container-type: inline-size; }
     .insp-cols { display: grid; gap: 0 1rem; }
     .insp-cols .war-sites { margin-top: .6rem; }
-    .war-views { padding: .2rem; }
+    /* Scoreboard: both armies' campaign points, with the battles that made them underneath */
+    .score-board { min-width: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); }
+    .score-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+    .score-side { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-width: 0; padding: .45rem .8rem; border-left: 4px solid var(--side); background: linear-gradient(90deg, color-mix(in srgb, var(--side) 42%, transparent), color-mix(in srgb, var(--side) 6%, transparent)); }
+    .score-side.b { flex-direction: row-reverse; border-right: 4px solid var(--side); border-left: 0; background: linear-gradient(270deg, color-mix(in srgb, var(--side) 42%, transparent), color-mix(in srgb, var(--side) 6%, transparent)); text-align: right; }
+    .score-side > span { min-width: 0; color: var(--text); font: 600 .86rem/1.2 var(--display); letter-spacing: .03em; overflow-wrap: break-word; }
+    .score-side > strong { flex: none; color: #fff; font: 700 2.1rem/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: -.03em; text-shadow: 0 2px 10px #0009; }
+    .score-side.behind > strong { color: var(--text-2); }
+    .score-middle { display: grid; align-content: center; justify-items: center; min-width: 7rem; max-width: 11rem; padding: .3rem .7rem; text-align: center; }
+    .score-middle h3 { margin: 0; color: var(--gold); font: 600 .82rem/1.2 var(--display); letter-spacing: .04em; text-transform: none; }
+    .score-middle small { color: var(--text-2); font: 500 .72rem/1.35 var(--ui); }
+    .score-battles { display: flex; gap: 2px; margin: 0; padding: 2px 0 0; list-style: none; }
+    .score-battles li { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 .45rem; min-width: 0; padding: .28rem .3rem; border-bottom: 2px solid transparent; color: var(--muted); background: var(--surface-2); font: 600 .7rem/1.35 var(--ui); }
+    .score-battles li.won { border-color: var(--side); color: var(--text-2); background: color-mix(in srgb, var(--side) 20%, var(--surface-2)); }
+    .score-battles li.current { border-color: var(--gold); color: var(--text); background: var(--gold-soft); }
+    .score-battles b { color: #fff; font-variant-numeric: tabular-nums; }
+    .score-battles .current b { color: var(--gold); }
+    .war-views { padding: .2rem; border: 0; border-radius: 0; }
+    .campaign-view > :first-child, .campaign-next > :first-child { margin-top: 0; }
+    @media (max-width: 600px) {
+      .score-side, .score-side.b { flex-direction: column; align-items: flex-start; justify-content: center; gap: .3rem; padding: .6rem .7rem; }
+      .score-side.b { align-items: flex-end; }
+      .score-middle { min-width: 0; padding-inline: .3rem; }
+      .score-middle h3 { font-size: .74rem; }
+    }
     [data-view="battle"] .campaign-view[data-for="score"], [data-view="score"] .campaign-view[data-for="battle"] { display: none; }
-    .campaign-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .8rem; margin-bottom: .5rem; }
-    .campaign-head :is(h3, .campaign-shape) { margin: 0; }
     .campaign-outcome label small { margin-left: .6rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
     .campaign-view .campaign-player-state { padding: .45rem .7rem; }
-    .campaign-shape span.done { opacity: .5; }
-    .campaign-shape span.current { color: #fff; background: var(--accent); }
     .campaign-view .campaign-ledger, .campaign-view .campaign-score { margin: .5rem 0; }
     .campaign-view .campaign-objectives { margin: 0; }
     .campaign-view .campaign-objective { padding: .5rem .6rem; }
@@ -997,7 +1017,7 @@
     .war-campaigns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
     @container (min-width: 28rem) { .insp-cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .war-challenge { display: flex; flex-wrap: wrap; align-items: end; gap: .3rem .9rem; } .war-challenge > .field { flex: 1 1 9rem; margin: 0; } .war-challenge > .insp-actions { margin: 0; } }
     @container (max-width: 27.99rem) { .insp-next, .boon-card .boon-lore { display: none; } .war-sites { display: flex; flex-wrap: wrap; } .war-sites button { grid-template-columns: 1.1rem minmax(0, 1fr); gap: .35rem; padding: .2rem .35rem; } .war-sites svg { width: 1.05rem; height: 1.05rem; } .war-sites strong { font-size: .74rem; } .war-sites button[aria-expanded="false"] small { display: none; } .boon-card { margin: .5rem 0; } }
-    @media screen and (min-width: 981px) and (max-height: 800px) { .war-aside .insp-next { display: none; } .war-aside .stepper { height: 2rem; } .war-aside .stepper :is(input, button) { min-height: 0; padding-block: 0; } .war-aside .side-panel { padding-block: .6rem; } .campaign-result-form:has(.campaign-outcome small) + .war-past { margin-top: -1.9rem; } .campaign-result-form:has(.campaign-outcome small) + .war-past > summary { width: fit-content; margin-bottom: .45rem; } }
+    @media screen and (min-width: 981px) and (max-height: 800px) { .war-aside .insp-next, .war-aside:not([data-view="setup"]) .boon-lore { display: none; } .war-aside { gap: .45rem; } .war-parley:has(> div:only-child > .war-campaigns:last-child) { padding: .2rem !important; } .war-aside .war-campaigns [data-war-focus] { padding-block: .1rem; } .score-side { padding-block: .3rem; } .score-side > strong { font-size: 1.9rem; } .score-battles li { padding-block: .18rem; } .war-views { padding-block: .1rem; } .campaign-outcome .segmented button { padding: .35rem .25rem; font-size: .71rem; } .campaign-view .campaign-objective { padding: .35rem .55rem; } .campaign-view .campaign-objective p { margin-block: .1rem .25rem; } .campaign-view .campaign-score :is(th, td) { padding-block: .25rem; } .war-aside .stepper { height: 2rem; } .war-aside .stepper :is(input, button) { min-height: 0; padding-block: 0; } .war-aside .side-panel { padding-block: .6rem; } .campaign-result-form:has(.campaign-outcome small) + .war-past { margin-top: -1.9rem; } .campaign-result-form:has(.campaign-outcome small) + .war-past > summary { width: fit-content; margin-bottom: .45rem; } }
     @media screen and (min-width: 981px) and (max-height: 640px) { html:has(#panel-map:not([hidden])) { font-size: 14.5px; } }
     /* On a laptop the whole tab fits the window: the map takes the height that's left, and the panel fills the rest. */
     @media screen and (min-width: 981px) {
@@ -1328,7 +1348,10 @@
         </div>
         <aside class="war-aside" id="warAside">
           <section class="side-panel war-parley" id="warParley" aria-live="polite" hidden></section>
-          <div class="segmented war-views" id="warViews" role="group" aria-label="Show beside the map" hidden></div>
+          <section class="score-board" id="scoreBoard" aria-label="Campaign score" hidden>
+            <div id="scoreBoardBody"></div>
+            <div class="segmented war-views" id="warViews" role="group" aria-label="Show beside the map"></div>
+          </section>
           <section class="side-panel" id="challengeCard" hidden><div id="challengeRoot"></div></section>
           <section class="side-panel war-inspector" id="warInspector" aria-live="polite"></section>
         </aside>
@@ -3485,11 +3508,21 @@
       function campaignScoreMarkup(campaign) {
         const scored = campaignIsScored(campaign), scores = campaignScores(campaign), signed = points => !scored ? '' : points > 0 ? `+${points}` : points < 0 ? `−${-points}` : '0';
         const rows = campaign.results.map((result,index) => `<tr><td><b class="game-name" data-game="${campaign.shape[index]}">${index + 1}. ${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</b>${scored ? ` · ${safe(scores.rows[index].note)}` : ''}<small>${safe(campaignResultSummary(campaign,index,result))}</small>${Object.values(result.aftermath || {}).includes('pending') ? campaignAftermathMarkup(campaign,index) : ''}</td><td>${signed(scores.rows[index].a)}</td><td>${signed(scores.rows[index].b)}</td></tr>`).join('');
-        return `<table class="campaign-score"><thead><tr><th scope="col">Campaign points</th><th scope="col">${safe(challengeSideName(campaign,'a'))}</th><th scope="col">${safe(challengeSideName(campaign,'b'))}</th></tr></thead><tbody>${rows || '<tr><td colspan="3">No battles fought yet.</td></tr>'}</tbody>${scored ? `<tfoot><tr><th scope="row">Total</th><td>${scores.a}</td><td>${scores.b}</td></tr></tfoot>` : ''}</table>`;
+        return `<table class="campaign-score"><thead><tr><th scope="col">Campaign points</th><th scope="col">${safe(challengeSideName(campaign,'a'))}</th><th scope="col">${safe(challengeSideName(campaign,'b'))}</th></tr></thead><tbody>${rows || '<tr><td colspan="3">No battles fought yet.</td></tr>'}</tbody></table>`;
       }
-      function campaignScoreLine(campaign) {
-        const scores = campaignScores(campaign);
-        return `Campaign points: ${challengeSideName(campaign,'a')} ${scores.a}, ${challengeSideName(campaign,'b')} ${scores.b}.`;
+      /* The scoreboard above the campaign views. A finished battle shows the points it added or took, in its winner's colour. */
+      function scoreBoardMarkup(campaign) {
+        const scored = campaignIsScored(campaign), scores = campaignScores(campaign), fought = campaign.results.length, complete = campaign.status === 'complete';
+        const names = { a:challengeSideName(campaign,'a'), b:challengeSideName(campaign,'b') }, colour = side => sideColour(side === 'a' ? campaign.challengerId : campaign.challengedId);
+        const lead = Math.abs(scores.a - scores.b), leader = scores.leader;
+        const standing = !scored ? 'Finished' : leader === 'draw' ? (complete ? 'Ends level' : fought ? 'Level' : 'No battles yet') : `${complete ? 'Won by' : 'Lead of'} ${lead}`;
+        const side = key => `<div class="score-side ${key}${scored && leader !== 'draw' && leader !== key ? ' behind' : ''}" style="--side:${colour(key)}"><span>${safe(names[key])}</span><strong>${scored ? scores[key] : '–'}</strong></div>`;
+        const battles = campaign.shape.map((game,index) => {
+          const result = campaign.results[index], row = scores.rows[index], winner = result && result.winner !== 'draw' ? result.winner : null, points = row ? row.a || row.b : 0;
+          const text = !result ? (index === fought ? 'Next' : '') : points && scored ? points > 0 ? `+${points}` : `Rival −${-points}` : !winner ? 'Draw' : scores.waiting.some(entry => entry.index === index) ? '× 1.5 next' : 'Won';
+          return `<li class="${winner ? 'won' : result ? 'done' : index === fought ? 'current' : ''}"${winner ? ` style="--side:${colour(winner)}"` : ''}${index === fought && !complete ? ' aria-current="step"' : ''}${result ? ` title="${safe(`${winner ? `${names[winner]} won` : 'Draw'}${scored ? `. ${row.note}` : ''}`)}"` : ''}><span>${index + 1}. ${game === 'M' ? 'Mordheim' : 'Old World'}</span>${text ? `<b>${text}</b>` : ''}</li>`;
+        }).join('');
+        return `<div class="score-row">${side('a')}<div class="score-middle"><h3>${safe(campaignFront(campaign)?.name || campaign.location || 'Contested land')}</h3><small>${safe(standing)}</small></div>${side('b')}</div><ol class="score-battles">${battles}</ol>`;
       }
       // What each side stands to score in the battle about to be fought.
       function campaignStakes(campaign, index) {
@@ -3659,10 +3692,11 @@
           <p>${safe(region.blurb)} <strong>${owner ? `Held by ${safe(challengeRosterName(owner))}.` : 'Unclaimed.'}</strong></p>
           <p class="insp-next">Borders ${safe(region.neighbours.map(id => map.regions.find(item => item.id === id).prose).join(', '))}.</p>
           ${action}
-          <div class="insp-cols"><div>${boonCardMarkup(region)}</div><div>
-          <ul class="war-sites">${sites}</ul>
+          <div class="insp-cols"><div>${boonCardMarkup(region)}
           ${battles.length ? `<details class="war-past"><summary>Past battles · ${battles.length}</summary><ul>${battles.slice().reverse().map(entry => `<li>${safe(entry.text)}</li>`).join('')}</ul></details>` : ''}
-          ${choosing ? '' : `<details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(warPlayers(map.id),owner)}</select></div></details>`}</div></div>`;
+          ${choosing ? '' : `<details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(warPlayers(map.id),owner)}</select></div></details>`}</div><div>
+          <ul class="war-sites">${sites}</ul>
+</div></div>`;
       }
       function challengeForm(map, region) {
         const owner = regionOwner(map.id,region.id), held = owner && armyChallenge(owner);
@@ -3704,8 +3738,9 @@
         $('#warAside').dataset.view = view;
         $('#challengeCard').hidden = !['battle','score'].includes(view);
         $('#warInspector').hidden = !['region','setup'].includes(view);
-        $('#warViews').hidden = !fought;
-        $('#warViews').innerHTML = [['battle',focus?.status === 'complete' ? 'Result' : 'Battle'],['score','Score so far'],['region','Region']].map(([key,label]) => `<button type="button" data-war-view="${key}" aria-pressed="${key === view}">${label}</button>`).join('');
+        $('#scoreBoard').hidden = !fought;
+        $('#scoreBoardBody').innerHTML = fought ? scoreBoardMarkup(focus) : '';
+        $('#warViews').innerHTML = [['battle',focus?.status === 'complete' ? 'Result' : 'Battle'],['score','Score details'],['region','Region']].map(([key,label]) => `<button type="button" data-war-view="${key}" aria-pressed="${key === view}">${label}</button>`).join('');
       }
       function armyTotal(roster) { return roster.data.units.reduce((sum,unit) => sum + unitPoints(unit),0); }
       function startingRegionsMarkup(map) {
@@ -4268,11 +4303,10 @@
         const shape = campaign.shape || [], index = campaign.results.length, type = shape[index], completed = campaign.status === 'complete';
         const land = campaignFront(campaign)?.prose || campaign.location || 'the contested borderlands';
         const undo = campaign.results.length ? '<button class="button ghost small" type="button" data-challenge-action="undo-result">Undo last result</button>' : '';
-        const head = `<div class="campaign-head"><h3>Campaign for ${safe(land)}</h3><div class="campaign-shape">${shape.map((game,stage) => `<span data-game="${game}" class="${stage < index ? 'done' : stage === index ? 'current' : ''}"${stage === index ? ' aria-current="step"' : ''}>${stage + 1}. ${game === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div></div>`;
         let battle;
         if (completed) {
           const epilogue = campaign.mapId ? campaignTerritoryEpilogue(campaign,aName,bName) : campaign.finalWinner === 'draw' ? `Neither ${aName} nor ${bName} could claim ${land}.` : `${campaign.finalWinner === 'a' ? aName : bName} holds ${land}.`;
-          battle = `<div class="success-box">${safe(epilogue)}${campaignIsScored(campaign) ? ` ${safe(campaignScoreLine(campaign))}` : ''}</div>${campaignAftermathMarkup(campaign,index - 1)}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button>${undo}</div>`;
+          battle = `<div class="success-box">${safe(epilogue)}</div>${campaignAftermathMarkup(campaign,index - 1)}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button>${undo}</div>`;
         } else {
           const changed = type === 'M' ? [ensureCampaignScenario(campaign,index),campaign.mapId ? ensureCampaignSite(campaign,index) : false] : [ensureCampaignOldWorldScenario(campaign,index)];
           if (changed.some(Boolean)) saveChallengeBook();
@@ -4289,7 +4323,7 @@
             <form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field campaign-outcome"><label for="campaignWinner${index}">Result${type === 'O' ? '<small>Major means at least twice the loser’s Victory Points</small>' : ''}</label><select id="campaignWinner${index}" name="winner" required data-segmented><option value="" hidden>Choose…</option>${(type === 'M' ? [['a',`${aName} wins`],['draw','Draw'],['b',`${bName} wins`]] : [['a:major',`${aName} · major victory`],['a:minor',`${aName} · minor victory`],['draw','Draw'],['b:minor',`${bName} · minor victory`],['b:major',`${bName} · major victory`]]).map(([value,label]) => `<option value="${value}">${safe(label)}</option>`).join('')}</select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<div class="campaign-record">${fight}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></div></form>
             <details class="war-past"><summary>What each result would mean</summary>${campaignStakes(campaign,index)}${next}</details></div>`;
         }
-        return `<div class="campaign-view" data-for="battle">${head}${battle}</div><div class="campaign-view" data-for="score">${head}<div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div>${campaignScoreMarkup(campaign)}${undo}</div>`;
+        return `<div class="campaign-view" data-for="battle">${battle}</div><div class="campaign-view" data-for="score"><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div>${campaignScoreMarkup(campaign)}${undo}</div>`;
       }
       async function generateChallengeCampaign(campaign) {
         campaign.questA = $('#challengeQuestA').value;
