@@ -2398,8 +2398,58 @@
         const key = normalizeRuleName(name);
         return rulesIndexCatalog[key] || rulesIndexCatalog[key.replace(/\s+renegade$/,'')] || null;
       }
+      // Units whose profile the rules index files under another name.
+      const PROFILE_ALIASES = {
+        'gors':'gor herd',
+        'ungors':'ungor herd',
+        'kralmaw':'kralmaw, the prophet of ruin',
+        'ghorros':'ghorros warhoof',
+        'despot':'despot renegade',
+        'castellan':'castellan renegade',
+        'seneschal':'seneschal renegade',
+        'chaos dwarf warriors':'chaos dwarf warriors renegade',
+        'chaos furies of khorne':'chaos furies',
+        'chaos furies of nurgle':'chaos furies',
+        'chaos furies of slaanesh':'chaos furies',
+        'chaos furies of tzeentch':'chaos furies',
+        'soul grinder of khorne':'soul grinder',
+        'scourgerunner chariots':'scourgerunner chariot',
+        'bloodwrack shrines':'bloodwrack shrine',
+        'bloodwrack medusas':'bloodwrack medusa',
+        'gyrocopters':'gyrocopter',
+        'scout gyrocopters':'scout gyrocopter',
+        'general hans von lowenhacke':'general hans von löwenhacke',
+        'steam tank':'empire steam tank',
+        'empire knights panther':'empire knights',
+        'empire knights of the white wolf':'empire knights',
+        'empire knights of the blazing sun':'empire knights',
+        'empire knights of morr':'empire knights',
+        'empire knights of the fiery heart':'empire knights',
+        'inner circle knights panther':'inner circle knights',
+        'inner circle knights of the white wolf':'inner circle knights',
+        'inner circle knights of the blazing sun':'inner circle knights',
+        'inner circle knights of morr':'inner circle knights',
+        'inner circle knights of the fiery heart':'inner circle knights',
+        'demigryph knights panther':'demigryph knights',
+        'demigryph knights of the white wolf':'demigryph knights',
+        'demigryph knights of the blazing sun':'demigryph knights',
+        'demigryph knights of morr':'demigryph knights',
+        'demigryph knights of the fiery heart':'demigryph knights',
+        'tiranoc chariots':'tiranoc chariot',
+        'lady elisse duchaard':'lady élisse duchaard',
+        'kroxigors':'kroxigor',
+        'fanatics':'fanatic',
+        'goblin wolf chariots':'goblin wolf chariot',
+        'snotling pump wagons':'snotling pump wagon',
+        'skeleton warriors':'skeleton warriors vampire counts',
+        'orion':'orion, the king in the woods',
+        'araloth':'araloth, lord of talsyn'
+      };
       function statsForName(name) {
-        return ruleIndexEntry(name)?.stats || [];
+        const stats = ruleIndexEntry(name)?.stats || [];
+        if (stats.length) return stats;
+        const alias = PROFILE_ALIASES[normalizeRuleName(name).replace(/\s+renegade$/,'')];
+        return (alias && rulesIndexCatalog?.[alias]?.stats) || [];
       }
       function unitProfile(build) {
         if (!build) return [];
