@@ -3104,8 +3104,16 @@
         if (!open) return false;
         for (const id of Object.keys(open.armies)) if (!rosterById(id) || !war.homes[id] || war.out.includes(id)) delete open.armies[id];
         if (Object.values(open.armies).some(army => !army.done)) return false;
+        // The refunds for lost units have been spent, or passed up.
+        Object.keys(open.armies).forEach(id => { delete rosterById(id).data.lostUnits; });
         war.escalation.open = null;
         return true;
+      }
+      /* A lost unit's points go back to its army at the next escalation. The limit covers the whole army, so the room is already there: this names it. */
+      function lostPoints(rosterData = data) { return (rosterData.lostUnits || []).reduce((sum,unit) => sum + unit.points,0); }
+      function refundText(limit, army) {
+        const lost = data.lostUnits || [], spend = Math.max(0,limit - army.snapshot.reduce((sum,unit) => sum + unitPoints(unit),0));
+        return `${lost.length ? ` Losses refund ${lostPoints()} points: ${lost.map(unit => `${unit.name} (${unit.points})`).join(', ')}.` : ''} This army has ${spend.toLocaleString()} points to spend.`;
       }
       let escalationReturnRosterId = null;
       function openEscalation() {
@@ -3130,7 +3138,7 @@
         const regions = army.regions.map(key => map.regions.find(region => region.id === key)).filter(Boolean);
         const chips = Object.entries(army.grants).filter(([,count]) => count).map(([kind,count]) => `<span class="hero-chip${usage.used[kind] > count ? ' injury' : ' good'}">${safe(campaignMaps.boons[kind].label)} ${usage.used[kind]}/${count} used</span>`).join('');
         $('#escalationSummary').innerHTML = `<div class="stack"><div class="escalation-armies">${tabs}</div>
-          <div>${gaugeMarkup(`${challengeRosterName(id)} · points`,totalPoints(),armyPointsLimit(id),'pts')}<p>The limit has gone up by ${extra} points. Recruit new units, upgrade the ones you have, or both.</p></div>
+          <div>${gaugeMarkup(`${challengeRosterName(id)} · points`,totalPoints(),armyPointsLimit(id),'pts')}<p>The limit has gone up by ${extra} points.${safe(refundText(armyPointsLimit(id),army))} Recruit new units, upgrade the ones you have, or both.</p></div>
           <div><h3>Boons</h3>${regions.length ? `<p>Core units need no boon.</p><div class="hero-chips">${chips}</div><div class="escalation-boons" style="margin-top:.7rem">${regions.map(region => boonCardMarkup(region,true)).join('')}</div>` : '<p>This army holds no regions, so it can recruit only Core units. It can still upgrade the units it has, but not with magic items.</p>'}</div>
           ${issues.length ? `<div class="warn-box">${issues.map(safe).join('<br>')}</div>` : ''}</div>`;
         $('#escalationBuilder').hidden = army.done;
@@ -3251,6 +3259,32 @@
       function closeChallenges(closes) {
         challengeBook.history.push(...challengeBook.live.filter(campaign => campaign.status === 'complete' && closes(campaign)));
         challengeBook.live = challengeBook.live.filter(campaign => !closes(campaign));
+        recoverArmies();
+      }
+      /* Casualties and injuries last for one campaign. An army recovers once its campaign is over and the last aftermath is done.
+         The finished campaign remembers what was healed, so undoing its last result brings the losses back. */
+      function onCampaign(rosterId) {
+        return challengeBook.live.some(campaign => ['a','b'].some(side => rosterId === (side === 'a' ? campaign.challengerId : campaign.challengedId)
+          && (['accepted','active'].includes(campaign.status) || (campaign.status === 'complete' && campaign.results.some(result => result.aftermath?.[side] === 'pending')))));
+      }
+      function recoverArmies() {
+        const healed = [];
+        for (const roster of rosterBook.rosters) {
+          if (!campaignUnderway(roster.data) || onCampaign(roster.id)) continue;
+          const hurt = (roster.data.units || []).filter(unit => Number(unit.casualties) > 0 || (unit.injury && unit.injury !== 'None'));
+          if (!hurt.length) continue;
+          const campaign = challengeBook.live.find(item => item.status === 'complete' && [item.challengerId,item.challengedId].includes(roster.id));
+          if (campaign) (campaign.recovered ||= {})[roster.id] = Object.fromEntries(hurt.map(unit => [unit.id,{ casualties:unit.casualties, injury:unit.injury }]));
+          hurt.forEach(unit => { unit.casualties = 0; unit.injury = 'None'; });
+          healed.push(roster.name);
+        }
+        if (!healed.length) return;
+        saveChallengeBook(); save(); renderAll();
+        toast(`Between campaigns, every unit of ${healed.join(' and ')} recovers.`);
+      }
+      function undoRecovery(campaign) {
+        for (const [rosterId,units] of Object.entries(campaign.recovered || {})) (rosterById(rosterId)?.data.units || []).forEach(unit => Object.assign(unit,units[unit.id]));
+        delete campaign.recovered;
       }
       /* Marches: an army walks from where it stands to its first battle, then from each battle to the next. The arrows stay on the map.
          A march stores the regions crossed on the way there; the battles come from the war log, so undoing a result removes its arrow. */
@@ -3559,7 +3593,7 @@
           const detail = open ? `<small>${safe(type.battle)}… ${safe(type.scenarios.map(id => scenarios[id]).filter(Boolean).join(', '))}</small>` : '';
           return `<li><button type="button" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" aria-expanded="${open}"><svg aria-hidden="true"><use href="#${type.icon}"/></svg><span><strong>${safe(site.name)}</strong><small>${safe(type.label)}${holder ? ` · last won by ${safe(holder.name)}` : ''}${next.includes(site.id) ? ' · next battle here' : ''}</small>${detail}</span></button></li>`;
         }).join('');
-        const action = atStake || idle ? '' : choosing ? homeButton(map,region) : challengeForm(map,region);
+        const action = atStake || idle || choosing ? '' : challengeForm(map,region);
         $('#warInspector').innerHTML = `<h3>${safe(region.name)}${atStake ? '<span class="badge warn">At stake</span>' : ''}</h3>
           <p>${safe(region.blurb)} <strong>${owner ? `Held by ${safe(challengeRosterName(owner))}.` : 'Unclaimed.'}</strong></p>
           <p class="insp-next">Borders ${safe(region.neighbours.map(id => map.regions.find(item => item.id === id).prose).join(', '))}.</p>
@@ -3568,11 +3602,6 @@
           <ul class="war-sites">${sites}</ul>
           ${battles.length ? `<details class="war-past"><summary>Past battles · ${battles.length}</summary><ul>${battles.slice().reverse().map(entry => `<li>${safe(entry.text)}</li>`).join('')}</ul></details>` : ''}
           ${choosing ? '' : `<details class="manual-adjust"><summary>Adjust by hand</summary><div class="field" style="margin-top:.6rem"><label for="warOwner">Held by</label><select id="warOwner"><option value="">Unclaimed</option>${warOptions(warPlayers(map.id),owner)}</select></div></details>`}</div></div>`;
-      }
-      function homeButton(map, region) {
-        const roster = choosingRoster(map.id), owner = regionOwner(map.id,region.id);
-        if (owner) return owner === roster?.id ? '' : '<p class="hint">Every army needs a different starting region.</p>';
-        return roster ? `<div class="insp-actions"><button type="button" class="button primary" data-war-home="${safe(region.id)}">${safe(roster.name)} starts here</button></div>` : '';
       }
       function challengeForm(map, region) {
         const owner = regionOwner(map.id,region.id), held = owner && armyChallenge(owner);
@@ -3626,11 +3655,14 @@
           const status = out ? 'Sitting out' : placed ? home?.name || 'Already on the map' : roster === choosing ? 'Choosing now' : 'Still to choose';
           return `<li><button type="button" data-war-pick="${safe(roster.id)}" aria-pressed="${roster === choosing}" style="--side:${sideColour(roster.id)}"${out || (begun && placed) ? ' disabled' : ''}><i></i><span>${safe(roster.name)}<small>${safe(status + strength)}</small></span></button>${begun && placed ? '' : `<button type="button" class="button ghost small" data-war-out="${safe(roster.id)}" aria-label="${safe(`${roster.name}: ${out ? 'join this map' : 'sit out'}`)}">${out ? 'Join' : 'Sit out'}</button>`}</li>`;
         }).join('');
-        const prompt = players.length < 2 ? 'A war needs at least two armies. Add another roster with the + at the top.' : choosing && !isPlaced(map.id,choosing.id) ? `${choosing.name}, select a region on the map to start in.` : choosing ? `Select a new starting region for ${choosing.name}.` : 'Everyone has a starting region.';
+        // The region selected on the map is confirmed here, for the army that is choosing.
+        const picked = map.regions.find(region => region.id === warSelection.regionId), holder = choosing && picked && regionOwner(map.id,picked.id), rival = holder && holder !== choosing.id;
+        const start = choosing && picked && !holder && players.length > 1 ? `<button type="button" class="button primary" data-war-home="${safe(picked.id)}">Start in ${safe(picked.prose)}</button>` : '';
+        const prompt = players.length < 2 ? 'A war needs at least two armies. Add another roster with the + at the top.' : choosing && !isPlaced(map.id,choosing.id) ? `${rival ? `${sentenceStart(picked.prose)} is taken. ` : ''}${choosing.name}, select a ${rival ? 'free ' : ''}region on the map${start ? ', then confirm it here' : ' to start in'}.` : choosing ? `${rival ? `${sentenceStart(picked.prose)} is taken. ` : ''}Select a new starting region for ${choosing.name}.` : 'Everyone has a starting region.';
         // Every army starts level: it needs units, and can't be over the campaign's points.
         const unfit = state.setup && !begun ? players.map(roster => !roster.data.units.length ? `${roster.name} has no units yet. Build it on the Army tab, or let it sit out.` : armyTotal(roster) > armyPointsLimit(roster.id) ? `${roster.name} is over the ${armyPointsLimit(roster.id).toLocaleString()}-point limit.` : '').filter(Boolean) : [];
         const missing = unfit.length > 0 || players.length < 2 || players.some(roster => !isPlaced(map.id,roster.id));
-        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${unfit.length ? `<p class="warn-box">${unfit.map(safe).join('<br>')}</p>` : ''}${begun ? '' : `<div class="insp-actions"><button type="button" class="button primary" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button></div>`}`;
+        return `<h3>Starting regions</h3><p>${safe(prompt)}</p><ul class="war-homes">${rows}</ul>${unfit.length ? `<p class="warn-box">${unfit.map(safe).join('<br>')}</p>` : ''}${start || !begun ? `<div class="insp-actions">${start}${begun ? '' : `<button type="button" class="button ${start ? 'ghost' : 'primary'}" id="warBegin"${missing ? ' disabled' : ''}>Begin the war</button>`}</div>` : ''}`;
       }
       function parleyMarkup(campaign) {
         const aName = challengeSideName(campaign,'a'), bName = challengeSideName(campaign,'b'), region = campaignFront(campaign), land = region?.prose || 'the contested land';
@@ -4447,7 +4479,7 @@
           if (roster) roster.data.battles = (roster.data.battles || []).filter(entry => !(entry.challengeId === campaign.id && Number(entry.stageIndex) === campaign.results.length));
         }
         if (campaign.loggedStages) delete campaign.loggedStages[campaign.results.length];
-        revertWarResult(campaign,last);
+        revertWarResult(campaign,last); undoRecovery(campaign);
         Object.assign(campaign,last.before || {});
         toast('Result undone · aftermath changes are kept');
         campaign.status = 'active';
@@ -4614,7 +4646,7 @@
             <div class="field"><label>Role</label><select data-collection="units" data-id="${safe(u.id)}" data-field="role">${ROLES.map(([v, label]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
             <div class="field"><label>Points</label><input type="number" min="0" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="points" value="${safe(u.build ? getBuiltUnitPoints(u.build) : u.points)}" ${u.build ? 'readonly title="Calculated from the selected unit and options"' : ''}></div>
             <div class="field"><label>Models</label><input type="number" min="${Number(u.build?.minimum || 1)}" ${u.build?.maximum ? `max="${Number(u.build.maximum)}"` : ''} step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="models" value="${safe(u.models)}" ${unitBuildLocked(u) ? 'disabled title="Add models at the next escalation"' : ''}></div>
-            <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}" ${campaignUnderway() ? 'readonly title="Casualties are rolled and recuperated in the aftermath"' : ''}></div>
+            <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}" ${campaignUnderway() ? 'readonly title="Casualties are rolled in the aftermath, and recover when the campaign ends"' : ''}></div>
             <div class="field"><label>Injury</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury" ${campaignUnderway() ? 'disabled title="Injuries are rolled in the aftermath"' : ''}><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
              <div class="field"><label>Wizard level</label><input type="number" min="0" max="4" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="wizardLevel" value="${safe(u.build?.lowHammerWizard ? 0 : u.wizardLevel)}" ${u.role !== 'wizard' || u.build?.lowHammerWizard ? 'disabled' : ''}></div>
              <div class="field"><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="general" ${u.general ? 'checked' : ''} ${u.named || u.build?.lowHammerWizard ? 'disabled title="This model cannot be a campaign general"' : ''}> General</label><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="named" ${u.named ? 'checked' : ''}> Named character</label></div>
@@ -5138,7 +5170,6 @@
         const { units, outcome, context } = aftermathState;
         data.aftermathCount = (Number(data.aftermathCount) || 0) + 1;
         tickAbsentHeroes();
-        aftermathTurn().satOut = units.filter(entry => !entry.tookPart).map(entry => entry.id);
         const notes = [];
         let generalKilled = false;
         units.forEach(entry => {
@@ -5157,6 +5188,7 @@
           }
         });
         const removed = [];
+        let refund = 0;
         units.forEach(entry => {
           const unit = data.units.find(item => item.id === entry.id);
           if (!unit) return;
@@ -5165,12 +5197,15 @@
           if (!killed && !wiped) return;
           if (unit.general) generalKilled = true;
           if (String(unit.magicItems || '').trim()) data.vault.push({ id:uid(), kind:'Magic Item', name:String(unit.magicItems).trim(), assigned:'' });
+          (data.lostUnits ||= []).push({ name:entry.name, points:unitPoints(unit) });
+          refund += unitPoints(unit);
           data.units.splice(data.units.indexOf(unit),1);
           removed.push(`${entry.name} ${killed ? 'is killed' : 'is lost to casualties'}`);
         });
         if (generalKilled) data.campaign.generalName = '';
         aftermathState.generalKilled = generalKilled;
         aftermathState.removed = removed;
+        aftermathState.refund = refund;
         const summary = `Aftermath: ${[...notes,...removed].join('; ') || 'no lasting losses'}.`;
         const logEntry = context.challengeId ? data.battles.find(entry => entry.challengeId === context.challengeId && Number(entry.stageIndex) === Number(context.stageIndex)) : null;
         if (logEntry) logEntry.notes = [logEntry.notes,summary].filter(Boolean).join('\n');
@@ -5183,12 +5218,10 @@
         const goal = Number(data.campaign.questGoal) || 0, progress = Number(data.campaign.questProgress) || 0;
         const characters = data.units.filter(unit => (unit.role === 'character' || unit.role === 'wizard') && !unit.named && !unit.build?.lowHammerWizard);
         const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint</button></div><p class="am-does">They lead the army from now on.</p>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
-        const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div></section>` : '';
-        const recuperate = data.units.filter(unit => Number(unit.casualties) > 0 || aftermathTurn().used[`recuperate-${unit.id}`]).map(unit =>
-          `<div class="am-row"><span class="am-grow">${safe(unit.name)} <span class="hint">casualties ${Number(unit.casualties)}</span></span>${recuperateMarkup(unit)}</div>`).join('');
+        const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div>${currentWar() ? `<p class="am-does">${escalationsLeft() ? `${aftermathState.refund} points come back at the next escalation, to spend on new units or upgrades.` : 'Both escalations are over, so the points are not refunded.'}</p>` : ''}</section>` : '';
         $('#aftermathBody').innerHTML = `${general}${removed}
           <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && findChallenge(aftermathState.context.challengeId) ? campaignProgressMarkup(findChallenge(aftermathState.context.challengeId),aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
-          <section class="am-section"><h3>Recuperate</h3>${recuperate ? '<p class="am-does">Roll a D6 for each casualty. A 4+ brings it back, or a 2+ if the unit sat the battle out.</p>' : ''}${recuperate || '<p class="hint">No casualties to recover.</p>'}</section>
+          <p class="hint">${findChallenge(aftermathState.context?.challengeId)?.status === 'complete' ? 'The campaign is over, so every unit recovers.' : 'Casualties last until the end of this campaign. Then every unit recovers.'}</p>
           ${armyMuster() === 'locked' ? `<p class="hint">${lockedText()}</p>` : ''}`;
         $('#aftermathBack').hidden = true;
         $('#aftermathNext').textContent = 'Finish';
@@ -5220,32 +5253,13 @@
         $('#aftermathDialog').close();
       }
 
-      /* ---------- Muster: edit, recuperate and retire units (Army tab, aftermath and escalation) ---------- */
-      function aftermathTurn() {
-        const key = Number(data.aftermathCount) || 0;
-        if (data.aftermathTurn?.key !== key) data.aftermathTurn = { key, used:{}, satOut:[] };
-        return data.aftermathTurn;
-      }
+      /* ---------- Muster: edit and retire units (Army tab, aftermath and escalation) ---------- */
       function musterButton(action, label, unit, style = 'ghost') {
         return `<button type="button" class="button small ${style}" data-muster-action="${action}" data-id="${safe(unit.id)}">${label}</button>`;
-      }
-      function recuperateMarkup(unit) {
-        const done = aftermathTurn().used[`recuperate-${unit.id}`];
-        return done ? `<span class="hero-chip">${safe(done)}</span>` : Number(unit.casualties) > 0 ? musterButton('recuperate','Recuperate',unit) : '';
       }
       async function musterAction(action, id) {
         const unit = data.units.find(item => item.id === id);
         if (!unit) return;
-        if (action === 'recuperate') {
-          const turn = aftermathTurn(), key = `recuperate-${unit.id}`;
-          if (turn.used[key] || !(Number(unit.casualties) > 0)) return;
-          const heals = turn.satOut.includes(unit.id) ? 2 : 4;
-          const [dice] = await rollDice([{ label:`${unit.name} · Recuperate (${heals}+ heals)`, count:Number(unit.casualties), sides:6 }],{ title:'Recuperation' });
-          const healed = dice.filter(value => value >= heals).length;
-          unit.casualties = Math.max(0,Number(unit.casualties) - healed);
-          turn.used[key] = `${dice.join(' ')} → −${healed}`;
-          toast(`${unit.name}: ${healed} model${healed === 1 ? '' : 's'} recovered`);
-        }
         if (action === 'retire') {
           const ok = await confirmDialog({ title:'Retire unit', danger:true, confirmLabel:'Retire', message:`Retire <strong style="color:var(--text)">${escapeHtml(unit.name)}</strong>? Its magic items go to the vault${unit.general ? ', and a new general must be chosen' : ''}.` });
           if (!ok) return;
@@ -5260,14 +5274,13 @@
       }
       function renderMuster() {
         const underway = campaignUnderway(), muster = armyMuster(), limit = armyPointsLimit(), points = totalPoints();
-        const rows = data.units.map(unit => musterRow(unit,{ edit:muster !== 'locked', recuperate:underway })).join('') || '<div class="empty">No units yet.</div>';
+        const rows = data.units.map(unit => musterRow(unit,{ edit:muster !== 'locked' })).join('') || '<div class="empty">No units yet.</div>';
         $('#musterPanel').innerHTML = `${gaugeMarkup('Points fielded',points,limit,'pts')}
-          ${underway && data.units.length ? '<p class="am-does"><b>Recuperate</b> rolls a D6 for each casualty, once per aftermath, and brings it back on a 4+, or a 2+ if the unit sat the battle out.</p>' : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>`;
+          ${underway && data.units.some(unit => Number(unit.casualties) > 0) ? '<p class="am-does">Casualties last until the end of this campaign. Then every unit recovers.</p>' : ''}${lostPoints() && muster === 'locked' && escalationsLeft() ? `<p class="am-does">Refund at the next escalation: ${lostPoints()} points for lost units.</p>` : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>`;
       }
-      function musterRow(unit, { edit, recuperate = false, tag = '' }) {
+      function musterRow(unit, { edit, tag = '' }) {
         return `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}${tag}</strong><small>${unitPoints(unit)} pts · ${safe(displayName(unit.build?.lowHammerWizard ? 'wizard' : unit.build?.category || unit.role))}${Number(unit.casualties) ? ` · ${Number(unit.casualties)} casualt${Number(unit.casualties) === 1 ? 'y' : 'ies'}` : ''}</small></span><span class="muster-actions">
             ${edit ? `<button type="button" class="button small" data-muster-edit="${safe(unit.id)}">Edit</button>` : ''}
-            ${recuperate ? recuperateMarkup(unit) : ''}
             ${musterButton('retire','Retire',unit,'danger')}
           </span></div>`;
       }
@@ -5479,6 +5492,7 @@
         if (!item) {
           if (aftermathReturnRosterId) switchToRoster(aftermathReturnRosterId);
           aftermathReturnRosterId = null;
+          recoverArmies();
           setTab('map'); renderChallengeCampaign(); renderWarMap();
           const status = campaignMaps && escalationStatus(campaignMapFor(warBook.mapId));
           if (status?.due && !escalationWaits(warBook.mapId)) { $('#warEscalation').scrollIntoView({ block:'center' }); toast(`The ${status.name.toLowerCase()} is due.`); }
@@ -7638,6 +7652,7 @@
       loadScoutingSources();
       loadChallengeMatrix();
       loadCampaignMaps();
+      recoverArmies();
     })();
   </script>
 </body>
