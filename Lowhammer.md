@@ -49,7 +49,7 @@ This replaces Conquest's progression, along with its gold and its domain of stro
 - every army's starting strength: 500, 750 or 1,000 points
 - campaign special rules: still to be decided
 - the extra points at each escalation: 250, 300, 400 or 500
-- the per-army trigger, and whether it counts battles fought or regions claimed
+- how many battles bring on each escalation, as a multiple of the number of armies
 
 One campaign runs at a time. Starting a new one returns the armies that fought in the last one to their starting lists.
 
@@ -57,13 +57,13 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 
 **Escalations** come twice:
 
-| | Regions | Or battles (the default per-army trigger) |
-|---|---|---|
-| First | Half are claimed | 2 × the number of armies |
-| Second | All are claimed | 4 × the number of armies |
+| | Battles fought, by default |
+|---|---|
+| First | 2 × the number of armies |
+| Second | 4 × the number of armies |
 
-- Battles count everyone's, Mordheim and Old World, since the campaign began.
-- Starting regions count as claimed. The region trigger also needs a campaign to have been decided since the last escalation, so a crowded map doesn't escalate at once.
+- One bar on the Map tab counts towards both, with a mark where each escalation comes.
+- Everyone's battles count, Mordheim and Old World, since the campaign began. Regions claimed don't.
 - When an escalation is due, no more battles are fought until every army has mustered. Results from before it can't be undone.
 - Every army's points limit goes up by the same amount. It is a limit on the whole army, so an army that has lost units can replace them too.
 - Core units are always available. Everything else needs a boon, or for the level-0 wizard, at least one region.
@@ -110,7 +110,7 @@ Winning a Mordheim battle changes an Old World score:
 - Battles recorded before this rule count as major victories. Campaigns that had already ended keep their result.
 
 ## Campaign maps
-The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. Below the map it also has the open army's name, faction, notes, battle record and personal quest.
+The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. It fits a laptop screen without scrolling: the panel beside the map switches between the next battle, the score so far and the selected region. An army's name and faction are at the top of the Army tab.
 
 - **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
