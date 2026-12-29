@@ -113,6 +113,7 @@ Winning a Mordheim battle changes an Old World score:
 The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. It fits a laptop screen without scrolling: the panel beside the map switches between the next battle, the score so far and the selected region. An army's name and faction are at the top of the Army tab.
 
 - **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
+- **Delete campaign**, under Options on the Map tab, removes the campaign with its map and settings, after asking if you're sure. Armies are kept, and go back to how they stood before their first battle. Then a new campaign can be set up.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Select a region on the map, then confirm it in the Starting regions box. Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
