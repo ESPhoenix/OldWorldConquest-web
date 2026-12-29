@@ -53,7 +53,7 @@ This replaces Conquest's progression, along with its gold and its domain of stro
 
 One campaign runs at a time. Starting a new one returns the armies that fought in the last one to their starting lists.
 
-**Before the war begins** armies are built on the Army tab as usual, with the roster limits above and the campaign's points limit. An army with no units, or over the limit, has to be fixed or sit out. Once the war begins, armies are locked until the next escalation. They can still recuperate and retire units.
+**Before the war begins** armies are built on the Army tab as usual, with the roster limits above and the campaign's points limit. An army with no units, or over the limit, has to be fixed or sit out. Once the war begins, armies are locked until the next escalation. They can still retire units.
 
 **Escalations** come twice:
 
@@ -82,7 +82,7 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 Runes count as the item they are carved on, however many there are. Points for units and items still count towards the limit. Magic items in a starting army aren't affected. Edit boons and lore in `scripts/campaign-map-boons.mjs`, then run `npm run maps`.
 
 **Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Injuries and casualties stay.
-- **Recuperating** is free, once per unit per aftermath: a D6 for each casualty, back on a 4+, or a 2+ if the unit sat the battle out.
+- **Nobody recuperates between the battles of a campaign.** Casualties add up until the campaign for that region is over and its last aftermath is done. Then every unit of both armies recovers all its casualties and injuries. A unit that was killed or lost all its models is still gone, and heroes keep their Mordheim injuries.
 - **Quests** that paid gold (Defend Your Realm) or exploration rolls (Scout Fertile Lands) have no set reward for now.
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
 
