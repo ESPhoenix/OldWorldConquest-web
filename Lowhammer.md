@@ -86,6 +86,29 @@ Runes count as the item they are carved on, however many there are. Points for u
 - **Quests** that paid gold (Defend Your Realm) or exploration rolls (Scout Fertile Lands) have no set reward for now.
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
 
+## Winning a region
+A campaign for a region is scored in campaign points.
+
+| Old World result | Winner scores |
+|---|---|
+| Major victory: at least twice the loser's Victory Points (the rulebook's crushing victory) | 100 |
+| Minor victory: any other win | 50 |
+| Draw | 0 |
+
+Winning a Mordheim battle changes an Old World score:
+
+| The Mordheim battle came | Effect |
+|---|---|
+| Straight after an Old World battle its winner won | × 1.5 to that score |
+| Straight after an Old World battle its winner lost | × 0.5 to the opponent's score |
+| First, or straight after another Mordheim battle | × 1.5 to its winner's score in the next Old World battle |
+| Straight after an Old World draw, or with nothing to modify | 10 points |
+
+- "Nothing to modify" covers a Mordheim battle with no Old World battle left to come, and one whose winner then doesn't win the next Old World battle.
+- Modifiers stack: two Mordheim wins before a major victory make it 225. Halves round up.
+- A drawn Mordheim battle changes nothing.
+- Battles recorded before this rule count as major victories. Campaigns that had already ended keep their result.
+
 ## Campaign maps
 The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. Below the map it also has the open army's name, faction, notes, battle record and personal quest.
 
@@ -103,7 +126,7 @@ The Map tab comes first, and the war is run from it: starting regions, challenge
 - **Before each Mordheim battle, round up some mooks.** The app rolls random henchmen for both warbands until each is worth the same number of gold crowns. Heroes who miss the battle aren't counted. "Send them home" clears every henchman from both warbands.
 - **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
 - Arrows show each army's march to its first battle in a region, in the army's colour. From there both armies share one thin ink trail from battle to battle. The next leg moves, and an army's arrow turns dotted if it loses the campaign. The arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours.
-- **Whoever wins the campaign holds the region.** The last game decides the campaign. A draw leaves the region as it was.
+- **Whoever has the most campaign points when the campaign ends holds the region.** Level scores leave it as it was. See Winning a region.
 - **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
 
 Edit `scripts/campaign-map-sources.mjs` and run `npm run maps` to change names and locations. To move borders, edit the markers in `scripts/trace-campaign-maps.py` and trace again.
