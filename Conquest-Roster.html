@@ -1085,8 +1085,22 @@
     .war-trail .war-leg.live .line { stroke-dasharray: 7 5; animation-name: war-trail; }
     @keyframes war-trail { to { stroke-dashoffset: -12; } }
     .war-march.turned .line { stroke-dasharray: 1 8; }
-    .war-march.faded { opacity: .5; }
-    .war-trail.faded { opacity: .75; }
+    /* Finished campaigns stay on the map as thin, quiet lines. Selecting their region brings them forward. */
+    .war-march.past { opacity: .6; }
+    .war-march.past .casing { stroke-width: 3; opacity: .35; }
+    .war-march.past .line { stroke-width: 1.9; }
+    .war-march.past .war-leg .head { fill: var(--ink); stroke-width: .75; }
+    .war-march.past.turned .line { stroke-dasharray: .5 4.5; }
+    .war-trail.past { opacity: .4; }
+    .war-trail.past .casing { display: none; }
+    .war-trail.past .line { stroke-width: 1.3; }
+    .war-trail.past .war-leg .head { fill: #2a211b; stroke: none; }
+    .war-fought.past { opacity: .6; }
+    .war-march.past.recalled, .war-fought.past.recalled, .war-fought.past:hover { opacity: 1; }
+    .war-march.past.recalled:not(.war-trail) .line { stroke-width: 2.6; }
+    .war-march.past.recalled:not(.war-trail) .casing { stroke-width: 5; opacity: .7; }
+    .war-trail.past.recalled .casing { display: inline; stroke-width: 3.6; opacity: .4; }
+    .war-trail.past.recalled .line { stroke-width: 1.8; }
     @keyframes war-march { to { stroke-dashoffset: -20; } }
     @media (prefers-reduced-motion: reduce) { .war-leg.live .line { animation: none; } }
     .war-fought { color: #fff6e2; cursor: pointer; }
@@ -1340,6 +1354,7 @@
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marched, or won the region</li>
           <li><svg viewBox="0 0 34 12" class="war-march turned" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Lost the campaign</li>
           <li><svg viewBox="0 0 34 12" class="war-march war-trail" aria-hidden="true"><g class="war-leg"><path class="casing" d="M2 6H24"/><path class="line" d="M2 6H24"/><path class="head" d="M34 6 24 1.5v9z"/></g></svg>Both armies, from battle to battle</li>
+          <li><svg viewBox="0 0 34 12" class="war-march past" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H26"/><path class="head" d="M33 6 26 3v6z"/></g></svg>Finished campaign: select its region to bring it forward</li>
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="M" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Mordheim skirmish</li>
           <li><svg viewBox="0 0 24 24" class="war-fought" data-game="O" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><use href="#i-swords" x="5" y="5" width="14" height="14"/></svg>Old World battle</li>
         </ul>
@@ -3274,7 +3289,7 @@
         const widths = targets.map((target,index) => `minmax(max-content, ${target - (targets[index - 1] || 0)}fr)`).join(' ');
         return `<div><div class="quest-progress-label"><span>Provinces claimed</span><strong>${claimed > end ? claimed : `${claimed} / ${end}`}</strong></div>
           <div class="escalation-track" role="progressbar" aria-label="Provinces claimed" aria-valuemin="0" aria-valuemax="${end}" aria-valuenow="${Math.min(end,claimed)}"><div class="quest-progress-fill" style="width:${percent(claimed)}%"></div>${targets.map(target => `<i style="left:${percent(target)}%"></i>`).join('')}</div>
-          <ol class="escalation-marks" style="grid-template-columns:${widths}">${targets.map((target,index) => `<li${index < escalation.stage || claimed >= target ? ' class="reached"' : ''}><strong>${ESCALATION_NAMES[index]}</strong>${target} province${target === 1 ? '' : 's'} · +${state.setup.stages[index].extra} pts</li>`).join('')}</ol></div>`;
+          <ol class="escalation-marks" style="grid-template-columns:${widths}">${targets.map((target,index) => `<li${index < escalation.stage || claimed >= target ? ' class="reached"' : ''}><strong>${ESCALATION_NAMES[index]}</strong>at ${target} · +${state.setup.stages[index].extra} pts</li>`).join('')}</ol></div>`;
       }
       /* The strip above the map: campaign strength, progress to the next escalation, and the boons each army would get */
       function renderWarEscalation(map) {
@@ -3584,7 +3599,8 @@
       }
       function nextSites(mapId) { return challengeBook.live.filter(campaign => campaign.status === 'active' && campaign.mapId === mapId && campaign.shape[campaign.results.length] === 'M').map(campaign => campaign.sites?.[campaign.results.length]).filter(Boolean); }
       /* Each army has its own line to the province. From the first battle on they fight the same campaign, so one ink trail follows them both. */
-      function marchMarkup(map, march, faded, trail = false) {
+      function marchMarkup(map, march, trail = false) {
+        const past = Boolean(march.outcome), weight = !past ? '' : march.route[march.route.length - 1] === warSelection.regionId ? ' past recalled' : ' past';
         const middle = id => { const { x, y } = map.regions.find(region => region.id === id).label; return [x,y]; };
         const toward = ([ax,ay],[bx,by],distance) => { const length = Math.hypot(bx - ax,by - ay) || 1; return [ax + (bx - ax) * distance / length,ay + (by - ay) * distance / length]; };
         // Arrows start and stop at the edge of a region's name or a battle's mark instead of running under it.
@@ -3600,7 +3616,7 @@
         const arrow = (from,to,via) => {
           const [ax,ay] = from.at, [bx,by] = to.at, length = Math.hypot(bx - ax,by - ay), bow = side * Math.max(12,length * .16) / (length || 1);
           const points = [from.at,...(via.length ? via : [[(ax + bx) / 2 - (by - ay) * bow,(ay + by) / 2 + (bx - ax) * bow]]),to.at], last = points.length - 1;
-          const size = trail ? 9 : length < 70 ? 9 : 14, tip = clear(to,points[last - 1]), neck = toward(tip,points[last - 1],size);
+          const size = past ? 7 : trail || length < 70 ? 9 : 14, tip = clear(to,points[last - 1]), neck = toward(tip,points[last - 1],size);
           points[0] = clear(from,points[1]); points[last] = neck;
           // Bends at each region on the way, straight between them.
           let line = `M${points[0]}`;
@@ -3613,23 +3629,24 @@
         const differ = (from,to) => from && to && from.at.join() !== to.at.join();
         if (trail) {
           const legs = stops.slice(1).map((stop,index) => differ(stops[index],stop) ? arrow(stops[index],stop,[]) : '').join('');
-          return legs && `<g class="war-march war-trail${faded ? ' faded' : ''}">${legs}</g>`;
+          return legs && `<g class="war-march war-trail${weight}">${legs}</g>`;
         }
         const from = camp ? { at:camp } : { at:middle(start), name:start };
         const legs = differ(from,stops[0]) ? arrow(from,stops[0],march.route.slice(1,-1).map(middle)) : '';
-        return `<g class="war-march${march.outcome && march.outcome !== 'won' ? ' turned' : ''}${faded ? ' faded' : ''}" style="--side:${sideColour(march.rosterId)}">${legs}</g>`;
+        return `<g class="war-march${march.outcome && march.outcome !== 'won' ? ' turned' : ''}${weight}" style="--side:${sideColour(march.rosterId)}">${legs}</g>`;
       }
       function pastBattleMarkup(map, region) {
         const { spots, next } = regionBattlefields(map,region), marks = new Map();
         for (const entry of warState(map.id).log) if (spots.has(entry.id)) {
-          const [x,y] = spots.get(entry.id), mark = marks.get(`${x},${y}`) || { x, y, texts:[], size:12, game:entry.type };
+          const [x,y] = spots.get(entry.id), mark = marks.get(`${x},${y}`) || { x, y, texts:[], size:12, game:entry.type, past:true };
           if (entry.siteId) Object.assign(mark,{ x:x + 13, y:y - 12, size:8 });
+          if (challengeBook.live.some(campaign => campaign.id === entry.campaignId && campaign.status === 'active')) mark.past = false;
           mark.texts.push(entry.text); mark.winnerId = entry.winnerId;
           marks.set(`${x},${y}`,mark);
         }
         const campaign = regionChallenge(map.id,region.id);
         const coming = campaign?.status === 'active' && campaign.shape[campaign.results.length] === 'O' && !marks.has(next.join()) ? `<g class="war-next" data-game="O"><title>Next battle</title><circle cx="${next[0]}" cy="${next[1]}" r="13"/><use href="#h-banner" x="${next[0] - 8}" y="${next[1] - 8}" width="16" height="16"/></g>` : '';
-        return coming + [...marks.values()].map(({ x, y, texts, size, winnerId, game }) => `<g class="war-fought" data-game="${game}" data-war-region="${safe(region.id)}"${rosterById(winnerId) ? ` style="--side:${sideColour(winnerId)}"` : ''} role="img" aria-label="${safe(texts.join(' '))}"><title>${safe(texts.join('\n'))}</title><circle cx="${x}" cy="${y}" r="${size}"/><use href="#i-swords" x="${x - size * .65}" y="${y - size * .65}" width="${size * 1.3}" height="${size * 1.3}"/>${texts.length > 1 ? `<text x="${x + size}" y="${y - size * .5}">${texts.length}</text>` : ''}</g>`).join('');
+        return coming + [...marks.values()].map(({ x, y, texts, size, winnerId, game, past }) => `<g class="war-fought${past ? ` past${region.id === warSelection.regionId ? ' recalled' : ''}` : ''}" data-game="${game}" data-war-region="${safe(region.id)}"${rosterById(winnerId) ? ` style="--side:${sideColour(winnerId)}"` : ''} role="img" aria-label="${safe(texts.join(' '))}"><title>${safe(texts.join('\n'))}</title><circle cx="${x}" cy="${y}" r="${size}"/><use href="#i-swords" x="${x - size * .65}" y="${y - size * .65}" width="${size * 1.3}" height="${size * 1.3}"/>${texts.length > 1 ? `<text x="${x + size}" y="${y - size * .5}">${texts.length}</text>` : ''}</g>`).join('');
       }
       function renderWarMap() {
         const root = $('#warMap');
@@ -3653,7 +3670,8 @@
         }).join('')}<li><span class="war-side"><i></i>Unclaimed · ${unclaimed}</span>${conqueror ? `<span class="badge good">${safe(conqueror.roster.name)} has conquered ${safe(map.prose)}</span>` : ''}</li>`;
         const selected = map.regions.find(region => region.id === warSelection.regionId);
         const marches = state.marches.filter(march => rosterById(march.rosterId));
-        const movedOn = march => Boolean(march.outcome) && marches.slice(marches.indexOf(march) + 1).some(later => later.rosterId === march.rosterId);
+        // Finished campaigns go underneath the ones still being fought. The first march of a campaign carries its trail between battles.
+        const layers = [...marches.filter(march => march.outcome),...marches.filter(march => !march.outcome)], leads = march => marches.find(other => other.campaignId === march.campaignId) === march;
         const icon = (id,x,y,size) => `<use href="#${id}" x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}"/>`;
         root.innerHTML = `<svg class="war-svg" viewBox="0 0 ${map.width} ${map.height}" role="group" aria-label="Map of ${safe(map.name)}"><path class="war-sea" d="${map.sea}"/>
           ${map.regions.map(region => {
@@ -3661,8 +3679,8 @@
             return `<g class="war-region" data-war-region="${safe(region.id)}" tabindex="0" role="button" aria-pressed="${region === selected}" aria-label="${safe(`${region.name}, ${holderLabel(map.id,region.id)}`)}"><title>${safe(`${region.name}${boonOf(region) ? ` · ${boonOf(region).label}` : ''}`)}</title><path class="war-land" d="${region.path}" fill="${fill}"/>${owner ? `<path class="war-claim" style="--side:${sideColour(owner)}" d="${region.path}"/>` : ''}<g class="war-decor">${region.decor.map(([x,y]) => icon(glyph,x,y,20)).join('')}</g></g>`;
           }).join('')}
           ${fronts.map(region => `<path class="war-outline front" d="${region.path}"/>`).join('')}<path class="war-outline selected" d="${selected.path}"/>
-          ${marches.filter((march,index) => marches.findIndex(other => other.campaignId === march.campaignId) === index).map(march => marchMarkup(map,march,marches.some(other => other.campaignId === march.campaignId && movedOn(other)),true)).join('')}
-          ${marches.map(march => marchMarkup(map,march,movedOn(march))).join('')}
+          ${layers.map(march => leads(march) ? marchMarkup(map,march,true) : '').join('')}
+          ${layers.map(march => marchMarkup(map,march)).join('')}
           ${map.regions.map(region => {
             const { x, y, lines } = region.label, owner = regionOwner(map.id,region.id), top = y + 6 - (lines.length - 1) * 9.5 - (owner ? 5 : 0);
             return `${lines.map((line,index) => `<text class="war-name" x="${x}" y="${top + index * 19}">${safe(line)}</text>`).join('')}${owner ? `<text class="war-holder" x="${x}" y="${top + lines.length * 19 - 4}">${safe(challengeRosterName(owner))}</text>` : ''}`;
