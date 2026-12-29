@@ -1300,7 +1300,7 @@
             <div class="war-map-picker" id="warMapPicker"><label class="visually-hidden" for="warMapSelect">Map</label><select id="warMapSelect"></select></div>
             <details class="war-pop war-menu no-print">
               <summary class="button ghost small">Options</summary>
-              <div class="war-pop-body"><button class="button small" data-new-campaign type="button"><svg width="14" height="14" aria-hidden="true"><use href="#h-banner"/></svg>New campaign</button><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button><button class="button danger small" data-reset-campaign="all" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Reset campaign</button></div>
+              <div class="war-pop-body"><button class="button small" data-new-campaign type="button"><svg width="14" height="14" aria-hidden="true"><use href="#h-banner"/></svg>New campaign</button><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button><button class="button danger small" data-reset-campaign="all" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Reset campaign</button><button class="button danger small" id="warDelete" type="button" hidden><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete campaign</button></div>
             </details>
           </div>
           <ul class="war-standings" id="warStandings"></ul>
@@ -3637,7 +3637,7 @@
             return `<g data-game="M" class="war-site${next.includes(site.id) ? ' current' : ''}${site.id === warSelection.siteId ? ' selected' : ''}" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" tabindex="0" role="button" aria-label="${safe(`${site.name}, ${type.label.toLowerCase()} in ${region.name}`)}"${holder ? ` style="--side:${sideColour(holder)}"` : ''}><title>${safe(site.name)}</title><circle cx="${site.x}" cy="${site.y}" r="14"/>${icon(type.icon,site.x,site.y,18)}</g>`;
           })).join('')}${map.regions.map(region => pastBattleMarkup(map,region)).join('')}</svg>`;
         $('#warLegend').hidden = !state.marches.length && !state.log.some(entry => entry.battle);
-        $('#warMapPicker').hidden = Boolean(state.setup); $('#warMapClear').hidden = Boolean(state.setup);
+        $('#warMapPicker').hidden = Boolean(state.setup); $('#warMapClear').hidden = Boolean(state.setup); $('#warDelete').hidden = !campaignExists();
         renderWarEscalation(map); renderWarParley(); renderWarInspector(map,selected,next);
         const homes = $('#warMapHomes'), movable = !state.log.length;
         homes.textContent = movable ? 'Change starting regions' : warJoining ? 'Done adding armies' : 'Bring in another army';
@@ -5409,6 +5409,23 @@
         save(); populateFields(); renderAll(); renderChallengeCampaign(); renderWarMap();
         toast(`${result.scope === 'all' ? 'All campaigns' : roster.name} reset${partial ? ' · no starting snapshot, so units were kept as they are' : ''}`);
       }
+      function campaignExists() { return Object.values(warBook.states).some(state => state.setup || state.begun || state.log?.length || Object.keys(state.homes || {}).length) || challengeBook.live.length > 0; }
+      /* Deleting removes the map's settings too, unlike a reset, which leaves the same campaign ready to begin again */
+      async function deleteCampaign() {
+        const fought = rosterBook.rosters.filter(roster => campaignUnderway(roster.data));
+        const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
+          <p>This deletes the whole campaign and can't be undone. You can then set up a new one.</p>
+          <p><b>Deleted:</b> the map with its regions and settings, every challenge, battle and escalation, and everything heroes and henchmen gained.</p>
+          <p><b>Kept:</b> your armies. ${fought.length ? 'Those that have fought go back to their lists from before their first battle, so the fallen return and later recruits leave.' : 'None has fought yet, so their lists stay as they are.'}</p>`;
+        if (!await openAppDialog({ title:'Delete this campaign?', body, confirmLabel:'Delete campaign', danger:true })) return;
+        resetRosters(fought);
+        challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook();
+        warBook.states = {}; saveWarBook();
+        warPick = null; warParties = {}; warJoining = false; warSelection = { regionId:null, siteId:null };
+        save(); populateFields(); renderAll(); renderChallengeCampaign(); renderWarMap();
+        toast('Campaign deleted');
+      }
+      $('#warDelete').addEventListener('click', deleteCampaign);
       /* Test lists: ready-made roster exports in test_lists/, loaded once on first visit */
       const TEST_LISTS_FLAG = 'low-hammer-test-lists-v1';
       async function loadTestLists({ quiet = false } = {}) {
