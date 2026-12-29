@@ -4691,9 +4691,18 @@
         return { mapping, profile };
       }
       function scoutingChampionSourceRow(unit, command) {
-        const rows = unitProfile(unit?.build);
+        const build = unit?.build;
         const championName = normalizeScoutingLabel(scoutingCommandLabel(command?.name_en));
-        return rows.find(row => normalizeScoutingLabel(row.Name) === championName) || rows[0] || null;
+        const exact = unitProfile(build).find(row => normalizeScoutingLabel(row.Name) === championName);
+        if (exact || !build) return exact || null;
+        // The army lists and the profiles can title a champion differently, such as Boss and Black Orc Boss.
+        // The first row is the rank and file, so it never stands in for the champion.
+        const candidates = (build.profile?.stats || statsForName(build.name_en)).slice(1).filter(row => scoutingStatMaximum(row.Ld) !== null);
+        const words = value => normalizeScoutingLabel(value).split(' ');
+        const contains = (all, some) => some.every(word => all.includes(word));
+        const titled = candidates.find(row => contains(words(row.Name),words(championName)) || contains(words(championName),words(row.Name)));
+        const rank = row => (scoutingStatMaximum(row.A) || 0) * 100 + scoutingStatMaximum(row.Ld);
+        return titled || candidates.reduce((best,row) => !best || rank(row) > rank(best) ? row : best,null);
       }
       function scoutingActiveChampionMatches(unit) {
         if (!scoutingCatalog || !unit?.build) return [];
