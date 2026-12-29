@@ -883,7 +883,8 @@
 
     .scenario-card { margin: .4rem 0 .6rem; }
     .campaign-result-form .campaign-outcome { grid-column: 1 / -1; }
-    .campaign-outcome .segmented button { white-space: normal; }
+    .campaign-outcome .segmented { flex-wrap: nowrap; }
+    .campaign-outcome .segmented button { flex: 1 1 0; white-space: normal; }
     .campaign-result-form .campaign-objectives { grid-column: 1 / -1; order: -1; margin: 0 0 .2rem; }
     .scenario-card p { margin: .35rem 0; }
     .scenario-rules { margin: .4rem 0; padding-left: 1.1rem; color: var(--text-2); font: .8rem/1.5 var(--ui); }
@@ -1054,6 +1055,7 @@
       .builder-controls, .builder-choices, .build-options { grid-template-columns: 1fr; }
       .builder-controls .field[style] { grid-column: auto !important; }
       .campaign-result-form, .campaign-ledger, .campaign-objectives { grid-template-columns: 1fr; }
+      .campaign-outcome .segmented { flex-direction: column; }
       .vault-row, .battle-row { grid-template-columns: 1fr auto; gap: .35rem; }
       .scout-stats { font-size: .7rem; }
       .scout-stats th, .scout-stats td { padding: .35rem .25rem; }
@@ -1487,7 +1489,7 @@
           const id = `appField-${field.name}`;
           const attrs = `id="${id}" name="${escapeHtml(field.name)}"${field.required ? ' required' : ''}${index === 0 ? ' autofocus' : ''}`;
           let control;
-          if (field.type === 'select') control = `<select ${attrs}>${field.options.map(option => `<option value="${escapeHtml(option.value ?? option)}"${(option.value ?? option) === field.value ? ' selected' : ''}>${escapeHtml(option.label ?? option)}</option>`).join('')}</select>`;
+          if (field.type === 'select') control = `<select ${attrs}${field.segmented ? ' data-segmented' : ''}>${field.options.map(option => `<option value="${escapeHtml(option.value ?? option)}"${(option.value ?? option) === field.value ? ' selected' : ''}>${escapeHtml(option.label ?? option)}</option>`).join('')}</select>`;
           else if (field.type === 'textarea') control = `<textarea ${attrs} placeholder="${escapeHtml(field.placeholder || '')}">${escapeHtml(field.value || '')}</textarea>`;
           else control = `<input ${attrs} type="${field.type || 'text'}" value="${escapeHtml(field.value ?? '')}" placeholder="${escapeHtml(field.placeholder || '')}" autocomplete="off"${field.type === 'number' ? ' min="0" step="1"' : ''}>`;
           return `<div class="field${field.full ? ' full' : ''}"><label for="${id}">${escapeHtml(field.label)}</label>${control}</div>`;
@@ -7559,7 +7561,7 @@
           { name:'date', label:'Date', type:'date', value:today() },
           { name:'opponent', label:'Opponent', placeholder:'Army or player' },
           { name:'points', label:'Points', type:'number', value:String(armyPointsLimit()) },
-          { name:'result', label:'Result', type:'select', value:'Major victory', options:['Major victory','Minor victory','Draw','Minor defeat','Major defeat'] },
+          { name:'result', label:'Result', type:'select', segmented:true, full:true, value:'Major victory', options:['Major victory','Minor victory','Draw','Minor defeat','Major defeat'] },
           { name:'plan', label:'Battleplan', full:true },
           { name:'notes', label:'Notes', type:'textarea', full:true }
         ] });
