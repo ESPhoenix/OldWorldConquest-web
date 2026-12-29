@@ -1112,10 +1112,9 @@
   <header class="appbar">
     <h1 class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#i-swords"/></svg><span>Low-Hammer</span></h1>
     <nav class="tabs" aria-label="Roster sections" role="tablist">
-      <button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" title="Campaign (1)">Campaign</button>
+      <button class="tab" id="tab-map" role="tab" aria-selected="true" aria-controls="panel-map" data-tab="map" title="Map (1)">Map</button>
       <button class="tab" id="tab-army" role="tab" aria-selected="false" aria-controls="panel-army" data-tab="army" title="Army (2)">Army</button>
       <button class="tab scouting-tab" data-game="M" id="tab-scouting" role="tab" aria-selected="false" aria-controls="panel-scouting" data-tab="scouting" title="Warband (3)">Warband</button>
-      <button class="tab" id="tab-map" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map" title="Map (4)">Map</button>
     </nav>
     <span class="spacer"></span>
     <div class="roster-switch">
@@ -1134,73 +1133,6 @@
   </header>
 
   <main>
-    <section class="panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-      <div class="layout">
-        <div class="stack">
-          <section class="card">
-            <h2>Army</h2>
-            <div class="grid">
-              <div class="field"><label for="armyName">Name</label><input id="armyName" data-scope="campaign" data-field="armyName" placeholder="The March of Nuln" autocomplete="off"></div>
-              <div class="field"><label for="builderArmy">Faction</label><select id="builderArmy" data-scope="builder" data-field="army"><option value="">Loading…</option></select></div>
-              <div class="field"><label for="location">Origin</label><input id="location" data-scope="campaign" data-field="location" placeholder="Nuln" autocomplete="off"></div>
-              <div class="field"><label for="generalName">General</label><input id="generalName" data-scope="campaign" data-field="generalName" placeholder="—" autocomplete="off"></div>
-              <div class="field full"><label for="campaignNotes">Notes</label><textarea id="campaignNotes" data-scope="campaign" data-field="notes" placeholder="History, ambitions, grudges…"></textarea></div>
-            </div>
-            <hr class="subtle-rule">
-            <div class="metrics" id="startMetrics"></div>
-            <div class="danger-zone no-print">
-              <button class="button ghost small" id="loadTestListsButton" type="button">Load test lists</button>
-              <button class="button ghost small" data-reset-campaign="one" type="button">Reset campaign</button>
-              <button class="button danger small" id="deleteRosterButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete roster</button>
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="section-head">
-              <h2>Quest</h2>
-              <button class="button small no-print" id="completeQuest" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>Complete</button>
-            </div>
-            <div class="grid">
-              <div class="field"><label for="quest">Active quest</label>
-                <select id="quest" data-scope="campaign" data-field="quest">
-                  <option value="">—</option>
-                  <option>Search for the Artefact</option><option>Master of Magic</option><option>Defend Your Realm</option><option>Scout Fertile Lands</option><option>Other / Battlepack quest</option>
-                </select>
-              </div>
-              <div class="field"><label for="questReward">Reward</label><input id="questReward" data-scope="campaign" data-field="questReward" placeholder="—" autocomplete="off"></div>
-              <div class="field"><label for="questProgress">Points</label><input id="questProgress" type="number" min="0" step="1" data-scope="campaign" data-field="questProgress" data-stepper></div>
-              <div class="field"><label for="questGoal">Goal</label><input id="questGoal" type="number" min="0" step="1" data-scope="campaign" data-field="questGoal" data-stepper></div>
-              <div class="field full"><label for="questNotes">Notes</label><textarea id="questNotes" data-scope="campaign" data-field="questNotes" placeholder="—"></textarea></div>
-            </div>
-            <div id="questProgressBar" class="quest-progress"></div>
-            <h3 id="questHistoryTitle">Completed</h3>
-            <div id="questHistory" class="list"></div>
-          </section>
-        </div>
-
-        <aside class="stack">
-          <section class="card">
-            <h2>Limits</h2>
-            <div class="metrics" id="armyMetrics"></div>
-            <ul class="limit-list" id="limitList"></ul>
-          </section>
-        </aside>
-      </div>
-
-      <section class="card">
-        <h2>Battle outside the war</h2>
-        <p class="hint">Runs for the open roster. Challenges and their campaigns are on the Map tab.</p><div class="campaign-action-row no-print"><button class="button small" id="aftermathButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Old World aftermath</button><button class="button small" id="postGameButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Mordheim post-game</button></div>
-      </section>
-
-      <section class="card">
-        <div class="section-head">
-          <h2>Battles</h2>
-          <button class="button primary small no-print" id="addBattle" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Add</button>
-        </div>
-        <div id="battleList"></div>
-      </section>
-    </section>
-
     <section class="panel" id="panel-army" role="tabpanel" aria-labelledby="tab-army" hidden>
       <section class="card builder-card">
         <div class="section-head">
@@ -1282,7 +1214,7 @@
       <div id="scoutingHeroes" class="scout-heroes" aria-live="polite"></div>
     </section>
 
-    <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <section class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
       <section class="card">
         <div class="section-head">
           <div><h2 id="warMapTitle">Campaign map</h2><p class="hint" id="warMapBlurb"></p></div>
@@ -1309,6 +1241,53 @@
         <div class="campaign-action-row no-print"><button class="button small" data-new-campaign type="button"><svg width="14" height="14" aria-hidden="true"><use href="#h-banner"/></svg>New campaign</button><button class="button ghost small" id="warMapHomes" type="button" hidden>Change starting regions</button><button class="button ghost small" id="warMapClear" type="button">Clear this map</button><button class="button danger small" data-reset-campaign="all" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Reset campaign</button></div>
       </section>
       <section class="card" id="challengeCard" hidden><h2>Campaign</h2><div id="challengeRoot"></div></section>
+      <div class="layout">
+        <section class="card" id="armyCard">
+          <h2>Army</h2>
+            <div class="grid">
+              <div class="field"><label for="armyName">Name</label><input id="armyName" data-scope="campaign" data-field="armyName" placeholder="The March of Nuln" autocomplete="off"></div>
+              <div class="field"><label for="builderArmy">Faction</label><select id="builderArmy" data-scope="builder" data-field="army"><option value="">Loading…</option></select></div>
+              <div class="field full"><label for="location">Origin</label><input id="location" data-scope="campaign" data-field="location" placeholder="Nuln" autocomplete="off"></div>
+              <div class="field full"><label for="campaignNotes">Notes</label><textarea id="campaignNotes" data-scope="campaign" data-field="notes" placeholder="History, ambitions, grudges…"></textarea></div>
+            </div>
+          <div class="danger-zone no-print">
+            <button class="button ghost small" id="loadTestListsButton" type="button">Load test lists</button>
+            <button class="button danger small" id="deleteRosterButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-trash"/></svg>Delete roster</button>
+          </div>
+        </section>
+        <div class="stack">
+          <section class="card">
+            <h2>Battle outside the war</h2>
+            <p class="hint">For the open roster.</p>
+            <div class="campaign-action-row no-print"><button class="button small" id="aftermathButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Old World aftermath</button><button class="button small" id="postGameButton" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg>Mordheim post-game</button><button class="button small" id="addBattle" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-plus"/></svg>Record a battle</button></div>
+          </section>
+          <details class="disclosure">
+            <summary>Battle record</summary>
+            <div class="disclosure-body"><div id="battleList"></div></div>
+          </details>
+          <details class="disclosure">
+            <summary>Personal quest</summary>
+            <div class="disclosure-body">
+            <div class="grid">
+              <div class="field"><label for="quest">Active quest</label>
+                <select id="quest" data-scope="campaign" data-field="quest">
+                  <option value="">—</option>
+                  <option>Search for the Artefact</option><option>Master of Magic</option><option>Defend Your Realm</option><option>Scout Fertile Lands</option><option>Other / Battlepack quest</option>
+                </select>
+              </div>
+              <div class="field"><label for="questReward">Reward</label><input id="questReward" data-scope="campaign" data-field="questReward" placeholder="—" autocomplete="off"></div>
+              <div class="field"><label for="questProgress">Points</label><input id="questProgress" type="number" min="0" step="1" data-scope="campaign" data-field="questProgress" data-stepper></div>
+              <div class="field"><label for="questGoal">Goal</label><input id="questGoal" type="number" min="0" step="1" data-scope="campaign" data-field="questGoal" data-stepper></div>
+              <div class="field full"><label for="questNotes">Notes</label><textarea id="questNotes" data-scope="campaign" data-field="questNotes" placeholder="—"></textarea></div>
+            </div>
+            <div id="questProgressBar" class="quest-progress"></div>
+            <h3 id="questHistoryTitle">Completed</h3>
+            <div id="questHistory" class="list"></div>
+              <div class="campaign-action-row no-print"><button class="button small no-print" id="completeQuest" type="button"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>Complete</button></div>
+            </div>
+          </details>
+        </div>
+      </div>
       <section class="card"><h2>Chronicle</h2><div id="warLog"></div><div id="challengeHistoryRoot"></div></section>
     </section>
 
@@ -4537,9 +4516,8 @@
       function setInput(id, value) { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = value ?? ''; }
       function populateFields() {
         renderRosterManager();
-        $$('#panel-overview [data-field]').forEach(el => {
-          const scope = el.dataset.scope;
-          const value = scope === 'campaign' ? data.campaign[el.dataset.field] : '';
+        $$('[data-scope="campaign"][data-field]').forEach(el => {
+          const value = data.campaign[el.dataset.field];
           if (document.activeElement !== el) el.value = value ?? '';
         });
         $$('[data-scope="builder"][data-field]').forEach(el => {
@@ -4571,11 +4549,6 @@
         }).join('');
       }
       function updateSummaries() {
-        const rosterId = currentRosterId(), limit = armyPointsLimit(rosterId), slots = armySlots(rosterId), points = totalPoints();
-        const count = category => data.units.filter(unit => unit.build?.category === category).length;
-        $('#startMetrics').innerHTML = `<div class="metric"><strong>${limit.toLocaleString()}</strong><span>Points limit</span></div><div class="metric"><strong>${points.toLocaleString()}</strong><span>Roster points</span></div>`;
-        $('#armyMetrics').innerHTML = `<div class="metric"><strong>${data.units.length}</strong><span>Units</span></div><div class="metric"><strong>${points.toLocaleString()} / ${limit.toLocaleString()}</strong><span>Points</span></div>`;
-        $('#limitList').innerHTML = [['Special units',count('special'),slots.special],['Rare units',count('rare'),slots.rare],['Level-0 wizard',data.units.filter(unit => unit.build?.lowHammerWizard).length,1]].map(([label,used,cap]) => `<li class="${used > cap ? 'over' : ''}"><span>${label}</span><strong>${used} / ${cap}</strong></li>`).join('');
         const goal = Number(data.campaign.questGoal || 0), progress = Number(data.campaign.questProgress || 0);
         const questBar = $('#questProgressBar');
         const percent = goal ? Math.min(100, Math.round(progress / goal * 100)) : 0;
@@ -6874,7 +6847,6 @@
         if (collection === 'units' && field === 'name') {
           if (entry.general) {
             data.campaign.generalName = el.value;
-            setInput('generalName', el.value);
           }
           const card = document.querySelector(`.unit-card[data-id="${CSS.escape(id)}"]`);
           const title = card?.querySelector('.unit-title strong');
@@ -7550,7 +7522,7 @@
         data = next.data;
         populateFields();
         save();
-        setTab('overview');
+        setTab('map');
         toast(`Deleted ${roster.name}`);
       });
       $('#exportButton').addEventListener('click', () => {
@@ -7581,7 +7553,7 @@
         rosterBook.rosters.push(roster);
         activeRosterId = roster.id;
         data = roster.data;
-        populateFields(); save(); setTab('overview');
+        populateFields(); save(); setTab('map');
         $('#armyName').focus();
         toast('New roster created');
       });
@@ -7652,7 +7624,7 @@
       document.addEventListener('keydown', event => {
         if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]')) return;
         if (event.target.closest('input, select, textarea, [contenteditable]')) return;
-        const tab = { '1':'overview', '2':'army', '3':'warband', '4':'map' }[event.key];
+        const tab = { '1':'map', '2':'army', '3':'warband' }[event.key];
         if (tab) setTab(tab === 'warband' ? 'scouting' : tab);
       });
       loadArmySources();
