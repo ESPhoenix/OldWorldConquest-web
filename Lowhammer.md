@@ -110,7 +110,7 @@ Winning a Mordheim battle changes an Old World score:
 - Battles recorded before this rule count as major victories. Campaigns that had already ended keep their result.
 
 ## Campaign maps
-The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. Below the map it also has the open army's name, faction, notes, battle record and personal quest.
+The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. It fits a laptop screen without scrolling: the panel beside the map switches between the next battle, the score so far and the selected region. An army's name and faction are at the top of the Army tab.
 
 - **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
