@@ -682,6 +682,11 @@
     .campaign-branches strong { display: block; margin-bottom: .25rem; color: var(--text); }
     .campaign-branches ul { margin: .2rem 0 0; padding-left: 1.2rem; }
     .campaign-note { color: var(--muted); font: .74rem/1.45 var(--ui); }
+    .campaign-score { width: 100%; margin: .75rem 0; border-collapse: collapse; color: var(--text-2); font: .8rem/1.4 var(--ui); }
+    .campaign-score :is(th, td) { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .campaign-score :is(th, td):nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+    .campaign-score small { display: block; color: var(--muted); }
+    .campaign-score tfoot :is(th, td) { border-bottom: 0; color: var(--text); font-weight: 700; }
     .campaign-past { opacity: .75; }
     .challenge-banner { margin: .8rem 0; padding: .8rem 1rem; border-left: 2px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-2); background: var(--gold-soft); font: .84rem/1.55 var(--ui); }
     .challenge-banner strong { color: var(--gold); }
@@ -1229,7 +1234,7 @@
             <section class="side-panel war-inspector" id="warInspector" aria-live="polite"></section>
           </aside>
         </div>
-        <p class="hint war-rules">Select a region to see its boon, or to challenge for it. Whoever wins its battles holds it, and gets the boon at the next escalation.</p>
+        <p class="hint war-rules">Select a region to see its boon, or to challenge for it. Whoever scores the most campaign points in its battles holds it, and gets the boon at the next escalation.</p>
         <ul class="war-legend" id="warLegend" hidden>
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg live"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marching to the next battle</li>
           <li><svg viewBox="0 0 34 12" class="war-march" aria-hidden="true"><g class="war-leg"><path class="line" d="M2 6H24"/><path class="head" d="M34 6 23 1v10z"/></g></svg>Marched, or won the region</li>
@@ -3306,6 +3311,65 @@
         const holder = owner === campaign.challengerId ? aName : owner === campaign.challengedId ? bName : null;
         return holder ? `${holder} holds ${region.prose}.` : `${sentenceStart(region.prose)} remains unclaimed.`;
       }
+      /* Campaign points decide who gets the region. Old World victories score them, and Mordheim wins change the score of the Old World battle before or after.
+         Everything is worked out from the results, so undoing a battle needs nothing extra. Each row holds what that battle added or took away. */
+      const VICTORY_SCORES = { major:100, minor:50 }, SKIRMISH_POINTS = 10;
+      function campaignScores(campaign, results = campaign.results || []) {
+        const other = side => side === 'a' ? 'b' : 'a', name = side => challengeSideName(campaign,side), totals = { a:0, b:0 };
+        const rows = [], add = (index,side,points) => { rows[index][side] += points; totals[side] += points; };
+        const consolation = (index,side) => { add(index,side,SKIRMISH_POINTS); rows[index].note = `Nothing to modify, so ${name(side)} scores ${SKIRMISH_POINTS}`; };
+        let waiting = [], last = null;
+        results.forEach((result,index) => {
+          const winner = result.winner === 'draw' ? null : result.winner, row = rows[index] = { a:0, b:0, note:'Draw' };
+          if (campaign.shape[index] === 'O') {
+            last = { index, winner, points:0 };
+            if (winner) {
+              // Battles recorded before victories were split into major and minor count as major.
+              const margin = result.margin || 'major';
+              last.points = VICTORY_SCORES[margin]; row.note = `${margin === 'major' ? 'Major' : 'Minor'} victory`; add(index,winner,last.points);
+            }
+            for (const skirmish of waiting) {
+              if (skirmish.side !== winner) { consolation(skirmish.index,skirmish.side); continue; }
+              const boosted = Math.round(last.points * 1.5);
+              add(skirmish.index,winner,boosted - last.points); last.points = boosted;
+              rows[skirmish.index].note = `× 1.5 to ${name(winner)}’s score in battle ${index + 1}`;
+            }
+            waiting = [];
+          } else if (winner && last?.index === index - 1) {
+            if (!last.winner) { consolation(index,winner); return; }
+            const ownWin = last.winner === winner, changed = Math.round(last.points * (ownWin ? 1.5 : .5));
+            add(index,last.winner,changed - last.points); last.points = changed;
+            row.note = `× ${ownWin ? '1.5' : '0.5'} to ${name(last.winner)}’s score in battle ${index}`;
+          } else if (winner) {
+            if (campaign.shape.indexOf('O',index + 1) < 0) { consolation(index,winner); return; }
+            waiting.push({ index, side:winner }); row.note = `× 1.5 to ${name(winner)}’s next Old World score`;
+          }
+        });
+        return { ...totals, rows, waiting, leader:totals.a > totals.b ? 'a' : totals.b > totals.a ? 'b' : 'draw' };
+      }
+      // Campaigns that ended before campaign points existed went to the winner of their last battle.
+      function campaignIsScored(campaign) { return campaign.status === 'active' || Boolean(campaign.scored); }
+      function campaignScoreMarkup(campaign) {
+        if (!campaignIsScored(campaign)) return '';
+        const scores = campaignScores(campaign), signed = points => points > 0 ? `+${points}` : points < 0 ? `−${-points}` : '0';
+        const rows = scores.rows.map((row,index) => `<tr><td>${index + 1}. ${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}<small>${safe(row.note)}</small></td><td>${signed(row.a)}</td><td>${signed(row.b)}</td></tr>`).join('');
+        return `<table class="campaign-score"><thead><tr><th scope="col">Campaign points</th><th scope="col">${safe(challengeSideName(campaign,'a'))}</th><th scope="col">${safe(challengeSideName(campaign,'b'))}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Total</th><td>${scores.a}</td><td>${scores.b}</td></tr></tfoot></table>`;
+      }
+      function campaignScoreLine(campaign) {
+        const scores = campaignScores(campaign);
+        return `Campaign points: ${challengeSideName(campaign,'a')} ${scores.a}, ${challengeSideName(campaign,'b')} ${scores.b}.`;
+      }
+      // What each side stands to score in the battle about to be fought.
+      function campaignStakes(campaign, index) {
+        const outcome = (winner,margin) => campaignScores(campaign,[...campaign.results.slice(0,index),{ winner, margin }]);
+        const total = scores => `${scores.a}–${scores.b}`, names = { a:challengeSideName(campaign,'a'), b:challengeSideName(campaign,'b') };
+        const lines = ['a','b'].map(side => {
+          if (campaign.shape[index] === 'O') return `<li><b>${safe(names[side])} wins:</b> ${total(outcome(side,'major'))} for a major victory, ${total(outcome(side,'minor'))} for a minor one.</li>`;
+          const scores = outcome(side);
+          return `<li><b>${safe(names[side])} wins:</b> ${safe(scores.rows[index].note)}${scores.waiting.some(entry => entry.index === index) ? '' : `, making it ${total(scores)}`}.</li>`;
+        }).join('');
+        return `<div class="campaign-branches"><strong>Campaign points · ${safe(names.a)}–${safe(names.b)} is ${total(campaignScores(campaign,campaign.results.slice(0,index)))}</strong><ul>${lines}<li><b>Draw:</b> ${total(outcome('draw'))}.</li></ul>${index === campaign.shape.length - 1 ? 'This is the last battle. The army with the most campaign points takes the region.' : ''}</div>`;
+      }
       function applyWarResult(campaign, index, result) {
         const front = campaignFront(campaign);
         if (!front) return;
@@ -3318,16 +3382,18 @@
           if (winnerId) state.sites[site.id] = winnerId;
           result.site.logId = log(`${siteBattleText(site)}, ${front.name}: ${winner ? `${winner} wins` : 'a draw'}.`,{ battle:true, siteId:site.id, winnerId });
         } else result.battleLogId = log(winner ? `${winner} wins a battle for ${front.prose}.` : `A battle for ${front.prose} ends in a draw.`,{ battle:true, winnerId });
-        // The last game settles the campaign, and the campaign settles the region.
+        // After the last battle, the army with the most campaign points takes the region. Level scores leave it as it was.
         if (index === campaign.shape.length - 1) {
-          const previous = regionOwner(campaign.mapId,front.id), owner = winnerId || previous, holder = previous && challengeRosterName(previous);
+          const scores = campaignScores(campaign,[...campaign.results,result]), tally = `${Math.max(scores.a,scores.b)}–${Math.min(scores.a,scores.b)}`;
+          const victorId = scores.leader === 'a' ? campaign.challengerId : scores.leader === 'b' ? campaign.challengedId : null, victor = victorId && challengeRosterName(victorId);
+          const previous = regionOwner(campaign.mapId,front.id), owner = victorId || previous, holder = previous && challengeRosterName(previous);
           if (owner) state.owners[front.id] = owner;
-          const text = !winnerId ? `The campaign for ${front.prose} ends in stalemate, and ${holder ? `${holder} keeps it` : 'it stays unclaimed'}.`
-            : previous === winnerId ? `${winner} wins the campaign and keeps ${front.prose}.`
-              : `${winner} wins the campaign and takes ${front.prose}${holder ? ` from ${holder}` : ''}.`;
+          const text = !victorId ? `The campaign for ${front.prose} ends level at ${scores.a} campaign points each, and ${holder ? `${holder} keeps it` : 'it stays unclaimed'}.`
+            : previous === victorId ? `${victor} wins the campaign ${tally} and keeps ${front.prose}.`
+              : `${victor} wins the campaign ${tally} and takes ${front.prose}${holder ? ` from ${holder}` : ''}.`;
           result.territory = { mapId:campaign.mapId, regionId:front.id, previous, owner, changed:owner !== previous, logId:log(text) };
           result.messages.push(text);
-          for (const march of campaignMarches(campaign)) march.outcome = !winnerId ? 'draw' : march.rosterId === winnerId ? 'won' : 'lost';
+          for (const march of campaignMarches(campaign)) march.outcome = !victorId ? 'draw' : march.rosterId === victorId ? 'won' : 'lost';
         }
         warSelection = { regionId:front.id, siteId:site?.id || null };
         saveWarBook();
@@ -3516,9 +3582,9 @@
           const questA = quest('a'), questB = quest('b');
           return `<h3>Campaign for ${safe(land)}</h3><p>Choose one quest each.</p><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',questA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',questB)}</div><div class="field"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-challenge-field="firstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="insp-actions"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && questA && questB ? '' : 'disabled'}>Generate campaign</button>${withdraw}</div>`;
         }
-        if (campaign.status === 'complete') return `<h3>Campaign over</h3><p>${safe(campaignTerritoryEpilogue(campaign,aName,bName) || `${campaign.finalWinner === 'draw' ? 'Neither side' : campaign.finalWinner === 'a' ? aName : bName} wins the campaign.`)}</p><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button></div>`;
+        if (campaign.status === 'complete') return `<h3>Campaign over</h3><p>${safe(campaignTerritoryEpilogue(campaign,aName,bName) || `${campaign.finalWinner === 'draw' ? 'Neither side' : campaign.finalWinner === 'a' ? aName : bName} wins the campaign.`)}</p>${campaignIsScored(campaign) ? `<p>${safe(campaignScoreLine(campaign))}</p>` : ''}<div class="insp-actions"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button></div>`;
         const index = campaign.results.length, site = campaign.shape[index] === 'M' ? campaignSite(campaign,campaign.sites?.[index]) : null;
-        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong class="game-name" data-game="${campaign.shape[index]}">${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}${escalationHold(campaign.mapId) ? `<p class="warn-box">${safe(escalationHold(campaign.mapId))}</p>` : ''}<div class="insp-actions" data-game="${campaign.shape[index]}"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"${escalationHold(campaign.mapId) ? ' disabled' : ''}><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
+        return `<h3>Campaign for ${safe(land)}</h3><p>${safe(aName)} vs ${safe(bName)}</p><p>Battle ${index + 1} of ${campaign.shape.length}: <strong class="game-name" data-game="${campaign.shape[index]}">${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</strong>${site ? `. ${safe(siteBattleText(site))}` : ''}.</p><p>${safe(campaignScoreLine(campaign))}</p>${index && aftermathPending(campaign,index - 1) ? '<p class="warn-box">Finish the last battle’s aftermath first.</p>' : ''}${escalationHold(campaign.mapId) ? `<p class="warn-box">${safe(escalationHold(campaign.mapId))}</p>` : ''}<div class="insp-actions" data-game="${campaign.shape[index]}"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"${escalationHold(campaign.mapId) ? ' disabled' : ''}><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button><button type="button" class="button" data-scroll-target="campaignWinner${index}">Record result</button></div>`;
       }
       function scenarioTitles() {
         const titles = {};
@@ -3963,6 +4029,7 @@
           ${facts ? battlePlanMarkup(facts,`<div class="battle-brief-sides">${sides}</div>`) : `<div class="battle-brief-win"><h4>How to win</h4><p>${win}</p></div>
           <div class="battle-brief-sides">${sides}</div>`}
           ${boon ? `<div class="success-box"><strong>${safe(challengeSideName(campaign,campaign.results[index - 1].winner))} holds the ${safe(boon.name || boon.title)}:</strong> ${safe(boon.effect)}</div>` : ''}
+          ${campaign.results[index] ? '' : campaignStakes(campaign,index)}
         </section>`;
       }
       // Battle mode for a single army leads with its campaign's next battle, when that battle is this game.
@@ -3977,11 +4044,8 @@
             const theme = SCENARIO_BOONS[matchup?.scenario]?.name || 'scenario-themed boon';
             return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle; in a draw, meeting the objective still earns a mark. That battle’s scenario is drawn from the rulebook and the Arcane Journals.</div>`;
           }
-          if (nextType === 'M') return '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>';
-          return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
+          return nextType === 'M' ? '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>' : '';
         }
-        const front = campaignFront(campaign);
-        const stakes = front ? `<div class="campaign-branches">Whoever wins holds <b>${safe(front.prose)}</b>; a draw leaves it as it is.</div>` : '';
         if (nextType === 'M') {
           const before = campaignRolesAt(campaign,index);
           const candidates = [
@@ -3999,10 +4063,9 @@
             const options_ = list.length > 1 ? `${list.slice(0,-1).join(', ')} or ${list[list.length - 1]}` : list[0] || 'a scenario';
             return `<li><b>${safe(outcome)}</b> — ${safe(defenderName)} defends against ${safe(attackerName)} in ${safe(options_)}.</li>`;
           }).join('');
-          return `${stakes}<div class="campaign-branches"><strong>Next Mordheim game</strong><ul>${branches}</ul></div>`;
+          return `<div class="campaign-branches"><strong>Next Mordheim game</strong><ul>${branches}</ul></div>`;
         }
-        if (nextType === 'O' || stakes) return stakes;
-        return '<div class="campaign-branches">A win takes the campaign; a draw leaves it contested.</div>';
+        return '';
       }
       function mordheimScenarioQualifiesForScout(scenario) {
         const source = SCENARIO_BOONS[scenario];
@@ -4113,7 +4176,7 @@
             if (index > 0 && aftermathPending(campaign,index - 1)) details += '<p class="warn-box">Finish the last battle’s aftermath before this one is fought.</p>';
             if (escalationHold(campaign.mapId)) details += `<p class="warn-box">${safe(escalationHold(campaign.mapId))}</p>`;
             details += `<div class="campaign-action-row campaign-fight"><button type="button" class="button primary" data-challenge-action="fight" data-stage="${index}"${escalationHold(campaign.mapId) ? ' disabled' : ''}><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Fight battle</button><span class="hint">Both armies side by side</span></div>`;
-            details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Result</label><select id="campaignWinner${index}" name="winner" required><option value="">Choose…</option><option value="a">${safe(aName)} wins</option><option value="b">${safe(bName)} wins</option><option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>`;
+            details += `<form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field"><label for="campaignWinner${index}">Result</label><select id="campaignWinner${index}" name="winner" required><option value="">Choose…</option>${[['a',aName],['b',bName]].map(([side,name]) => type === 'M' ? `<option value="${side}">${safe(name)} wins</option>` : `<option value="${side}:major">${safe(name)} · major victory</option><option value="${side}:minor">${safe(name)} · minor victory</option>`).join('')}<option value="draw">Draw</option></select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></form>${type === 'O' ? '<p class="hint">A victory is major if the winner scored at least twice the loser’s Victory Points.</p>' : ''}${campaignStakes(campaign,index)}`;
             details += campaignBranchPreview(campaign,index,type,matchup,aName,bName);
           }
           return `<article data-game="${type}" class="campaign-battle ${result ? 'done' : current ? 'current' : ''}"><h3><span>${index + 1}. ${safe(title)}</span><span class="badge ${result ? 'good' : current ? 'warn' : ''}">${result ? 'Played' : current ? 'Next' : 'Upcoming'}</span></h3>${details}</article>`;
@@ -4128,7 +4191,7 @@
         const epilogue = completed && campaign.mapId ? campaignTerritoryEpilogue(campaign,aName,bName) : completed ? campaign.finalWinner === 'draw'
           ? `Neither ${aName} nor ${bName} could claim ${location}.`
           : `${campaign.finalWinner === 'a' ? aName : bName} holds ${location}, though its rival lives to fight on.` : '';
-        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span data-game="${type}">${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div><div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Close campaign</button>' : ''}</div>`;
+        return `<div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge ${completed ? 'good' : 'warn'}">${completed ? 'Campaign complete' : 'In progress'}</span></div><div class="challenge-banner">${safe(premise)}</div><div class="campaign-shape" title="Length roll ${campaign.lengthRoll}, shape roll ${campaign.shapeRoll}">${shape.map(type => `<span data-game="${type}">${type === 'M' ? 'Mordheim' : 'Old World'}</span>`).join('')}</div><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div>${campaignScoreMarkup(campaign)}<div class="campaign-battles">${stages}</div>${completed ? `<div class="success-box">${safe(epilogue)}</div>` : ''}<div class="campaign-action-row">${campaign.results.length ? '<button class="button small" type="button" data-challenge-action="undo-result">Undo last result</button>' : ''}${completed ? '<button class="button" type="button" data-challenge-action="new">Close campaign</button>' : ''}</div>`;
       }
       function initialCampaignProgress(rosterId,quest) {
         const roster = rosterById(rosterId);
@@ -4258,15 +4321,15 @@
         };
         const name = side => challengeSideName(campaign,side);
         const boonName = result.boon ? (result.boon.name || String(result.boon.title || '').replace(/ from .*$/,'')) : '';
+        const territory = result.territory?.changed ? ` ${sentenceStart(warRegionProse(result.territory.mapId,result.territory.regionId))} is now held by ${challengeRosterName(result.territory.owner)}.` : '';
         if (result.winner === 'draw') {
           const gains = ['a','b'].map(side => gain(side) ? `${name(side)} taking ${gain(side)}` : '').filter(Boolean);
-          return gains.length ? `A draw, with ${joinAnd(gains)}.` : 'A draw, and neither side makes quest progress.';
+          return `${gains.length ? `A draw, with ${joinAnd(gains)}.` : 'A draw, and neither side makes quest progress.'}${territory}`;
         }
         const winner = result.winner, loser = winner === 'a' ? 'b' : 'a';
-        const territory = result.territory?.changed ? ` ${sentenceStart(warRegionProse(result.territory.mapId,result.territory.regionId))} is now held by ${name(winner)}.` : '';
         const extras = [gain(winner), boonName ? `the ${boonName} for the next battle` : ''].filter(Boolean);
         const loserGain = gain(loser);
-        let sentence = `${name(winner)} wins${extras.length ? `, taking ${joinAnd(extras)}` : ''}`;
+        let sentence = `${name(winner)} wins${result.margin ? ` a ${result.margin} victory` : ''}${extras.length ? `, taking ${joinAnd(extras)}` : ''}`;
         if (loserGain) sentence += `, while ${name(loser)} still takes ${loserGain}`;
         else if (!extras.length) sentence += ', though neither side makes quest progress';
         return `${sentence}.${territory}`;
@@ -4323,7 +4386,7 @@
             const winner = result.winner === 'draw' ? 'Draw' : `${result.winner === 'a' ? safe(aName) : safe(bName)} wins`;
             return `<article class="campaign-battle done" data-game="${type}"><h3><span>${index + 1}. ${safe(name)}</span><span class="badge good">${winner}</span></h3>${result.messages?.length ? `<p>${result.messages.map(safe).join('<br>')}</p>` : ''}${result.boon ? `<p><strong>${safe(result.boon.title)}</strong> · ${safe(result.boon.effect)}</p>` : ''}</article>`;
           }).join('');
-          return `<section class="record"><div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge">${campaign.status === 'complete' ? 'Complete' : safe(campaign.status)}</span></div><p class="campaign-note">${safe(shape)}${campaign.location ? ` · ${safe(campaign.location)}` : ''}<br>${safe(campaign.questA)} vs ${safe(campaign.questB)}</p><div class="campaign-battles">${games}</div></section>`;
+          return `<section class="record"><div class="record-head"><strong>${safe(aName)} vs ${safe(bName)}</strong><span class="badge">${campaign.status === 'complete' ? 'Complete' : safe(campaign.status)}</span></div><p class="campaign-note">${safe(shape)}${campaign.location ? ` · ${safe(campaign.location)}` : ''}<br>${safe(campaign.questA)} vs ${safe(campaign.questB)}</p>${campaignScoreMarkup(campaign)}<div class="campaign-battles">${games}</div></section>`;
         }).join('');
         return `<details class="build-details campaign-past"><summary>Past challenge campaigns · ${past.length}</summary><div class="stack" style="margin-top:.6rem">${entries}</div></details>`;
       }
@@ -4346,7 +4409,7 @@
       }
       function recordChallengeResult(campaign,index) {
         const form = $(`[data-campaign-result-form="${index}"]`);
-        const winner = form?.querySelector('[name="winner"]')?.value;
+        const [winner,margin] = (form?.querySelector('[name="winner"]')?.value || '').split(':');
         if (!['a','b','draw'].includes(winner)) { alert('Select a battle result first.'); return; }
         const hold = escalationHold(campaign.mapId);
         if (hold) { toast(hold); return; }
@@ -4357,7 +4420,7 @@
         };
         const before = Object.fromEntries(['progressA','progressB','marksA','marksB','completeA','completeB'].map(key => [key,campaign[key]]));
         if (campaign.mapId && !campaignMaps) { toast('The campaign map is still loading.'); return; }
-        const result = { winner, objectives, before, date:today(), messages:[] };
+        const result = { winner, ...(margin ? { margin } : {}), objectives, before, date:today(), messages:[] };
         if (type === 'M') {
           const matchup = campaignScenarioAt(campaign,index).matchup;
           const scenario = matchup?.scenario;
@@ -4383,7 +4446,8 @@
         campaign.results.push(result);
         if (campaign.results.length >= campaign.shape.length) {
           campaign.status = 'complete';
-          campaign.finalWinner = winner;
+          campaign.scored = true;
+          campaign.finalWinner = campaignScores(campaign).leader;
         }
         ensureCampaignBattleLogs(campaign);
         saveChallengeBook(); save(); renderAll();
