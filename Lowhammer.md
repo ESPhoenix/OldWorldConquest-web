@@ -34,17 +34,26 @@ For each army, go through mordheim rosters and find wizards that can be used to 
 Create option in Old world roster builder to add the lvl 0 wizard to the roster, and give appropriate mount options (cheapest only from old world equiv.)
 
 
+## Armies
+There are two tabs: **Campaign Map** and **Armies**. Armies shows a tile for each army and one for "Muster New Army". Opening an army shows its list and its warband.
+
+- **Every army names a general**, who must be one of its unit champions or its level 0 Wizard. A war can't begin and a challenge can't be made until both armies have one. An older army with a full character can still have that character as general.
+- The general can't change while a campaign is being fought, unless they are lost. Then a new one is named.
+- **Every army has an icon and a colour**, chosen when it is mustered and changeable later. The icon is one of the presets, which starts as one to suit the faction, or an uploaded picture. No two armies share a colour. Both are used on the campaign map, the standings, the score and battle mode.
+- Import adds an army from a backup file, rather than replacing the open one.
+- **Manual mode**, on an open army during a campaign, lifts the locks to correct that army by hand: its units, models, options, casualties, injuries and general. Points and roster limits only warn. "Also change its starting list" carries the changes into the list that a reset goes back to. It starts ticked until the first escalation. Manual mode ends with Done, or on going back to the map.
+
 ## Arm for Skirmish
-On the Army tab, Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.
+On an army's list,  Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.
 
 Each champion and each unit's rank and file starts as the closest Mordheim model. "Fights as" swaps it for any other hero or henchman of any published warband, with the unit's own race listed first, and the cost, characteristics, skills and equipment list follow. Henchmen already in the warband change with their unit.
 
-Units, heroes and henchmen can all be named here. The names carry over to the Army and Warband tabs and to battle mode.
+Units, heroes and henchmen can all be named here. The names carry over to the army list, the warband and battle mode.
 
 ## Campaigns and escalation
 This replaces Conquest's progression, along with its gold and its domain of strongholds, barracks, outposts and territories. `Conquest.md` is kept as the original rulebook, so ignore those parts of it. The version that still had gold and the domain is on the `old-gold` branch.
 
-**New campaign**, on the Map tab, sets:
+**New campaign**, on the Campaign Map tab, sets:
 - the map
 - every army's starting strength: 500, 750 or 1,000 points
 - campaign special rules: still to be decided
@@ -53,7 +62,7 @@ This replaces Conquest's progression, along with its gold and its domain of stro
 
 One campaign runs at a time. Starting a new one returns the armies that fought in the last one to their starting lists.
 
-**Before the war begins** armies are built on the Army tab as usual, with the roster limits above and the campaign's points limit. An army with no units, or over the limit, has to be fixed or sit out. Once the war begins, armies are locked until the next escalation. They can still retire units.
+**Before the war begins** armies are built on the Armies tab as usual, with the roster limits above and the campaign's points limit. An army with no units or no general, or over the limit, has to be fixed or sit out. Once the war begins, armies are locked until the next escalation. They can still retire units.
 
 **Escalations** come twice:
 
@@ -62,7 +71,7 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 | First | 2 |
 | Second | 4 |
 
-- One bar on the Map tab counts towards both, with a mark where each escalation comes.
+- One bar on the Campaign Map tab counts towards both, with a mark where each escalation comes.
 - A province counts each time an army takes it in a campaign, whether it was unclaimed or another army's. Every army's claims add up. Starting regions, provinces successfully defended and changes made by hand don't count.
 - Campaigns set up when battles were counted use the default numbers, and count the provinces already claimed in them.
 - When an escalation is due, no more battles are fought until every army has mustered. Results from before it can't be undone.
@@ -137,10 +146,10 @@ When a campaign is accepted, the order of its battles is rolled. Then each playe
 - Campaigns that were under way with quests keep their score, and draw ambitions for the battles they have left.
 
 ## Campaign maps
-The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. It fits a laptop screen without scrolling: the panel beside the map shows both armies' campaign points throughout a campaign, and switches between the next battle, the score details and the selected region. An army's name and faction are at the top of the Army tab.
+The Campaign Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. It fits a laptop screen without scrolling: the panel beside the map shows both armies' campaign points throughout a campaign, and switches between the next battle, the score details and the selected region. An army's name and faction are at the top of its army list.
 
 - **Reset campaign** removes all campaign progress, for one army or every army, after asking if you're sure. Armies go back to how they stood before their first campaign battle. Resetting every army keeps the campaign's map and settings.
-- **Delete campaign**, under Options on the Map tab, removes the campaign with its map and settings, after asking if you're sure. Armies are kept, and go back to how they stood before their first battle. Then a new campaign can be set up.
+- **Delete campaign**, under Options on the Campaign Map tab, removes the campaign with its map and settings, after asking if you're sure. Armies are kept, and go back to how they stood before their first battle. Then a new campaign can be set up.
 - Eight maps traced from the Total War: Warhammer III Immortal Empires map, which joins the lands of all three games. Each is split into 8–10 regions, and each region is one or more of the game's provinces.
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Select a region on the map, then confirm it in the Starting regions box. Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
