@@ -84,7 +84,7 @@ Runes count as the item they are carved on, however many there are. Points for u
 
 **Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Injuries and casualties stay.
 - **Nobody recuperates between the battles of a campaign.** Casualties add up until the campaign for that region is over and its last aftermath is done. Then every unit of both armies recovers all its casualties and injuries. A unit that was killed or lost all its models is gone for good, and its points come back at the next escalation. Nothing is refunded after the second escalation. Heroes keep their Mordheim injuries.
-- **Quests** that paid gold (Defend Your Realm) or exploration rolls (Scout Fertile Lands) have no set reward for now.
+- **Quests** are replaced by secret ambitions. See below.
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
 
 ## Winning a region
@@ -106,9 +106,35 @@ Winning a Mordheim battle changes an Old World score:
 | Straight after an Old World draw, or with nothing to modify | 10 points |
 
 - "Nothing to modify" covers a Mordheim battle with no Old World battle left to come, and one whose winner then doesn't win the next Old World battle.
+- **Achieving a secret ambition gives 25 campaign points**, whoever wins the battle. Mordheim wins don't change it.
 - Modifiers stack: two Mordheim wins before a major victory make it 225. Halves round up.
 - A drawn Mordheim battle changes nothing.
 - Battles recorded before this rule count as major victories. Campaigns that had already ended keep their result.
+
+## Secret ambitions
+When a campaign is accepted, the order of its battles is rolled. Then each player draws three ambitions, keeps one and hides it. Achieving it is worth 25 campaign points, once per campaign.
+
+| Ambition | How to achieve it | Battle | Title |
+|---|---|---|---|
+| Regicide | Kill the enemy general in a challenge | Old World | Kingslayer |
+| Relic Bearer | Win a Mordheim battle, then secretly give the relic to one of your units. It must survive the next Old World battle | Old World | Relic Bearer |
+| Blood Feud | Name an enemy hero. One of your heroes must take them out of action in Mordheim, or kill them in an Old World battle | Either | the Avenger |
+| Hold the Shrine | Pick a location in the province. A Mordheim battle of the campaign is fought there, and you must win it | Mordheim | Shrine Warden |
+| Against the Odds | Win a battle straight after losing the one before it | Either | the Unbroken |
+| Forbidden Ritual | Cast a spell with a Wizard who is within 12" of the enemy general | Old World | the Forbidden |
+| Big Game | Destroy the enemy's most expensive unit that isn't a character | Old World | Giant-Killers |
+| Steal the Colours | Capture an enemy standard | Old World | Standard Takers |
+| Plant the Flag | End the battle with your general alive and wholly inside the enemy's deployment zone | Old World | the Conqueror |
+| Last One Standing | Win a battle in which at least half of your warband was taken out of action | Mordheim | the Survivor |
+| Not a Scratch | Win a battle without any of your warband being taken out of action | Mordheim | the Untouched |
+| Leader's Duel | Your leader takes the enemy leader out of action in close combat | Mordheim | the Usurper |
+
+- **Every ambition you draw can be achieved** by your army, against this enemy, in this campaign's battles. For example, only an army with a Wizard can draw Forbidden Ritual. The two hands never share an ambition.
+- **Both players use one screen.** The app asks the other player to look away before it shows anything secret. "Look" shows a player their own again.
+- **Reveal it by ticking "Secret ambition achieved" when the battle's result is recorded.** If that battle can't have achieved it, the app says so and keeps it secret. The app can't see dice or models, so players vouch for the rest.
+- Whoever achieved it earns the title, which stays on their unit or hero after the campaign.
+- Ambitions still hidden when the campaign ends are shown in Score details.
+- Campaigns that were under way with quests keep their score, and draw ambitions for the battles they have left.
 
 ## Campaign maps
 The Map tab comes first, and the war is run from it: starting regions, challenges, the campaign and battle mode. It fits a laptop screen without scrolling: the panel beside the map shows both armies' campaign points throughout a campaign, and switches between the next battle, the score details and the selected region. An army's name and faction are at the top of the Army tab.
@@ -119,8 +145,8 @@ The Map tab comes first, and the war is run from it: starting regions, challenge
 - **Every army on a map chooses a different starting region before anyone can issue a challenge.** Select a region on the map, then confirm it in the Starting regions box. Armies that aren't playing can sit out and join later.
 - **Select a region to challenge for it.** The challenger must border it, unless it has lost all its land. The holder defends; for an unclaimed region, the challenger names an opponent.
 - The other side accepts or declines in the same panel, and an accepted challenge starts a campaign for that one region.
-- Battle mode opens with the scenario, how to win, who attacks and each side's quest.
-- **Every Old World battle has a deployment map and an objective.** The scenario is drawn when the battle comes up: one in four is a plain Open Battle, one in four is another scenario from the main rulebook, and half come from the Arcane Journals, chosen to suit the two quests. A scenario isn't repeated in a campaign until the others run out.
+- Battle mode opens with the scenario, how to win and who attacks.
+- **Every Old World battle has a deployment map and an objective.** The scenario is drawn when the battle comes up: one in four is a plain Open Battle, one in four is another scenario from the main rulebook, and half come from the Arcane Journals. A scenario isn't repeated in a campaign until the others run out.
 - Games of 1,000 points or fewer use a 44" × 30" table, and the printed distances shrink to fit. Bigger games use 72" × 48".
 - Old World battle mode outside a campaign starts on a plain battle, where you can pick or draw any scenario.
 - Game rules a scenario mentions are links, and are listed below it with a link to the full rule. They're in `Mord-World/Old_World_Scenario_Terms.json`.
@@ -129,6 +155,6 @@ The Map tab comes first, and the war is run from it: starting regions, challenge
 - **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
 - Arrows show each army's march to its first battle in a region, in the army's colour. From there both armies share one thin ink trail from battle to battle. The next leg moves, and an army's arrow turns dotted if it loses the campaign. The arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours. Once a campaign is finished, its arrows and marks turn thin and faint, and selecting its region brings them forward.
 - **Whoever has the most campaign points when the campaign ends holds the region.** Level scores leave it as it was. See Winning a region.
-- **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
+- **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios. The location is drawn first, then one of its scenarios.
 
 Edit `scripts/campaign-map-sources.mjs` and run `npm run maps` to change names and locations. To move borders, edit the markers in `scripts/trace-campaign-maps.py` and trace again.

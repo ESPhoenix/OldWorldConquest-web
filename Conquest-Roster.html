@@ -667,16 +667,23 @@
     .campaign-battle p { margin: .3rem 0; font: .82rem/1.5 var(--ui); }
     .campaign-result-form { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(220px, 1.3fr) auto; gap: .55rem; align-items: end; margin-top: .8rem; }
     .campaign-checks { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; min-height: 2.3rem; }
-    .campaign-checks label, .campaign-objective-controls label { display: inline-flex; gap: .35rem; align-items: center; color: var(--text-2); font: 500 .76rem var(--ui); letter-spacing: 0; text-transform: none; }
-    .campaign-checks input, .campaign-objective-controls input[type="checkbox"] { width: auto; }
+    .campaign-checks label { display: inline-flex; gap: .35rem; align-items: center; color: var(--text-2); font: 500 .76rem var(--ui); letter-spacing: 0; text-transform: none; }
+    .campaign-checks > span { display: inline-flex; gap: .3rem; align-items: center; }
+    .campaign-checks input { width: auto; }
     .campaign-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: .75rem 0; }
-    .campaign-player-state, .campaign-objective { padding: .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--field); font: .8rem/1.45 var(--ui); color: var(--text-2); }
-    .campaign-player-state strong, .campaign-objective strong { display: block; margin-bottom: .25rem; color: var(--text); }
-    .campaign-objectives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .65rem 0; }
-    .campaign-objective strong { font: 600 .78rem var(--ui); }
-    .campaign-objective p { margin: .2rem 0; color: var(--text-2); font: .75rem/1.45 var(--ui); }
-    .campaign-objective-controls { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center; margin-top: .45rem; }
-    .campaign-objective-count { width: 5rem; }
+    .campaign-player-state { padding: .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--field); font: .8rem/1.45 var(--ui); color: var(--text-2); }
+    .campaign-player-state strong { display: block; margin-bottom: .25rem; color: var(--text); }
+    .ambition-rows { display: grid; gap: .45rem; margin: .6rem 0; padding: 0; list-style: none; }
+    .ambition-rows li { display: flex; gap: .7rem; align-items: center; justify-content: space-between; min-height: 2.6rem; padding: .35rem .4rem .35rem .8rem; border-left: 4px solid var(--side); border-radius: var(--radius-sm); background: var(--field); color: var(--text); font: 600 .82rem var(--ui); }
+    .ambition-hand { display: grid; gap: .6rem; }
+    .ambition-card { display: grid; gap: .3rem; padding: .7rem .85rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--field); }
+    .ambition-card:has(input[type="radio"]:checked) { border-color: var(--gold); background: var(--gold-soft); }
+    .ambition-card > label:first-child { display: flex; gap: .55rem; align-items: center; margin: 0; cursor: pointer; }
+    .ambition-card input[type="radio"] { width: auto; flex: none; }
+    .ambition-card strong { color: var(--gold); font: 600 1rem/1.2 var(--display); letter-spacing: .04em; text-transform: none; }
+    .app-dialog-body .ambition-card p { margin: 0; }
+    .ambition-card .field { margin-top: .35rem; }
+    .ambition-card:has(input[type="radio"]:not(:checked)) .field { display: none; }
     .campaign-action-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
     .campaign-branches { margin-top: .65rem; padding: .65rem .8rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); color: var(--text-2); font: .76rem/1.5 var(--ui); }
     .campaign-branches strong { display: block; margin-bottom: .25rem; color: var(--text); }
@@ -885,7 +892,6 @@
     .campaign-result-form .campaign-outcome { grid-column: 1 / -1; }
     .campaign-outcome .segmented { flex-wrap: nowrap; }
     .campaign-outcome .segmented button { flex: 1 1 0; white-space: normal; }
-    .campaign-result-form .campaign-objectives { grid-column: 1 / -1; order: -1; margin: 0 0 .2rem; }
     .scenario-card p { margin: .35rem 0; }
     .scenario-rules { margin: .4rem 0; padding-left: 1.1rem; color: var(--text-2); font: .8rem/1.5 var(--ui); }
     .scenario-rules li { margin: .2rem 0; }
@@ -984,6 +990,7 @@
     .score-side { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-width: 0; padding: .45rem .8rem; border-left: 4px solid var(--side); background: linear-gradient(90deg, color-mix(in srgb, var(--side) 42%, transparent), color-mix(in srgb, var(--side) 6%, transparent)); }
     .score-side.b { flex-direction: row-reverse; border-right: 4px solid var(--side); border-left: 0; background: linear-gradient(270deg, color-mix(in srgb, var(--side) 42%, transparent), color-mix(in srgb, var(--side) 6%, transparent)); text-align: right; }
     .score-side > span { min-width: 0; color: var(--text); font: 600 .86rem/1.2 var(--display); letter-spacing: .03em; overflow-wrap: break-word; }
+    .score-side > span small { display: block; margin-top: .1rem; color: var(--gold); font: 600 .7rem/1.2 var(--ui); letter-spacing: 0; }
     .score-side > strong { flex: none; color: #fff; font: 700 2.1rem/1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: -.03em; text-shadow: 0 2px 10px #0009; }
     .score-side.behind > strong { color: var(--text-2); }
     .score-middle { display: grid; align-content: center; justify-items: center; min-width: 7rem; max-width: 11rem; padding: .3rem .7rem; text-align: center; }
@@ -1007,17 +1014,14 @@
     .campaign-outcome label small { margin-left: .6rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
     .campaign-view .campaign-player-state { padding: .45rem .7rem; }
     .campaign-view .campaign-ledger, .campaign-view .campaign-score { margin: .5rem 0; }
-    .campaign-view .campaign-objectives { margin: 0; }
-    .campaign-view .campaign-objective { padding: .5rem .6rem; }
     .campaign-view .campaign-result-form { grid-template-columns: minmax(0, 1fr) auto; margin-top: .5rem; }
     .campaign-record { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
-    .campaign-result-form .campaign-objectives + .campaign-record { grid-column: 1 / -1; }
     .campaign-view .hint { margin: .45rem 0 0; }
     .campaign-view .war-past { margin-top: .5rem; }
     .war-campaigns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
     @container (min-width: 28rem) { .insp-cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .war-challenge { display: flex; flex-wrap: wrap; align-items: end; gap: .3rem .9rem; } .war-challenge > .field { flex: 1 1 9rem; margin: 0; } .war-challenge > .insp-actions { margin: 0; } }
     @container (max-width: 27.99rem) { .insp-next, .boon-card .boon-lore { display: none; } .war-sites { display: flex; flex-wrap: wrap; } .war-sites button { grid-template-columns: 1.1rem minmax(0, 1fr); gap: .35rem; padding: .2rem .35rem; } .war-sites svg { width: 1.05rem; height: 1.05rem; } .war-sites strong { font-size: .74rem; } .war-sites button[aria-expanded="false"] small { display: none; } .boon-card { margin: .5rem 0; } }
-    @media screen and (min-width: 981px) and (max-height: 800px) { .war-aside .insp-next, .war-aside:not([data-view="setup"]) .boon-lore { display: none; } .war-aside { gap: .45rem; } .war-parley:has(> div:only-child > .war-campaigns:last-child) { padding: .2rem !important; } .war-aside .war-campaigns [data-war-focus] { padding-block: .1rem; } .score-side { padding-block: .3rem; } .score-side > strong { font-size: 1.9rem; } .score-battles li { padding-block: .18rem; } .war-views { padding-block: .1rem; } .campaign-outcome .segmented button { padding: .35rem .25rem; font-size: .71rem; } .campaign-view .campaign-objective { padding: .35rem .55rem; } .campaign-view .campaign-objective p { margin-block: .1rem .25rem; } .campaign-view .campaign-score :is(th, td) { padding-block: .25rem; } .war-aside .stepper { height: 2rem; } .war-aside .stepper :is(input, button) { min-height: 0; padding-block: 0; } .war-aside .side-panel { padding-block: .6rem; } .campaign-result-form:has(.campaign-outcome small) + .war-past { margin-top: -1.9rem; } .campaign-result-form:has(.campaign-outcome small) + .war-past > summary { width: fit-content; margin-bottom: .45rem; } }
+    @media screen and (min-width: 981px) and (max-height: 800px) { .war-aside .insp-next, .war-aside:not([data-view="setup"]) .boon-lore { display: none; } .war-aside { gap: .45rem; } .war-parley:has(> div:only-child > .war-campaigns:last-child) { padding: .2rem !important; } .war-aside .war-campaigns [data-war-focus] { padding-block: .1rem; } .score-side { padding-block: .3rem; } .score-side > strong { font-size: 1.9rem; } .score-battles li { padding-block: .18rem; } .war-views { padding-block: .1rem; } .campaign-outcome .segmented button { padding: .35rem .25rem; font-size: .71rem; } .campaign-view .campaign-score :is(th, td) { padding-block: .25rem; } .war-aside .stepper { height: 2rem; } .war-aside .stepper :is(input, button) { min-height: 0; padding-block: 0; } .war-aside .side-panel { padding-block: .6rem; } }
     @media screen and (min-width: 981px) and (max-height: 640px) { html:has(#panel-map:not([hidden])) { font-size: 14.5px; } }
     /* On a laptop the whole tab fits the window: the map takes the height that's left, and the panel fills the rest. */
     @media screen and (min-width: 981px) {
@@ -1157,7 +1161,7 @@
       .unit-grid .wide { grid-column: 1 / -1; }
       .builder-controls, .builder-choices, .build-options { grid-template-columns: 1fr; }
       .builder-controls .field[style] { grid-column: auto !important; }
-      .campaign-result-form, .campaign-ledger, .campaign-objectives { grid-template-columns: 1fr; }
+      .campaign-result-form, .campaign-view .campaign-result-form, .campaign-ledger { grid-template-columns: 1fr; }
       .campaign-outcome .segmented { flex-direction: column; }
       .vault-row, .battle-row { grid-template-columns: 1fr auto; gap: .35rem; }
       .scout-stats { font-size: .7rem; }
@@ -1434,7 +1438,7 @@
   </dialog>
   <dialog class="app-dialog post-game-dialog" data-game="O" id="aftermathDialog" aria-labelledby="aftermathTitle">
     <div class="app-dialog-head"><h2 id="aftermathTitle">Aftermath</h2><div class="dialog-head-tools"><button type="button" class="dice-toggle" data-dice-mode-toggle aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg><span data-dice-mode-label>Auto dice</span></button><button class="dialog-close" type="button" data-close-aftermath aria-label="Close">×</button></div></div>
-    <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Injuries</span><span data-aftermath-page="manage">Quest · Units</span></nav>
+    <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Injuries</span><span data-aftermath-page="manage">Units</span></nav>
     <div class="app-dialog-body" id="aftermathBody"></div>
     <div class="app-dialog-actions">
       <button class="button ghost" type="button" id="aftermathUndo">Undo</button>
@@ -1554,7 +1558,8 @@
           };
           const onSubmit = event => { event.preventDefault(); finish(Object.fromEntries(new FormData(form))); };
           const onCancel = () => finish(null);
-          const onClose = () => finish(null);
+          // The close event arrives late, so one from an earlier dialog can land after this one has opened.
+          const onClose = () => { if (!dialog.open) finish(null); };
           const cancelButtons = [...dialog.querySelectorAll('[data-app-dialog-cancel]')];
           form.addEventListener('submit', onSubmit);
           dialog.addEventListener('close', onClose);
@@ -1640,7 +1645,6 @@
       const STORAGE_KEY = 'old-world-conquest-roster-v1';
       const CHALLENGE_STORAGE_KEY = 'old-world-conquest-challenges-v1';
       const WAR_STORAGE_KEY = 'low-hammer-war-maps-v1';
-      const CHALLENGE_QUESTS = ['Search for the Artefact','Master of Magic','Defend Your Realm','Scout Fertile Lands'];
       const CHALLENGE_SHAPES = {
         3: [['M','O','M'],['O','M','O'],['M','M','O'],['O','M','M']],
         4: [['M','O','M','O'],['O','M','O','M'],['M','O','O','M'],['O','M','M','O']]
@@ -1655,7 +1659,7 @@
         'River Watch': { theme:'Route discovered', name:'Forward scouts', effect:'Before deployment, choose one friendly non-Character unit. Up to D3 models in it gain the Scouts special rule for this battle.', tag:'route' },
         'Occupy': { theme:'Ground secured', name:'Rallying cry', effect:'Choose one friendly unit. Once this battle, it may re-roll one failed Panic test.', tag:'territory' },
         'Surprise Attack': { theme:'Enemy plans disrupted', name:'Spoiled orders', effect:'Choose one enemy non-Character unit. It cannot make a move during the first turn (it can still make compulsory moves).', tag:'ambush' },
-        'Street Fight': { theme:'Close-quarters tactics', name:'Readied counter', effect:'Choose one friendly unit. Once this battle, it may re-roll one failed charge roll.', tag:'urban', questTags:['route'] },
+        'Street Fight': { theme:'Close-quarters tactics', name:'Readied counter', effect:'Choose one friendly unit. Once this battle, it may re-roll one failed charge roll.', tag:'urban' },
         'Wyrdstone Hunt': { theme:'Relic recovered', name:'Recovered wyrdstone', effect:'Choose one friendly unit. Once this battle, it may claim a 6+ Regeneration save.', tag:'relic' },
         'Finders Keepers': { theme:'Route discovered', name:'Outrider maps', effect:'Before deployment, choose one friendly non-Character unit. Up to D3 models in it gain the Scouts special rule for this battle.', tag:'route' },
         'Gift of the Truthsayers': { theme:'Arcane knowledge', name:'Truthsayer charm', effect:'One friendly Wizard may re-roll one failed casting roll. If no Wizard is included, one friendly unit may instead re-roll one failed Panic test.', tag:'arcane' },
@@ -1670,7 +1674,7 @@
         'Encampment Raid': { theme:'Enemy plans disrupted', name:'Camp sabotage', effect:'Choose one enemy non-Character unit. It cannot make a move during the first turn (it can still make compulsory moves).', tag:'ambush' },
         'Protect the Prince': { theme:'Ground secured', name:'Bodyguard signals', effect:'Choose one friendly unit. Once this battle, it may re-roll one failed Panic test.', tag:'territory' },
         'Rescue': { theme:'Route discovered', name:'Escape route', effect:'Before deployment, choose one friendly non-Character unit. Up to D3 models in it gain the Scouts special rule for this battle.', tag:'route' },
-        'The Gauntlet': { theme:'Relic recovered', name:'Ancient treasure', effect:'Choose one friendly unit. Once this battle, it may claim a 6+ Regeneration save.', tag:'relic', questTags:['route'] },
+        'The Gauntlet': { theme:'Relic recovered', name:'Ancient treasure', effect:'Choose one friendly unit. Once this battle, it may claim a 6+ Regeneration save.', tag:'relic' },
         'Haunted Treasure': { theme:'Relic recovered', name:'Banshee-warded treasure', effect:'Choose one friendly unit. Once this battle, it may claim a 6+ Regeneration save.', tag:'relic' }
       };
       const SCENARIO_OBJECTIVES = {
@@ -1707,16 +1711,16 @@
         ['monstrous', 'Monstrous'], ['behemoth', 'War Beast / Behemoth'], ['other', 'Core / Other']
       ];
       const blank = () => ({
-        campaign: { armyName: '', faction: '', location: '', generalName: '', notes: '', quest: '', questReward: '', questProgress: 0, questGoal: 3, questNotes: '' },
+        campaign: { armyName: '', faction: '', location: '', generalName: '', notes: '' },
         builder: { army: '', composition: '', compositionRule: 'open-war', category: 'core', foreignChoice: '', foreignArmy: '', foreignComposition: '', foreignMagicArmy: '', foreignUnitIds: [], foreignCategory: 'characters', pending: null },
-         units: [], scoutingHenchmen: [], scoutingOrder: [], vault: [], battles: [], questHistory: []
+         units: [], scoutingHenchmen: [], scoutingOrder: [], vault: [], battles: []
       });
       let rosterBook = loadRosterBook();
       let activeRosterId = rosterBook.activeId;
       let data = rosterBook.rosters.find(roster => roster.id === activeRosterId).data;
       let challengeBook = loadChallengeBook();
       let warBook = loadWarBook(), campaignMaps = null, campaignMapsError = '', warSelection = { regionId:null, siteId:null }, warPick = null, warParties = {}, warJoining = false, warView = 'battle';
-      let challengeMatrix = null, challengeMatrixPromise = null;
+      let skirmishScenarios = null, skirmishError = '';
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
       let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, warbandSkills = null, scoutingLoadError = '', scoutingLoadPromise = null;
       let lowHammerWizardMappings = null;
@@ -2725,7 +2729,8 @@
         return `${sizes.join(' + ')} model${sizes.length === 1 && sizes[0] === 1 ? '' : 's'}`;
       }
       function unitConditionChips(unit) {
-        const chips = unitAbsentHeroes(unit).map(({label,reason,whole}) => `<span class="hero-chip danger" title="${whole ? 'This model' : `The ${safe(label)}`} must sit out the next game">${safe(label)} absent · ${safe(reason)}</span>`);
+        const chips = titleChips(unit), absent = unitAbsentHeroes(unit).map(({label,reason,whole}) => `<span class="hero-chip danger" title="${whole ? 'This model' : `The ${safe(label)}`} must sit out the next game">${safe(label)} absent · ${safe(reason)}</span>`);
+        chips.push(...absent);
         const wounds = scoutingStatMaximum(unitProfile(unit.build)[0]?.W) || 1;
         if (unit.injury === 'Critical Injury') chips.push(`<span class="hero-chip injury" title="Critical injury: starts the next battle with 50% wounds allocated">Starts with ${Math.ceil(wounds / 2)} wound${Math.ceil(wounds / 2) === 1 ? '' : 's'} lost</span>`);
         if (unit.injury === 'Major Injury') chips.push('<span class="hero-chip injury" title="Major injury: starts the next battle with 1 wound allocated">Starts with 1 wound lost</span>');
@@ -2975,7 +2980,7 @@
         if (!saved || !saved.campaign || !Array.isArray(saved.units)) return defaults;
         const normalized = { ...defaults, ...saved, campaign: { ...defaults.campaign, ...saved.campaign }, builder: { ...defaults.builder, ...saved.builder } };
         if (!['core','special','characters'].includes(normalized.builder.category)) normalized.builder.category = 'core';
-        for (const key of ['units','scoutingHenchmen','scoutingOrder','vault','battles','questHistory']) if (!Array.isArray(normalized[key])) normalized[key] = [];
+        for (const key of ['units','scoutingHenchmen','scoutingOrder','vault','battles']) if (!Array.isArray(normalized[key])) normalized[key] = [];
         normalized.units.forEach(unit => {
           if (unit.build?.lowHammerWizard) {
             prepareLowHammerWizardBuild(unit.build);
@@ -3009,6 +3014,8 @@
         try {
           const saved = JSON.parse(localStorage.getItem(CHALLENGE_STORAGE_KEY));
           const live = (Array.isArray(saved?.live) ? saved.live : [saved?.active]).map(settleRegion).filter(Boolean);
+          // Quests became secret ambitions. A campaign under way loses its quests and draws ambitions before its next battle.
+          for (const campaign of live) if (campaign.status !== 'complete') for (const key of ['quest','progress','marks','complete']) for (const side of ['A','B']) delete campaign[key + side];
           return { live, focusId:saved?.focusId || null, history:Array.isArray(saved?.history) ? saved.history : [] };
         } catch (_) { return { live:[], focusId:null, history:[] }; }
       }
@@ -3459,30 +3466,27 @@
         const owner = front && regionOwner(campaign.mapId,front.id);
         return owner === campaign.challengerId ? 'b' : owner === campaign.challengedId ? 'a' : null;
       }
-      function sitesHosting(region, scenarioId) { return region.locations.filter(site => campaignMaps.locationTypes[site.type].scenarios.includes(scenarioId)); }
-      function ensureCampaignSite(campaign, index) {
-        const front = campaignFront(campaign);
-        if (!front) return false;
-        campaign.sites ||= {};
-        const hosting = sitesHosting(front,campaign.scenarioSelections?.[index]);
-        const options = hosting.length ? hosting : front.locations;
-        if (options.some(site => site.id === campaign.sites[index])) return false;
-        const used = Object.entries(campaign.sites).filter(([stage]) => Number(stage) !== index).map(([,id]) => id);
-        const [site] = shuffledCampaignPool(options).sort((a,b) => used.includes(a.id) - used.includes(b.id));
-        campaign.sites[index] = site.id;
-        return true;
+      /* A Mordheim battle's location is drawn first, and the location's type decides which scenarios can come up. */
+      function ensureSkirmish(campaign, index) {
+        if (!skirmishScenarios || (campaign.mapId && !campaignMaps)) return false;
+        const front = campaignFront(campaign), sites = campaign.sites ||= {}, chosen = campaign.scenarioSelections ||= {};
+        const others = store => Object.entries(store).filter(([stage]) => Number(stage) !== index).map(([,id]) => id);
+        const draw = (ids,used) => shuffledCampaignPool(ids).sort((a,b) => used.includes(a) - used.includes(b))[0];
+        let changed = false;
+        if (front && !front.locations.some(site => site.id === sites[index])) { sites[index] = draw(front.locations.map(site => site.id),others(sites)); changed = true; }
+        const pool = front ? campaignMaps.locationTypes[front.locations.find(site => site.id === sites[index]).type].scenarios : Object.keys(skirmishScenarios);
+        if (!pool.includes(chosen[index])) { chosen[index] = draw(pool,others(chosen)); changed = true; }
+        return changed;
       }
       function warOptions(items, selected) { return items.map(item => `<option value="${safe(item.id)}"${item.id === selected ? ' selected' : ''}>${safe(item.label || item.name)}</option>`).join(''); }
       function holderLabel(mapId, regionId) { const owner = regionOwner(mapId,regionId); return owner ? challengeRosterName(owner) : 'unclaimed'; }
       function siteBattleText(site) { return `${campaignMaps.locationTypes[site.type].battle} ${midSentence(site.name)}`; }
-      function campaignFrontMarkup(campaign, index, current) {
+      function campaignFrontMarkup(campaign, index) {
         const type = campaign.shape[index], result = campaign.results[index], front = campaignFront(campaign);
         if (!front) return '';
         const site = type === 'M' ? campaignSite(campaign,result?.site?.id || campaign.sites?.[index]) : null;
         if (site) {
-          const hosting = sitesHosting(front,campaign.scenarioSelections?.[index]);
-          const choice = current && hosting.length > 1 ? `<select aria-label="Location" data-war-site-choice="${index}">${warOptions(hosting,site.id)}</select>` : '';
-          return `<div class="campaign-front"><svg aria-hidden="true"><use href="#${campaignMaps.locationTypes[site.type].icon}"/></svg><span><strong>${safe(siteBattleText(site))}</strong>, ${safe(front.name)}</span>${choice}</div>`;
+          return `<div class="campaign-front"><svg aria-hidden="true"><use href="#${campaignMaps.locationTypes[site.type].icon}"/></svg><span><strong>${safe(siteBattleText(site))}</strong>, ${safe(front.name)}</span></div>`;
         }
         return `<div class="campaign-front"><svg aria-hidden="true"><use href="#h-banner"/></svg><span>A battle for <strong>${safe(front.prose)}</strong></span></div>`;
       }
@@ -3495,7 +3499,7 @@
       }
       /* Campaign points decide who gets the region. Old World victories score them, and Mordheim wins change the score of the Old World battle before or after.
          Everything is worked out from the results, so undoing a battle needs nothing extra. Each row holds what that battle added or took away. */
-      const VICTORY_SCORES = { major:100, minor:50 }, SKIRMISH_POINTS = 10;
+      const VICTORY_SCORES = { major:100, minor:50 }, SKIRMISH_POINTS = 10, AMBITION_POINTS = 25;
       function campaignScores(campaign, results = campaign.results || []) {
         const other = side => side === 'a' ? 'b' : 'a', name = side => challengeSideName(campaign,side), totals = { a:0, b:0 };
         const rows = [], add = (index,side,points) => { rows[index][side] += points; totals[side] += points; };
@@ -3527,13 +3531,15 @@
             waiting.push({ index, side:winner }); row.note = `× 1.5 to ${name(winner)}’s next Old World score`;
           }
         });
+        // An ambition scores once, and no Mordheim win changes it.
+        for (const result of results) for (const side of Object.keys(result.ambitions || {})) totals[side] += AMBITION_POINTS;
         return { ...totals, rows, waiting, leader:totals.a > totals.b ? 'a' : totals.b > totals.a ? 'b' : 'draw' };
       }
       // Campaigns that ended before campaign points existed went to the winner of their last battle.
       function campaignIsScored(campaign) { return campaign.status === 'active' || Boolean(campaign.scored); }
       function campaignScoreMarkup(campaign) {
         const scored = campaignIsScored(campaign), scores = campaignScores(campaign), signed = points => !scored ? '' : points > 0 ? `+${points}` : points < 0 ? `−${-points}` : '0';
-        const rows = campaign.results.map((result,index) => `<tr><td><b class="game-name" data-game="${campaign.shape[index]}">${index + 1}. ${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</b>${scored ? ` · ${safe(scores.rows[index].note)}` : ''}<small>${safe(campaignResultSummary(campaign,index,result))}</small>${Object.values(result.aftermath || {}).includes('pending') ? campaignAftermathMarkup(campaign,index) : ''}</td><td>${signed(scores.rows[index].a)}</td><td>${signed(scores.rows[index].b)}</td></tr>`).join('');
+        const rows = campaign.results.map((result,index) => `<tr><td><b class="game-name" data-game="${campaign.shape[index]}">${index + 1}. ${campaign.shape[index] === 'M' ? 'Mordheim' : 'Old World'}</b>${scored ? ` · ${safe(scores.rows[index].note)}` : ''}<small>${safe(campaignResultSummary(campaign,index,result))}</small>${Object.values(result.aftermath || {}).includes('pending') ? campaignAftermathMarkup(campaign,index) : ''}</td><td>${signed(scores.rows[index].a)}</td><td>${signed(scores.rows[index].b)}</td></tr>${Object.entries(result.ambitions || {}).map(([side,ambition]) => `<tr><td><b>Ambition achieved</b> · ${safe(ambition.name)}${ambition.by ? `<small>${safe(`${ambition.by}, ${ambition.title}`)}</small>` : ''}</td><td>${side === 'a' ? `+${AMBITION_POINTS}` : ''}</td><td>${side === 'b' ? `+${AMBITION_POINTS}` : ''}</td></tr>`).join('')}`).join('');
         return `<table class="campaign-score"><thead><tr><th scope="col">Campaign points</th><th scope="col">${safe(challengeSideName(campaign,'a'))}</th><th scope="col">${safe(challengeSideName(campaign,'b'))}</th></tr></thead><tbody>${rows || '<tr><td colspan="3">No battles fought yet.</td></tr>'}</tbody></table>`;
       }
       /* The scoreboard above the campaign views. A finished battle shows the points it added or took, in its winner's colour. */
@@ -3542,7 +3548,7 @@
         const names = { a:challengeSideName(campaign,'a'), b:challengeSideName(campaign,'b') }, colour = side => sideColour(side === 'a' ? campaign.challengerId : campaign.challengedId);
         const lead = Math.abs(scores.a - scores.b), leader = scores.leader;
         const standing = !scored ? 'Finished' : leader === 'draw' ? (complete ? 'Ends level' : fought ? 'Level' : 'No battles yet') : `${complete ? 'Won by' : 'Lead of'} ${lead}`;
-        const side = key => `<div class="score-side ${key}${scored && leader !== 'draw' && leader !== key ? ' behind' : ''}" style="--side:${colour(key)}"><span>${safe(names[key])}</span><strong>${scored ? scores[key] : '–'}</strong></div>`;
+        const side = key => `<div class="score-side ${key}${scored && leader !== 'draw' && leader !== key ? ' behind' : ''}" style="--side:${colour(key)}"><span>${safe(names[key])}${scored && ambitionDone(campaign,key) ? `<small>${safe(AMBITIONS[campaign.ambitions[key].id].name)} · +${AMBITION_POINTS}</small>` : ''}</span><strong>${scored ? scores[key] : '–'}</strong></div>`;
         const battles = campaign.shape.map((game,index) => {
           const result = campaign.results[index], row = scores.rows[index], winner = result && result.winner !== 'draw' ? result.winner : null, points = row ? row.a || row.b : 0;
           const text = !result ? (index === fought ? 'Next' : '') : points && scored ? points > 0 ? `+${points}` : `Rival −${-points}` : !winner ? 'Draw' : scores.waiting.some(entry => entry.index === index) ? '× 1.5 next' : 'Won';
@@ -3559,7 +3565,8 @@
           const scores = outcome(side);
           return `<li><b>${safe(names[side])} wins:</b> ${safe(scores.rows[index].note)}${scores.waiting.some(entry => entry.index === index) ? '' : `, making it ${total(scores)}`}.</li>`;
         }).join('');
-        return `<div class="campaign-branches"><strong>Campaign points · ${safe(names.a)}–${safe(names.b)} is ${total(campaignScores(campaign,campaign.results.slice(0,index)))}</strong><ul>${lines}<li><b>Draw:</b> ${total(outcome('draw'))}.</li></ul>${index === campaign.shape.length - 1 ? 'This is the last battle. The army with the most campaign points takes the region.' : ''}</div>`;
+        const open = ['a','b'].filter(side => !ambitionDone(campaign,side)), ambition = open.length ? `<li><b>Secret ambition achieved:</b> ${AMBITION_POINTS} more${open.length > 1 ? '' : ` for ${safe(names[open[0]])}`}.</li>` : '';
+        return `<div class="campaign-branches"><strong>Campaign points · ${safe(names.a)}–${safe(names.b)} is ${total(campaignScores(campaign,campaign.results.slice(0,index)))}</strong><ul>${lines}<li><b>Draw:</b> ${total(outcome('draw'))}.</li>${ambition}</ul>${index === campaign.shape.length - 1 ? 'This is the last battle. The army with the most campaign points takes the region.' : ''}</div>`;
       }
       function applyWarResult(campaign, index, result) {
         const front = campaignFront(campaign);
@@ -3710,12 +3717,12 @@
         homes.hidden = (movable && fronts.length > 0) || !warReady(map.id) || (!movable && !state.out.length);
       }
       function renderWarInspector(map, region, next) {
-        const state = warState(map.id), owner = regionOwner(map.id,region.id), scenarios = scenarioTitles();
+        const state = warState(map.id), owner = regionOwner(map.id,region.id);
         const atStake = Boolean(regionChallenge(map.id,region.id)), choosing = !warReady(map.id), idle = !state.setup && !warBegun(map.id);
         const battles = state.log.filter(entry => entry.battle && entry.regionId === region.id);
         const sites = region.locations.map(site => {
           const type = campaignMaps.locationTypes[site.type], holder = rosterById(state.sites[site.id]), open = site.id === warSelection.siteId;
-          const detail = open ? `<small>${safe(type.battle)}… ${safe(type.scenarios.map(id => scenarios[id]).filter(Boolean).join(', '))}</small>` : '';
+          const detail = open ? `<small>${safe(type.battle)}… ${safe(type.scenarios.map(id => skirmishScenarios?.[id]?.title).filter(Boolean).join(', '))}</small>` : '';
           return `<li><button type="button" data-war-region="${safe(region.id)}" data-war-site="${safe(site.id)}" aria-expanded="${open}"><svg aria-hidden="true"><use href="#${type.icon}"/></svg><span><strong>${safe(site.name)}</strong><small>${safe(type.label)}${holder ? ` · last won by ${safe(holder.name)}` : ''}${next.includes(site.id) ? ' · next battle here' : ''}</small>${detail}</span></button></li>`;
         }).join('');
         const action = atStake || idle || choosing ? '' : challengeForm(map,region);
@@ -3758,7 +3765,7 @@
         const root = $('#warParley');
         if (!root || !campaignMaps) return;
         const map = campaignMapFor(warBook.mapId), focus = focusedChallenge();
-        const status = campaign => ({ pending:'Awaiting an answer', accepted:'Choosing quests', complete:'Finished' })[campaign.status] || `Battle ${campaign.results.length + 1} of ${campaign.shape.length}`;
+        const status = campaign => ({ pending:'Awaiting an answer', accepted:'Choosing ambitions', complete:'Finished' })[campaign.status] || `Battle ${campaign.results.length + 1} of ${campaign.shape.length}`;
         const list = challengeBook.live.length > 1 ? `<h3>Campaigns</h3><ul class="war-homes war-campaigns">${challengeBook.live.map(campaign => `<li><button type="button" data-war-focus="${safe(campaign.id)}" aria-pressed="${campaign === focus}"><span>${safe(campaignFront(campaign)?.name || 'Contested land')}<small>${safe(`${challengeSideName(campaign,'a')} vs ${challengeSideName(campaign,'b')} · ${status(campaign)}`)}</small></span></button></li>`).join('')}</ul>` : '';
         const homes = (!warState(map.id).setup && !warBegun(map.id)) || (warReady(map.id) && !warJoining) ? '' : startingRegionsMarkup(map);
         // A campaign being fought gets the whole panel, one view at a time. Until then its choices sit next to the region.
@@ -3796,16 +3803,12 @@
         const withdraw = '<button class="button ghost small" type="button" data-challenge-action="withdraw">Withdraw challenge</button>';
         if (campaign.status === 'pending') return `<h3>Challenge for ${safe(land)}</h3><p><strong>${safe(aName)}</strong> challenges <strong>${safe(bName)}</strong>. ${safe(bName)}, do you accept?</p><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="accept">Accept</button><button class="button danger" type="button" data-challenge-action="decline">Decline</button>${withdraw}</div>`;
         if (campaign.status === 'accepted') {
-          const quest = side => campaign[side === 'a' ? 'questA' : 'questB'] || '';
-          const questA = quest('a'), questB = quest('b');
-          return `<h3>Campaign for ${safe(land)}</h3><p>Choose one quest each.</p><div class="field"><label for="challengeQuestA">${safe(aName)} · quest</label>${challengeQuestSelect('challengeQuestA',questA)}</div><div class="field"><label for="challengeQuestB">${safe(bName)} · quest</label>${challengeQuestSelect('challengeQuestB',questB)}</div><div class="field"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-challenge-field="firstGame" data-segmented>${[['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}"${(campaign.firstGame || 'random') === value ? ' selected' : ''}>${label}</option>`).join('')}</select></div>${challengeMatrix ? '' : `<p class="warn-box">${safe(challengeMatrixError || 'Loading the quest matchup matrix…')}</p>`}<div class="insp-actions"><button class="button primary" type="button" data-challenge-action="generate" ${challengeMatrix && questA && questB ? '' : 'disabled'}>Generate campaign</button>${withdraw}</div>`;
+          const first = [['random','Random'],['M','Mordheim'],['O','Old World']].map(([value,label]) => `<option value="${value}">${label}</option>`).join('');
+          return `<h3>Campaign for ${safe(land)}</h3>${campaign.ambitions
+            ? `<p>The battles: ${campaign.shape.map(game => game === 'M' ? 'Mordheim' : 'Old World').join(', ')}. Each player keeps one of three secret ambitions.</p>${ambitionRows(campaign)}<div class="insp-actions">${withdraw}</div>`
+            : `<p>Each player draws three secret ambitions and keeps one. Achieving it is worth ${AMBITION_POINTS} campaign points.</p><div class="field"><label for="challengeFirstGame">First game</label><select id="challengeFirstGame" data-segmented>${first}</select></div><div class="insp-actions"><button class="button primary" type="button" data-challenge-action="draw">Draw ambitions</button>${withdraw}</div>`}`;
         }
         return '';
-      }
-      function scenarioTitles() {
-        const titles = {};
-        for (const row of Object.values(challengeMatrix || {})) for (const cell of Object.values(row)) for (const scenario of cell.scenarios || []) titles[scenario.id] = scenario.scenario;
-        return titles;
       }
       function setRegionOwner(mapId, regionId, rosterId) {
         const state = warState(mapId);
@@ -3857,12 +3860,11 @@
         if (target && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); target.dispatchEvent(new MouseEvent('click',{ bubbles:true })); }
       });
       document.addEventListener('change', event => {
-        const campaign = focusedChallenge(), { id, dataset, value } = event.target;
+        const { id, value } = event.target;
         if (id === 'warMapSelect') { warBook.mapId = value; warPick = null; warJoining = false; warSelection = { regionId:null, siteId:null }; saveWarBook(); renderWarMap(); }
         else if (id === 'warOwner') setRegionOwner(campaignMapFor(warBook.mapId).id,warSelection.regionId,value);
         else if (id === 'warChallenger') { warParties = { challenger:value, opponent:warParties.opponent }; renderWarMap(); $('#warChallenger')?.focus(); }
         else if (id === 'warOpponent') { warParties = { challenger:$('#warChallenger')?.value || warParties.challenger, opponent:value }; renderWarMap(); $('#warOpponent')?.focus(); }
-        else if (dataset.warSiteChoice !== undefined) { campaign.sites[Number(dataset.warSiteChoice)] = value; saveChallengeBook(); renderChallengeCampaign(); renderWarMap(); }
       });
       function rosterById(id) { return rosterBook.rosters.find(roster => roster.id === id); }
       function challengeRosterName(id, fallback = 'Unknown roster') {
@@ -3874,56 +3876,16 @@
           ? challengeRosterName(campaign.challengerId,campaign.challengerName)
           : challengeRosterName(campaign.challengedId,campaign.challengedName);
       }
-      function challengeQuestSelect(id,value) {
-        return `<select id="${id}" data-challenge-field="${id === 'challengeQuestA' ? 'questA' : 'questB'}"><option value="">Choose a quest…</option>${CHALLENGE_QUESTS.map(quest => `<option value="${safe(quest)}" ${value === quest ? 'selected' : ''}>${safe(quest)}</option>`).join('')}</select>`;
+      async function loadSkirmishScenarios() {
+        try {
+          const response = await fetch(new URL('Mord-World/Conquest_Mordheim_Scenario_Pools.json',window.location.href));
+          if (!response.ok) throw new Error(`Could not load the Mordheim scenarios (${response.status}).`);
+          const { scenarios } = await response.json();
+          for (const [id,scenario] of Object.entries(scenarios)) if (!SCENARIO_BOONS[scenario.title] || !SCENARIO_OBJECTIVES[scenario.title]) throw new Error(`Mordheim scenario “${id}” is missing its boon or objective.`);
+          skirmishScenarios = Object.fromEntries(Object.entries(scenarios).map(([id,scenario]) => [id,{ ...scenario, id, scenario:scenario.title }]));
+        } catch (error) { skirmishError = error.message; }
+        renderChallengeCampaign();
       }
-      async function loadChallengeMatrix() {
-        if (challengeMatrixPromise) return challengeMatrixPromise;
-        challengeMatrixPromise = (async () => {
-          try {
-            const [matrixResponse,poolsResponse] = await Promise.all([
-              fetch(new URL('Mord-World/Conquest_Mordheim_Quest_Matchups.md',window.location.href)),
-              fetch(new URL('Mord-World/Conquest_Mordheim_Scenario_Pools.json',window.location.href))
-            ]);
-            if (!matrixResponse.ok) throw new Error(`Could not load quest matchup matrix (${matrixResponse.status}).`);
-            if (!poolsResponse.ok) throw new Error(`Could not load Mordheim scenario pools (${poolsResponse.status}).`);
-            const [text,poolData] = await Promise.all([matrixResponse.text(),poolsResponse.json()]);
-            const lines = text.split(/\r?\n/);
-            const headerIndex = lines.findIndex(line => line.includes("Attacker's quest") && line.includes('Defender'));
-            if (headerIndex < 0) throw new Error('Quest matchup table was not found.');
-            const headers = lines[headerIndex].split('|').slice(1,-1).map(cell => cell.trim());
-            const quests = headers.slice(1).map(cell => cell.replace(/^\*\*|\*\*$/g,''));
-            const matrix = {};
-            for (const line of lines.slice(headerIndex + 2)) {
-              if (!line.trim().startsWith('|')) break;
-              const cells = line.split('|').slice(1,-1).map(cell => cell.trim());
-              const attacker = cells[0]?.replace(/^\*\*|\*\*$/g,'');
-              if (!CHALLENGE_QUESTS.includes(attacker)) continue;
-              matrix[attacker] = {};
-              quests.forEach((defender,index) => {
-                const match = cells[index + 1]?.match(/^\[([^\]]+)\]\(([^)]+)\)\s*—\s*(.*)$/);
-                if (match) matrix[attacker][defender] = { scenario:match[1], url:match[2], hook:match[3] };
-              });
-            }
-            if (!CHALLENGE_QUESTS.every(quest => matrix[quest] && CHALLENGE_QUESTS.every(defender => matrix[quest][defender]))) throw new Error('The quest matchup table is incomplete.');
-            for (const attacker of CHALLENGE_QUESTS) for (const defender of CHALLENGE_QUESTS) {
-              const cell = matrix[attacker][defender];
-              const ids = poolData?.matrix?.[attacker]?.[defender];
-              if (!Array.isArray(ids) || ids.length !== 3 || new Set(ids).size !== 3) throw new Error(`The ${attacker} / ${defender} matchup must have three distinct scenarios.`);
-              cell.scenarios = ids.map(id => {
-              const scenario = poolData.scenarios?.[id];
-                if (!scenario || !SCENARIO_BOONS[scenario.title] || !SCENARIO_OBJECTIVES[scenario.title] || scenario.tag !== SCENARIO_BOONS[scenario.title].tag) throw new Error(`Scenario pool entry “${id}” is missing its title, matching theme, boon, or objective.`);
-                return { ...scenario, id, scenario:scenario.title, hook:scenario.title === cell.scenario ? cell.hook : scenario.hook };
-              });
-              if (!cell.scenarios.some(scenario => scenario.scenario === cell.scenario)) throw new Error(`The current matrix scenario ${cell.scenario} is missing from its three-scenario pool.`);
-            }
-            challengeMatrix = matrix;
-          } catch (error) { challengeMatrix = null; challengeMatrixError = error.message; }
-          renderChallengeCampaign();
-        })();
-        return challengeMatrixPromise;
-      }
-      let challengeMatrixError = '';
       function campaignRolesAt(campaign,index) {
         let attacker = 'a', defender = 'b';
         for (let previous = 0; previous < index; previous++) {
@@ -3935,20 +3897,9 @@
         return { attacker, defender };
       }
       function campaignScenarioAt(campaign,index) {
-        const roles = campaignRolesAt(campaign,index);
-        const cell = campaignScenarioForRoles(campaign,roles);
-        const chosenId = campaign.scenarioSelections?.[index];
-        const recordedTitle = campaign.results?.[index]?.scenarioTitle;
-        return { ...cell, matchup:cell.scenarios?.find(scenario => scenario.id === chosenId) || cell.scenarios?.find(scenario => scenario.scenario === recordedTitle) || cell.matchup };
+        const title = campaign.results?.[index]?.scenarioTitle;
+        return { ...campaignRolesAt(campaign,index), matchup:skirmishScenarios?.[campaign.scenarioSelections?.[index]] || Object.values(skirmishScenarios || {}).find(scenario => scenario.title === title) || null };
       }
-      function campaignScenarioForRoles(campaign,roles) {
-        const questA = roles.attacker === 'a' ? campaign.questA : campaign.questB;
-        const questD = roles.defender === 'a' ? campaign.questA : campaign.questB;
-        const cell = challengeMatrix?.[questA]?.[questD] || null;
-        const baseMatchup = cell ? { scenario:cell.scenario, url:cell.url, hook:cell.hook } : null;
-        return { ...roles, questA, questD, cell, scenarios:cell?.scenarios || [], matchup:baseMatchup };
-      }
-      function campaignCellKey(questA,questD) { return `${questA}|||${questD}`; }
       function shuffledCampaignPool(items) {
         const result = [...items];
         for (let i = result.length - 1; i > 0; i--) {
@@ -3957,25 +3908,7 @@
         }
         return result;
       }
-      function ensureCampaignScenario(campaign,index) {
-        if (campaign.mapId && !campaignMaps) return false;
-        campaign.scenarioSelections ||= {};
-        const roles = campaignRolesAt(campaign,index);
-        const cell = campaignScenarioForRoles(campaign,roles);
-        if (!cell.scenarios.length) return false;
-        const existing = campaign.scenarioSelections[index];
-        if (existing && cell.scenarios.some(scenario => scenario.id === existing)) return false;
-        const key = campaignCellKey(cell.questA,cell.questD);
-        campaign.scenarioDeck ||= {};
-        campaign.scenarioDeck[key] ||= shuffledCampaignPool(cell.scenarios.map(scenario => scenario.id));
-        const used = Object.entries(campaign.scenarioSelections).filter(([stage]) => Number(stage) !== index).map(([,id]) => id);
-        const deck = campaign.scenarioDeck[key], front = campaignFront(campaign);
-        const hosted = id => !front || sitesHosting(front,id).length > 0;
-        const selected = deck.find(id => !used.includes(id) && hosted(id)) || deck.find(id => !used.includes(id)) || deck.find(hosted) || deck[0];
-        campaign.scenarioSelections[index] = selected;
-        return true;
-      }
-      /* Old World scenarios: the main rulebook's battles, and Arcane Journal battles that suit each quest pairing */
+      /* Old World scenarios: the main rulebook's battles, and those from the Arcane Journals */
       let oldWorldScenarios = [], deploymentMaps = {}, scenarioTerms = [];
       Promise.all(['Old_World_Arcane_Scenarios','Old_World_Rulebook_Scenarios','Old_World_Deployment_Maps','Old_World_Scenario_Terms'].map(file => fetch(new URL(`Mord-World/${file}.json`,window.location.href)).then(response => response.ok ? response.json() : null))).then(([arcane,rulebook,maps,glossary]) => {
         oldWorldScenarios = [...(rulebook?.scenarios || []).map(scenario => ({ ...scenario, rulebook:true })),...(arcane?.scenarios || [])];
@@ -3983,16 +3916,7 @@
         scenarioTerms = glossary?.terms || [];
         if (oldWorldScenarios.length && typeof renderChallengeCampaign === 'function') renderChallengeCampaign();
       }).catch(() => {});
-      function arcanePoolFor(campaign, forcedAttacker = null) {
-        const points = campaignPointsLimit(campaign);
-        return oldWorldScenarios.filter(scenario => !scenario.rulebook && points <= (scenario.maxPoints || Infinity)).map(scenario => {
-          const fit = (role,quest) => Number(scenario.fits?.[role]?.[quest] || 0);
-          const aAttacks = fit('attacker',campaign.questA) + fit('defender',campaign.questB);
-          const bAttacks = fit('attacker',campaign.questB) + fit('defender',campaign.questA);
-          if (forcedAttacker) return { id:scenario.id, score:forcedAttacker === 'a' ? aAttacks : bAttacks, attacker:forcedAttacker };
-          return { id:scenario.id, score:Math.max(aAttacks,bAttacks), attacker:aAttacks > bAttacks ? 'a' : bAttacks > aAttacks ? 'b' : null };
-        }).sort((x,y) => y.score - x.score).slice(0,8);
-      }
+      function arcanePool(points) { return oldWorldScenarios.filter(scenario => !scenario.rulebook && points <= (scenario.maxPoints || Infinity)).map(scenario => scenario.id); }
       // One battle in four is a plain Open Battle, one in four another rulebook scenario, and half come from the Arcane Journals.
       function drawOldWorldScenario(arcaneIds, used = []) {
         const rulebook = oldWorldScenarios.filter(scenario => scenario.rulebook);
@@ -4003,6 +3927,161 @@
         const pool = fresh || order.map(kind => pools[kind]).find(entries => entries.length) || [];
         return shuffledCampaignPool(pool)[0]?.id;
       }
+      /* Secret ambitions: each side draws three, keeps one hidden, and reveals it when it is achieved.
+         `game` and `win` say which battles it can be achieved in, `fits` whether this army can achieve it in the battles left, and `met` checks what the app can see.
+         `doer` is who earns the title. A side's ambition is kept in campaign.ambitions; the result it was achieved in has a copy, which scores it. */
+      const AMBITIONS = {
+        regicide:{ name:'Regicide', title:'Kingslayer', game:'O', doer:'hero', text:'Kill the enemy general in a challenge.', fits:({ own, foe }) => armyHeroes(own).length && foe.units.some(unit => unit.general) },
+        relic:{ name:'Relic Bearer', title:'Relic Bearer', game:'O', doer:'bearer', text:'Win a Mordheim battle, then secretly give the relic to one of your units. It must survive the next Old World battle.', fits:({ left, own }) => own.units.length && left.includes('M') && left.lastIndexOf('O') > left.indexOf('M'), met:({ campaign, side, index }) => relicWin(campaign,side,index) >= 0 },
+        feud:{ name:'Blood Feud', title:'the Avenger', doer:'hero', target:'hero', text:'Name an enemy hero. One of your heroes must take them out of action in Mordheim, or kill them in an Old World battle.', fits:({ own, foe, left }) => armyHeroes(own).length && feudTargets(foe,left).length },
+        shrine:{ name:'Hold the Shrine', title:'Shrine Warden', game:'M', win:true, doer:'hero', target:'site', text:'Pick a location in the province. A Mordheim battle of this campaign will be fought there, and you must win it.', fits:({ left, front }) => left.includes('M') && front, met:({ campaign, index, target }) => campaign.sites?.[index] === target },
+        odds:{ name:'Against the Odds', title:'the Unbroken', win:true, doer:'any', text:'Win a battle straight after losing the one before it.', fits:({ left, lost }) => left.length > 1 || (left.length && lost), met:({ campaign, side, index }) => index > 0 && campaign.results[index - 1].winner === otherSide(side) },
+        ritual:{ name:'Forbidden Ritual', title:'the Forbidden', game:'O', doer:'wizard', text:'Cast a spell with a Wizard who is within 12″ of the enemy general.', fits:({ own, foe }) => armyHeroes(own).some(hero => hero.wizard) && foe.units.some(unit => unit.general) },
+        trophy:{ name:'Big Game', title:'Giant-Killers', game:'O', doer:'any', text:'Destroy the enemy’s most expensive unit that isn’t a character.', fits:({ foe }) => foe.units.some(unit => !isCharacterUnit(unit)) },
+        colours:{ name:'Steal the Colours', title:'Standard Takers', game:'O', doer:'unit', text:'Capture an enemy standard.', fits:({ foe }) => foe.units.some(unit => (unit.build?.command || []).some(command => command.active && /standard/i.test(command.name_en || ''))) },
+        flag:{ name:'Plant the Flag', title:'the Conqueror', game:'O', doer:'general', text:'End the battle with your general alive and wholly inside the enemy’s deployment zone.', fits:({ own }) => own.units.some(unit => unit.general) },
+        bloody:{ name:'Last One Standing', title:'the Survivor', game:'M', win:true, doer:'hero', text:'Win a Mordheim battle in which at least half of your warband was taken out of action.', fits:({ own }) => skirmishLeader(own) },
+        ghosts:{ name:'Not a Scratch', title:'the Untouched', game:'M', win:true, doer:'hero', text:'Win a Mordheim battle without any of your warband being taken out of action.', fits:({ own }) => skirmishLeader(own) },
+        usurper:{ name:'Leader’s Duel', title:'the Usurper', game:'M', doer:'leader', text:'Your leader must take the enemy leader out of action in close combat, in Mordheim.', fits:({ own, foe }) => skirmishLeader(own) && skirmishLeader(foe) }
+      };
+      function otherSide(side) { return side === 'a' ? 'b' : 'a'; }
+      function sideArmy(campaign, side) { return rosterById(side === 'a' ? campaign.challengerId : campaign.challengedId)?.data || { units:[] }; }
+      function isCharacterUnit(unit) { return ['character','wizard'].includes(unit.role) || Boolean(unit.build?.lowHammerWizard); }
+      // Everyone in the army with a name to make: its characters and Wizards, and the champions who lead in Mordheim. `value` finds the same record again.
+      function armyHeroes(army) {
+        return army.units.flatMap(unit => {
+          const wizard = unit.build?.lowHammerWizard;
+          if (wizard) return [{ value:`${unit.id}|w`, label:String(wizard.mordheimCustomName || '').trim() || unit.name, wizard:true, key:`hero-${unit.id}-lowhammer-wizard` }];
+          const own = isCharacterUnit(unit) ? [{ value:`${unit.id}|`, label:unit.name, wizard:unit.role === 'wizard', general:unit.general }] : [];
+          return [...own,...(unit.build?.command || []).flatMap((command,index) => command.active && isChampion(command) ? [{ value:`${unit.id}|${index}`, label:`${String(command.mordheimCustomName || '').trim() || scoutingCommandLabel(command.name_en) || 'Champion'} (${unit.name})`, key:`hero-${unit.id}-${index}` }] : [])];
+        });
+      }
+      // Characters without a Mordheim model can only be met in an Old World battle.
+      function feudTargets(army, left) { return armyHeroes(army).filter(hero => hero.key || left.includes('O')); }
+      function armyUnits(army) { return army.units.map(unit => ({ value:`${unit.id}|`, label:unit.name })); }
+      function skirmishLeader(army) {
+        const heroes = armyHeroes(army).filter(hero => hero.key), order = army.scoutingOrder || [], place = hero => order.includes(hero.key) ? order.indexOf(hero.key) : Infinity;
+        return heroes.find(hero => hero.key === army.mordheimLeaderKey) || heroes.sort((a,b) => place(a) === place(b) ? 0 : place(a) - place(b))[0] || null;
+      }
+      function ambitionDoers(campaign, side) {
+        const army = sideArmy(campaign,side), heroes = armyHeroes(army), troops = armyUnits({ units:army.units.filter(unit => !isCharacterUnit(unit)) });
+        return { hero:() => heroes, unit:() => troops, any:() => [...troops,...heroes], bearer:() => armyUnits(army), wizard:() => heroes.filter(hero => hero.wizard), general:() => heroes.filter(hero => hero.general), leader:() => [skirmishLeader(army)].filter(Boolean) }[AMBITIONS[campaign.ambitions[side].id].doer]();
+      }
+      function titleRecord(army, value) {
+        const [unitId,part] = String(value || '').split('|'), unit = army.units.find(item => item.id === unitId);
+        return part === 'w' ? unit?.build?.lowHammerWizard : part ? unit?.build?.command?.[Number(part)] : unit;
+      }
+      function titled(name, record) { return [name,...(record?.titles || [])].join(', '); }
+      function titleChips(record) { return (record?.titles || []).map(title => `<span class="hero-chip good" title="Earned by achieving a secret ambition">${safe(title)}</span>`); }
+      // The Mordheim win that the relic comes from: this side's last one, if no Old World battle has been fought since.
+      function relicWin(campaign, side, index = campaign.results.length) {
+        for (let stage = index - 1; stage >= 0 && campaign.shape[stage] === 'M'; stage--) if (campaign.results[stage].winner === side) return stage;
+        return -1;
+      }
+      // Hands never share an ambition, so seeing your own tells you a little about the other.
+      function dealAmbitions(campaign) {
+        const left = campaign.shape.slice(campaign.results.length), last = campaign.results[campaign.results.length - 1], hands = { a:[], b:[] };
+        const pools = Object.fromEntries(['a','b'].map(side => {
+          const facts = { left, own:sideArmy(campaign,side), foe:sideArmy(campaign,otherSide(side)), front:campaignFront(campaign), lost:last?.winner === otherSide(side) };
+          return [side,shuffledCampaignPool(Object.keys(AMBITIONS)).filter(id => (!AMBITIONS[id].game || left.includes(AMBITIONS[id].game)) && AMBITIONS[id].fits(facts))];
+        }));
+        for (let round = 0; round < 3; round++) for (const side of ['a','b']) {
+          const id = pools[side].find(item => !hands.a.includes(item) && !hands.b.includes(item));
+          if (id) hands[side].push(id);
+        }
+        return { a:{ offer:hands.a }, b:{ offer:hands.b } };
+      }
+      function ambitionDone(campaign, side) { return Boolean(campaign.ambitions?.[side]?.done); }
+      function ambitionsSealed(campaign) { return ['a','b'].every(side => campaign.ambitions?.[side]?.id); }
+      function ambitionCard(ambition, target, extra = '') { return `<article class="ambition-card"><strong>${safe(ambition.name)}</strong><p>${safe(ambition.text)}</p>${target ? `<p><b>${ambition.target === 'site' ? 'The shrine' : 'The enemy'}:</b> ${safe(target.label)}</p>` : ''}${extra}</article>`; }
+      function ambitionRows(campaign) {
+        return `<ul class="ambition-rows">${['a','b'].map(side => `<li style="--side:${sideColour(side === 'a' ? campaign.challengerId : campaign.challengedId)}"><span>${safe(challengeSideName(campaign,side))}</span>${campaign.ambitions[side].id ? '<span class="badge good">Sealed</span>' : `<button type="button" class="button small primary" data-challenge-action="choose-ambition" data-side="${side}">Choose in secret</button>`}</li>`).join('')}</ul>`;
+      }
+      // A campaign begun before ambitions existed draws them before its next battle, for the battles it has left.
+      function midCampaignAmbitions(campaign) {
+        if (!campaignMaps) return '';
+        if (!campaign.ambitions) { campaign.ambitions = dealAmbitions(campaign); saveChallengeBook(); }
+        return `<div class="campaign-next"><p><strong>Secret ambitions have replaced quests.</strong> Each player keeps one for the battles left. Achieving it is worth ${AMBITION_POINTS} campaign points. The score so far stays.</p>${ambitionRows(campaign)}</div>`;
+      }
+      function ambitionChecks(campaign) {
+        const sides = ['a','b'].filter(side => !ambitionDone(campaign,side));
+        return sides.length ? `<div class="field"><span class="field-label">Secret ambition achieved</span><div class="campaign-checks">${sides.map(side => `<span><label><input type="checkbox" name="ambition${side.toUpperCase()}"> ${safe(challengeSideName(campaign,side))}</label><button type="button" class="button ghost small" data-challenge-action="look-ambition" data-side="${side}" aria-label="${safe(`${challengeSideName(campaign,side)}: look at your ambition`)}">Look</button></span>`).join('')}</div></div>` : '';
+      }
+      function ambitionLedger(campaign, side) {
+        const own = campaign.ambitions?.[side], ambition = AMBITIONS[own?.id], over = campaign.status === 'complete';
+        const text = !ambition ? 'No secret ambition' : own.done ? `${safe(ambition.name)} <span class="badge good">Achieved</span> +${AMBITION_POINTS}` : over ? `${safe(ambition.name)}${own.target ? `, ${safe(own.target.label)}` : ''} · not achieved` : `Secret ambition <button type="button" class="button ghost small" data-challenge-action="look-ambition" data-side="${side}">Look</button>`;
+        return `<div class="campaign-player-state"><strong>${safe(challengeSideName(campaign,side))}</strong>${text}</div>`;
+      }
+      // Both players share a screen, so everything secret comes after a page that asks the other one to look away.
+      function lookAway(campaign, side, confirmLabel) {
+        const name = challengeSideName(campaign,side), other = challengeSideName(campaign,otherSide(side));
+        return openAppDialog({ title:`For ${name}’s eyes only`, confirmLabel, body:`<p>Take the screen, ${safe(name)}. ${safe(other)}, look away until they say so.</p>` });
+      }
+      async function chooseAmbition(campaign, side) {
+        const own = campaign.ambitions?.[side];
+        if (!own || own.id || !await lookAway(campaign,side,`Show my ${own.offer.length}`)) return;
+        const targets = { hero:() => feudTargets(sideArmy(campaign,otherSide(side)),campaign.shape.slice(campaign.results.length)).map(({ value, label }) => ({ id:value, label })), site:() => campaignFront(campaign).locations.map(site => ({ id:site.id, label:site.name })) };
+        const cards = own.offer.map(id => {
+          const ambition = AMBITIONS[id], list = ambition.target && targets[ambition.target]();
+          return `<div class="ambition-card"><label><input type="radio" name="ambition" value="${id}" required><strong>${safe(ambition.name)}</strong></label><p>${safe(ambition.text)}</p>${list ? `<div class="field"><label for="ambitionTarget-${id}">${ambition.target === 'site' ? 'The shrine' : 'The enemy hero'}</label><select id="ambitionTarget-${id}" name="target-${id}">${warOptions(list)}</select></div>` : ''}</div>`;
+        }).join('');
+        const picked = await openAppDialog({ title:`${challengeSideName(campaign,side)}: keep one`, wide:true, confirmLabel:'Keep it secret', body:`<div class="ambition-hand">${cards}</div>` });
+        if (!picked || own.id || !own.offer.includes(picked.ambition)) return;
+        const ambition = AMBITIONS[picked.ambition];
+        own.id = picked.ambition;
+        if (ambition.target) own.target = targets[ambition.target]().find(item => item.id === picked[`target-${own.id}`]);
+        if (own.id === 'shrine') placeShrine(campaign,own.target.id);
+        if (campaign.status === 'accepted' && ambitionsSealed(campaign)) beginCampaign(campaign);
+        saveChallengeBook(); renderChallengeCampaign(); renderWarMap();
+        toast(`${challengeSideName(campaign,side)}’s ambition is sealed`);
+      }
+      // One Mordheim battle still to come is fought at the shrine. The next battle's location may already be known, so it moves only when no later one can.
+      function placeShrine(campaign, siteId) {
+        const stages = campaign.shape.map((game,stage) => game === 'M' && stage >= campaign.results.length ? stage : -1).filter(stage => stage >= 0);
+        if (stages.some(stage => campaign.sites?.[stage] === siteId)) return;
+        const free = stages.filter(stage => !campaign.sites?.[stage]), stage = shuffledCampaignPool(free.length ? free : stages)[0];
+        (campaign.sites ||= {})[stage] = siteId;
+        delete campaign.scenarioSelections?.[stage];
+      }
+      async function lookAtAmbition(campaign, side) {
+        const own = campaign.ambitions?.[side], ambition = AMBITIONS[own?.id];
+        if (!ambition || !await lookAway(campaign,side,'Show my ambition')) return;
+        const won = own.id === 'relic' ? relicWin(campaign,side) : -1;
+        const units = won >= 0 ? armyUnits(sideArmy(campaign,side)) : [], bearer = own.bearer?.after === won ? own.bearer.id : '';
+        const extra = own.id !== 'relic' ? '' : won < 0 ? '<p>You’ll choose who carries the relic here after you win a Mordheim battle.</p>'
+          : `<div class="field"><label for="relicBearer">The relic is carried by</label><select id="relicBearer" name="bearer"><option value="">Choose a unit…</option>${units.map(unit => `<option value="${safe(unit.value)}"${unit.value === bearer ? ' selected' : ''}>${safe(unit.label)}</option>`).join('')}</select></div>`;
+        const done = await openAppDialog({ title:`${challengeSideName(campaign,side)}’s ambition`, confirmLabel:'Hide it again', body:ambitionCard(ambition,own.target,extra) });
+        const unit = units.find(item => item.value === done?.bearer);
+        if (unit) { own.bearer = { id:unit.value, label:unit.label, after:won }; saveChallengeBook(); }
+      }
+      // Turns the ambition face up and asks who achieved it. Gives nothing away if this battle can't have achieved it.
+      async function claimAmbition(campaign, side, index, winner) {
+        const own = campaign.ambitions[side], ambition = AMBITIONS[own.id], name = challengeSideName(campaign,side);
+        const possible = (!ambition.game || ambition.game === campaign.shape[index]) && (!ambition.win || winner === side) && (!ambition.met || ambition.met({ campaign, side, index, target:own.target?.id }));
+        if (!possible) {
+          await openAppDialog({ title:'Not this time', confirmLabel:'Back to the result', body:`<p>${safe(name)}’s ambition can’t have been achieved in this battle with this result. It stays secret. Look at it again, or untick it to record the battle.</p>` });
+          return null;
+        }
+        const doers = ambitionDoers(campaign,side), carried = own.id === 'relic' && own.bearer?.after === relicWin(campaign,side,index) ? doers.find(doer => doer.value === own.bearer.id) : null;
+        const list = carried ? [carried] : doers;
+        const who = list.length ? `<div class="field"><label for="ambitionDoer">${own.id === 'relic' ? 'Who carried the relic?' : 'Who gets the credit?'}</label><select id="ambitionDoer" name="doer">${list.map(doer => `<option value="${safe(doer.value)}">${safe(doer.label)}</option>`).join('')}</select><p class="hint">They earn the title “${safe(ambition.title)}”.</p></div>` : '';
+        const done = await openAppDialog({ title:`${name} reveals an ambition`, confirmLabel:`Achieved · ${AMBITION_POINTS} points`, body:ambitionCard(ambition,own.target,who) });
+        const doer = done && list.find(item => item.value === done.doer);
+        return done && { id:own.id, name:ambition.name, title:ambition.title, by:doer?.label || '', doer:doer?.value || '' };
+      }
+      function awardAmbition(campaign, side, index, claim) {
+        campaign.ambitions[side].done = true;
+        const record = titleRecord(sideArmy(campaign,side),claim.doer);
+        if (!record || record.titles?.includes(claim.title)) return;
+        (record.titles ||= []).push(claim.title); claim.awarded = true;
+      }
+      function undoAmbitions(campaign, result) {
+        for (const [side,claim] of Object.entries(result.ambitions || {})) {
+          delete campaign.ambitions[side].done;
+          const record = claim.awarded && titleRecord(sideArmy(campaign,side),claim.doer);
+          if (record) record.titles = (record.titles || []).filter(title => title !== claim.title);
+        }
+      }
       function campaignPointsLimit(campaign) {
         return Math.min(armyPointsLimit(campaign.challengerId),armyPointsLimit(campaign.challengedId));
       }
@@ -4011,12 +4090,11 @@
         campaign.owSelections ||= {};
         if (campaign.owSelections[index] && oldWorldScenarios.some(scenario => scenario.id === campaign.owSelections[index].id)) return false;
         const forcedAttacker = regionAttacker(campaign);
-        const pool = arcanePoolFor(campaign,forcedAttacker);
         const used = Object.entries(campaign.owSelections).filter(([stage]) => Number(stage) !== index).map(([,selection]) => selection.id);
-        const id = drawOldWorldScenario(pool.map(entry => entry.id),used);
+        const id = drawOldWorldScenario(arcanePool(campaignPointsLimit(campaign)),used);
         if (!id) return false;
         const previousWinner = campaign.results[index - 1]?.winner;
-        const attacker = forcedAttacker || pool.find(entry => entry.id === id)?.attacker || (previousWinner === 'a' ? 'b' : previousWinner === 'b' ? 'a' : 'a');
+        const attacker = forcedAttacker || (previousWinner === 'a' ? 'b' : previousWinner === 'b' ? 'a' : 'a');
         campaign.owSelections[index] = { id, attacker };
         return true;
       }
@@ -4196,7 +4274,7 @@
       document.addEventListener('click', event => {
         if (!event.target.closest('[data-practice-draw]')) return;
         const points = armyPointsLimit();
-        setPracticeScenario(drawOldWorldScenario(oldWorldScenarios.filter(entry => !entry.rulebook && points <= (entry.maxPoints || Infinity)).map(entry => entry.id),[practiceScenario]));
+        setPracticeScenario(drawOldWorldScenario(arcanePool(points),[practiceScenario]));
         $('[data-practice-draw]')?.focus();
       });
       // Map, how to win, sides and setup of an Old World battle.
@@ -4210,7 +4288,7 @@
       // The scenario, roles and objectives of one campaign battle, shown at the top of battle mode.
       function battleBriefMarkup(campaign,index) {
         const type = campaign.shape[index];
-        const changed = type === 'M' ? [ensureCampaignScenario(campaign,index),campaign.mapId ? ensureCampaignSite(campaign,index) : false] : [ensureCampaignOldWorldScenario(campaign,index)];
+        const changed = type === 'M' ? [ensureSkirmish(campaign,index)] : [ensureCampaignOldWorldScenario(campaign,index)];
         if (changed.some(Boolean)) saveChallengeBook();
         const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null, facts = type === 'O' ? oldWorldScenarioFacts(campaign,index) : null;
         if (!facts && !roles?.matchup) return '';
@@ -4218,14 +4296,13 @@
         const win = facts ? facts.win : safe(SCENARIO_OBJECTIVES[name] || 'Use the selected scenario’s published victory condition.');
         const hook = facts?.scenario.hook || roles.matchup.hook;
         const sides = [attacker,attacker === 'a' ? 'b' : 'a'].map((side,i) => {
-          const role = i ? 'defender' : 'attacker', quest = side === 'a' ? campaign.questA : campaign.questB;
-          const aim = facts ? { focus:oldWorldQuestRule(quest).detail } : mordheimQuestObjective(quest,role,name);
-          return `<div class="battle-brief-side"><h4><span>${safe(challengeSideName(campaign,side))}</span> ${facts?.scenario.neutral ? '' : `<span class="badge">${i ? 'Defender' : 'Attacker'}</span>`}</h4>${facts && !facts.scenario.neutral ? `<p>Fights as ${safe(facts.scenario[role])}.</p>` : ''}<p><b>Quest: ${safe(quest)}.</b> ${safe(aim.focus)}${aim.credit ? ` ${safe(aim.credit)}` : ''}</p></div>`;
+          const role = i ? 'defender' : 'attacker', shown = ambitionDone(campaign,side) && AMBITIONS[campaign.ambitions[side].id];
+          return `<div class="battle-brief-side"><h4><span>${safe(challengeSideName(campaign,side))}</span> ${facts?.scenario.neutral ? '' : `<span class="badge">${i ? 'Defender' : 'Attacker'}</span>`}</h4>${facts && !facts.scenario.neutral ? `<p>Fights as ${safe(facts.scenario[role])}.</p>` : ''}<p>${shown ? `<b>Ambition achieved:</b> ${safe(shown.name)}.` : 'Has a secret ambition.'}</p></div>`;
         }).join('');
         const boon = type === 'O' && campaign.shape[index - 1] === 'M' && campaign.results[index - 1]?.boon;
         return `<section class="battle-brief" aria-label="Scenario and objectives">
           <h3>${safe(name)}</h3>
-          ${campaign.mapId ? campaignFrontMarkup(campaign,index,false) : ''}
+          ${campaign.mapId ? campaignFrontMarkup(campaign,index) : ''}
           <p>${safe(hook.charAt(0).toUpperCase() + hook.slice(1))}</p>
           ${facts ? battlePlanMarkup(facts,`<div class="battle-brief-sides">${sides}</div>`) : `<div class="battle-brief-win"><h4>How to win</h4><p>${win}</p></div>
           <div class="battle-brief-sides">${sides}</div>`}
@@ -4238,87 +4315,17 @@
         const campaign = armyChallenge(activeRosterId), index = campaign?.results.length;
         return campaign?.status === 'active' && campaign.shape[index] === type ? battleBriefMarkup(campaign,index) : '';
       }
-      function campaignBranchPreview(campaign,index,type,matchup,aName,bName) {
+      function campaignBranchPreview(campaign,index,type,matchup) {
         const nextType = campaign.shape[index + 1];
-        if (type === 'M') {
-          if (nextType === 'O') {
-            const theme = SCENARIO_BOONS[matchup?.scenario]?.name || 'scenario-themed boon';
-            return `<div class="campaign-branches">The winner earns a quest mark and carries the ${safe(theme)} into the next Old World battle; in a draw, meeting the objective still earns a mark. That battle’s scenario is drawn from the rulebook and the Arcane Journals.</div>`;
-          }
-          return nextType === 'M' ? '<div class="campaign-branches">Roles stay the same for the next Mordheim game.</div>' : '';
-        }
-        if (nextType === 'M') {
-          const before = campaignRolesAt(campaign,index);
-          const candidates = [
-            { winner:'a', roles:{attacker:'b',defender:'a'} },
-            { winner:'b', roles:{attacker:'a',defender:'b'} },
-            { winner:'draw', roles:before }
-          ];
-          const branches = candidates.map(candidate => {
-            const matchupAfter = campaignScenarioForRoles(campaign,candidate.roles);
-            const attackerName = candidate.roles.attacker === 'a' ? aName : bName;
-            const defenderName = candidate.roles.defender === 'a' ? aName : bName;
-            const outcome = candidate.winner === 'draw' ? 'Draw' : `${candidate.winner === 'a' ? aName : bName} wins`;
-            const options = matchupAfter.scenarios.map(scenario => scenario.scenario).join(', ');
-            const list = matchupAfter.scenarios.map(scenario => scenario.scenario);
-            const options_ = list.length > 1 ? `${list.slice(0,-1).join(', ')} or ${list[list.length - 1]}` : list[0] || 'a scenario';
-            return `<li><b>${safe(outcome)}</b> — ${safe(defenderName)} defends against ${safe(attackerName)} in ${safe(options_)}.</li>`;
-          }).join('');
-          return `<div class="campaign-branches"><strong>Next Mordheim game</strong><ul>${branches}</ul></div>`;
-        }
-        return '';
-      }
-      function mordheimScenarioQualifiesForScout(scenario) {
-        const source = SCENARIO_BOONS[scenario];
-        return ['route','territory'].includes(source?.tag) || (source?.questTags || []).some(tag => ['route','territory'].includes(tag));
-      }
-      function mordheimQuestObjective(quest,role,scenario) {
-        const scoutEligible = mordheimScenarioQualifiesForScout(scenario);
-        const focus = {
-          'Search for the Artefact':role === 'attacker' ? 'Seize the relic before the rival warband does.' : 'Guard the relic and keep it from the rival warband.',
-          'Master of Magic':role === 'attacker' ? 'Claim the lore or magical source at stake.' : 'Secure the magical prize before it is lost or stolen.',
-          'Defend Your Realm':role === 'attacker' ? 'Take the contested ground from its defenders.' : 'Hold the ground against the attackers.',
-          'Scout Fertile Lands':role === 'attacker' ? 'Force a passage through and map the route.' : 'Stop the scouts and protect the route.'
-        }[quest] || 'Pursue your campaign objective.';
-        let credit;
-        if (quest === 'Scout Fertile Lands') {
-          credit = scoutEligible
-            ? 'Meeting the scenario objective completes Scout Fertile Lands, whatever the result.'
-            : 'This scenario can’t advance Scout Fertile Lands; use an Old World battle instead.';
-        } else {
-          credit = '';
-        }
-        return { focus, credit };
-      }
-      function oldWorldQuestRule(quest) {
-        if (quest === 'Search for the Artefact') return { kind:'count', label:'Units in enemy territory', detail:'One quest point for each unit wholly within the enemy’s territory at the end.' };
-        if (quest === 'Master of Magic') return { kind:'count', label:'Casting rolls of 8+', detail:'One quest point for each casting roll of 8+ by a friendly Wizard.' };
-        if (quest === 'Defend Your Realm') return { kind:'count', label:'Units in your territory', detail:'One quest point for each unit wholly within your own territory at the end.' };
-        return { kind:'scout', label:'Edge reached', detail:'Completes if a unit ends wholly within 4″ of a table edge and outside your territory.' };
-      }
-      function oldWorldQuestObjectiveMarkup(campaign,side,stageIndex,editable) {
-        const suffix = side.toUpperCase();
-        const quest = campaign[`quest${suffix}`];
-        const rule = oldWorldQuestRule(quest);
-        const name = challengeSideName(campaign,side);
-        const objectiveControl = editable ? rule.kind === 'count'
-          ? `<div class="campaign-objective-controls"><label for="questCount${suffix}${stageIndex}">${safe(rule.label)}</label><input class="campaign-objective-count" id="questCount${suffix}${stageIndex}" name="questCount${suffix}" type="number" min="0" step="1" value="0" data-stepper></div>`
-          : `<div class="campaign-objective-controls"><label><input type="checkbox" name="questScout${suffix}"> ${safe(rule.label)}</label></div>`
-          : '';
-        return `<div class="campaign-objective"><strong>${safe(name)} · ${safe(quest)}</strong><p>${safe(rule.detail)}</p>${objectiveControl}</div>`;
-      }
-      function campaignProgressMarkup(campaign,side) {
-        const quest = campaign[`quest${side.toUpperCase()}`];
-        const progress = Number(campaign[`progress${side.toUpperCase()}`] || 0);
-        const marks = Number(campaign[`marks${side.toUpperCase()}`] || 0);
-        const complete = Boolean(campaign[`complete${side.toUpperCase()}`]);
-        const track = quest === 'Scout Fertile Lands' ? (complete ? 'complete' : 'route not yet found') : `${Math.min(3,progress)}/3`;
-        return `<div class="campaign-player-state"><strong>${safe(challengeRosterName(campaign[side === 'a' ? 'challengerId' : 'challengedId'],campaign[side === 'a' ? 'challengerName' : 'challengedName']))}</strong>${safe(quest || 'No quest')} · ${safe(track)}${marks > Math.min(3,progress) ? ` · ${marks} marks` : ''}${complete ? ' <span class="badge good">Complete</span>' : ''}</div>`;
+        const text = type === 'M' && nextType === 'O' ? `The winner carries the ${SCENARIO_BOONS[matchup?.scenario]?.name || 'scenario’s boon'} into the next Old World battle.`
+          : type === 'M' && nextType === 'M' ? 'Roles stay the same for the next Mordheim game.'
+            : type === 'O' && nextType === 'M' ? 'The loser attacks in the next Mordheim game. After a draw, roles stay as they were.' : '';
+        return text ? `<div class="campaign-branches">${safe(text)}</div>` : '';
       }
       function renderChallengeCampaign() {
         const root = $('#challengeRoot');
         if (!root) return;
-        if (challengeMatrix) {
+        if (skirmishScenarios) {
           const logChanged = [...challengeBook.history,...challengeBook.live].map(ensureCampaignBattleLogs).some(Boolean);
           if (logChanged) { saveChallengeBook(); save(); }
         }
@@ -4338,159 +4345,56 @@
         if (completed) {
           const epilogue = campaign.mapId ? campaignTerritoryEpilogue(campaign,aName,bName) : campaign.finalWinner === 'draw' ? `Neither ${aName} nor ${bName} could claim ${land}.` : `${campaign.finalWinner === 'a' ? aName : bName} holds ${land}.`;
           battle = `<div class="success-box">${safe(epilogue)}</div>${campaignAftermathMarkup(campaign,index - 1)}<div class="campaign-action-row"><button class="button primary" type="button" data-challenge-action="new">Close campaign</button>${undo}</div>`;
+        } else if (!ambitionsSealed(campaign)) {
+          battle = midCampaignAmbitions(campaign);
         } else {
-          const changed = type === 'M' ? [ensureCampaignScenario(campaign,index),campaign.mapId ? ensureCampaignSite(campaign,index) : false] : [ensureCampaignOldWorldScenario(campaign,index)];
+          const changed = type === 'M' ? [ensureSkirmish(campaign,index)] : [ensureCampaignOldWorldScenario(campaign,index)];
           if (changed.some(Boolean)) saveChallengeBook();
           const roles = type === 'M' ? campaignScenarioAt(campaign,index) : null, matchup = roles?.matchup, facts = type === 'O' ? oldWorldScenarioFacts(campaign,index) : null;
           const scenario = matchup ? `<p><strong>${safe(matchup.scenario)}</strong>: ${safe(matchup.hook)} <strong>${safe(roles.attacker === 'a' ? aName : bName)}</strong> attacks.</p>`
             : facts ? `<p><strong>${safe(facts.scenario.name)}</strong>: ${safe(facts.scenario.hook)}${facts.scenario.neutral ? '' : ` <strong>${safe(facts.attackerName)}</strong> attacks.`}</p>`
-              : type === 'M' ? '<p class="warn-box">Quest matchup unavailable.</p>' : '';
-          const boon = type === 'O' && shape[index - 1] === 'M' && campaign.results[index - 1]?.boon, hold = escalationHold(campaign.mapId), next = campaignBranchPreview(campaign,index,type,matchup,aName,bName);
+              : type === 'M' ? `<p class="warn-box">${safe(skirmishError || 'Loading the Mordheim scenarios…')}</p>` : '';
+          const boon = type === 'O' && shape[index - 1] === 'M' && campaign.results[index - 1]?.boon, hold = escalationHold(campaign.mapId), next = campaignBranchPreview(campaign,index,type,matchup);
           const fight = `<button type="button" class="button" data-challenge-action="fight" data-stage="${index}" title="The full scenario, with both armies side by side"${hold ? ' disabled' : ''}><svg width="15" height="15" aria-hidden="true"><use href="#i-swords"/></svg>Battle mode</button>`;
-          battle = `<div class="campaign-next" data-game="${type}">${type === 'M' && campaign.mapId ? campaignFrontMarkup(campaign,index,true) : ''}${scenario}
+          battle = `<div class="campaign-next" data-game="${type}">${type === 'M' && campaign.mapId ? campaignFrontMarkup(campaign,index) : ''}${scenario}
             ${boon ? `<p><strong>${safe(challengeSideName(campaign,campaign.results[index - 1].winner))} holds the ${safe(boon.name || boon.title)}:</strong> ${safe(boon.effect)}</p>` : ''}
             ${index > 0 && aftermathPending(campaign,index - 1) ? `<div class="warn-box">Finish the last battle’s aftermath before this one is fought.${campaignAftermathMarkup(campaign,index - 1)}</div>` : ''}
             ${hold ? `<p class="warn-box">${safe(hold)}</p>` : ''}
-            <form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field campaign-outcome"><label for="campaignWinner${index}">Result${type === 'O' ? '<small>Major means at least twice the loser’s Victory Points</small>' : ''}</label><select id="campaignWinner${index}" name="winner" required data-segmented><option value="" hidden>Choose…</option>${(type === 'M' ? [['a',`${aName} wins`],['draw','Draw'],['b',`${bName} wins`]] : [['a:major',`${aName} · major victory`],['a:minor',`${aName} · minor victory`],['draw','Draw'],['b:minor',`${bName} · minor victory`],['b:major',`${bName} · major victory`]]).map(([value,label]) => `<option value="${value}">${safe(label)}</option>`).join('')}</select></div>${type === 'M' ? `<div class="field"><span class="field-label">Objective met</span><div class="campaign-checks"><label><input type="checkbox" name="objectiveA"> ${safe(aName)}</label><label><input type="checkbox" name="objectiveB"> ${safe(bName)}</label></div></div>` : `<div class="campaign-objectives">${oldWorldQuestObjectiveMarkup(campaign,'a',index,true)}${oldWorldQuestObjectiveMarkup(campaign,'b',index,true)}</div>`}<div class="campaign-record">${fight}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></div></form>
+            <form class="campaign-result-form" data-campaign-result-form="${index}"><div class="field campaign-outcome"><label for="campaignWinner${index}">Result${type === 'O' ? '<small>Major means at least twice the loser’s Victory Points</small>' : ''}</label><select id="campaignWinner${index}" name="winner" required data-segmented><option value="" hidden>Choose…</option>${(type === 'M' ? [['a',`${aName} wins`],['draw','Draw'],['b',`${bName} wins`]] : [['a:major',`${aName} · major victory`],['a:minor',`${aName} · minor victory`],['draw','Draw'],['b:minor',`${bName} · minor victory`],['b:major',`${bName} · major victory`]]).map(([value,label]) => `<option value="${value}">${safe(label)}</option>`).join('')}</select></div>${ambitionChecks(campaign)}<div class="campaign-record">${fight}<button class="button primary" type="button" data-challenge-action="record-result" data-stage="${index}">Record result</button></div></form>
             <details class="war-past"><summary>What each result would mean</summary>${campaignStakes(campaign,index)}${next}</details></div>`;
         }
-        return `<div class="campaign-view" data-for="battle">${battle}</div><div class="campaign-view" data-for="score"><div class="campaign-ledger">${campaignProgressMarkup(campaign,'a')}${campaignProgressMarkup(campaign,'b')}</div>${campaignScoreMarkup(campaign)}${undo}</div>`;
+        return `<div class="campaign-view" data-for="battle">${battle}</div><div class="campaign-view" data-for="score"><div class="campaign-ledger">${ambitionLedger(campaign,'a')}${ambitionLedger(campaign,'b')}</div>${campaignScoreMarkup(campaign)}${undo}</div>`;
       }
-      async function generateChallengeCampaign(campaign) {
-        campaign.questA = $('#challengeQuestA').value;
-        campaign.questB = $('#challengeQuestB').value;
+      /* The order of battles is rolled before the ambitions are drawn, so that every ambition offered can be achieved in it. */
+      async function drawCampaign(campaign) {
         if (!campaignMaps) { toast(campaignMapsError || 'The campaign maps have not loaded yet.'); return; }
-        if (!CHALLENGE_QUESTS.includes(campaign.questA) || !CHALLENGE_QUESTS.includes(campaign.questB)) { alert('Both players must choose a quest.'); return; }
-        if (!challengeMatrix) { alert(challengeMatrixError || 'The quest matchup matrix has not loaded yet.'); return; }
         const firstGame = ['M','O'].includes($('#challengeFirstGame')?.value) ? $('#challengeFirstGame').value : 'random';
-        campaign.firstGame = firstGame;
         const [[lengthRoll]] = await rollDice([{ label:'Campaign length · 1–3 three games, 4–6 four games', count:1, sides:6 }],{ title:'Generate campaign' });
-        const length = lengthRoll <= 3 ? 3 : 4;
-        const shapes = CHALLENGE_SHAPES[length].filter(shape => firstGame === 'random' || shape[0] === firstGame);
+        const shapes = CHALLENGE_SHAPES[lengthRoll <= 3 ? 3 : 4].filter(shape => firstGame === 'random' || shape[0] === firstGame);
         const [[shapeRoll]] = await rollDice([{ label:`Campaign shape${firstGame === 'random' ? '' : ` · starting with ${firstGame === 'M' ? 'Mordheim' : 'Old World'}`} (D${shapes.length})`, count:1, sides:shapes.length }],{ title:'Generate campaign' });
-        campaign.lengthRoll = lengthRoll;
-        campaign.shapeRoll = shapeRoll;
-        campaign.shape = deepCopy(shapes[shapeRoll - 1]);
-        campaign.results = [];
-        campaign.scenarioSelections = {};
-        campaign.scenarioDeck = {};
-        campaign.owSelections = {};
-        campaign.sites = {};
+        if (campaign.status !== 'accepted' || campaign.ambitions) return;
+        Object.assign(campaign,{ shape:deepCopy(shapes[shapeRoll - 1]), results:[], scenarioSelections:{}, owSelections:{}, sites:{} });
+        campaign.ambitions = dealAmbitions(campaign);
+        saveChallengeBook(); renderChallengeCampaign();
+      }
+      function beginCampaign(campaign) {
         warBook.mapId = campaign.mapId; warSelection = { regionId:campaign.regionId, siteId:null };
         saveWarBook();
-        for (const attackerQuest of CHALLENGE_QUESTS) for (const defenderQuest of CHALLENGE_QUESTS) {
-          const cell = challengeMatrix[attackerQuest][defenderQuest];
-          campaign.scenarioDeck[campaignCellKey(attackerQuest,defenderQuest)] = shuffledCampaignPool(cell.scenarios.map(scenario => scenario.id));
-        }
-        campaign.progressA = 0;
-        campaign.progressB = 0;
-        campaign.marksA = 0; campaign.marksB = 0;
-        campaign.completeA = false; campaign.completeB = false;
         campaign.status = 'active';
         campaign.finalWinner = null; warView = 'battle';
         recordMarches(campaign);
-        saveChallengeBook(); renderChallengeCampaign(); renderWarMap();
-      }
-      function campaignMark(campaign,side,won,draw,objective,scenario) {
-        const suffix = side.toUpperCase();
-        const quest = campaign[`quest${suffix}`];
-        const completeKey = `complete${suffix}`, progressKey = `progress${suffix}`, marksKey = `marks${suffix}`;
-        if (campaign[completeKey]) return '';
-        const scoutEligible = mordheimScenarioQualifiesForScout(scenario);
-        if (quest === 'Scout Fertile Lands') {
-          if (!objective || !scoutEligible) return `${challengeSideName(campaign,side)} makes no progress on Scout Fertile Lands.`;
-          campaign[completeKey] = true;
-          campaign[marksKey] = Number(campaign[marksKey] || 0) + 1;
-          return `${challengeSideName(campaign,side)} completes Scout Fertile Lands.`;
-        }
-        if (!won && !(draw && objective)) return `${challengeSideName(campaign,side)} earns no quest mark.`;
-        campaign[progressKey] = Math.min(3,Number(campaign[progressKey] || 0) + 1);
-        campaign[marksKey] = Number(campaign[marksKey] || 0) + 1;
-        if (campaign[progressKey] >= 3) {
-          campaign[completeKey] = true;
-          return `${challengeSideName(campaign,side)} completes ${quest}.`;
-        }
-        return `${challengeSideName(campaign,side)} earns a quest mark (${campaign[progressKey]}/3).`;
-      }
-      function oldWorldQuestInput(form,side) {
-        const suffix = side.toUpperCase();
-        const rawCount = Number(form.querySelector(`[name="questCount${suffix}"]`)?.value || 0);
-        return {
-          count:Number.isFinite(rawCount) ? Math.max(0,Math.floor(rawCount)) : 0,
-          condition:Boolean(form.querySelector(`[name="questScout${suffix}"]`)?.checked)
-        };
-      }
-      function applyOldWorldQuestProgress(campaign,side,input,scenario) {
-        const suffix = side.toUpperCase();
-        const quest = campaign[`quest${suffix}`];
-        const progressKey = `progress${suffix}`, marksKey = `marks${suffix}`, completeKey = `complete${suffix}`;
-        const name = challengeSideName(campaign,side);
-        if (campaign[completeKey]) return `${name} has already completed ${quest}.`;
-        if (quest === 'Scout Fertile Lands') {
-          if (!input.condition) return `${name} doesn’t complete Scout Fertile Lands.`;
-          campaign[completeKey] = true;
-          campaign[marksKey] = Number(campaign[marksKey] || 0) + 1;
-          return `${name} completes Scout Fertile Lands.`;
-        }
-        const before = Number(campaign[progressKey] || 0);
-        const remaining = Math.max(0,3 - before);
-        const gained = Math.min(remaining,input.count);
-        if (!gained) return `${name} earns no quest points.`;
-        campaign[progressKey] = before + gained;
-        campaign[marksKey] = Number(campaign[marksKey] || 0) + gained;
-        if (campaign[progressKey] >= 3) {
-          campaign[completeKey] = true;
-          return `${name} earns ${gained} quest point${gained === 1 ? '' : 's'} and completes ${quest}.`;
-        }
-        return `${name} earns ${gained} quest point${gained === 1 ? '' : 's'} (${campaign[progressKey]}/3).`;
-      }
-      function campaignScenarioById(id) {
-        if (!id || !challengeMatrix) return null;
-        for (const attacker of CHALLENGE_QUESTS) for (const defender of CHALLENGE_QUESTS) {
-          const scenario = challengeMatrix[attacker]?.[defender]?.scenarios?.find(item => item.id === id);
-          if (scenario) return scenario;
-        }
-        return null;
       }
       function campaignRecordedScenarioAt(campaign,index,result = campaign.results?.[index]) {
         if (result?.scenarioTitle) return { scenario:result.scenarioTitle, hook:result.scenarioHook || '' };
-        const selected = campaignScenarioById(campaign.scenarioSelections?.[index]);
-        if (selected) return selected;
-        if (campaign.shape?.[index] !== 'M') return null;
-        const roles = campaignRolesAt(campaign,index);
-        const questA = roles.attacker === 'a' ? campaign.questA : campaign.questB;
-        const questD = roles.defender === 'a' ? campaign.questA : campaign.questB;
-        const cell = challengeMatrix?.[questA]?.[questD];
-        return cell ? { scenario:cell.scenario, hook:cell.hook } : null;
+        return campaign.shape?.[index] === 'M' ? skirmishScenarios?.[campaign.scenarioSelections?.[index]] || null : null;
       }
       function campaignResultSummary(campaign,index,result) {
-        const after = campaign.results[index + 1]?.before || campaign;
-        const before = result.before || {};
-        const joinAnd = list => list.length > 1 ? `${list.slice(0,-1).join(', ')} and ${list[list.length - 1]}` : list[0] || '';
-        const type = campaign.shape[index];
-        const gain = side => {
-          const key = side.toUpperCase();
-          const quest = campaign[`quest${key}`];
-          const completed = !before[`complete${key}`] && after[`complete${key}`];
-          const delta = Math.max(0,Number(after[`progress${key}`] || 0) - Number(before[`progress${key}`] || 0));
-          if (completed) return `completion of ${quest}`;
-          if (!delta) return '';
-          return `${type === 'M' ? (delta === 1 ? 'a quest mark' : `${delta} quest marks`) : `${delta} quest point${delta === 1 ? '' : 's'}`} (${Math.min(3,Number(after[`progress${key}`] || 0))}/3)`;
-        };
-        const name = side => challengeSideName(campaign,side);
-        const boonName = result.boon ? (result.boon.name || String(result.boon.title || '').replace(/ from .*$/,'')) : '';
+        const name = side => challengeSideName(campaign,side), winner = result.winner === 'draw' ? null : result.winner;
+        const boon = result.boon ? result.boon.name || String(result.boon.title || '').replace(/ from .*$/,'') : '';
+        const outcome = winner ? `${name(winner)} wins${result.margin ? ` a ${result.margin} victory` : ''}${boon ? `, taking the ${boon} for the next battle` : ''}.` : 'A draw.';
+        const achieved = Object.entries(result.ambitions || {}).map(([side,ambition]) => ` ${name(side)} reveals and achieves ${ambition.name}${ambition.by ? `, by ${ambition.by}` : ''}.`).join('');
         const territory = result.territory?.changed ? ` ${sentenceStart(warRegionProse(result.territory.mapId,result.territory.regionId))} is now held by ${challengeRosterName(result.territory.owner)}.` : '';
-        if (result.winner === 'draw') {
-          const gains = ['a','b'].map(side => gain(side) ? `${name(side)} taking ${gain(side)}` : '').filter(Boolean);
-          return `${gains.length ? `A draw, with ${joinAnd(gains)}.` : 'A draw, and neither side makes quest progress.'}${territory}`;
-        }
-        const winner = result.winner, loser = winner === 'a' ? 'b' : 'a';
-        const extras = [gain(winner), boonName ? `the ${boonName} for the next battle` : ''].filter(Boolean);
-        const loserGain = gain(loser);
-        let sentence = `${name(winner)} wins${result.margin ? ` a ${result.margin} victory` : ''}${extras.length ? `, taking ${joinAnd(extras)}` : ''}`;
-        if (loserGain) sentence += `, while ${name(loser)} still takes ${loserGain}`;
-        else if (!extras.length) sentence += ', though neither side makes quest progress';
-        return `${sentence}.${territory}`;
+        return `${outcome}${achieved}${territory}`;
       }
       function campaignBattleLogEntry(campaign,index,side,result) {
         const ownRosterId = side === 'a' ? campaign.challengerId : campaign.challengedId;
@@ -4530,58 +4434,34 @@
         });
         return changed;
       }
-      function createCampaignBoon(scenario,winnerQuest,winnerName) {
+      function createCampaignBoon(scenario) {
         const source = SCENARIO_BOONS[scenario];
-        if (!source) return null;
-        const questPursuit = {
-          'Search for the Artefact':'the sought relic',
-          'Master of Magic':'arcane lore',
-          'Defend Your Realm':'the defence of their realm',
-          'Scout Fertile Lands':'new routes through the land'
-        }[winnerQuest] || 'their campaign objective';
-        return {
-          title:`${source.name} from ${scenario}`,
-          theme:source.theme,
-          effect:source.effect,
-          name:source.name,
-          story:`${winnerName} carries the victory at ${scenario} into the pursuit of ${questPursuit}.`
-        };
+        return source ? { title:`${source.name} from ${scenario}`, theme:source.theme, effect:source.effect, name:source.name } : null;
       }
-      function recordChallengeResult(campaign,index) {
+      async function recordChallengeResult(campaign,index) {
         const form = $(`[data-campaign-result-form="${index}"]`);
         const [winner,margin] = (form?.querySelector('[name="winner"]')?.value || '').split(':');
         if (!['a','b','draw'].includes(winner)) { alert('Select a battle result first.'); return; }
         const hold = escalationHold(campaign.mapId);
         if (hold) { toast(hold); return; }
         const type = campaign.shape[index];
-        const objectives = {
-          a:Boolean(form.querySelector('[name="objectiveA"]')?.checked),
-          b:Boolean(form.querySelector('[name="objectiveB"]')?.checked)
-        };
-        const before = Object.fromEntries(['progressA','progressB','marksA','marksB','completeA','completeB'].map(key => [key,campaign[key]]));
         if (campaign.mapId && !campaignMaps) { toast('The campaign map is still loading.'); return; }
-        const result = { winner, ...(margin ? { margin } : {}), objectives, before, date:today(), messages:[] };
+        const claims = {};
+        for (const side of ['a','b']) if (form.querySelector(`[name="ambition${side.toUpperCase()}"]`)?.checked) {
+          claims[side] = await claimAmbition(campaign,side,index,winner);
+          if (!claims[side]) return;
+        }
+        if (campaign.results.length !== index) return;
+        const result = { winner, ...(margin ? { margin } : {}), date:today(), messages:[] };
+        if (Object.keys(claims).length) result.ambitions = claims;
         if (type === 'M') {
           const matchup = campaignScenarioAt(campaign,index).matchup;
           const scenario = matchup?.scenario;
           result.scenarioTitle = matchup?.scenario || '';
           result.scenarioHook = matchup?.hook || '';
-          for (const side of ['a','b']) {
-            const message = campaignMark(campaign,side,winner === side,winner === 'draw',objectives[side],scenario);
-            if (message) result.messages.push(message);
-          }
-          if (winner !== 'draw' && campaign.shape[index + 1] === 'O') {
-            const winnerQuest = winner === 'a' ? campaign.questA : campaign.questB;
-            const winnerName = winner === 'a' ? challengeRosterName(campaign.challengerId,campaign.challengerName) : challengeRosterName(campaign.challengedId,campaign.challengedName);
-            result.boon = createCampaignBoon(scenario,winnerQuest,winnerName);
-          }
-        } else {
-          const questInputs = { a:oldWorldQuestInput(form,'a'), b:oldWorldQuestInput(form,'b') };
-          for (const side of ['a','b']) {
-            const message = applyOldWorldQuestProgress(campaign,side,questInputs[side]);
-            if (message) result.messages.push(message);
-          }
+          if (winner !== 'draw' && campaign.shape[index + 1] === 'O') result.boon = createCampaignBoon(scenario);
         }
+        for (const [side,claim] of Object.entries(claims)) awardAmbition(campaign,side,index,claim);
         applyWarResult(campaign,index,result);
         campaign.results.push(result);
         if (campaign.results.length >= campaign.shape.length) {
@@ -4606,7 +4486,7 @@
         }
         if (campaign.loggedStages) delete campaign.loggedStages[campaign.results.length];
         revertWarResult(campaign,last); undoRecovery(campaign);
-        Object.assign(campaign,last.before || {});
+        undoAmbitions(campaign,last);
         toast('Result undone · aftermath changes are kept');
         campaign.status = 'active';
         campaign.finalWinner = null;
@@ -4635,7 +4515,9 @@
           challengeBook.live = challengeBook.live.filter(campaign => campaign !== current);
           saveChallengeBook(); renderChallengeCampaign(); renderWarMap(); return;
         }
-        if (action === 'generate') { generateChallengeCampaign(current); return; }
+        if (action === 'draw') { drawCampaign(current); return; }
+        if (action === 'choose-ambition') { chooseAmbition(current,actionElement.dataset.side); return; }
+        if (action === 'look-ambition') { lookAtAmbition(current,actionElement.dataset.side); return; }
         if (action === 'record-result') { recordChallengeResult(current,Number(actionElement?.dataset.stage)); return; }
         if (action === 'fight') { const hold = escalationHold(current.mapId); if (hold) { toast(hold); return; } const stage = Number(actionElement?.dataset.stage); prepareCampaignBattle(current,stage); openCampaignBattle(stage); return; }
         if (action === 'aftermath') {
@@ -5097,7 +4979,7 @@
         return { captured:record?.mordheimStatus === 'captured', missGames, available:record?.mordheimStatus !== 'captured' && !missGames };
       }
       function heroConditionChips(record, { compact = false } = {}) {
-        const chips = [];
+        const chips = titleChips(record);
         const status = heroStatus(record);
         if (status.captured && !compact) chips.push('<span class="hero-chip danger">Captured</span>');
         if (status.missGames && !compact) chips.push(`<span class="hero-chip warn">Misses ${status.missGames} game${status.missGames === 1 ? '' : 's'}</span>`);
@@ -5350,12 +5232,10 @@
       }
       function renderAftermathManage() {
         aftermathState.page = 'manage';
-        const goal = Number(data.campaign.questGoal) || 0, progress = Number(data.campaign.questProgress) || 0;
         const characters = data.units.filter(unit => (unit.role === 'character' || unit.role === 'wizard') && !unit.named && !unit.build?.lowHammerWizard);
         const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${characters.length ? `<div class="am-row"><select id="amNewGeneral">${characters.map(unit => `<option value="${safe(unit.id)}">${safe(unit.name)}</option>`).join('')}</select><button class="button small primary" type="button" data-am-action="general">Appoint</button></div><p class="am-does">They lead the army from now on.</p>` : '<p class="hint">No character can step up — add one on the Army tab.</p>'}</section>` : '';
         const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div>${currentWar() ? `<p class="am-does">${escalationsLeft() ? `${aftermathState.refund} points come back at the next escalation, to spend on new units or upgrades.` : 'Both escalations are over, so the points are not refunded.'}</p>` : ''}</section>` : '';
         $('#aftermathBody').innerHTML = `${general}${removed}
-          <section class="am-section"><h3>Quest</h3>${aftermathState.context?.challengeId && findChallenge(aftermathState.context.challengeId) ? campaignProgressMarkup(findChallenge(aftermathState.context.challengeId),aftermathState.context.side) : data.campaign.quest ? `<div class="am-row"><span class="am-grow">${safe(data.campaign.quest)}</span><span class="pg-xp">${progress}${goal ? ` / ${goal}` : ''}</span></div><div class="am-row">${goal && progress >= goal ? '<button class="button small primary" type="button" data-am-action="quest-complete">Complete quest</button>' : ''}<button class="button small ghost" type="button" data-am-action="quest-abandon">Give up</button></div>` : '<p class="hint">No active quest.</p>'}</section>
           <p class="hint">${findChallenge(aftermathState.context?.challengeId)?.status === 'complete' ? 'The campaign is over, so every unit recovers.' : 'Casualties last until the end of this campaign. Then every unit recovers.'}</p>
           ${armyMuster() === 'locked' ? `<p class="hint">${lockedText()}</p>` : ''}`;
         $('#aftermathBack').hidden = true;
@@ -5373,12 +5253,6 @@
           aftermathState.generalKilled = false;
           toast(`${unit.name} is the new general`);
         }
-        if (action === 'quest-complete') {
-          data.questHistory.unshift({ name:data.campaign.quest, reward:data.campaign.questReward });
-          toast(`Quest complete · ${data.campaign.quest}`);
-          Object.assign(data.campaign,{ quest:'', questReward:'', questProgress:0, questGoal:3, questNotes:'' });
-        }
-        if (action === 'quest-abandon') Object.assign(data.campaign,{ quest:'', questReward:'', questProgress:0, questGoal:3, questNotes:'' });
         save(); renderAll(); renderAftermathManage();
       }
       function finishAftermath() {
@@ -5446,8 +5320,8 @@
           if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
         });
         army.scoutingHenchmen.forEach(strip);
-        const campaign = { ...rosterData.campaign, quest:'', questReward:'', questProgress:0, questGoal:3, questNotes:'' };
-        const reset = normalizeRosterData({ campaign, builder:{ ...rosterData.builder, pending:null }, units:army.units || [], scoutingHenchmen:army.scoutingHenchmen || [], scoutingOrder:army.scoutingOrder || [], vault:[], battles:[], questHistory:[] });
+        const campaign = { ...rosterData.campaign };
+        const reset = normalizeRosterData({ campaign, builder:{ ...rosterData.builder, pending:null }, units:army.units || [], scoutingHenchmen:army.scoutingHenchmen || [], scoutingOrder:army.scoutingOrder || [], vault:[], battles:[] });
         reset.campaignStart = armySnapshot(reset);
         return { data:reset, restored:Boolean(start) };
       }
@@ -5465,7 +5339,7 @@
         const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
           <p>This removes all campaign progress and can't be undone.</p>
           ${count > 1 ? `<div class="field" style="margin-bottom:.8rem"><label for="resetScope">Reset</label><select id="resetScope" name="scope" data-segmented><option value="one">${escapeHtml(roster.name)}</option><option value="all"${scope === 'all' ? ' selected' : ''}>Every army</option></select></div>` : ''}
-          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, quests, vaults, escalations, casualties, injuries, and everything heroes and henchmen gained.</p>
+          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, titles, vaults, escalations, casualties, injuries, and everything heroes and henchmen gained.</p>
           <p><b>Kept:</b> each army's list as it stood before its first campaign battle, with its Mordheim gear, and the campaign’s map and settings. The fallen return, and units recruited since then leave.</p>`;
         const result = await openAppDialog({ title:'Are you sure?', body, confirmLabel:'Reset campaign', danger:true, onOpen: dialog => enhanceControls(dialog) });
         if (!result) return;
@@ -5997,7 +5871,7 @@
           const match = scoutingProfileFor(unit.build,command);
           const profile = match?.profile || null;
           const equivalent = match?.mapping?.equivalent || 'No Mordheim equivalent found';
-          const title = String(command.mordheimCustomName || '').trim() || singularModelName(equivalent);
+          const title = titled(String(command.mordheimCustomName || '').trim() || singularModelName(equivalent),command);
           const profileRules = [
             ...(profile?.modelSpecialRules || []).map(rule => ({ ...rule, section:'Model' })),
             ...(profile?.warbandSpecialRules || []).map(rule => ({ ...rule, section:'Warband' })),
@@ -6028,7 +5902,7 @@
             unavailable:heroUnavailableReason(wizard),
             cardId:`mordheim-battle-card-hero-${unit.id}-wizard`,
             key:`hero-${unit.id}-lowhammer-wizard`,
-            title:String(wizard.mordheimCustomName || '').trim() || model,
+            title:titled(String(wizard.mordheimCustomName || '').trim() || model,wizard),
             type:'Hero', source:unit.name || 'Wizard', equivalent:model, warband:'Level-0 wizard', profile:null,
             stats:row ? Object.fromEntries(['M','WS','BS','S','T','W','I','A','Ld'].map(key => [key,applyStatDelta((row._base || row)[key],heroStatModifiers(wizard,{ inMordheim:true })[key] || 0)])) : null,
             equipment:'', equipmentRows:scoutingLoadoutFor(unit.build,unit), mappingNote:'', wizardUnit:unit,
@@ -7659,17 +7533,7 @@
           data.vault.forEach(item => { if (item.assigned === id) item.assigned = ''; });
         }
         if (mapping[name]) data[mapping[name]] = data[mapping[name]].filter(item => item.id !== id);
-        if (name === 'remove-quest') data.questHistory.splice(Number(index), 1);
         save(); renderAll();
-      });
-      document.addEventListener('change', event => {
-        const field = event.target.closest('[data-challenge-field]');
-        const campaign = focusedChallenge();
-        if (!field || campaign?.status !== 'accepted') return;
-        campaign[field.dataset.challengeField] = field.value;
-        saveChallengeBook();
-        const generateButton = $('[data-challenge-action="generate"]');
-        if (generateButton) generateButton.disabled = !challengeMatrix || !$('#challengeQuestA')?.value || !$('#challengeQuestB')?.value;
       });
       $('#addCatalogUnit').addEventListener('click', addCatalogUnit);
       $('#addVault').addEventListener('click', () => { data.vault.push({ id: uid(), kind: 'Magic Item', name: '', assigned: '' }); save(); renderVault(); });
@@ -7802,7 +7666,7 @@
       });
       loadArmySources();
       loadScoutingSources();
-      loadChallengeMatrix();
+      loadSkirmishScenarios();
       loadCampaignMaps();
       recoverArmies();
     })();
