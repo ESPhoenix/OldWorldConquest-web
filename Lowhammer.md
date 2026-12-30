@@ -41,6 +41,7 @@ There are two tabs: **Campaign Map** and **Armies**. Armies shows a tile for eac
 - The general can't change while a campaign is being fought, unless they are lost. Then a new one is named.
 - **Every army has an icon and a colour**, chosen when it is mustered and changeable later. The icon is one of the presets, which starts as one to suit the faction, or an uploaded picture. No two armies share a colour. Both are used on the campaign map, the standings, the score and battle mode.
 - Import adds an army from a backup file, rather than replacing the open one.
+- **Manual mode**, on an open army during a campaign, lifts the locks to correct that army by hand: its units, models, options, casualties, injuries and general. Points and roster limits only warn. "Also change its starting list" carries the changes into the list that a reset goes back to. It starts ticked until the first escalation. Manual mode ends with Done, or on going back to the map.
 
 ## Arm for Skirmish
 On an army's list,  Arm for Skirmish sets the Mordheim weapons, armour and equipment of each unit's hero and of the henchmen drawn from it, from their warband's equipment list. It doesn't change their Old World gear.

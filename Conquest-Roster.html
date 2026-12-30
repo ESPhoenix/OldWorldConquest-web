@@ -1100,6 +1100,9 @@
     .army-head .field { flex: 0 1 17rem; margin: 0; }
     .army-head .segmented { flex: none; }
     .army-head .head-tools { display: flex; }
+    .manual-bar { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding-top: .6rem; border-top: 1px solid var(--line-strong); color: var(--text-2); font-size: .82rem; }
+    .manual-bar > span { flex: 1 1 18rem; }
+    .manual-bar strong { color: var(--gold); }
     .general-prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; margin: .5rem 0; }
     .look-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr)); gap: .35rem; }
     .look-grid label, .look-colours label { position: relative; display: grid; place-items: center; cursor: pointer; }
@@ -2324,10 +2327,10 @@
         return ({ special:'special', rare:'rare' })[category] || 'other';
       }
       function campaignUnderway(rosterData = data) { return (Number(rosterData.aftermathCount) || 0) > 0 || (rosterData.battles || []).some(entry => entry.challengeId || /Conquest|Aftermath/i.test(`${entry.plan} ${entry.notes}`)); }
-      function unitBuildLocked(unit) { return Boolean(unit?.build) && armyMuster() === 'locked'; }
+      function unitBuildLocked(unit) { return Boolean(unit?.build) && editMuster() === 'locked'; }
       function renderRecruiter() {
-        const muster = armyMuster(), id = currentRosterId(), locked = muster === 'locked', escalating = muster === 'escalating';
-        $('#recruitTitle').textContent = escalating ? 'Recruit' : locked ? 'Recruitment' : 'Starting army';
+        const muster = editMuster(), id = currentRosterId(), locked = muster === 'locked', escalating = muster === 'escalating', manual = muster === 'manual';
+        $('#recruitTitle').textContent = manual ? 'Add units' : escalating ? 'Recruit' : locked ? 'Recruitment' : 'Starting army';
         const note = $('#recruitUnderway');
         note.hidden = !locked;
         note.textContent = locked ? `This army is on campaign. ${lockedText()}` : '';
@@ -2337,7 +2340,7 @@
         const categories = [
           ['core','Core',true,''],
           ['special','Special',!usage || usage.used.special < usage.grants.special,'Needs a region with the Special slot boon'],
-          ...(usage ? [['rare','Rare',usage.used.rare < usage.grants.rare,'Needs a region with the Rare slot boon']] : []),
+          ...(usage || manual ? [['rare','Rare',!usage || usage.used.rare < usage.grants.rare,'Needs a region with the Rare slot boon']] : []),
           ['characters','Lvl 0 Wizard',!usage || (usage.regions > 0 && !data.units.some(unit => unit.build?.lowHammerWizard)),usage?.regions ? 'This army already has its wizard' : 'Needs at least one region']
         ];
         const signature = JSON.stringify(categories.map(([key,,open]) => [key,open]));
@@ -2354,7 +2357,7 @@
         const draft = data.builder.pending;
         if (!draft) return;
         const unit = { ...deepCopy(draft), id: uid(), build: deepCopy(draft.build) };
-        const muster = armyMuster();
+        const muster = editMuster();
         if (muster === 'locked') { toast(lockedText()); return; }
         unit.build.expanded = false;
         unit.points = getBuiltUnitPoints(unit.build);
@@ -3248,6 +3251,8 @@
         const army = warEscalation(war).open?.armies[rosterId];
         return army && !army.done ? 'escalating' : 'locked';
       }
+      // What the open army may change on its own page. Manual mode lifts the campaign's locks there; the campaign itself still goes by armyMuster.
+      function editMuster() { const muster = armyMuster(); return data.manual && muster !== 'escalating' ? 'manual' : muster; }
       function armyPointsLimit(rosterId = currentRosterId()) {
         const war = currentWar();
         if (!war || war.out.includes(rosterId)) return DEFAULT_SETUP.strength;
@@ -3259,7 +3264,7 @@
         return { special:1 + (granted.special || 0), rare:granted.rare || 0 };
       }
       function escalationsLeft() { const war = currentWar(); return !war || Boolean(warEscalation(war).open) || warEscalation(war).stage < war.setup.stages.length; }
-      function lockedText() { return escalationsLeft() ? 'Recruits and upgrades wait for the next escalation.' : 'Both escalations are over, so there are no more recruits or upgrades in this campaign.'; }
+      function lockedText() { return escalationsLeft() ? 'Recruits and upgrades wait for the next escalation. To correct something now, use Manual mode.' : 'Both escalations are over, so there are no more recruits or upgrades in this campaign. To correct something, use Manual mode.'; }
       function boonOf(region) { return campaignMaps?.boons?.[region?.boon] || null; }
       function heldRegions(mapId, rosterId) { return campaignMapFor(mapId).regions.filter(region => regionOwner(mapId,region.id) === rosterId); }
       function boonCardMarkup(region, titled = false) {
@@ -4790,8 +4795,8 @@
             <div class="field"><label>Role</label><select data-collection="units" data-id="${safe(u.id)}" data-field="role">${ROLES.map(([v, label]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
             <div class="field"><label>Points</label><input type="number" min="0" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="points" value="${safe(u.build ? getBuiltUnitPoints(u.build) : u.points)}" ${u.build ? 'readonly title="Calculated from the selected unit and options"' : ''}></div>
             <div class="field"><label>Models</label><input type="number" min="${Number(u.build?.minimum || 1)}" ${u.build?.maximum ? `max="${Number(u.build.maximum)}"` : ''} step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="models" value="${safe(u.models)}" ${unitBuildLocked(u) ? 'disabled title="Add models at the next escalation"' : ''}></div>
-            <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}" ${campaignUnderway() ? 'readonly title="Casualties are rolled in the aftermath, and recover when the campaign ends"' : ''}></div>
-            <div class="field"><label>Injury</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury" ${campaignUnderway() ? 'disabled title="Injuries are rolled in the aftermath"' : ''}><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
+            <div class="field"><label>Casualties</label><input type="number" min="0" step="1" data-stepper data-collection="units" data-id="${safe(u.id)}" data-field="casualties" value="${safe(u.casualties)}" ${campaignUnderway() && !data.manual ? 'readonly title="Casualties are rolled in the aftermath, and recover when the campaign ends"' : ''}></div>
+            <div class="field"><label>Injury</label><select data-collection="units" data-id="${safe(u.id)}" data-field="injury" ${campaignUnderway() && !data.manual ? 'disabled title="Injuries are rolled in the aftermath"' : ''}><option value="None" ${u.injury === 'None' ? 'selected' : ''}>None</option><option value="Minor Injury" ${u.injury === 'Minor Injury' ? 'selected' : ''}>Minor injury</option><option value="Major Injury" ${u.injury === 'Major Injury' ? 'selected' : ''}>Major injury</option><option value="Critical Injury" ${u.injury === 'Critical Injury' ? 'selected' : ''}>Critical injury</option></select></div>
              <div class="field"><label>Wizard level</label><input type="number" min="0" max="4" step="1" data-collection="units" data-id="${safe(u.id)}" data-field="wizardLevel" value="${safe(u.build?.lowHammerWizard ? 0 : u.wizardLevel)}" ${u.role !== 'wizard' || u.build?.lowHammerWizard ? 'disabled' : ''}></div>
              <div class="field"><label class="inline-check"><input type="checkbox" data-collection="units" data-id="${safe(u.id)}" data-field="named" ${u.named ? 'checked' : ''}> Named character</label></div>
             <div class="field"><label>Magic items</label><textarea data-collection="units" data-id="${safe(u.id)}" data-field="magicItems" placeholder="Equipped items">${safe(u.magicItems)}</textarea></div>
@@ -5398,7 +5403,7 @@
         $('#aftermathDialog').close();
       }
 
-      /* ---------- Muster: edit and retire units (Army tab, aftermath and escalation) ---------- */
+      /* ---------- Muster: edit and retire units (army list, aftermath and escalation) ---------- */
       function musterButton(action, label, unit, style = 'ghost') {
         return `<button type="button" class="button small ${style}" data-muster-action="${action}" data-id="${safe(unit.id)}">${label}</button>`;
       }
@@ -5418,10 +5423,11 @@
         if ($('#aftermathDialog')?.open && aftermathState?.page === 'manage') renderAftermathManage();
       }
       function renderMuster() {
-        const underway = campaignUnderway(), muster = armyMuster(), limit = armyPointsLimit(), points = totalPoints();
+        const underway = campaignUnderway(), muster = editMuster(), limit = armyPointsLimit(), points = totalPoints();
         const rows = data.units.map(unit => musterRow(unit,{ edit:muster !== 'locked' })).join('') || '<div class="empty">No units yet.</div>';
         $('#musterPanel').innerHTML = `${gaugeMarkup('Points fielded',points,limit,'pts')}
-          ${underway && data.units.some(unit => Number(unit.casualties) > 0) ? '<p class="am-does">Casualties last until the end of this campaign. Then every unit recovers.</p>' : ''}${lostPoints() && muster === 'locked' && escalationsLeft() ? `<p class="am-does">Refund at the next escalation: ${lostPoints()} points for lost units.</p>` : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>`;
+          ${underway && data.units.some(unit => Number(unit.casualties) > 0) ? '<p class="am-does">Casualties last until the end of this campaign. Then every unit recovers.</p>' : ''}${lostPoints() && muster === 'locked' && escalationsLeft() ? `<p class="am-does">Refund at the next escalation: ${lostPoints()} points for lost units.</p>` : ''}${muster === 'locked' ? `<p class="am-does">${lockedText()}</p>` : ''}<div class="muster-list">${rows}</div>
+          ${muster === 'manual' && data.lostUnits?.length ? `<h3 class="look-section">Lost units</h3><p class="am-does">Their points come back at the next escalation. If you add one again by hand, clear its refund.</p><div class="muster-list">${data.lostUnits.map((unit,index) => `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}</strong><small>${unit.points} pts</small></span><span class="muster-actions"><button type="button" class="button small" data-clear-refund="${index}">Clear refund</button></span></div>`).join('')}</div>` : ''}`;
       }
       function musterRow(unit, { edit, tag = '' }) {
         return `<div class="muster-row"><span class="muster-name"><strong>${safe(unit.name)}${tag}</strong><small>${unitPoints(unit)} pts · ${safe(displayName(unit.build?.lowHammerWizard ? 'wizard' : unit.build?.category || unit.role))}${Number(unit.casualties) ? ` · ${Number(unit.casualties)} casualt${Number(unit.casualties) === 1 ? 'y' : 'ies'}` : ''}</small></span><span class="muster-actions">
@@ -5441,20 +5447,67 @@
       /* Campaign reset: wipe progress and return each army to how it stood before its first campaign game */
       const PROGRESS_KEYS = ['mordheimExperience','mordheimAdvances','mordheimInjuries','mordheimManualSkills','mordheimSpells','mordheimMissGames','mordheimNextAdvance','mordheimPendingAdvance','mordheimStatus','mordheimStatAdvances'];
       function armySnapshot(rosterData) { return deepCopy({ generalKey:rosterData.campaign.generalKey, units:rosterData.units, scoutingHenchmen:rosterData.scoutingHenchmen, scoutingOrder:rosterData.scoutingOrder }); }
+      function stripProgress(record, keys = PROGRESS_KEYS) { if (record) keys.forEach(key => delete record[key]); }
+      // Takes off a unit everything it picked up in a campaign.
+      function freshUnit(unit, keys) {
+        unit.casualties = 0; unit.injury = 'None';
+        delete unit.renown; delete unit.upgradeUnlocked;
+        (unit.build?.command || []).forEach(command => stripProgress(command,keys));
+        const wizard = unit.build?.lowHammerWizard;
+        if (wizard) { stripProgress(wizard,keys); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
+        return unit;
+      }
+      /* Manual mode: corrects an army that the campaign has locked. `before` is the army as it was, to tell which units were changed. */
+      function manualOffered() { return Boolean(data.manual) || (armyMuster() !== 'escalating' && (armyMuster() === 'locked' || campaignUnderway())); }
+      function startManual() {
+        const start = data.campaignStart;
+        // After an escalation the army has outgrown its starting list, so changes only go there when asked.
+        data.manual = { before:deepCopy(data.units), generalKey:data.campaign.generalKey, start:Boolean(start) && !currentWar()?.escalation?.stage };
+        save(); renderAll();
+      }
+      function endManual(rosterData) {
+        if (!rosterData.manual) return false;
+        if (rosterData.manual.start && rosterData.campaignStart) correctStart(rosterData);
+        delete rosterData.manual;
+        return true;
+      }
+      function endAllManual() {
+        if (!rosterBook.rosters.map(roster => endManual(roster.data)).some(Boolean)) return;
+        save(); renderAll(); toast('Manual mode is off');
+      }
+      // Carries the units changed by hand into the list that a reset goes back to, without what they earned since.
+      function correctStart(rosterData) {
+        const { before, generalKey } = rosterData.manual, start = rosterData.campaignStart;
+        const records = unit => [unit,...(unit?.build?.command || []),unit?.build?.lowHammerWizard];
+        const plain = (unit, original) => {
+          const copy = freshUnit(deepCopy(unit)), from = records(original);
+          delete copy.build?.expanded;
+          records(copy).forEach((record,index) => { if (record) ['mordheimSkills','titles'].forEach(key => { if (from[index]?.[key]) record[key] = deepCopy(from[index][key]); else delete record[key]; }); });
+          return copy;
+        };
+        const list = unit => JSON.stringify(plain(unit)), changed = rosterData.units.filter(unit => { const was = before.find(item => item.id === unit.id); return !was || list(was) !== list(unit); });
+        const removed = before.filter(unit => !rosterData.units.some(item => item.id === unit.id)).map(unit => unit.id);
+        start.units = start.units.filter(unit => !removed.includes(unit.id));
+        changed.forEach(unit => {
+          const at = start.units.findIndex(item => item.id === unit.id);
+          if (at >= 0) start.units[at] = plain(unit,start.units[at]); else start.units.push(plain(unit));
+        });
+        if (rosterData.campaign.generalKey !== generalKey) start.generalKey = rosterData.campaign.generalKey;
+      }
+      document.addEventListener('click', event => {
+        if (event.target.closest('[data-manual-start]')) startManual();
+        else if (event.target.closest('[data-manual-done]')) { endManual(data); save(); renderAll(); toast('Manual mode is off'); }
+        else if (event.target.closest('[data-clear-refund]')) { data.lostUnits.splice(Number(event.target.closest('[data-clear-refund]').dataset.clearRefund),1); save(); renderAll(); }
+      });
+      document.addEventListener('change', event => { if (event.target.id === 'manualStartList' && data.manual) { data.manual.start = event.target.checked; save(); } });
       function resetRosterProgress(rosterData) {
         const start = rosterData.campaignStart;
         const army = deepCopy(start || armySnapshot(rosterData));
         // Skills an army started with are in its starting snapshot. Without one, they can't be told from skills it earned.
         const progress = start ? PROGRESS_KEYS : [...PROGRESS_KEYS,'mordheimSkills'];
-        const strip = record => { if (record) progress.forEach(key => delete record[key]); };
+        const strip = record => stripProgress(record,progress);
         army.scoutingHenchmen = (army.scoutingHenchmen || []).filter(group => !group.mookFor);
-        (army.units || []).forEach(unit => {
-          unit.casualties = 0; unit.injury = 'None';
-          delete unit.renown; delete unit.upgradeUnlocked;
-          (unit.build?.command || []).forEach(strip);
-          const wizard = unit.build?.lowHammerWizard;
-          if (wizard) { strip(wizard); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
-        });
+        (army.units || []).forEach(unit => freshUnit(unit,progress));
         army.scoutingHenchmen.forEach(strip);
         const campaign = { ...rosterData.campaign, generalKey:army.generalKey ?? rosterData.campaign.generalKey };
         const reset = normalizeRosterData({ campaign, builder:{ ...rosterData.builder, pending:null }, units:army.units || [], scoutingHenchmen:army.scoutingHenchmen || [], scoutingOrder:army.scoutingOrder || [], vault:[], battles:[] });
@@ -6995,6 +7048,7 @@
         $$('.panel').forEach(panel => { panel.hidden = panel.id !== `panel-${name}`; });
         $('#armyHead').hidden = !opened;
         renderArmyHead(); renderArmyTiles();
+        if (name === 'map') endAllManual();
       }
       function updateField(el) {
         const { scope, collection, field, id } = el.dataset;
@@ -7688,7 +7742,7 @@
       }
       function generalOptions(army) { return armyHeroes(army).map(hero => `<option value="${safe(hero.value)}">${safe(hero.label)}</option>`).join(''); }
       // Regicide, Forbidden Ritual and Plant the Flag turn on who the general is, so it can't change while a campaign is fought unless the general is lost.
-      function generalLocked(rosterId) { const campaign = armyChallenge(rosterId); return Boolean(campaign?.ambitions && armyGeneral(rosterById(rosterId).data)); }
+      function generalLocked(rosterId) { const campaign = armyChallenge(rosterId); return Boolean(campaign?.ambitions && !rosterById(rosterId).data.manual && armyGeneral(rosterById(rosterId).data)); }
       function generalPrompt(rosterIds) {
         return rosterIds.map(rosterById).filter(roster => roster && !armyGeneral(roster.data)).map(roster => armyHeroes(roster.data).length
           ? `<div class="warn-box general-prompt"><span>${safe(roster.name)} needs a general.</span><button type="button" class="button small" data-name-general="${safe(roster.id)}">Name a general</button></div>`
@@ -7722,7 +7776,7 @@
         const armies = rosterBook.rosters.length === 1 && isBlankArmy(rosterBook.rosters[0]) ? [] : rosterBook.rosters;
         root.innerHTML = `${armies.map(roster => {
           const general = armyGeneral(roster.data), units = roster.data.units.length, status = armyStatus(roster);
-          return `<button type="button" class="army-tile" data-open-army="${safe(roster.id)}" style="--side:${sideColour(roster.id)}"><span class="banner">${crest(roster.id,'big')}</span><span class="body"><strong>${safe(roster.name)}</strong><span>${safe(roster.data.campaign.faction || 'No faction yet')}</span><span>${armyTotal(roster).toLocaleString()} / ${armyPointsLimit(roster.id).toLocaleString()} pts · ${units} unit${units === 1 ? '' : 's'}</span>${general ? `<span>General: ${safe(general.label)}</span>` : '<span class="lacks">No general yet</span>'}${status ? `<span>${safe(status)}</span>` : ''}</span></button>`;
+          return `<button type="button" class="army-tile" data-open-army="${safe(roster.id)}" style="--side:${sideColour(roster.id)}"><span class="banner">${crest(roster.id,'big')}</span><span class="body"><strong>${safe(roster.name)}</strong><span>${safe(roster.data.campaign.faction || 'No faction yet')}</span><span>${armyTotal(roster).toLocaleString()} / ${armyPointsLimit(roster.id).toLocaleString()} pts · ${units} unit${units === 1 ? '' : 's'}</span>${general ? `<span>General: ${safe(general.label)}</span>` : '<span class="lacks">No general yet</span>'}${status ? `<span>${safe(status)}</span>` : ''}${roster.data.manual ? '<span class="lacks">Manual mode is on</span>' : ''}</span></button>`;
         }).join('')}<button type="button" class="army-tile muster" id="musterArmy"><svg aria-hidden="true"><use href="#i-plus"/></svg><strong>Muster New Army</strong></button>`;
       }
       function renderArmyHead() {
@@ -7733,7 +7787,9 @@
           <div class="who"><button type="button" class="crest-button" data-army-look title="Change icon and colour" aria-label="Change icon and colour">${crest(roster.id)}</button><div><h2>${safe(roster.name)}</h2><small>${armyTotal(roster).toLocaleString()} / ${armyPointsLimit(roster.id).toLocaleString()} pts</small></div></div>
           <div class="field"><label for="armyGeneral">General</label><select id="armyGeneral"${locked || !heroes.length ? ' disabled' : ''}${locked ? ' title="The general can\'t change during a campaign"' : ''}>${general ? '' : `<option value="">${heroes.length ? 'Choose a general…' : 'Add a champion or Wizard first'}</option>`}${heroes.map(hero => `<option value="${safe(hero.value)}"${hero === general || hero.value === general?.value ? ' selected' : ''}>${safe(hero.label)}</option>`).join('')}</select></div>
           <div class="segmented" role="group" aria-label="Army view">${[['army','Army list'],['scouting','Warband']].map(([tab,label]) => `<button type="button" data-open-tab="${tab}" aria-pressed="${tab === view}">${label}</button>`).join('')}</div>
-          <div class="head-tools"><button class="icon-button" data-army-look type="button" title="Icon and colour" aria-label="Icon and colour"><svg><use href="#h-banner"/></svg></button><button class="icon-button" id="exportButton" type="button" title="Export backup" aria-label="Export backup"><svg><use href="#i-download"/></svg></button><button class="icon-button" id="printButton" type="button" title="Print" aria-label="Print"><svg><use href="#i-print"/></svg></button></div>`;
+          ${!data.manual && manualOffered() ? '<button type="button" class="button small" data-manual-start title="Change this army by hand during a campaign">Manual mode</button>' : ''}
+          <div class="head-tools"><button class="icon-button" data-army-look type="button" title="Icon and colour" aria-label="Icon and colour"><svg><use href="#h-banner"/></svg></button><button class="icon-button" id="exportButton" type="button" title="Export backup" aria-label="Export backup"><svg><use href="#i-download"/></svg></button><button class="icon-button" id="printButton" type="button" title="Print" aria-label="Print"><svg><use href="#i-print"/></svg></button></div>
+          ${data.manual ? `<div class="manual-bar"><span><strong>Manual mode.</strong> Everything about this army can be changed. It ends when you go back to the map.</span>${data.campaignStart ? `<label class="inline-check" title="The list this army goes back to when the campaign is reset, deleted or replaced"><input type="checkbox" id="manualStartList"${data.manual.start ? ' checked' : ''}> Also change its starting list</label>` : ''}<button type="button" class="button primary small" data-manual-done>Done</button></div>` : ''}`;
         root.style.setProperty('--side',sideColour(roster.id));
         // Saving happens on every keystroke, so only redraw when something shown here has changed.
         if (root.dataset.shown === markup) return;
@@ -7894,6 +7950,7 @@
       new MutationObserver(() => { if (document.querySelector('input[type="number"][data-stepper]:not([data-enhanced]), select[data-segmented]:not([data-enhanced])')) enhanceControls(); }).observe(document.body, { childList:true, subtree:true });
       populateFields();
       try { const savedTab = sessionStorage.getItem('low-hammer-tab'); if (savedTab && $(`#panel-${savedTab}`)) setTab(savedTab); } catch (_) {}
+      if (!$('#panel-map').hidden) endAllManual();
       document.addEventListener('keydown', event => {
         if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]')) return;
         if (event.target.closest('input, select, textarea, [contenteditable]')) return;
