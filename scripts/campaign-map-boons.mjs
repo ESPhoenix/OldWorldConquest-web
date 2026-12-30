@@ -7,9 +7,9 @@
  */
 
 export const BOONS = {
-  rare:    { label:'Rare slot',              icon:'h-keep',   slot:'rare',    short:'+1 Rare unit',             effect:'Recruit one extra Rare unit.' },
-  special: { label:'Special slot',           icon:'h-tent',   slot:'special', short:'+1 Special unit',          effect:'Recruit one extra Special unit.' },
-  arms:    { label:'Magic weapon or armour', icon:'h-anvil',  item:'arms',    short:'+1 magic weapon or armour', effect:'Give one unit a magic weapon or magic armour.', types:['weapon','armor','armor-mages','weapon-runes','ranged-weapon-runes','armor-runes'] },
+  rare:    { label:'Rare slot',              icon:'b-dragon', slot:'rare',    short:'+1 Rare unit',             effect:'Recruit one extra Rare unit.' },
+  special: { label:'Special slot',           icon:'b-star',   slot:'special', short:'+1 Special unit',          effect:'Recruit one extra Special unit.' },
+  arms:    { label:'Magic weapon or armour', icon:'b-arms',   item:'arms',    short:'+1 magic weapon or armour', effect:'Give one unit a magic weapon or magic armour.', types:['weapon','armor','armor-mages','weapon-runes','ranged-weapon-runes','armor-runes'] },
   arcane:  { label:'Enchanted or arcane item', icon:'h-tower', item:'arcane', short:'+1 enchanted or arcane item', effect:'Give one unit an enchanted item, arcane item or talisman.', types:['enchanted-item','arcane-item','talisman','talismanic-runes','engineering-runes','incantation-scroll'] },
   banner:  { label:'Magic banner',           icon:'h-banner', item:'banner',  short:'+1 magic banner',          effect:'Give one unit a magic banner.', types:['banner','banner-runes','daemonic-icon-common','daemonic-icon-khorne','daemonic-icon-nurgle','daemonic-icon-slaanesh','daemonic-icon-tzeentch'] },
 };

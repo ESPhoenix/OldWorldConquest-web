@@ -80,7 +80,7 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 | Enchanted or arcane item | One enchanted item, arcane item or talisman |
 | Magic banner | One banner |
 
-Runes count as the item they are carved on, however many there are. Points for units and items still count towards the limit. Magic items in a starting army aren't affected. Edit boons and lore in `scripts/campaign-map-boons.mjs`, then run `npm run maps`.
+Runes count as the item they are carved on, however many there are. Points for units and items still count towards the limit. Magic items in a starting army aren't affected. The map shows each region's boon in a circle by its name: a star for a Special slot, a dragon for a Rare slot, a sword and shield for a weapon or armour, a tower for an enchanted or arcane item and a banner for a magic banner. Edit boons and lore in `scripts/campaign-map-boons.mjs`, then run `npm run maps`.
 
 **Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Injuries and casualties stay.
 - **Nobody recuperates between the battles of a campaign.** Casualties add up until the campaign for that region is over and its last aftermath is done. Then every unit of both armies recovers all its casualties and injuries. A unit that was killed or lost all its models is gone for good, and its points come back at the next escalation. Nothing is refunded after the second escalation. Heroes keep their Mordheim injuries.
@@ -127,7 +127,7 @@ The Map tab comes first, and the war is run from it: starting regions, challenge
 - Scenarios are in `Mord-World/Old_World_Rulebook_Scenarios.json` and `Mord-World/Old_World_Arcane_Scenarios.json`, and their maps in `Mord-World/Old_World_Deployment_Maps.json`.
 - **Before each Mordheim battle, round up some mooks.** The app rolls random henchmen for both warbands until each is worth the same number of gold crowns. Heroes who miss the battle aren't counted. "Send them home" clears every henchman from both warbands.
 - **Campaigns run side by side.** Each army fights one at a time, and each region hosts one at a time.
-- Arrows show each army's march to its first battle in a region, in the army's colour. From there both armies share one thin ink trail from battle to battle. The next leg moves, and an army's arrow turns dotted if it loses the campaign. The arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours.
+- Arrows show each army's march to its first battle in a region, in the army's colour. From there both armies share one thin ink trail from battle to battle. The next leg moves, and an army's arrow turns dotted if it loses the campaign. The arrowhead is green on the way to a Mordheim skirmish and red on the way to an Old World battle. Crossed swords mark past battles, ringed in the same two colours. Once a campaign is finished, its arrows and marks turn thin and faint, and selecting its region brings them forward.
 - **Whoever has the most campaign points when the campaign ends holds the region.** Level scores leave it as it was. See Winning a region.
 - **Mordheim battles are fought at a location inside the region.** Each location type (woodland, city, tomb, ...) hosts certain scenarios, so a drawn scenario goes to a location that suits it.
 

@@ -105,6 +105,9 @@ function tracer({ grid, columns, rows }) {
   };
 }
 
+/* Radius of the circle around a boon's icon; the Map tab draws it at the same size. */
+const BADGE = 17;
+
 /* Chamfer distance from each cell to the nearest cell for which `blocked` holds. */
 function distanceField({ grid, columns, rows },blocked,edgeBlocks = true) {
   const distance = new Float32Array(grid.length);
@@ -175,10 +178,21 @@ function buildMap(map, outline) {
       if (cell.room < 13 || labelGap(cell.x,cell.y) < 12 || placed.some(item => Math.hypot(item.x - cell.x,item.y - cell.y) < 30) || decor.some(([x,y]) => Math.hypot(x - cell.x,y - cell.y) < 24)) continue;
       decor.push([Math.round(cell.x),Math.round(cell.y)]);
     }
+    // The boon's badge sits by the name, above it if there's room, and clear of the holder's name below it, locations and battlefields.
+    let badge = cells[0], badgeScore = -Infinity;
+    for (const cell of cells) {
+      const dx = Math.max(0,Math.abs(cell.x - label.x) - (cell.y > label.y - halfHeight ? Math.max(halfWidth,54) : halfWidth)), dy = Math.max(0,label.y - halfHeight - cell.y,cell.y - label.y - halfHeight - 14), gap = Math.hypot(dx,dy);
+      const short = (distance,wanted) => Math.max(0,wanted - distance);
+      const score = -short(gap,BADGE + 3) * 6 - short(cell.room,BADGE + 4) * 5
+        - placed.reduce((sum,item) => sum + short(Math.hypot(item.x - cell.x,item.y - cell.y),BADGE + 14),0) * 12
+        - decor.reduce((sum,[x,y],position) => sum + short(Math.hypot(x - cell.x,y - cell.y),BADGE + 13) * (position < 6 ? 3 : 1),0)
+        - Math.max(0,gap - BADGE - 3) - Math.abs(cell.x - label.x) * 0.25 - (cell.y > label.y ? 12 : 0);
+      if (score > badgeScore) { badgeScore = score; badge = cell; }
+    }
     return {
       id:region.id, name:region.name, prose:prose(region), terrain:region.terrain, blurb:region.blurb, boon:REGION_BOONS[map.id]?.[region.id]?.[0], boonLore:REGION_BOONS[map.id]?.[region.id]?.[1], path:trace(index),
       neighbours:[...shared[index]].filter(([,length]) => length * CELL >= 16).map(([other]) => map.regions[other].id),
-      label:{ x:Math.round(label.x), y:Math.round(label.y), lines },
+      label:{ x:Math.round(label.x), y:Math.round(label.y), lines }, badge:[Math.round(badge.x),Math.round(badge.y)],
       locations:placed.sort((a,b) => a.position - b.position).map(({ position, type, name, x, y }) => ({ id:`${region.id}-${position + 1}`, type, name, x:Math.round(x), y:Math.round(y) })),
       decor,
     };
