@@ -12,3 +12,8 @@ The dragon icon for the Rare slot boon is from **Font Awesome Free** by Fonticon
 
 - Source: <https://github.com/FortAwesome/Font-Awesome>
 - License: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+
+The army icons are from **Game-icons.net**, by Lorc, Delapouite, Skoll, Carl Olsen, Faithtoken and other contributors:
+
+- Source: <https://game-icons.net>
+- License: [Creative Commons Attribution 3.0 Unported (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/)
