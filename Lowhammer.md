@@ -126,7 +126,19 @@ This replaces Conquest's unit experience. Units gain experience in the aftermath
 
 - **A unit can't take the same result twice**, a rule it already has, or a characteristic that is already 10. Move the roll up or down by 1 until it reaches an advance the unit can take. A unit with only one of Impetuous and Furious Charge can keep a 3 or move.
 - Characteristics go up for riders and crew, not their mounts. Detachments don't share their parent unit's advances.
-- **The unit's champion gets the characteristics too, in both games.** They stack with the champion's Mordheim advances and injuries. The special rules only apply in Old World battles.
+- **The unit's champion gets the characteristics too, in both games.** They stack with the champion's Mordheim advances and injuries. Each special rule becomes a Mordheim one there, for the champion only:
+
+| Old World rule | In Mordheim | Effect |
+|---|---|---|
+| Frenzy | Frenzy | Must charge, and doubles its Attacks in close combat |
+| Impetuous | Impetuous | Must charge unless it passes a Leadership test |
+| Furious Charge | Unstoppable Charge | +1 Weapon Skill when charging |
+| Hatred (all enemies) | Unlimited Hatred | Hates every enemy |
+| Stubborn | Stubborn | Re-rolls failed Leadership tests |
+| Veteran | Grizzled Veteran | Immune to all psychology |
+| Unbreakable | Immune to Psychology | Not affected by psychology, and never leaves combat |
+
+- A champion can't learn a Mordheim skill that its unit's advances already give it.
 - **Nothing raises a champion or level 0 Wizard above its racial maximum**, in either game. One that starts above it stays as it is. A Mordheim advance that would go over gives the other characteristic instead or, if both are at their maximum, a choice of any other. The maximums, and which one each model uses, are in `Mord-World/racial-maximums.json`. Kroxigors, trolls and other models without a published maximum only have the limit of 10.
 
 ## Winning a region

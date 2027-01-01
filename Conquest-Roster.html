@@ -5204,7 +5204,11 @@
         };
       }
       function heroSkillOptions(kind, id, commandIndex) {
-        const access = heroSkillAccess(kind,id,commandIndex), acquired = scoutingSelectedSkills(scoutingExperienceRecord(kind,id,commandIndex));
+        const access = heroSkillAccess(kind,id,commandIndex), acquired = [
+          ...scoutingSelectedSkills(scoutingExperienceRecord(kind,id,commandIndex)),
+          // A skill the hero already has from its unit's Old World advances.
+          ...mordheimAdvanceRules(isHeroKind(kind) ? data.units.find(item => item.id === id) : null).map(rule => rule.skillId)
+        ];
         return Object.entries(scoutingSkillMap?.skills || {}).filter(([skillId,skill]) => !acquired.includes(skillId) && (skill.warbands ? skill.warbands.some(list => access.warbands.includes(list)) : access.categories.includes(skill.category)));
       }
       /* A wizard may learn another spell from its lore instead of a skill. */
@@ -5272,6 +5276,17 @@
         return bonuses;
       }
       function unitAdvanceRules(unit) { return (unit?.owAdvances || []).flatMap(advance => advance.rules || []); }
+      // What each special rule becomes for the unit's champion in Mordheim. skillId marks one that is also a skill heroes can learn.
+      const MORDHEIM_ADVANCE_RULES = {
+        'Frenzy':{ name:'Frenzy', description:'Must charge if an enemy is within charge range. Doubles its Attacks in close combat and ignores other psychology while an enemy is in charge range. Ends for the battle once it is knocked down or stunned.' },
+        'Impetuous':{ name:'Impetuous', description:'If it isn’t in combat, must charge a standing enemy within range unless it passes a Leadership test.' },
+        'Furious Charge':{ name:'Unstoppable Charge', skillId:'unstoppable-charge', description:'+1 Weapon Skill when charging.' },
+        'Hatred (all enemies)':{ name:'Unlimited Hatred', skillId:'unlimited-hatred', description:'Hates every enemy: re-rolls missed attacks in the first turn of each close combat.' },
+        'Stubborn':{ name:'Stubborn', description:'May re-roll any failed Leadership test. The second result stands.' },
+        'Veteran':{ name:'Grizzled Veteran', skillId:'grizzled-veteran', description:'Immune to all psychology.' },
+        'Unbreakable':{ name:'Immune to Psychology', description:'Not affected by psychology, and never leaves combat.' }
+      };
+      function mordheimAdvanceRules(unit) { return unitAdvanceRules(unit).map(rule => ({ ...MORDHEIM_ADVANCE_RULES[rule], from:rule, section:'Unit advance' })).filter(rule => rule.name); }
       // The rows of a unit's own profile that a characteristic advance raises: riders and crew rather than mounts, and a chariot's Toughness.
       function advancingRows(build, key) {
         const mounts = (build?.mounts || []).filter(mount => mount.active).flatMap(mount => statsForName(mount.name_en)).map(row => row.Name);
@@ -6230,9 +6245,13 @@
         if (!rules?.length) return '';
         return `<div class="scout-rule-group"><h4>${safe(title)}</h4><div class="scout-rules">${rules.map(rule => `<div class="scout-rule"><strong>${safe(rule.name)}</strong>${rule.description ? ` — ${safe(rule.description)}` : ''}</div>`).join('')}</div></div>`;
       }
-      /* What a hero's skills and injuries do in Mordheim. Their Old World adaptations belong to the Old World battle cards. */
-      function mordheimHeroRules(record) {
+      function scoutingAdvanceRuleGroup(unit) {
+        return scoutingRuleGroup('Rules from Old World unit advances',mordheimAdvanceRules(unit).map(rule => rule.from === rule.name ? rule : { ...rule, description:`${rule.description} Mordheim’s version of ${rule.from}.` }));
+      }
+      /* What a hero's unit advances, skills and injuries do in Mordheim. Their Old World adaptations belong to the Old World battle cards. */
+      function mordheimHeroRules(record, unit) {
         return [
+          ...mordheimAdvanceRules(unit).filter(rule => !rule.skillId || !scoutingSelectedSkills(record).includes(rule.skillId)),
           ...scoutingSelectedSkills(record).map(skillId => ({ name:skillName(skillId), description:scoutingSkillEntry(skillId).effect, section:'Skill' })),
           ...(record?.mordheimManualSkills || []).map(name => ({ name, description:'', section:'Skill' })),
           ...(record?.mordheimInjuries || []).filter(injury => injury.rule).map(injury => ({ name:injury.name, description:injury.effect, section:'Injury' }))
@@ -6249,7 +6268,7 @@
           const profileRules = [
             ...(profile?.modelSpecialRules || []).map(rule => ({ ...rule, section:'Model' })),
             ...(profile?.warbandSpecialRules || []).map(rule => ({ ...rule, section:'Warband' })),
-            ...mordheimHeroRules(command)
+            ...mordheimHeroRules(command,unit)
           ];
           participants.push({
             unavailable:heroUnavailableReason(command),
@@ -6280,7 +6299,7 @@
             type:'Hero', source:unit.name || 'Wizard', equivalent:model, warband:'Level-0 wizard', profile:null,
             stats:row ? Object.fromEntries(['M','WS','BS','S','T','W','I','A','Ld'].map(key => [key,applyStatDelta((row._base || row)[key],heroStatModifiers(wizard,{ inMordheim:true, unit })[key] || 0,maximum?.[key])])) : null,
             equipment:'', equipmentRows:scoutingLoadoutFor(unit.build,unit), mappingNote:'', wizardUnit:unit,
-            rules:mordheimHeroRules(wizard)
+            rules:mordheimHeroRules(wizard,unit)
           });
         });
         (data.scoutingHenchmen || []).forEach(group => {
@@ -7163,7 +7182,7 @@
         const costParts = [cost.hireCost && `Hire: ${scoutingFormatCost({ ...cost.hireCost, count:1 })}`, cost.equipmentCost.count && `Mapped equipment: ${scoutingFormatCost(cost.equipmentCost)}`].filter(Boolean);
         if (cost.mordheimLoadoutCost?.count) costParts.push(`Mordheim loadout: ${scoutingFormatCost(cost.mordheimLoadoutCost)}`);
           const costMarkup = cost.combined.count ? `<p class="scout-cost-value">${costParts.join(' · ')} · Hero total: ${safe(scoutingFormatCost(cost.combined))}</p>` : '';
-          const rulesMarkup = profile ? `${scoutingRuleGroup('Model special rules',profile.modelSpecialRules)}${scoutingRuleGroup(`${profile.warband} warband rules`,profile.warbandSpecialRules)}` : '';
+          const rulesMarkup = scoutingAdvanceRuleGroup(unit) + (profile ? `${scoutingRuleGroup('Model special rules',profile.modelSpecialRules)}${scoutingRuleGroup(`${profile.warband} warband rules`,profile.warbandSpecialRules)}` : '');
           const sourceMarkup = profile?.sourceUrl ? `<p class="scout-intro" style="margin-top:.65rem"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:var(--gold)">Mordheimer source ↗</a></p>` : '';
           return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><div class="scout-card-name-row"><span class="scout-drag-grip" data-drag-handle draggable="true" title="Drag to reorder" aria-label="Drag to reorder">⠿</span><h3 data-scouting-hero-display>${safe(displayHeroName)}</h3><span class="scout-type-tag hero">Hero</span></div><p class="scout-card-source">${customName.trim() ? `${safe(equivalent)} · ` : ''}${safe(championLabel)}, ${safe(orderUnitName)}</p></div><span class="scout-cost-badge" title="${safe(costBadgeTitle)}" aria-label="Hero cost ${safe(costBadgeTitle)}">${safe(scoutingCostBadge(cost.combined))}<small>gc</small></span></div>${heroXpMeter(command)}<div class="hero-chips">${heroConditionChips(command)}</div><label class="scout-hero-name-field">Name<input type="text" maxlength="80" value="${safe(customName)}" placeholder="Unnamed" aria-label="Custom name for ${safe(equivalent)}" data-scouting-hero-name data-unit-id="${safe(unit.id)}" data-command-index="${commandIndex}"></label><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(equipmentRows))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(displayHeroName)}">View details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>${safe(championLabel)} of ${safe(orderUnitName)}</strong> → ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${costMarkup}${statsMarkup}${scoutingLoadoutMarkup(unit.build,unit)}${match?.mapping?.mappingNote ? `<p class="scout-note">Closest match: ${safe(match.mapping.mappingNote)}.</p>` : ''}${rulesMarkup || (profile ? '<p class="scout-intro" style="margin-top:.65rem">No additional special rules are listed for this model or warband.</p>' : '')}${sourceMarkup}</div></template></article>` };
         });
@@ -7187,7 +7206,7 @@
           const wizardCost = lowHammerWizardCost;
           const costLabel = wizardCost?.combined?.count ? scoutingFormatCost(wizardCost.combined) : 'Cost unavailable';
           const cardKey = `hero-${lowHammerWizardUnit.id}-lowhammer-wizard`;
-          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><h3>${safe(equivalent)}</h3><p>Level-0 wizard · ${safe(lowHammerWizardUnit.name)}</p></div><span class="scout-cost-badge" title="${safe(costLabel)}" aria-label="Wizard hire and equipment cost ${safe(costLabel)}">${safe(wizardCost?.combined ? scoutingCostBadge(wizardCost.combined) : '—')}<small>gc</small></span></div>${heroXpMeter(lowHammerWizard)}<div class="hero-chips">${heroConditionChips(lowHammerWizard)}</div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(scoutingLoadoutFor(lowHammerWizardUnit.build,lowHammerWizardUnit)))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(equivalent)}">Wizard details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>Mordheim wizard proxy:</strong> ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${statsMarkup}<p class="scout-note">${lowHammerWizardProxy?.note ? `${safe(lowHammerWizardProxy.note)} ` : ''}Bound spell level 0 · prepared scrolls: ${(lowHammerWizard.scrolls || []).filter(Boolean).map(spell => safe(spellLabel(spell))).join(', ') || 'none'} · one scroll per turn · dispel 12″ at +0.</p>${scoutingLoadoutMarkup(lowHammerWizardUnit.build,lowHammerWizardUnit)}${profile?.sourceUrl ? `<p class="scout-intro"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:var(--gold)">Mordheimer source ↗</a></p>` : ''}</div></template></article>` };
+          return { key:cardKey, markup:`<article class="scout-hero-card scout-unit-card" data-order-type="scout" data-order-key="${safe(cardKey)}" draggable="true"><div class="scout-card-top"><div class="scout-card-title"><h3>${safe(equivalent)}</h3><p>Level-0 wizard · ${safe(lowHammerWizardUnit.name)}</p></div><span class="scout-cost-badge" title="${safe(costLabel)}" aria-label="Wizard hire and equipment cost ${safe(costLabel)}">${safe(wizardCost?.combined ? scoutingCostBadge(wizardCost.combined) : '—')}<small>gc</small></span></div>${heroXpMeter(lowHammerWizard)}<div class="hero-chips">${heroConditionChips(lowHammerWizard)}</div><div class="scout-card-equipment"><span>Equipment</span><strong>${safe(scoutingEquipmentSummary(scoutingLoadoutFor(lowHammerWizardUnit.build,lowHammerWizardUnit)))}</strong></div><button class="scout-details-button" type="button" data-open-scouting-details data-scout-card="${safe(cardKey)}" data-scouting-title="${safe(equivalent)}">Wizard details</button><template data-scout-details><div class="scout-card-detail-content"><p class="scout-equivalent"><strong>Mordheim wizard proxy:</strong> ${safe(equivalent)}${profile?.warband ? ` · ${safe(profile.warband)}` : ''}</p>${statsMarkup}<p class="scout-note">${lowHammerWizardProxy?.note ? `${safe(lowHammerWizardProxy.note)} ` : ''}Bound spell level 0 · prepared scrolls: ${(lowHammerWizard.scrolls || []).filter(Boolean).map(spell => safe(spellLabel(spell))).join(', ') || 'none'} · one scroll per turn · dispel 12″ at +0.</p>${scoutingLoadoutMarkup(lowHammerWizardUnit.build,lowHammerWizardUnit)}${scoutingAdvanceRuleGroup(lowHammerWizardUnit)}${profile?.sourceUrl ? `<p class="scout-intro"><a href="${safe(profile.sourceUrl)}" target="_blank" rel="noreferrer" style="color:var(--gold)">Mordheimer source ↗</a></p>` : ''}</div></template></article>` };
         })() : null;
         const scoutCards = [...heroMarkup,...(lowHammerWizardMarkup ? [lowHammerWizardMarkup] : []),...henchmanMarkup];
         const savedScoutOrder = new Map((Array.isArray(data.scoutingOrder) ? data.scoutingOrder : []).map((key,index) => [key,index]));
