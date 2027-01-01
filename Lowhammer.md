@@ -57,6 +57,7 @@ This replaces Conquest's progression, along with its gold and its domain of stro
 - the map
 - every army's starting strength: 500, 750 or 1,000 points
 - campaign special rules: still to be decided
+- the experience Old World units need for each of their four advances: 4, 8, 12 and 16 by default
 - the extra points at each escalation: 250, 300, 400 or 500
 - how many claimed provinces bring on each escalation
 
@@ -91,10 +92,42 @@ One campaign runs at a time. Starting a new one returns the armies that fought i
 
 Runes count as the item they are carved on, however many there are. Points for units and items still count towards the limit. Magic items in a starting army aren't affected. The map shows each region's boon in a circle by its name: a star for a Special slot, a dragon for a Rare slot, a sword and shield for a weapon or armour, a tower for an enchanted or arcane item and a banner for a magic banner. Edit boons and lore in `scripts/campaign-map-boons.mjs`, then run `npm run maps`.
 
-**Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Injuries and casualties stay.
+**Gone from Conquest's progression:** army sizes and their unit limits, free hiring and upgrades between battles, renown, veteran ranks and veteran abilities. Unit experience works differently now: see Old World unit advances. Injuries and casualties stay.
 - **Nobody recuperates between the battles of a campaign.** Casualties add up until the campaign for that region is over and its last aftermath is done. Then every unit of both armies recovers all its casualties and injuries. A unit that was killed or lost all its models is gone for good, and its points come back at the next escalation. Nothing is refunded after the second escalation. Heroes keep their Mordheim injuries.
 - **Quests** are replaced by secret ambitions. See below.
 - Mordheim gold crowns are only a model's price, used to match two warbands' values.
+
+## Old World unit advances
+This replaces Conquest's unit experience. Units gain experience in the aftermath of each Old World battle:
+
+| The unit | Experience |
+|---|---|
+| Took part and survived the battle | +1 |
+| Captured a banner | +1 |
+| Panicked a unit with a ranged attack | +1 |
+| Completed an objective | +1 |
+
+- Each counts once per battle. Survival is worked out from the losses entered. A unit that was destroyed but isn't lost for good still keeps what else it earned.
+- A unit advances at 4, 8, 12 and 16 experience, or at the numbers set for the campaign. Roll 2D6 in the aftermath, or later from the unit's details:
+
+| 2D6 | Advance |
+|---|---|
+| 2 | Frenzy |
+| 3 | Impetuous and Furious Charge |
+| 4 | Hatred (all enemies) |
+| 5 | +1 Strength |
+| 6 | +1 Weapon Skill or Ballistic Skill |
+| 7 | +1 Leadership |
+| 8 | +1 Initiative |
+| 9 | +1 Toughness |
+| 10 | Stubborn |
+| 11 | Veteran |
+| 12 | Unbreakable |
+
+- **A unit can't take the same result twice**, a rule it already has, or a characteristic that is already 10. Move the roll up or down by 1 until it reaches an advance the unit can take. A unit with only one of Impetuous and Furious Charge can keep a 3 or move.
+- Characteristics go up for riders and crew, not their mounts. Detachments don't share their parent unit's advances.
+- **The unit's champion gets the characteristics too, in both games.** They stack with the champion's Mordheim advances and injuries. The special rules only apply in Old World battles.
+- **Nothing raises a champion or level 0 Wizard above its racial maximum**, in either game. One that starts above it stays as it is. A Mordheim advance that would go over gives the other characteristic instead or, if both are at their maximum, a choice of any other. The maximums, and which one each model uses, are in `Mord-World/racial-maximums.json`. Kroxigors, trolls and other models without a published maximum only have the limit of 10.
 
 ## Winning a region
 A campaign for a region is scored in campaign points.

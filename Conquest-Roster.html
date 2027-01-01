@@ -476,6 +476,7 @@
     .campaign-rule button { padding: 0; border: 0; color: #f0a08f; background: transparent; font-weight: 700; }
     .rule-list { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 0; }
     .rule-link { padding: .28rem .6rem; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--text-2); background: transparent; font: 500 .74rem var(--ui); text-align: left; transition: all .15s; }
+    .rule-link.earned, .badge.earned { border-color: #c9a45c66; color: var(--gold); background: var(--gold-soft); }
     .rule-link:hover { border-color: var(--gold); color: var(--gold); }
     .rule-page { margin-left: .25rem; color: var(--muted); font-size: .65rem; }
     .spell-lore { color: var(--text-2); }
@@ -573,6 +574,7 @@
     .scout-xp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
     .scout-xp-head h4 { margin: 0; color: var(--text); font: 600 .74rem var(--ui); letter-spacing: .1em; text-transform: uppercase; }
     .scout-xp-boxes { display: grid; grid-template-columns: repeat(12, minmax(1.2rem, 1fr)); gap: .22rem; margin-top: .65rem; }
+    .scout-xp-boxes.unit-xp-boxes { grid-template-columns: repeat(auto-fill, 2.2rem); }
     .scout-xp-box { min-width: 0; aspect-ratio: 1.15; padding: 0; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--muted); background: var(--surface-2); font: 700 .56rem var(--ui); transition: all .12s; }
     .scout-xp-box:hover { border-color: var(--gold); color: var(--text); }
     .scout-xp-box.earned { border-color: var(--accent); color: #fff; background: var(--accent); }
@@ -779,11 +781,14 @@
     .am-check strong { color: var(--text); font: 600 .86rem var(--display); }
     .am-check small { color: var(--muted); font-size: .7rem; }
     .am-check.small { font-size: .74rem; }
+    .am-feats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; align-items: center; padding-top: .5rem; border-top: 1px solid var(--line); }
+    .am-feats > span { color: var(--muted); font: 600 .66rem var(--ui); }
     .am-section { margin-bottom: 1.1rem; }
     .am-section h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .5rem; color: var(--muted); font: 700 .66rem var(--ui); letter-spacing: .12em; text-transform: uppercase; }
     .am-alert { padding: .8rem; border: 1px solid #b3362b88; border-radius: var(--radius-sm); background: var(--accent-soft); }
     .am-lines { display: grid; gap: .25rem; }
     .am-lines span { display: flex; justify-content: space-between; padding: .35rem .1rem; border-bottom: 1px solid var(--line); color: var(--text-2); font-size: .82rem; }
+    .am-lines small { color: var(--muted); }
     .am-lines b { color: var(--gold); }
     .am-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .45rem; }
     .am-row select { width: auto; min-width: 12rem; }
@@ -1531,7 +1536,7 @@
   </dialog>
   <dialog class="app-dialog post-game-dialog" data-game="O" id="aftermathDialog" aria-labelledby="aftermathTitle">
     <div class="app-dialog-head"><h2 id="aftermathTitle">Aftermath</h2><div class="dialog-head-tools"><button type="button" class="dice-toggle" data-dice-mode-toggle aria-pressed="false"><svg width="14" height="14" aria-hidden="true"><use href="#i-dice"/></svg><span data-dice-mode-label>Auto dice</span></button><button class="dialog-close" type="button" data-close-aftermath aria-label="Close">×</button></div></div>
-    <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Injuries</span><span data-aftermath-page="manage">Units</span></nav>
+    <nav class="am-steps" aria-label="Aftermath steps"><span data-aftermath-page="battle">Battle</span><span data-aftermath-page="results">Results</span><span data-aftermath-page="manage">Units</span></nav>
     <div class="app-dialog-body" id="aftermathBody"></div>
     <div class="app-dialog-actions">
       <button class="button ghost" type="button" id="aftermathUndo">Undo</button>
@@ -1822,7 +1827,7 @@
       let warBook = loadWarBook(), campaignMaps = null, campaignMapsError = '', warSelection = { regionId:null, siteId:null }, warPick = null, warParties = {}, warJoining = false, warView = 'battle';
       let skirmishScenarios = null, skirmishError = '';
       let armyManifest = null, armyCatalog = null, armyRules = null, magicCatalog = null, spellCatalog = null, rulesIndexCatalog = null;
-      let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, warbandSkills = null, scoutingLoadError = '', scoutingLoadPromise = null;
+      let scoutingCatalog = null, scoutingAssignments = null, scoutingEquipmentMap = null, scoutingSkillMap = null, scoutingSkillAccess = null, warbandSkills = null, racialMaximums = null, scoutingLoadError = '', scoutingLoadPromise = null;
       let lowHammerWizardMappings = null;
       let oldWorldSpells = null;
       fetch(new URL('Mord-World/old-world-spells.json',window.location.href)).then(response => response.ok ? response.json() : null).then(json => { oldWorldSpells = json?.spells || null; if (oldWorldSpells) { renderBuilderPreview?.(); if (typeof refreshBattleMode === 'function') refreshBattleMode(); } }).catch(() => {});
@@ -1862,7 +1867,7 @@
         if (scoutingLoadPromise) return scoutingLoadPromise;
         scoutingLoadPromise = (async () => {
           try {
-            const [statsResponse,assignmentsResponse,equipmentResponse,skillsResponse,skillAccessResponse,wizardMappingsResponse,loadoutCatalogResponse,warbandSkillsResponse] = await Promise.all([
+            const [statsResponse,assignmentsResponse,equipmentResponse,skillsResponse,skillAccessResponse,wizardMappingsResponse,loadoutCatalogResponse,warbandSkillsResponse,racialMaximumsResponse] = await Promise.all([
               fetch(new URL('Mord-World/champion-mordheim-stats.json',window.location.href)),
               fetch(new URL('Mord-World/champion-mordheim-assignments.json',window.location.href)),
               fetch(new URL('Mord-World/old-world-mordheim-equivalents.json',window.location.href)),
@@ -1870,7 +1875,8 @@
               fetch(new URL('Mord-World/hero-skill-access.json',window.location.href)),
               fetch(new URL('Mord-World/lowhammer-wizard-mappings.json',window.location.href)),
               fetch(new URL('Mord-World/mordheim-loadout-catalog.json',window.location.href)),
-              fetch(new URL('Mord-World/warband-special-skills.json',window.location.href))
+              fetch(new URL('Mord-World/warband-special-skills.json',window.location.href)),
+              fetch(new URL('Mord-World/racial-maximums.json',window.location.href))
             ]);
             if (!statsResponse.ok) throw new Error(`Could not load Mord-World/champion-mordheim-stats.json (${statsResponse.status}).`);
             if (!assignmentsResponse.ok) throw new Error(`Could not load Mord-World/champion-mordheim-assignments.json (${assignmentsResponse.status}).`);
@@ -1880,7 +1886,8 @@
             if (!wizardMappingsResponse.ok) throw new Error(`Could not load Mord-World/lowhammer-wizard-mappings.json (${wizardMappingsResponse.status}).`);
             if (!loadoutCatalogResponse.ok) throw new Error(`Could not load Mord-World/mordheim-loadout-catalog.json (${loadoutCatalogResponse.status}).`);
             if (!warbandSkillsResponse.ok) throw new Error(`Could not load Mord-World/warband-special-skills.json (${warbandSkillsResponse.status}).`);
-            [scoutingCatalog,scoutingAssignments,scoutingEquipmentMap,scoutingSkillMap,scoutingSkillAccess,lowHammerWizardMappings,mordheimLoadoutCatalog,warbandSkills] = await Promise.all([statsResponse.json(),assignmentsResponse.json(),equipmentResponse.json(),skillsResponse.json(),skillAccessResponse.json(),wizardMappingsResponse.json(),loadoutCatalogResponse.json(),warbandSkillsResponse.json()]);
+            if (!racialMaximumsResponse.ok) throw new Error(`Could not load Mord-World/racial-maximums.json (${racialMaximumsResponse.status}).`);
+            [scoutingCatalog,scoutingAssignments,scoutingEquipmentMap,scoutingSkillMap,scoutingSkillAccess,lowHammerWizardMappings,mordheimLoadoutCatalog,warbandSkills,racialMaximums] = await Promise.all([statsResponse.json(),assignmentsResponse.json(),equipmentResponse.json(),skillsResponse.json(),skillAccessResponse.json(),wizardMappingsResponse.json(),loadoutCatalogResponse.json(),warbandSkillsResponse.json(),racialMaximumsResponse.json()]);
             Object.assign(scoutingSkillMap.skills,warbandSkills.skills);
             scoutingLoadError = '';
           } catch (error) {
@@ -2608,13 +2615,13 @@
         const key = normalizeRuleName(name).replace(/\s+renegade$/,'');
         return rulesIndexCatalog?.[PROFILE_ALIASES[key]]?.stats || EXTRA_PROFILES[key] || [];
       }
-      function unitProfile(build) {
+      function unitProfile(build, unit = null) {
         if (!build) return [];
         const wizardProxy = build.lowHammerWizard && lowHammerWizardProxyFor(build.lowHammerWizard,build.army || data.builder.army);
         const wizardRow = (name, stats) => {
-          const modifiers = heroStatModifiers(build.lowHammerWizard);
+          const modifiers = heroStatModifiers(build.lowHammerWizard,{ unit }), maximum = racialMaximumFor(build,build.lowHammerWizard);
           const row = { Name:name, _base:{ ...stats } };
-          Object.keys(stats).forEach(key => { row[key] = applyStatDelta(stats[key],modifiers[key] || 0); });
+          Object.keys(stats).forEach(key => { row[key] = applyStatDelta(stats[key],modifiers[key] || 0,maximum?.[key]); });
           return [row];
         };
         if (wizardProxy?.stats) return wizardRow(wizardProxy.model || 'Mordheim wizard',wizardProxy.stats);
@@ -2631,7 +2638,7 @@
       }
       let editingCharacteristics = null;
       function renderUnitReference(build, unit = null, editable = false) {
-        const stats = unitProfile(build);
+        const stats = advancedProfile(build,unit);
         const statKeys = ['M','WS','BS','S','T','W','I','A','Ld'];
         const championMatches = scoutingActiveChampionMatches(unit);
         const isEditing = editable && editingCharacteristics?.unitId === unit?.id;
@@ -2669,12 +2676,14 @@
           if (!editable && !rules.length) return '';
           return `<div class="model-campaign-rules"><strong>${safe(modelName)} · Campaign rules</strong>${rules.map((rule,index) => `<span class="campaign-rule"><span><b>${safe(rule.name)}</b>${rule.description ? ` — ${safe(rule.description)}` : ''}</span>${editable && index < customRules.length ? `<button type="button" aria-label="Remove ${safe(rule.name)} from ${safe(modelName)}" data-action="remove-campaign-rule" data-id="${safe(unit.id)}" data-model-name="${safe(modelName)}" data-index="${index}">×</button>` : ''}</span>`).join('')}${editable ? `<button class="button small no-print" type="button" data-action="add-campaign-rule" data-id="${safe(unit.id)}" data-model-name="${safe(modelName)}">Add special rule</button>` : ''}</div>`;
         }).join('');
-        const sources = [{ name:build?.name_en || 'Unit', rules:specialRulesFor(build) }, ...(build?.detachments || []).map(detachment => ({ name:detachment.build?.name_en || detachment.name_en || 'Detachment', rules:specialRulesFor(detachment.build) }))].filter(source => source.rules?.name_en);
+        const gained = unitAdvanceRules(unit);
+        const sources = [{ name:build?.name_en || 'Unit', gained, rules:specialRulesFor(build) }, ...(build?.detachments || []).map(detachment => ({ name:detachment.build?.name_en || detachment.name_en || 'Detachment', rules:specialRulesFor(detachment.build) }))].filter((source,index) => source.rules?.name_en || (!index && gained.length));
         const rulesMarkup = sources.length ? sources.map(source => {
-          const ruleNames = [...new Set(source.rules.name_en.split(/,\s*/).map(name => name.trim()).filter(Boolean))];
+          const ruleNames = [...new Set([...(source.gained || []),...(source.rules?.name_en || '').split(/,\s*/).map(name => name.trim()).filter(Boolean)])];
           return `<div style="margin:.35rem 0 .6rem">${sources.length > 1 ? `<strong class="hint">${safe(source.name)}</strong>` : ''}<div class="rule-list">${ruleNames.map(name => {
             const entry = ruleIndexEntry(name);
-            return entry?.url ? `<button class="rule-link" type="button" data-rule-name="${safe(name)}" data-rule-url="${safe(entry.url)}">${safe(name)}${entry.page ? `<span class="rule-page">${safe(entry.page)}</span>` : ''}</button>` : `<span class="badge">${safe(name)}</span>`;
+            const earned = source.gained?.includes(name) ? ' earned" title="Unit advance' : '';
+            return entry?.url ? `<button class="rule-link${earned}" type="button" data-rule-name="${safe(name)}" data-rule-url="${safe(entry.url)}">${safe(name)}${entry.page ? `<span class="rule-page">${safe(entry.page)}</span>` : ''}</button>` : `<span class="badge${earned}">${safe(name)}</span>`;
           }).join('')}</div></div>`;
         }).join('') : '<p class="hint">No special rules.</p>';
         return `<details class="unit-reference"><summary>Profile &amp; special rules</summary><div class="reference-content"><h4 style="margin:.15rem 0 .4rem;color:var(--text-2)">Unit profile</h4>${statsMarkup}${campaignRulesMarkup}<h4 style="margin:.8rem 0 .35rem;color:var(--text-2)">Special rules</h4>${rulesMarkup}</div></details>`;
@@ -2829,6 +2838,7 @@
         const wounds = scoutingStatMaximum(unitProfile(unit.build)[0]?.W) || 1;
         if (unit.injury === 'Critical Injury') chips.push(`<span class="hero-chip injury" title="Critical injury: starts the next battle with 50% wounds allocated">Starts with ${Math.ceil(wounds / 2)} wound${Math.ceil(wounds / 2) === 1 ? '' : 's'} lost</span>`);
         if (unit.injury === 'Major Injury') chips.push('<span class="hero-chip injury" title="Major injury: starts the next battle with 1 wound allocated">Starts with 1 wound lost</span>');
+        chips.push(...unitAdvanceChips(unit));
         if (Number(unit.casualties) > 0) chips.push(`<span class="hero-chip warn" title="Casualty score: remove these models after the unit is first set up">−${Number(unit.casualties)} model${Number(unit.casualties) === 1 ? '' : 's'} at deployment</span>`);
         return chips.join('');
       }
@@ -3241,7 +3251,7 @@
       /* Escalation: every army starts a campaign at the same strength, and all of them grow together when the campaign escalates.
          The settings live on the map's war state, as `setup`. Between escalations armies are locked. */
       const WAR_STRENGTHS = [500,750,1000], ESCALATION_POINTS = [250,300,400,500], ESCALATION_NAMES = ['First escalation','Second escalation'];
-      const DEFAULT_SETUP = { strength:500, stages:[{ extra:250, provinces:2 },{ extra:250, provinces:4 }] };
+      const DEFAULT_SETUP = { strength:500, advances:[4,8,12,16], stages:[{ extra:250, provinces:2 },{ extra:250, provinces:4 }] };
       function currentRosterId() { return rosterBook.rosters.find(roster => roster.data === data)?.id || activeRosterId; }
       function currentWar() { return warBook.states[warBook.mapId]?.setup ? warState(warBook.mapId) : null; }
       function warEscalation(state) { return state.escalation ||= { stage:0, open:null, claimed:0, granted:{} }; }
@@ -3471,18 +3481,22 @@
         if (!campaignMaps) { toast('The campaign maps are still loading.'); return; }
         const last = currentWar()?.setup || DEFAULT_SETUP, running = Object.values(warBook.states).some(state => state.log?.length || state.begun) || rosterBook.rosters.some(roster => campaignUnderway(roster.data));
         const field = (id,label,options,value,segmented) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${id}"${segmented ? ' data-segmented' : ''}>${options.map(([key,text]) => `<option value="${key}"${String(key) === String(value) ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></div>`;
-        const number = (id,label,value) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="number" min="1" max="20" step="1" required value="${value}" data-stepper></div>`;
+        const number = (id,label,value,max = 20) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="number" min="1" max="${max}" step="1" required value="${value}" data-stepper></div>`;
         const extras = ESCALATION_POINTS.map(points => [points,`+${points}`]);
         const body = `<div class="campaign-setup">
           ${running ? '<p class="warn-box" style="margin-top:0">This ends the current campaign and clears its map. Armies that have fought go back to their lists from before their first battle.</p>' : ''}
           <h3>Map</h3>${field('newMap','Where the war is fought',campaignMaps.maps.map(map => [map.id,`${map.name} · ${map.regions.length} regions`]),warBook.mapId || campaignMaps.maps[0].id)}
           <h3>Starting strength</h3>${field('newStrength','Points limit for every army',WAR_STRENGTHS.map(points => [points,`${points.toLocaleString()} points`]),last.strength,true)}
           <h3>Special rules</h3><p class="hint">None yet. These are still to be decided.</p>
+          <h3>Unit advances</h3><p class="hint">The experience an Old World unit needs for each advance. Each has to be higher than the one before it.</p>
+          <div class="grid">${ADVANCE_NAMES.map((name,index) => number(`newAdvance${index}`,name,advanceThresholds(last)[index],99)).join('')}</div>
           <h3>Escalation</h3><p class="hint">Both count the provinces every army has claimed in campaigns, whether unclaimed or taken from another army. Starting regions don’t count. The second has to come after the first.</p>
           ${ESCALATION_NAMES.map((name,index) => `<h3>${name}</h3><div class="grid">${field(`newExtra${index}`,'Extra points',extras,last.stages[index].extra,true)}${number(`newClaims${index}`,'Provinces claimed',last.stages[index].provinces || DEFAULT_SETUP.stages[index].provinces)}</div>`).join('')}</div>`;
         const result = await openAppDialog({ title:'New campaign', body, confirmLabel:'Start campaign', wide:true, onOpen:dialog => enhanceControls(dialog) });
         if (!result) return;
         const setup = { strength:Number(result.newStrength), stages:[0,1].map(index => ({ extra:Number(result[`newExtra${index}`]), provinces:Math.max(1,Number(result[`newClaims${index}`]) || 1) })) };
+        setup.advances = [];
+        ADVANCE_NAMES.forEach((_,index) => setup.advances.push(Math.max((setup.advances[index - 1] || 0) + 1,Math.floor(Number(result[`newAdvance${index}`])) || 0)));
         setup.stages[1].provinces = Math.max(setup.stages[1].provinces,setup.stages[0].provinces + 1);
         resetRosters(rosterBook.rosters.filter(roster => campaignUnderway(roster.data)));
         challengeBook = { live:[], focusId:null, history:[] }; saveChallengeBook();
@@ -4790,6 +4804,7 @@
           <div class="record-head"><span class="hint"></span><button class="button danger small no-print" data-action="remove-unit" data-id="${safe(u.id)}" type="button">Remove unit</button></div>
           ${u.build && (u.build.notes?.name_en || u.build.specialRules?.name_en) ? `<p class="hint">${safe([u.build.notes?.name_en,u.build.specialRules?.name_en].filter(Boolean).join(' · '))}</p>` : ''}
           ${u.build ? (expandedReferences.has(u.id) ? renderUnitReference(u.build,u,true).replace('<details class="unit-reference">','<details class="unit-reference" open>') : renderUnitReference(u.build,u,true)) : ''}
+          ${unitExperienceMarkup(u)}
           <div class="unit-grid">
             <div class="field wide"><label>Name</label><input data-collection="units" data-id="${safe(u.id)}" data-field="name" value="${safe(u.name)}" placeholder="Unit name"></div>
             <div class="field"><label>Role</label><select data-collection="units" data-id="${safe(u.id)}" data-field="role">${ROLES.map(([v, label]) => `<option value="${v}" ${u.role === v ? 'selected' : ''}>${safe(label)}</option>`).join('')}</select></div>
@@ -5100,18 +5115,18 @@
       function heroInjuryRules(record) {
         return (record?.mordheimInjuries || []).filter(injury => injury.rule).map(injury => ({ name:injury.rule.name, description:injury.rule.description }));
       }
-      function applyStatDelta(value, delta) {
+      // No characteristic is raised past 10 or the racial maximum. One that starts above its maximum stays as it is.
+      function applyStatDelta(value, delta, racialMaximum) {
         if (!delta) return value;
-        const source = String(value ?? '').trim();
-        if (/^\d+$/.test(source)) return String(Math.max(1,Number(source) + delta));
-        const maximum = scoutingStatMaximum(source);
-        return maximum === null ? source : String(Math.max(1,maximum + delta));
+        const source = String(value ?? '').trim(), base = scoutingStatMaximum(source);
+        return base === null ? source : String(Math.max(1,Math.min(base + delta,Math.max(base,racialMaximum ?? 10))));
       }
-      function heroStatModifiers(record, { includeInjuries = true, inMordheim = false } = {}) {
+      function heroStatModifiers(record, { includeInjuries = true, inMordheim = false, unit = null } = {}) {
         const totals = {};
         const add = source => Object.entries(source || {}).forEach(([key,value]) => { totals[key] = (totals[key] || 0) + Number(value || 0); });
         if (!inMordheim) add(scoutingSkillStatBonuses(record));
         add(scoutingStatAdvanceBonuses(record));
+        add(unitAdvanceBonuses(unit));
         if (includeInjuries) add(heroInjuryPenalties(record));
         return totals;
       }
@@ -5231,6 +5246,161 @@
         </section>`;
       }
 
+      /* ---------- Old World unit experience and advances ---------- */
+      const ADVANCE_NAMES = ['First advance','Second advance','Third advance','Fourth advance'];
+      const UNIT_FEATS = {
+        banner:{ ask:'Captured a banner', done:'captured a banner' },
+        panic:{ ask:'Panicked a unit by shooting', done:'panicked a unit by shooting' },
+        objective:{ ask:'Completed an objective', done:'completed an objective' }
+      };
+      // The 2D6 table. A result gives special rules or +1 to a characteristic.
+      const UNIT_ADVANCES = {
+        2:{ rules:['Frenzy'] }, 3:{ rules:['Impetuous','Furious Charge'] }, 4:{ rules:['Hatred (all enemies)'] },
+        5:{ stats:['S'] }, 6:{ stats:['WS','BS'] }, 7:{ stats:['Ld'] }, 8:{ stats:['I'] }, 9:{ stats:['T'] },
+        10:{ rules:['Stubborn'] }, 11:{ rules:['Veteran'] }, 12:{ rules:['Unbreakable'] }
+      };
+      const UNIT_STAT_TEXT = { S:'Wounds more easily in combat.', WS:'Hits more often in combat and is harder to hit back.', BS:'Hits more often when shooting.', Ld:'Passes Leadership tests more often.', I:'Strikes sooner in combat.', T:'Is harder to wound.' };
+      function advanceThresholds(setup = currentWar()?.setup) { return setup?.advances || DEFAULT_SETUP.advances; }
+      function unitExperience(unit) {
+        const experience = Math.max(0,Math.floor(Number(unit?.owExperience) || 0)), thresholds = advanceThresholds(), taken = unit?.owAdvances?.length || 0;
+        const next = thresholds[taken] ?? null;
+        return { experience, thresholds, next, ready:next !== null && experience >= next };
+      }
+      function unitAdvanceBonuses(unit) {
+        const bonuses = {};
+        (unit?.owAdvances || []).forEach(({stat}) => { if (stat) bonuses[stat] = (bonuses[stat] || 0) + 1; });
+        return bonuses;
+      }
+      function unitAdvanceRules(unit) { return (unit?.owAdvances || []).flatMap(advance => advance.rules || []); }
+      // The rows of a unit's own profile that a characteristic advance raises: riders and crew rather than mounts, and a chariot's Toughness.
+      function advancingRows(build, key) {
+        const mounts = (build?.mounts || []).filter(mount => mount.active).flatMap(mount => statsForName(mount.name_en)).map(row => row.Name);
+        const own = (build?.profile?.stats || statsForName(build?.name_en)).filter(row => scoutingStatMaximum(row[key]) !== null && !mounts.includes(row.Name));
+        const led = own.filter(row => scoutingStatMaximum(row.Ld) !== null);
+        return (led.length ? led : own).map(row => row.Name);
+      }
+      function advancedProfile(build, unit) {
+        const rows = unitProfile(build,unit), bonuses = Object.entries(unitAdvanceBonuses(unit));
+        if (!bonuses.length || build?.lowHammerWizard) return rows;
+        // A champion's row is worked out with its Mordheim advances in scoutingHeroStatComparison.
+        const champions = scoutingActiveChampionMatches(unit).map(({command}) => normalizeScoutingLabel(scoutingChampionSourceRow(unit,command)?.Name));
+        const raised = bonuses.map(([key,bonus]) => [key,bonus,advancingRows(build,key)]);
+        return rows.map(row => {
+          if (champions.includes(normalizeScoutingLabel(row.Name))) return row;
+          const changes = raised.filter(([,,names]) => names.includes(row.Name)).map(([key,bonus]) => [key,applyStatDelta(row[key],bonus)]);
+          return changes.length ? { ...row, ...Object.fromEntries(changes), _base:row } : row;
+        });
+      }
+      /* Mordheim's racial maximums for a champion or wizard, by what it is in the Old World or else the model it fights as */
+      function racialMaximumFor(build, record) {
+        if (!racialMaximums || !build || !record) return null;
+        const wizard = build.lowHammerWizard === record, profileId = wizard ? record.profileId : scoutingProfileFor(build,record)?.mapping?.profileId;
+        const { maximums, races, profiles, oldWorldUnits, wizards } = racialMaximums;
+        const name = (wizard ? wizards[lowHammerWizardProxyFor(record,build.army || data.builder.army)?.id] : oldWorldUnits[normalizeScoutingLabel(datasetUnitName(build))])
+          || (profileId in profiles ? profiles[profileId] : races[scoutingCatalog?.profiles?.[profileId]?.race]);
+        return maximums[name] || null;
+      }
+      function heroStatsBelowMaximum(kind, id, commandIndex) {
+        const unit = data.units.find(item => item.id === id), record = scoutingExperienceRecord(kind,id,commandIndex), maximum = racialMaximumFor(unit?.build,record);
+        const row = kind === 'wizard' ? unitProfile(unit.build)[0] : null, modifiers = row && heroStatModifiers(record,{ inMordheim:true, unit });
+        const values = row ? Object.fromEntries(Object.keys(HERO_STAT_NAMES).map(key => [key,applyStatDelta((row._base || row)[key],modifiers[key] || 0,maximum?.[key])]))
+          : scoutingHeroStatComparison(unit,record,scoutingProfileFor(unit?.build,record),{ inMordheim:true }).values;
+        const names = { ...HERO_STAT_NAMES, W:'Wound', A:'Attack' };
+        return Object.keys(names).filter(key => { const value = scoutingStatMaximum(values[key]); return value === null || value < (maximum?.[key] ?? 10); }).map(key => names[key]);
+      }
+      // Whether the whole unit already has a special rule. One that only some of its models have doesn't count.
+      function unitHasRule(unit, rule) {
+        const build = unit.build, own = (specialRulesFor(build)?.name_en || '').split(/,\s*/);
+        const chosen = (build?.options || []).filter(option => option.active || option.equippedDefault || option.alwaysActive).map(option => option.name_en || '');
+        const added = Object.values(unit.customSpecialRules || {})[0]?.map(item => item.name) || [];
+        return [...own,...chosen,...added].some(name => normalizeRuleName(name.replace(/\*/g,'')) === normalizeRuleName(rule)
+          && (/^hatred/i.test(rule) ? /\((?:all enemies|everything)\)/i.test(name) : !/\([^)]*\b(?:only|if|crew)\b/i.test(name)));
+      }
+      /* What a unit can take from one result of the table: nothing if it has had that result, already has the rule, or can't go any higher */
+      function advancesAt(unit, total) {
+        const { rules, stats } = UNIT_ADVANCES[total];
+        if ((unit.owAdvances || []).some(advance => advance.total === total)) return [];
+        if (rules) return rules.every(rule => unitHasRule(unit,rule)) ? [] : [{ value:String(total), total, rules, label:rules.join(' and ') }];
+        const build = unit.build, wizard = build?.lowHammerWizard, maximum = wizard ? racialMaximumFor(build,wizard) : null;
+        const rows = advancedProfile(build,unit);
+        return stats.filter(key => {
+          const names = wizard ? rows.map(row => row.Name) : advancingRows(build,key);
+          // An army list without a profile can still record the advance.
+          return !rows.length || rows.some(row => names.includes(row.Name) && scoutingStatMaximum(row[key]) !== null && scoutingStatMaximum(row[key]) < (maximum?.[key] ?? 10));
+        }).map(key => ({ value:`${total}:${key}`, total, stat:key, label:`+1 ${HERO_STAT_NAMES[key]}` }));
+      }
+      /* The roll itself if the unit can take it. If not, or if it has part of it already, the nearest result it can take in each direction. */
+      function advanceOptions(unit, total) {
+        const here = advancesAt(unit,total), partly = here.some(option => option.rules?.some(rule => unitHasRule(unit,rule)));
+        if (here.length && !partly) return here;
+        const nearest = step => { for (let at = total + step; UNIT_ADVANCES[at]; at += step) { const found = advancesAt(unit,at); if (found.length) return found; } return []; };
+        return [...here,...nearest(-1),...nearest(1)];
+      }
+      function unitAdvanceLabel(advance) { return advance.rules?.join(', ') || (advance.stat ? `+1 ${advance.stat}` : 'No advance left'); }
+      function unitAdvanceChips(unit) {
+        const { experience, ready } = unitExperience(unit);
+        return [
+          ...(experience ? [`<span class="hero-chip">${experience} XP</span>`] : []),
+          ...(unit.owAdvances || []).map(advance => `<span class="hero-chip good" title="Unit advance">${safe(unitAdvanceLabel(advance))}</span>`),
+          ...(ready ? ['<span class="hero-chip warn">Advance ready</span>'] : [])
+        ];
+      }
+      function unitAdvancePromptMarkup(unit, named = false) {
+        const { experience, next, ready } = unitExperience(unit);
+        if (!ready) return '';
+        const pending = unit.owPendingAdvance, id = safe(unit.id), title = named ? `${safe(unit.name || 'Unit')} · ` : '';
+        if (!pending) return `<div class="scout-xp-prompt" role="status"><h5>${title}Advance ready</h5><p>${experience} XP. This advance needs ${next}.</p><div class="scout-xp-actions"><button class="button small primary" type="button" data-unit-advance="roll" data-id="${id}">Roll 2D6</button></div></div>`;
+        const options = advanceOptions(unit,pending.total), moved = options.some(option => option.total !== pending.total);
+        const text = option => `${moved ? `${option.total}: ` : ''}${option.label}`;
+        const why = !options.length ? 'This unit already has every advance on the table.' : !moved ? '' : options.some(option => option.total === pending.total)
+          ? 'The unit already has part of this result. Keep it, or move to the next advance it can take.' : 'The unit can’t take this result, so move up or down to the next advance it can take.';
+        const controls = options.length > 1 ? `<label class="scout-advance-choice-label">Choose an advance<select data-unit-advance-select data-advance-stat-select><option value="">Choose…</option>${options.map(option => `<option value="${option.value}"${option.rules ? ` data-rule="${safe(option.rules.join('|'))}"` : ` data-does="${UNIT_STAT_TEXT[option.stat]}"`}>${safe(text(option))}</option>`).join('')}</select></label>${choiceTextMarkup()}`
+          : options.length ? `<p><strong>${safe(text(options[0]))}</strong>${options[0].stat ? `. ${UNIT_STAT_TEXT[options[0].stat]}` : ''}</p>${(options[0].rules || []).map(rule => lazyRuleMarkup(rule)).join('')}` : '';
+        return `<div class="scout-xp-prompt" role="status"><h5>${title}Rolled ${pending.first} + ${pending.second} = ${pending.total}</h5>${why ? `<p>${why}</p>` : ''}${controls}<div class="scout-xp-actions"><button class="button small primary" type="button" data-unit-advance="record" data-id="${id}" data-advance-record-button${options.length > 1 ? ' disabled' : ''}>Record advance</button></div></div>`;
+      }
+      function unitExperienceMarkup(unit) {
+        const { experience, thresholds, next, ready } = unitExperience(unit), id = safe(unit.id);
+        const boxes = Array.from({ length:Math.max(thresholds[thresholds.length - 1],experience) },(_,index) => {
+          const value = index + 1, marker = thresholds.includes(value);
+          return `<button class="scout-xp-box${value <= experience ? ' earned' : ''}${marker ? ' advance-marker' : ''}" type="button" data-unit-advance="set" data-value="${value}" data-id="${id}" aria-label="Set experience to ${value}" aria-pressed="${value <= experience}">${value}</button>`;
+        }).join('');
+        const advances = (unit.owAdvances || []).map((advance,index) => `<div class="hero-injury"><span class="hero-injury-roll">${advance.total}</span><span><strong>${safe(unitAdvanceLabel(advance))}</strong><small>Rolled ${advance.first} + ${advance.second}${advance.total !== advance.first + advance.second ? `, moved to ${advance.total}` : ''} · ${safe(advance.date)}</small></span><button type="button" class="dialog-close" title="Remove" aria-label="Remove ${safe(unitAdvanceLabel(advance))}" data-unit-advance="remove" data-index="${index}" data-id="${id}">×</button></div>`).join('');
+        return `<section class="scout-xp-tracker"><div class="scout-xp-head"><h4>Old World experience · ${experience} XP</h4></div><div class="scout-xp-boxes unit-xp-boxes" role="group" aria-label="Experience points; select a box to set them">${boxes}</div><p class="scout-xp-progress">${ready ? '' : next === null ? 'Every advance has been taken.' : `${next - experience} XP to the next advance at ${next}.`}</p>${unitAdvancePromptMarkup(unit)}${advances ? `<div class="hero-injury-list">${advances}</div>` : ''}</section>`;
+      }
+      function aftermathLost(entry) { return entry.injury?.key === 'killed'; }
+      function aftermathExperience(entry) { return entry.tookPart && !aftermathLost(entry) ? (entry.survived ? 1 : 0) + entry.feats.length : 0; }
+      function renderUnitAdvances() {
+        save(); renderUnits(); renderScoutingWarband();
+        if ($('#aftermathDialog').open && aftermathState?.page === 'manage') renderAftermathManage();
+      }
+      document.addEventListener('click', async event => {
+        const button = event.target.closest('[data-unit-advance]');
+        const unit = button && data.units.find(item => item.id === button.dataset.id);
+        if (!unit) return;
+        const action = button.dataset.unitAdvance, { experience, next, ready } = unitExperience(unit);
+        // Selecting the last filled box again clears it.
+        if (action === 'set') { const value = Number(button.dataset.value); unit.owExperience = value === experience ? value - 1 : value; }
+        if (action === 'remove') { unit.owAdvances.splice(Number(button.dataset.index),1); delete unit.owPendingAdvance; }
+        if (action === 'roll') {
+          if (!ready || unit.owPendingAdvance) return;
+          button.disabled = true;
+          const [[first,second]] = await rollDice([{ label:`${unit.name || 'Unit'} · Advance (2D6)`, count:2, sides:6 }],{ title:'Unit advance' });
+          unit.owPendingAdvance = { first, second, total:first + second };
+        }
+        if (action === 'record') {
+          const pending = unit.owPendingAdvance;
+          if (!ready || !pending) return;
+          const options = advanceOptions(unit,pending.total), picked = button.closest('.scout-xp-prompt').querySelector('[data-unit-advance-select]')?.value;
+          const option = options.length > 1 ? options.find(item => item.value === picked) : options[0];
+          if (options.length && !option) return;
+          const advance = { first:pending.first, second:pending.second, total:option?.total ?? pending.total, atExperience:next, date:today(), ...(option?.stat ? { stat:option.stat } : {}), ...(option?.rules ? { rules:option.rules } : {}) };
+          (unit.owAdvances ||= []).push(advance);
+          delete unit.owPendingAdvance;
+          toast(`${unit.name || 'Unit'}: ${unitAdvanceLabel(advance)}`);
+        }
+        renderUnitAdvances();
+      });
+
       /* ---------- Conquest aftermath sequence (Old World battles) ---------- */
       function unitNeedsInjuryRoll(unit) {
         if (unit.role === 'character' || unit.role === 'wizard' || unit.build?.lowHammerWizard) return true;
@@ -5266,12 +5436,15 @@
           const named = unit.named;
           const absent = unitAbsentHeroes(unit);
           const wholeAbsent = absent.some(item => item.whole);
+          // Coming back from the results keeps what was entered.
+          const before = aftermathState.units?.find(entry => entry.id === unit.id), on = value => value ? ' checked' : '';
           return `<article class="am-unit" data-am-unit="${safe(unit.id)}">
-            <label class="am-check"><input type="checkbox" data-am-took-part ${wholeAbsent ? '' : 'checked'}><span><strong>${safe(unit.name || 'Unit')}</strong><small>${absent.length ? `<em class="absent-note">${absent.map(item => `${safe(item.label)} absent`).join(', ')}</em> · ` : ''}${unitPoints(unit)} pts${named ? ' · named' : injury ? ' · injury roll' : ` · ${Number(unit.models) || 1} models`}</small></span></label>
+            <label class="am-check"><input type="checkbox" data-am-took-part${on(before ? before.tookPart : !wholeAbsent)}><span><strong>${safe(unit.name || 'Unit')}</strong><small>${absent.length ? `<em class="absent-note">${absent.map(item => `${safe(item.label)} absent`).join(', ')}</em> · ` : ''}${unitPoints(unit)} pts${named ? ' · named' : injury ? ' · injury roll' : ` · ${Number(unit.models) || 1} models`}</small></span></label>
             ${named ? '<span class="hint">—</span>' : injury
-              ? `<label class="am-check small"><input type="checkbox" data-am-slain><span>Slain</span></label>`
-              : `<div class="field"><label>Slain</label><input type="number" min="0" max="${Math.max(1,Number(unit.models) || 1)}" step="1" value="0" data-am-casualties data-stepper></div>`}
-            ${named || injury ? '<span></span>' : '<label class="am-check small"><input type="checkbox" data-am-destroyed><span>Destroyed</span></label>'}
+              ? `<label class="am-check small"><input type="checkbox" data-am-slain${on(before?.slain)}><span>Slain</span></label>`
+              : `<div class="field"><label>Slain</label><input type="number" min="0" max="${Math.max(1,Number(unit.models) || 1)}" step="1" value="${before?.casualtyCount || 0}" data-am-casualties data-stepper></div>`}
+            ${named || injury ? '<span></span>' : `<label class="am-check small"><input type="checkbox" data-am-destroyed${on(before?.destroyed)}><span>Destroyed</span></label>`}
+            <div class="am-feats"><span>+1 XP each</span>${Object.entries(UNIT_FEATS).map(([feat,{ask}]) => `<label class="am-check small"><input type="checkbox" data-am-feat="${feat}"${on(before?.feats?.includes(feat))}><span>${ask}</span></label>`).join('')}</div>
           </article>`;
         }).join('');
         $('#aftermathBody').innerHTML = `<div class="grid three">
@@ -5297,6 +5470,8 @@
           entry.slain = Boolean(row.querySelector('[data-am-slain]')?.checked);
           entry.casualtyCount = Math.max(0,Number(row.querySelector('[data-am-casualties]')?.value) || 0);
           entry.destroyed = Boolean(row.querySelector('[data-am-destroyed]')?.checked);
+          entry.feats = [...row.querySelectorAll('[data-am-feat]:checked')].map(input => input.dataset.amFeat);
+          entry.survived = !entry.slain && !entry.destroyed && (entry.injuryRoll || entry.casualtyCount < Math.max(1,(Number(unit.models) || 1) - (Number(unit.casualties) || 0)));
           if (!entry.named && entry.injuryRoll && entry.slain) ask(`${entry.name} · Injury (2D6)`,2,6,dice => { entry.injuryDice = dice; entry.injury = conquestInjury(dice[0] + dice[1]); });
           if (!entry.named && !entry.injuryRoll && (entry.casualtyCount || entry.destroyed)) {
             const count = entry.destroyed ? Math.max(entry.casualtyCount,Number(unit.models) || 1) : entry.casualtyCount;
@@ -5321,7 +5496,12 @@
           const ones = entry.casualtyDice.filter(value => value === 1).length;
           return `<div class="pg-injury${ones ? '' : ' lucky'}"><div class="pg-dice am-dice-row">${entry.casualtyDice.map(value => `<span class="am-die${value === 1 ? ' bad' : ''}">${value}</span>`).join('')}</div><div><strong>${safe(entry.name)} · ${ones ? `+${ones} casualt${ones === 1 ? 'y' : 'ies'}` : 'No casualties'}</strong><small>${entry.casualtyDice.length} casualty ${entry.casualtyDice.length === 1 ? 'die' : 'dice'}</small></div></div>`;
         }).join('') || '<p class="hint">No losses.</p>';
-        $('#aftermathBody').innerHTML = `<section class="am-section"><h3>Injuries &amp; casualties</h3>${injuries}</section>`;
+        const experience = units.filter(entry => entry.tookPart && !aftermathLost(entry)).map(entry => {
+          const gained = aftermathExperience(entry), unit = data.units.find(item => item.id === entry.id), total = unitExperience(unit).experience + gained;
+          const why = [entry.survived ? 'survived' : '',...entry.feats.map(feat => UNIT_FEATS[feat].done)].filter(Boolean).join(', ');
+          return `<span><span>${safe(entry.name)}${why ? ` <small>${why}</small>` : ''}</span><b>+${gained} XP · ${total}</b></span>`;
+        }).join('');
+        $('#aftermathBody').innerHTML = `<section class="am-section"><h3>Injuries &amp; casualties</h3>${injuries}</section>${experience ? `<section class="am-section"><h3>Experience</h3><div class="am-lines">${experience}</div></section>` : ''}`;
         $('#aftermathBack').hidden = false;
         $('#aftermathNext').textContent = 'Apply';
         aftermathHeader();
@@ -5347,14 +5527,18 @@
             if (ones) notes.push(`${entry.name} takes ${ones} casualt${ones === 1 ? 'y' : 'ies'}`);
           }
         });
-        const removed = [];
+        const removed = [], experience = [];
         let refund = 0;
         units.forEach(entry => {
           const unit = data.units.find(item => item.id === entry.id);
           if (!unit) return;
           const killed = entry.injury?.key === 'killed';
           const wiped = !entry.injuryRoll && Number(unit.casualties) >= Math.max(1,Number(unit.models) || 1);
-          if (!killed && !wiped) return;
+          if (!killed && !wiped) {
+            const gained = aftermathExperience(entry);
+            if (gained) { unit.owExperience = unitExperience(unit).experience + gained; experience.push(`${entry.name} +${gained}`); }
+            return;
+          }
           if (String(unit.magicItems || '').trim()) data.vault.push({ id:uid(), kind:'Magic Item', name:String(unit.magicItems).trim(), assigned:'' });
           (data.lostUnits ||= []).push({ name:entry.name, points:unitPoints(unit) });
           refund += unitPoints(unit);
@@ -5366,7 +5550,7 @@
         aftermathState.generalKilled = generalKilled;
         aftermathState.removed = removed;
         aftermathState.refund = refund;
-        const summary = `Aftermath: ${[...notes,...removed].join('; ') || 'no lasting losses'}.`;
+        const summary = `Aftermath: ${[...notes,...removed].join('; ') || 'no lasting losses'}.${experience.length ? ` Experience: ${experience.join(', ')}.` : ''}`;
         const logEntry = context.challengeId ? data.battles.find(entry => entry.challengeId === context.challengeId && Number(entry.stageIndex) === Number(context.stageIndex)) : null;
         if (logEntry) logEntry.notes = [logEntry.notes,summary].filter(Boolean).join('\n');
         else data.battles.push({ id:uid(), date:today(), opponent:context.opponent || 'Old World battle', points:String(aftermathState.points), result:outcome, plan:'Conquest', notes:summary });
@@ -5378,7 +5562,9 @@
         const heroes = armyHeroes(data);
         const general = aftermathState.generalKilled ? `<section class="am-section am-alert"><h3>Death of your general</h3>${heroes.length ? `<div class="am-row"><select id="amNewGeneral" aria-label="New general">${generalOptions(data)}</select><button class="button small primary" type="button" data-am-action="general">Appoint</button></div><p class="am-does">They lead the army from now on.</p>` : '<p class="hint">Nobody can step up. The army needs a unit champion or a level 0 Wizard.</p>'}</section>` : '';
         const removed = aftermathState.removed?.length ? `<section class="am-section"><h3>Losses</h3><div class="am-lines">${aftermathState.removed.map(text => `<span>${safe(text)}</span>`).join('')}</div>${currentWar() ? `<p class="am-does">${escalationsLeft() ? `${aftermathState.refund} points come back at the next escalation, to spend on new units or upgrades.` : 'Both escalations are over, so the points are not refunded.'}</p>` : ''}</section>` : '';
-        $('#aftermathBody').innerHTML = `${general}${removed}
+        const ready = data.units.filter(unit => unitExperience(unit).ready);
+        const advances = ready.length ? `<section class="am-section"><h3>Unit advances</h3>${ready.map(unit => unitAdvancePromptMarkup(unit,true)).join('')}</section>` : '';
+        $('#aftermathBody').innerHTML = `${general}${advances}${removed}
           <p class="hint">${findChallenge(aftermathState.context?.challengeId)?.status === 'complete' ? 'The campaign is over, so every unit recovers.' : 'Casualties last until the end of this campaign. Then every unit recovers.'}</p>
           ${armyMuster() === 'locked' ? `<p class="hint">${lockedText()}</p>` : ''}`;
         $('#aftermathBack').hidden = true;
@@ -5451,7 +5637,7 @@
       // Takes off a unit everything it picked up in a campaign.
       function freshUnit(unit, keys) {
         unit.casualties = 0; unit.injury = 'None';
-        delete unit.renown; delete unit.upgradeUnlocked;
+        ['renown','upgradeUnlocked','owExperience','owAdvances','owPendingAdvance'].forEach(key => delete unit[key]);
         (unit.build?.command || []).forEach(command => stripProgress(command,keys));
         const wizard = unit.build?.lowHammerWizard;
         if (wizard) { stripProgress(wizard,keys); Object.assign(wizard,{ scrolls:[], turn:1, castTurn:0, castSpell:'' }); }
@@ -5528,7 +5714,7 @@
         const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
           <p>This removes all campaign progress and can't be undone.</p>
           ${count > 1 ? `<div class="field" style="margin-bottom:.8rem"><label for="resetScope">Reset</label><select id="resetScope" name="scope" data-segmented><option value="all">Every army</option>${rosterBook.rosters.map(item => `<option value="${escapeHtml(item.id)}"${scope !== 'all' && item === roster ? ' selected' : ''}>${escapeHtml(item.name)}</option>`).join('')}</select></div>` : ''}
-          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, titles, vaults, escalations, casualties, injuries, and everything heroes and henchmen gained.</p>
+          <p><b>Removed:</b> challenges and campaigns, regions held, battle history, titles, vaults, escalations, casualties, injuries, and everything units, heroes and henchmen gained.</p>
           <p><b>Kept:</b> each army's list as it stood before its first campaign battle, with its Mordheim gear, and the campaign’s map and settings. The fallen return, and units recruited since then leave.</p>`;
         const result = await openAppDialog({ title:'Are you sure?', body, confirmLabel:'Reset campaign', danger:true, onOpen: dialog => enhanceControls(dialog) });
         if (!result) return;
@@ -5546,7 +5732,7 @@
         const fought = rosterBook.rosters.filter(roster => campaignUnderway(roster.data));
         const body = `<div class="danger-icon"><svg aria-hidden="true"><use href="#i-trash"/></svg></div>
           <p>This deletes the whole campaign and can't be undone. You can then set up a new one.</p>
-          <p><b>Deleted:</b> the map with its regions and settings, every challenge, battle and escalation, and everything heroes and henchmen gained.</p>
+          <p><b>Deleted:</b> the map with its regions and settings, every challenge, battle and escalation, and everything units, heroes and henchmen gained.</p>
           <p><b>Kept:</b> your armies. ${fought.length ? 'Those that have fought go back to their lists from before their first battle, so the fallen return and later recruits leave.' : 'None has fought yet, so their lists stay as they are.'}</p>`;
         if (!await openAppDialog({ title:'Delete this campaign?', body, confirmLabel:'Delete campaign', danger:true })) return;
         resetRosters(fought);
@@ -5882,7 +6068,7 @@
       }
       const STAT_TEXT = {
         'Weapon Skill':'Hits more often in hand-to-hand combat and is harder to hit back.', 'Ballistic Skill':'Hits more often with missile weapons.',
-        Strength:'Wounds more easily in hand-to-hand combat and punches through armour better.', Attack:'Makes one more attack in each round of combat.',
+        Movement:'Moves, runs and charges further.', Strength:'Wounds more easily in hand-to-hand combat and punches through armour better.', Attack:'Makes one more attack in each round of combat.',
         Initiative:'Strikes sooner, spots hidden enemies further away and climbs more safely.', Leadership:'Passes Rout and other Leadership tests more often.',
         Wound:'Survives one more wound before rolling for injury.', Toughness:'Is harder to wound.'
       };
@@ -5941,10 +6127,16 @@
         let type = 'special', choices = [];
         if (isHeroKind(kind)) {
           if (total <= 5 || total >= 10) { type = 'skill'; result = 'A new skill.'; }
-          else if (total === 6) { type = 'stat'; result = `${(await subRoll('1–3 Strength, 4–6 Attack')) <= 3 ? '+1 Strength' : '+1 Attack'}.`; }
-          else if (total === 7) { type = 'stat-choice'; choices = ['Weapon Skill','Ballistic Skill']; result = 'Choose +1 Weapon Skill or +1 Ballistic Skill.'; }
-          else if (total === 8) { type = 'stat'; result = `${(await subRoll('1–3 Initiative, 4–6 Leadership')) <= 3 ? '+1 Initiative' : '+1 Leadership'}.`; }
-          else { type = 'stat'; result = `${(await subRoll('1–3 Wound, 4–6 Toughness')) <= 3 ? '+1 Wound' : '+1 Toughness'}.`; }
+          else {
+            // A characteristic at its racial maximum can't go up, so the other one does. If both are there, any other may.
+            const open = heroStatsBelowMaximum(kind,id,commandIndex);
+            const pair = { 6:['Strength','Attack'], 7:['Weapon Skill','Ballistic Skill'], 8:['Initiative','Leadership'], 9:['Wound','Toughness'] }[total], able = pair.filter(name => open.includes(name));
+            if (!able.length && !open.length) result = 'Every characteristic is at its racial maximum, so nothing goes up.';
+            else if (!able.length) { type = 'stat-choice'; choices = open; result = `${pair.join(' and ')} are at their racial maximum. Choose another characteristic.`; }
+            else if (able.length === 1) { type = 'stat'; result = `+1 ${able[0]}. ${pair.find(name => name !== able[0])} is at its racial maximum.`; }
+            else if (total === 7) { type = 'stat-choice'; choices = pair; result = 'Choose +1 Weapon Skill or +1 Ballistic Skill.'; }
+            else { type = 'stat'; result = `+1 ${pair[(await subRoll(`1–3 ${pair[0]}, 4–6 ${pair[1]}`)) <= 3 ? 0 : 1]}.`; }
+          }
         } else if (total <= 4) { type = 'stat'; result = 'Advance: +1 Initiative for the henchman group.'; }
         else if (total === 5) { type = 'stat'; result = 'Advance: +1 Strength for the henchman group.'; }
         else if (total <= 7) { type = 'stat-choice'; choices = ['Ballistic Skill','Weapon Skill']; result = 'Advance: choose +1 Ballistic Skill or +1 Weapon Skill for the henchman group.'; }
@@ -6023,18 +6215,10 @@
           else if (mordheimMaximum !== null) values[key] = String(mordheimMaximum);
           else values[key] = String(oldValue ?? mordheimValue ?? '');
         }
+        // Mordheim advances, the unit's Old World advances and injuries all stack, up to the racial maximum.
         // A skill's characteristic bonus stands in for it in the Old World; in Mordheim the skill's own rule applies.
-        const bonuses = inMordheim ? {} : scoutingSkillStatBonuses(command);
-        for (const [key,bonus] of Object.entries(bonuses)) {
-          const maximum = scoutingStatMaximum(values[key]);
-          if (maximum !== null) values[key] = String(maximum + bonus);
-        }
-        const advances = scoutingStatAdvanceBonuses(command);
-        for (const [key,bonus] of Object.entries(advances)) {
-          const maximum = scoutingStatMaximum(values[key]);
-          if (maximum !== null) values[key] = String(maximum + bonus);
-        }
-        for (const [key,penalty] of Object.entries(heroInjuryPenalties(command))) values[key] = applyStatDelta(values[key],penalty);
+        const maximum = racialMaximumFor(unit?.build,command);
+        for (const [key,delta] of Object.entries(heroStatModifiers(command,{ inMordheim, unit }))) values[key] = applyStatDelta(values[key],delta,maximum?.[key]);
         return { oldWorld, mordheim, values };
       }
       function scoutingStatRaised(source, merged) {
@@ -6086,7 +6270,7 @@
         }));
         data.units.filter(unit => unit.build?.lowHammerWizard).forEach(unit => {
           const wizard = unit.build.lowHammerWizard;
-          const row = unitProfile(unit.build)[0];
+          const row = unitProfile(unit.build)[0], maximum = racialMaximumFor(unit.build,wizard);
           const model = singularModelName(row?.Name || 'Wizard');
           participants.push({
             unavailable:heroUnavailableReason(wizard),
@@ -6094,7 +6278,7 @@
             key:`hero-${unit.id}-lowhammer-wizard`,
             title:titled(String(wizard.mordheimCustomName || '').trim() || model,wizard),
             type:'Hero', source:unit.name || 'Wizard', equivalent:model, warband:'Level-0 wizard', profile:null,
-            stats:row ? Object.fromEntries(['M','WS','BS','S','T','W','I','A','Ld'].map(key => [key,applyStatDelta((row._base || row)[key],heroStatModifiers(wizard,{ inMordheim:true })[key] || 0)])) : null,
+            stats:row ? Object.fromEntries(['M','WS','BS','S','T','W','I','A','Ld'].map(key => [key,applyStatDelta((row._base || row)[key],heroStatModifiers(wizard,{ inMordheim:true, unit })[key] || 0,maximum?.[key])])) : null,
             equipment:'', equipmentRows:scoutingLoadoutFor(unit.build,unit), mappingNote:'', wizardUnit:unit,
             rules:mordheimHeroRules(wizard)
           });
@@ -6997,9 +7181,9 @@
         const lowHammerWizardMarkup = lowHammerWizard ? (() => {
           const equivalent = lowHammerWizardProfile?.matchedModel ? singularModelName(lowHammerWizardProfile.matchedModel) : 'Unassigned Mordheim wizard proxy';
           const profile = lowHammerWizardProfile;
-          const wizardModifiers = heroStatModifiers(lowHammerWizard,{ inMordheim:true });
+          const wizardModifiers = heroStatModifiers(lowHammerWizard,{ inMordheim:true, unit:lowHammerWizardUnit }), wizardMaximum = racialMaximumFor(lowHammerWizardUnit.build,lowHammerWizard);
           const statKeys = scoutingCatalog.statOrder || ['M','WS','BS','S','T','W','I','A','Ld'];
-          const statsMarkup = profile?.stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(equivalent)}</td>${statKeys.map(key => `<td class="${(wizardModifiers[key] || 0) > 0 ? 'stat-increased' : (wizardModifiers[key] || 0) < 0 ? 'stat-decreased' : ''}">${safe(applyStatDelta(profile.stats[key] || '—',wizardModifiers[key] || 0))}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">Choose a Mordheim proxy in the Army Builder to show this wizard’s Mordheim stat line.</p>';
+          const statsMarkup = profile?.stats ? `<div class="scout-table-wrap"><table class="scout-stats"><thead><tr><th>Model</th>${statKeys.map(key => `<th>${safe(key)}</th>`).join('')}</tr></thead><tbody><tr><td>${safe(equivalent)}</td>${statKeys.map(key => `<td class="${(wizardModifiers[key] || 0) > 0 ? 'stat-increased' : (wizardModifiers[key] || 0) < 0 ? 'stat-decreased' : ''}">${safe(applyStatDelta(profile.stats[key] || '—',wizardModifiers[key] || 0,wizardMaximum?.[key]))}</td>`).join('')}</tr></tbody></table></div>` : '<p class="scout-intro">Choose a Mordheim proxy in the Army Builder to show this wizard’s Mordheim stat line.</p>';
           const wizardCost = lowHammerWizardCost;
           const costLabel = wizardCost?.combined?.count ? scoutingFormatCost(wizardCost.combined) : 'Cost unavailable';
           const cardKey = `hero-${lowHammerWizardUnit.id}-lowhammer-wizard`;
@@ -7208,7 +7392,7 @@
         const does = el.matches('select') && [...el.options].some(option => option.dataset.does || option.dataset.rule) && el.closest('[data-choice], .scout-xp-prompt')?.querySelector('[data-choice-text]');
         if (does) {
           const chosen = el.selectedOptions[0]?.dataset || {};
-          does.innerHTML = `${safe(chosen.does || '')}${chosen.rule ? lazyRuleMarkup(chosen.rule) : ''}`;
+          does.innerHTML = `${safe(chosen.does || '')}${(chosen.rule || '').split('|').filter(Boolean).map(rule => lazyRuleMarkup(rule)).join('')}`;
         }
         if (el.matches('[data-advance-stat-select]')) {
           const recordButton = el.closest('.scout-xp-prompt')?.querySelector('[data-advance-record-button]');
@@ -7561,7 +7745,7 @@
           const unit = data.units.find(item => item.id === id);
           const rows = $('#unitDetailsContent .profile-table tbody');
           if (!unit || !rows) return;
-          const defaults = new Map(unitProfile(unit.build).map(row => [String(row.Name || 'Model'),row]));
+          const defaults = new Map(advancedProfile(unit.build,unit).map(row => [String(row.Name || 'Model'),row]));
           const championMatches = scoutingActiveChampionMatches(unit);
           unit.characteristicOverrides ||= {};
           rows.querySelectorAll('tr').forEach(row => {
